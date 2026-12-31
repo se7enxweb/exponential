@@ -26,16 +26,14 @@ Eine erste Extension dauert Minuten, nicht einen Nachmittag Quelltextlektüre.
 5. Öffnen Sie **Setup > RAD > Übersicht der Erweiterungspunkte**, um Ihre Registrierung gezählt zu sehen, und die
    Zustandsprüfung, um sie laden zu sehen.
 
-## Der Katalog: 68 Erweiterungspunkte, 64 mit Werkzeug
+## Der Katalog: die einzeln erklärten Punkte
 
 `kernel/setup/expradcatalogue.php` führt jeden Punkt auf, an dem sich das System erweitern lässt, wie er registriert wird
 (Verzeichnis, Handler, Autoload, Datei, Design, INI oder Überschreibung), die Kernel-Datei, in der der Mechanismus liegt,
-und das Werkzeug, das ihn schreibt. Auf dieser Installation enthält er 68 Punkte in sieben Gruppen (Inhalte, Templates,
-Module, Workflow, Speicher, Pakete, Zugriff); 64 haben ein Werkzeug, und 4 sind nur Dokumentation
-(`/setup/rad/(show)/docs`). Die Mechanismen sind `directory`, `handler`, `autoload`, `file`, `design`, `ini`,
-`override` und `runnable`. Die Änderung vom 14. September brachte ihn von fünfzehn Punkten auf vierundsechzig von
-vierundsechzig; danach kamen vier Punkte hinzu. Jeder wurde gegen den Quellcode dieser Installation geprüft. Lesen Sie
-den gepflegten Text in [Erweiterungspunkte](../../bc/6.0/rad-erweiterungspunkte.md).
+und das Werkzeug, das ihn schreibt. Die Punkte sind in
+Gruppen geordnet (Inhalte, Templates, Module, Workflow, Speicher, Pakete, Zugriff); die meisten haben ein Werkzeug, und
+`/setup/rad/(show)/docs` führt die auf, die nur Dokumentation sind. Wie viele es sind und den gepflegten Text zu jedem
+finden Sie in [Erweiterungspunkte](../../bc/6.0/rad-erweiterungspunkte.md).
 
 ## Assistenten
 
@@ -64,12 +62,11 @@ sie wurden so neu geschrieben, dass sie eine vollständige Extension schreiben.
 
 **Setup > RAD > Übersicht der Erweiterungspunkte** (`/setup/radsurvey`) liest von der Platte, was diese Installation
 tatsächlich anbietet: Einstellungen, die eine Klasse nennen, was ein Template aufrufen kann, was ein Ereignis ankündigt
-und was bereits ersetzt wurde. Sie zählt in der Referenzinstallation am 14. September 1737 Punkte (924, bevor sie auch
-Template-Aufrufe, Ereignisse und Ersetzungen erfasste); dieselbe Übersicht im aktuellen Stand zählt auf dieser
-Installation 3940 in zehn Gruppen (Einstellungen, die eine Klasse nennen, 624, Orte, an denen der Kernel sucht, 263,
-Schnittstellen und abstrakte Klassen 64, Modulansichten 452, Template-Operatoren und -Funktionen 424, Ereignisse 40,
-Template-Überschreibungen 411, ersetzte Kernel-Klassen 3, Befehle, Cronjob-Teile und Ansichten als Klassen 485,
-Registry-Einträge, die keine Klasse nennen, 1174), weil die Installation und die Erfassung beide gewachsen sind. Auf eine
+und was bereits ersetzt wurde. Die erste Zeile von **Setup > RAD** ist ihre Gesamtzahl, gefolgt von den
+Gruppen, deren Summe sie ist. Die Gesamtzahl hängt von der Installation ab, denn jede aktive Extension bringt eigene
+Punkte mit; die Zahlen einer frischen Standardinstallation stehen in
+[Die Erweiterungsoberfläche](../../bc/6.0/rad-erweiterungsoberflaeche.md). Auf der Kommandozeile zählt
+`./console exp:rad:survey` genauso und gibt Text, JSON (`--format=json`) oder Markdown (`--format=markdown`) aus. Auf eine
 Seite der Übersicht lässt sich mit `/setup/radsurvey/(show)/<section>/(offset)/<n>` verlinken. Jede Zahl ist ein Link
 auf die Einträge dahinter, und jeder Befund sagt, wie er zu beheben ist. Ein Alias wird von einer kaputten Registrierung
 unterschieden, sodass ein gesunder Alias nicht als Fehler gemeldet wird. Die erzeugte Referenz ist

@@ -22,13 +22,14 @@ configured and cannot work. A first extension takes minutes, not an afternoon of
    `php bin/php/ezpgenerateautoloads.php -e` and clear the caches.
 5. Open **Setup > RAD > Extension point survey** to see your registration counted, and the health check to see it load.
 
-## The catalogue: 68 extension points, 64 with a tool
+## The catalogue: the points explained one by one
 
 `kernel/setup/expradcatalogue.php` lists every point the system can be extended
 at, how it is registered (directory, handler, autoload, file, design, ini or
 override), the kernel file the mechanism lives in, and the tool that writes it.
-On this installation it holds 68 points in seven groups (content, templates, modules, workflow, storage, packaging, access); 64 have a tool and 4 are documentation only (`/setup/rad/(show)/docs`). The mechanisms are `directory`, `handler`, `autoload`, `file`, `design`, `ini`, `override` and `runnable`. The 14 September change brought it from fifteen points to sixty-four of sixty-four; four points were added after that. Each was checked against this installation's source. Read the curated text in
-[Extension points](../../bc/6.0/rad-extension-points.md).
+The points are grouped (content, templates, modules, workflow, storage, packaging, access); most have a tool, and
+`/setup/rad/(show)/docs` lists the ones that are documentation only. How many there are, and the curated text of each,
+is in [Extension points](../../bc/6.0/rad-extension-points.md).
 
 ## Wizards
 
@@ -59,8 +60,10 @@ back one php file; they were rewritten to write a complete extension.
 **Setup > RAD > Extension point survey** (`/setup/radsurvey`) reads what this
 installation really exposes off disk: settings that name a class, what a
 template can call, what announces an event, and what has already been replaced.
-It counts 1737 points in the reference installation on 14 September (924 before it also swept
-template calls, events and replacements); the same survey at HEAD on this installation counts 3940 across ten groups (settings that name a class 624, places the kernel looks 263, interfaces and abstract classes 64, module views 452, template operators and functions 424, events 40, template overrides 411, kernel classes replaced 3, commands, cronjob parts and views as classes 485, registry entries that name no class 1174), because the installation and the sweep both grew. A survey page can be linked to with `/setup/radsurvey/(show)/<section>/(offset)/<n>`. Every count is a link to the entries
+The first line of **Setup > RAD** is their total, followed by the groups it is the sum of. The total depends on the
+installation, since every active extension brings its own; the numbers of a fresh default installation are in
+[The extension surface](../../bc/6.0/rad-extension-surface.md). On the command line, `./console exp:rad:survey` counts
+the same way and prints text, JSON (`--format=json`) or Markdown (`--format=markdown`). A survey page can be linked to with `/setup/radsurvey/(show)/<section>/(offset)/<n>`. Every count is a link to the entries
 behind it, and every finding says how to fix it. An alias is told apart from a
 broken registration, so a healthy alias is not reported as a fault. The
 generated reference is [The extension surface](../../bc/6.0/rad-extension-surface.md).

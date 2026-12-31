@@ -28538,6 +28538,30 @@ Pokazka: pakety se njewótinstalěruju.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba a sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>rozšyrjeńskich dypkow w toś tej instalaciji</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>jadnotliwje wujasnjone</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ceła licba jo suma toś tych kupkow:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Teke pśecytane, njejo k cełej licbje pśidane:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>zapiski registra</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>zapiski registra, kótarež na rozšyrjenje cakaju, kótarež njejo aktiwne</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Musyśo klasu suka z funkciju wuměnjenja změniś.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klasa njeeksistěrujo</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>trjeba klasu %class, kótaruž žedne aktiwne rozšyrjenje njepśinjaso</translation>
     </message>
 </context>
 <context>

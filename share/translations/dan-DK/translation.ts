@@ -28818,6 +28818,30 @@ Exponential-version</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba og sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>udvidelsespunkter i denne installation</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>forklaret enkeltvis</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Det samlede antal er summen af disse grupper:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Også læst, ikke lagt til det samlede antal:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registerposter</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registerposter, der venter på en udvidelse, som ikke er aktiv</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60832,6 +60856,10 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klassen findes ikke</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>kræver klassen %class, som ingen aktiv udvidelse leverer</translation>
     </message>
 </context>
 <context>

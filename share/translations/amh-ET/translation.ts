@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/፣ modules/&lt;module&gt;/፣ share/db_schema.dba እና sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>በዚህ ጭነት ውስጥ ያሉ የቅጥያ ነጥቦች</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>አንድ በአንድ የተብራሩ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ጠቅላላው የእነዚህ ቡድኖች ድምር ነው:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>እንዲሁም የተነበቡ፣ ወደ ጠቅላላው ያልተጨመሩ:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>የመዝገብ ግቤቶች</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ንቁ ያልሆነ ቅጥያ የሚጠብቁ የመዝገብ ግቤቶች</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ክፍሉ የለም</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ማንኛውም ንቁ ቅጥያ የማያቀርበውን ክፍል %class ይፈልጋል</translation>
     </message>
 </context>
 <context>

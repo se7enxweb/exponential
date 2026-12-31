@@ -28599,6 +28599,30 @@ Fakatokanga: ʻE ʻikai toʻo ʻa e fokotuʻu ʻo e ngaahi pēkeisi.</translatio
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba mo e sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ngaahi feituʻu fakalahi ʻi he fokotuʻu ko ʻeni</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>kuo fakamatalaʻi taki taha</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ko e fakakātoa ko e tānaki ʻo e ngaahi kulupu ko ʻeni:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Naʻe lau foki, kae ʻikai tānaki ki he fakakātoa:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ngaahi fakaʻilonga lesisita</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ngaahi fakaʻilonga lesisita ʻoku tatali ki ha fakalahi ʻoku ʻikai ke ngāue</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ʻoku ʻikai ʻi ai ʻa e kalasi</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ʻoku fiemaʻu ʻa e kalasi %class, ʻoku ʻikai ha fakalahi ngāue ʻe ʻomi ia</translation>
     </message>
 </context>
 <context>

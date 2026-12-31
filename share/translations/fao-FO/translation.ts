@@ -28599,6 +28599,30 @@ Ivasamt: Pakkarnir verða ikki avinnlagdir.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba og sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>víðkingarpunkt í hesi innlegging</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>greidd eitt fyri eitt</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Samlaða talið er summurin av hesum bólkum:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Eisini lisið, ikki lagt afturat samlaða talinum:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>skráarpostar</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>skráarpostar, sum bíða eftir eini víðkan, sum ikki er virkin</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>flokkurin er ikki til</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>krevur flokkin %class, sum eingin virkin víðkan kemur við</translation>
     </message>
 </context>
 <context>

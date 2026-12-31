@@ -28599,6 +28599,30 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ug sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>mga extension point niini nga instalasyon</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>gipasabot tagsa-tagsa</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ang kinatibuk-an mao ang suma niining mga grupo:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Gibasa usab, wala idugang sa kinatibuk-an:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>mga entry sa rehistro</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>mga entry sa rehistro nga naghulat og extension nga dili aktibo</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <message>
         <source>the class does not exist</source>
         <translation>ang klase wala maglungtad</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>nagkinahanglan sa class nga %class, nga walay aktibong extension nga naghatag</translation>
     </message>
 </context>
 <context>

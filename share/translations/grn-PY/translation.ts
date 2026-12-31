@@ -28595,6 +28595,30 @@ Pakete okañýta opa árape g̃uarã.
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ha sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ñembotuichave tenda ko ñemohendápe</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>oñemyesakã peteĩteĩ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Opavave papapy ha'e ko'ã aty ñembojoapy:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Oñemoñe'ẽ avei, noñembojoapýi opavave ndive:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>tysýi jehai</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>tysýi jehai oha'arõva peteĩ ñembotuichave noñemyendýiva</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60444,6 +60468,10 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klase ndaipóri</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>oikotevẽ aty %class, ndoguerúiva mba'eve ñembotuichave hendýva</translation>
     </message>
 </context>
 <context>

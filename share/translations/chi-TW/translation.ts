@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/、modules/&lt;module&gt;/、share/db_schema.dba 和 sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>此安裝中的擴充點</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>已逐一說明</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>總數是以下各組的總和：</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>也已讀取，但未計入總數：</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>註冊項目</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>正在等待未啟用擴充的註冊項目</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>該類別不存在</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>需要類別 %class，但沒有任何已啟用的擴充提供它</translation>
     </message>
 </context>
 <context>

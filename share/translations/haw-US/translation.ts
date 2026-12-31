@@ -28599,6 +28599,30 @@ Hoʻomaopopo: ʻAʻole wehe ʻia ka hoʻokomo ʻana o nā pūʻolo.</translation
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba a me sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>nā kiko hoʻonui i kēia hoʻokomo ʻana</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>wehewehe pākahi ʻia</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ʻO ka huina ka hōʻuluʻulu o kēia mau hui:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Heluhelu pū ʻia, ʻaʻole i hoʻohui ʻia i ka huina:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>nā mea papa inoa</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>nā mea papa inoa e kali ana i kahi hoʻonui ʻaʻole i hoʻāla ʻia</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
     <message>
         <source>the class does not exist</source>
         <translation>ʻaʻole i loaʻa ka papa</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>pono ka papa %class, ʻaʻohe hoʻonui ikaika e hāʻawi mai ana</translation>
     </message>
 </context>
 <context>

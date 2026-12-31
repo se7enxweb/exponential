@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/፣ modules/&lt;module&gt;/፣ share/db_schema.dba ን sql/ ን</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ነጥቢታት መስፋሕቲ ኣብዚ ምትካል</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ሓደ ብሓደ ዝተገልጹ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ጠቕላላ ድምር ናይዞም ጉጅለታት እዩ:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>እዚኦም እውን ተነቢቦም፣ ናብ ጠቕላላ ኣይተወሰኹን:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>መእተዊታት መዝገብ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ንጡፍ ዘይኮነ መስፋሕቲ ዝጽበዩ መእተዊታት መዝገብ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>እቲ ክፍሊ የለን</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ዝኾነ ንጡፍ መስፋሕቲ ዘየቕርቦ ክፍሊ %class የድልዮ</translation>
     </message>
 </context>
 <context>

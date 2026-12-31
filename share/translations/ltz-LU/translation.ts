@@ -28599,6 +28599,30 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba a sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>Extensiounspunkten an dëser Installatioun</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>eenzel erkläert</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>D'Gesamtzuel ass d'Zomm vun dëse Gruppen:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Och gelies, net bei d'Gesamtzuel gezielt:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>Registerandrock</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>Registerandrock, déi op eng net aktiv Extensioun waarden</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>d'Klass gëtt et net</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>brauch d'Klass %class, déi keng aktiv Extensioun matbréngt</translation>
     </message>
 </context>
 <context>

@@ -28600,6 +28600,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ו sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>נקטא דתוספתא בהדא נצבתא</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>פשיקן חדא חדא</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>סכא כולה כנושיא דהלין כנשא הו:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>אף אתקריו ולא אתתוספו על סכא:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>מעליא דמכתבנותא</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>מעליא דמכתבנותא דמסכין לתוספתא דלא פעילא</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60465,6 +60489,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>זנא לית לה</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>צריך לזנא %class דלא מיתיא לה שום תוספתא פעילתא</translation>
     </message>
 </context>
 <context>

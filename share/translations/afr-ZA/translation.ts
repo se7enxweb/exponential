@@ -28538,6 +28538,30 @@ Let wel: Die pakkette sal nie gedeïnstalleer word nie.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba en sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>uitbreidingspunte in hierdie installasie</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>een vir een verduidelik</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Die totaal is die som van hierdie groepe:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ook gelees, nie by die totaal getel nie:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registerinskrywings</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registerinskrywings wat wag op ’n uitbreiding wat nie aktief is nie</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>die klas bestaan nie</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>benodig die klas %class, wat geen aktiewe uitbreiding verskaf nie</translation>
     </message>
 </context>
 <context>

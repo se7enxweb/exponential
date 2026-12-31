@@ -28538,6 +28538,30 @@ Pastaba: paketai nebus pašalinti iš įdiegtų (neįdiegiami).</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ir sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>plėtinio taškų šiame diegime</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>paaiškinta po vieną</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Bendras skaičius yra šių grupių suma:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Taip pat nuskaityta, prie bendro skaičiaus nepridėta:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registro įrašai</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registro įrašai, laukiantys neaktyvaus plėtinio</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klasės nėra</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>reikia klasės %class, kurios nepateikia joks aktyvus plėtinys</translation>
     </message>
 </context>
 <context>

@@ -28599,6 +28599,30 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba me sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ngā wāhi toronga i tēnei tāutanga</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>kua whakamāramatia takitahitia</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ko te tapeke te huinga o ēnei rōpū:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>I pānuitia hoki, kāore i tāpirihia ki te tapeke:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ngā tāurunga rēhita</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ngā tāurunga rēhita e tatari ana ki tētahi toronga kāore i te hohe</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>the class does not exist</source>
         <translation>kāore te karaehe i te noho</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>e hiahia ana ki te karaehe %class, kāore e kawea mai ana e tētahi toronga hohe</translation>
     </message>
 </context>
 <context>

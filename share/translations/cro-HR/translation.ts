@@ -26885,6 +26885,30 @@ Napomena: paketi neće biti deinstalirani.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba i sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>točaka proširenja u ovoj instalaciji</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>objašnjeno jedna po jedna</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ukupan broj je zbroj ovih grupa:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Također pročitano, nije dodano ukupnom broju:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>unosi registra</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>unosi registra koji čekaju proširenje koje nije aktivno</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
@@ -61483,6 +61507,10 @@ Klasu čvora morat ćete promijeniti pomoću funkcije zamjene.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klasa ne postoji</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>treba klasu %class, koju ne donosi nijedno aktivno proširenje</translation>
     </message>
 </context>
 <context>

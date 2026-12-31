@@ -11,8 +11,8 @@ type: help
 
 This page is for PHP developers who want to change or add behavior and look for the right place to plug in. Exponential
 is extended in a handful of ways that repeat. `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) lists
-every extension point, and **Setup > RAD** (`/setup/rad`) is drawn from it: 81 extension points, 74 of them with a
-tool. The full list with each INI line is [Extension points](../../bc/6.0/rad-extension-points.md).
+every extension point, and **Setup > RAD** (`/setup/rad`) is drawn from it, most points
+with a tool. The full list with each INI line, and how many there are, is [Extension points](../../bc/6.0/rad-extension-points.md).
 
 ## Contents
 

@@ -28599,6 +28599,30 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba mpe sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bisika ya extension na installation oyo</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>elimbolami moko na moko</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Motango mobimba ezali kosangisa bituluku oyo:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Etangami mpe, ebakisami te na motango mobimba:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ba-entrée ya registre</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ba-entrée ya registre oyo ezali kozela extension oyo ezali kosala te</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>kalasi ezali te</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>esengeli na classe %class, oyo extension moko te oyo ezali kosala ememi</translation>
     </message>
 </context>
 <context>

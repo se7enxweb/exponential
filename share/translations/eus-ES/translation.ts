@@ -28599,6 +28599,30 @@ Oharra: paketeak ez dira desinstalatuko.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba eta sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>hedapen-puntu instalazio honetan</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>banan-banan azalduta</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Guztira talde hauen batura da:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Hauek ere irakurri dira, baina ez zaizkio guztizkoari gehitu:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>erregistro-sarrerak</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>aktibo ez dagoen hedapen baten zain dauden erregistro-sarrerak</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klasea ez dago</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class klasea behar du, eta hedapen aktibo batek ere ez du ekartzen</translation>
     </message>
 </context>
 <context>

@@ -28599,6 +28599,30 @@ Muitte: Páhkaid sajáiduhttin ii sihkkojuvvo.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ja sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>lasáhuscuoggát dán installašuvnnas</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>čilgejuvvon ovttaid mielde</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ollislaš lohku lea dáid joavkkuid submi:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Maiddái lohkkojuvvon, ii lasihuvvon ollislaš lohkui:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registerelemeanttat</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registerelemeanttat mat vurdet viiddádusa mii ii leat aktiiva</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>luohkká ii gávdno</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>dárbbaša luohká %class, man ii buvtte oktage aktiiva viiddádus</translation>
     </message>
 </context>
 <context>

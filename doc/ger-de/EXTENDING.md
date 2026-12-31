@@ -108,8 +108,8 @@ Mehr als ein Verzeichnis für Extensions ist möglich, zum Beispiel für die eig
 derselben Version in beiden. Die Anleitung [Extensions](anleitungen/extensions.md), Abschnitt 6.1, schreibt eine
 vollständige mit einem Modul, einer Ansicht und einem Template und zeigt das erwartete Ergebnis jedes Schritts.
 
-**Mit den RAD-Werkzeugen.** **Setup > RAD** (`/setup/rad`) kennt 81 Erweiterungspunkte, 74 davon mit einem Werkzeug,
-das eine vollständige Extension schreibt. Die Assistenten und ihre Adressen:
+**Mit den RAD-Werkzeugen.** **Setup > RAD** (`/setup/rad`) erklärt die Erweiterungspunkte einzeln, die meisten mit
+einem Werkzeug, das eine vollständige Extension schreibt. Die Assistenten und ihre Adressen:
 
 | Sie wollen | Öffnen Sie |
 |---|---|

@@ -42,7 +42,7 @@ auf, was Ihnen dieses Framework bietet und wie Sie entscheiden, was Sie darauf b
 
 Alles, was spezifisch für Ihre Anwendung ist, lebt in einer **Erweiterung**: einem Verzeichnis unter `extension/` mit
 Modulen (Adressen und Ansichten), Klassen, Templates, Einstellungen, Datentypen, Workflow-Ereignissen,
-Cronjob-Skripten und Konsolenbefehlen. Setup > RAD führt 68 Erweiterungspunkte auf und schreibt für die meisten davon
+Cronjob-Skripten und Konsolenbefehlen. Setup > RAD erklärt die Erweiterungspunkte einzeln und schreibt für die meisten davon
 lauffähige Gerüste ([RAD-Werkzeuge](rad-werkzeuge.md)).
 
 ## Arten von Anwendungen

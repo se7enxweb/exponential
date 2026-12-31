@@ -28599,6 +28599,30 @@ Azen: ikemmusen ur ttwakksen ara asebded-nsen.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba d sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>tigemmaḍ n usiɣzef deg usebded-a</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ttwasfehment yiwet yiwet</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Asemday d timernit n yigrawen-a:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ttwaɣrant daɣen, ur ttwarnant ara ɣer usemday:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>tikkelt n tdbarin</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>tikkelt n tdbarin yettraǧun asiɣzef ur nermid ara</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
     <message>
         <source>the class does not exist</source>
         <translation>asmil ulac-it</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>yesra taggayt %class, ur d-yettawi ula d yiwen n usiɣzef urmid</translation>
     </message>
 </context>
 <context>

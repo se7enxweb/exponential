@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba অমসুং sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ইন্সতোলেসন অসিদা লৈবা এক্সটেন্সন পোয়িন্ট</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>অমমম শন্দোক্না তাকপা</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>অপুনবা মশিং অসি কাংলুপশিং অসিগী অপুনবনি:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>মসিসু পাখ্রে, অপুনবা মশিংদা হাপচিল্লমদে:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>রেজিস্ট্রি এন্ট্রিশিং</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>এক্তিব নত্তবা এক্সটেন্সনগী ঙাইরিবা রেজিস্ট্রি এন্ট্রিশিং</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ক্লাস অদু লৈদে</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ক্লাস %class মথৌ তাই, মসি এক্তিব ওইবা এক্সটেন্সন অমত্তনা পীদে</translation>
     </message>
 </context>
 <context>

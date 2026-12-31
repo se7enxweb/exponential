@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba மற்றும் sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>இந்த நிறுவலில் உள்ள நீட்சிப் புள்ளிகள்</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ஒவ்வொன்றாக விளக்கப்பட்டவை</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>மொத்தம் என்பது இந்தக் குழுக்களின் கூட்டுத்தொகை:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>இவையும் படிக்கப்பட்டன, மொத்தத்தில் சேர்க்கப்படவில்லை:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>பதிவக உள்ளீடுகள்</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>செயலில் இல்லாத நீட்சிக்காகக் காத்திருக்கும் பதிவக உள்ளீடுகள்</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>வகுப்பு இல்லை</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class வகுப்பு தேவை, அதைச் செயலில் உள்ள எந்த நீட்சியும் வழங்கவில்லை</translation>
     </message>
 </context>
 <context>

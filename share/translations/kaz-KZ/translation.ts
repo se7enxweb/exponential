@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba және sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>осы орнатудағы кеңейту нүктесі</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>бір-бірлеп түсіндірілген</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Жалпы сан — осы топтардың қосындысы:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Бұлар да оқылды, жалпы санға қосылмаған:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>тізілім жазбалары</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>белсенді емес кеңейтуді күтіп тұрған тізілім жазбалары</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>класс жоқ</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ешбір белсенді кеңейту бермейтін %class класы қажет</translation>
     </message>
 </context>
 <context>

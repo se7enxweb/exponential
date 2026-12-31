@@ -28597,6 +28597,30 @@ Nzòpụta: Agaghị ewepụ nwụnye mpakị ndị a.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba na sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>isi ihe mgbatị na nrụnye a</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>akọwara otu otu</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Mkpokọta bụ nchikọta nke otu ndị a:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Agụkwara ndị a, etinyeghị ha na mkpokọta:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ntinye ndebanye aha</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ntinye ndebanye aha na-eche mgbatị na-adịghị arụ ọrụ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>the class does not exist</source>
         <translation>klasị ahụ adịghị</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>chọrọ klaasị %class, nke mgbatị ọ bụla na-arụ ọrụ na-ewetaghị</translation>
     </message>
 </context>
 <context>

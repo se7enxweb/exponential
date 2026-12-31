@@ -28599,6 +28599,30 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba e sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>puncts d'extensiun en questa installaziun</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>explitgads in per in</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Il total è la summa da questas gruppas:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Era legì, betg agiuntà al total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>endataziuns da register</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>endataziuns da register che spetgan sin in'extensiun che n'è betg activa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>la classa n'exista betg</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>dovra la classa %class, che nagina extensiun activa porta</translation>
     </message>
 </context>
 <context>

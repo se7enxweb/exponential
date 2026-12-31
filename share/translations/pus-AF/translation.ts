@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/، modules/&lt;module&gt;/، share/db_schema.dba او sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>په دې نصب کې د غځولو ټکي</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>یو په یو تشریح شوي</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ټولټال د دې ډلو مجموعه ده:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>دا هم لوستل شوي، په ټولټال کې نه دي زیات شوي:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>د ثبتلیک ننوتنې</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>د ثبتلیک ننوتنې چې هغه غځونې ته انتظار دي چې فعاله نه ده</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>کلاس شتون نه لري</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>د %class ټولګي ته اړتیا لري، چې هېڅ فعاله غځونه یې نه راوړي</translation>
     </message>
 </context>
 <context>

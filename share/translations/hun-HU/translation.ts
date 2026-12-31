@@ -28538,6 +28538,30 @@ Megjegyzés: a csomagok telepítése nem lesz visszavonva.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba és sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bővítési pont ebben a telepítésben</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>egyenként elmagyarázva</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>A teljes szám ezeknek a csoportoknak az összege:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Szintén beolvasva, a teljes számhoz nem hozzáadva:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>nyilvántartási bejegyzés</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>nem aktív kiterjesztésre váró nyilvántartási bejegyzés</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>az osztály nem létezik</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>a(z) %class osztály szükséges, amelyet egyetlen aktív kiterjesztés sem biztosít</translation>
     </message>
 </context>
 <context>

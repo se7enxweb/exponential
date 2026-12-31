@@ -28538,6 +28538,30 @@ Poznámka: Balíky sa neodinštalujú.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba a sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bodov rozšírenia v tejto inštalácii</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>vysvetlených po jednom</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Celkový počet je súčtom týchto skupín:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Tiež načítané, k celkovému počtu nepripočítané:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>položky registra</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>položky registra čakajúce na rozšírenie, ktoré nie je aktívne</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>trieda neexistuje</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>potrebuje triedu %class, ktorú neprináša žiadne aktívne rozšírenie</translation>
     </message>
 </context>
 <context>

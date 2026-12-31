@@ -28599,6 +28599,30 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba dan sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>titik sambungan dalam pemasangan ini</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>diterangkan satu demi satu</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Jumlah keseluruhan ialah hasil tambah kumpulan ini:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Turut dibaca, tidak ditambah pada jumlah keseluruhan:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entri daftar</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entri daftar yang menunggu sambungan yang tidak aktif</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
     <message>
         <source>the class does not exist</source>
         <translation>kelas itu tidak wujud</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>memerlukan kelas %class, yang tidak dibawa oleh mana-mana sambungan aktif</translation>
     </message>
 </context>
 <context>

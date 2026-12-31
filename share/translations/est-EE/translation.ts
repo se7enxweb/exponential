@@ -28538,6 +28538,30 @@ Märkus: pakette ei desinstallita.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ja sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>laienduspunkti selles paigalduses</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ükshaaval selgitatud</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Koguarv on nende rühmade summa:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Samuti loetud, koguarvule ei lisata:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registrikirjet</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registrikirjed, mis ootavad laiendust, mis pole aktiivne</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klassi pole olemas</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>vajab klassi %class, mida ükski aktiivne laiendus ei paku</translation>
     </message>
 </context>
 <context>

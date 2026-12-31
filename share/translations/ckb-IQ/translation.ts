@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/، modules/&lt;module&gt;/، share/db_schema.dba و sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>خاڵی درێژکردنەوە لەم دامەزراندنەدا</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>یەک بە یەک ڕوونکراونەتەوە</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>کۆی گشتی کۆکراوەی ئەم گرووپانەیە:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ئەمانەش خوێنراونەتەوە، بۆ کۆی گشتی زیاد نەکراون:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>تۆمارەکانی تۆمارگە</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>تۆمارەکانی تۆمارگە کە چاوەڕێی درێژکراوەیەکی ناچالاکن</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>پۆلەکە بوونی نییە</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>پێویستی بە پۆلی %class هەیە، کە هیچ درێژکراوەیەکی چالاک نایهێنێت</translation>
     </message>
 </context>
 <context>

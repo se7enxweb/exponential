@@ -28538,6 +28538,30 @@ Huomautus: pakettien asennusta ei poisteta.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ja sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>laajennuskohtaa tässä asennuksessa</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>selitetty yksitellen</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Kokonaismäärä on näiden ryhmien summa:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Myös luettu, ei lisätty kokonaismäärään:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>rekisterimerkinnät</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>rekisterimerkinnät, jotka odottavat laajennusta, joka ei ole käytössä</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>luokkaa ei ole olemassa</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>tarvitsee luokan %class, jota mikään käytössä oleva laajennus ei tuo</translation>
     </message>
 </context>
 <context>

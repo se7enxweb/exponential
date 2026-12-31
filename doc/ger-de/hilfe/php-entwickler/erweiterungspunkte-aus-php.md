@@ -12,8 +12,8 @@ type: help
 Diese Seite richtet sich an PHP-Entwickler, die Verhalten ändern oder hinzufügen möchten und den richtigen Ort zum
 Einklinken suchen. Exponential wird auf einer Handvoll Arten erweitert, die sich wiederholen.
 `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) listet jeden Erweiterungspunkt auf, und **Setup > RAD**
-(`/setup/rad`) wird daraus gebildet: 81 Erweiterungspunkte, 74 davon mit einem Werkzeug. Die vollständige Liste mit
-jeder INI-Zeile ist [Erweiterungspunkte](../../bc/6.0/rad-erweiterungspunkte.md).
+(`/setup/rad`) wird daraus gebildet, die meisten Punkte mit einem Werkzeug. Die vollständige Liste mit jeder
+INI-Zeile und ihrer Anzahl ist [Erweiterungspunkte](../../bc/6.0/rad-erweiterungspunkte.md).
 
 ## Inhalt
 

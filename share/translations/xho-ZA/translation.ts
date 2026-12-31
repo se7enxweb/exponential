@@ -28597,6 +28597,30 @@ Qaphela: Amapakethe akazi kukhutshwa.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba kunye ne-sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>amanqaku esandiso kolu fakelo</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>acaciswe ngalinye ngalinye</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Isiphumo sisonke sisidibaniso sala maqela:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Nazi zifundiwe, azongezwanga kwisiphumo sisonke:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>amanqaku eregistry</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>amanqaku eregistry alinde isandiso esingasebenziyo</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
     <message>
         <source>the class does not exist</source>
         <translation>iklasi ayikho</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ifuna iklasi %class, engaziswa naso nasiphi na isandiso esisebenzayo</translation>
     </message>
 </context>
 <context>

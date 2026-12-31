@@ -28599,6 +28599,30 @@ Let op: de pakketten wurde net de-ynstallearre.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba en sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>útwreidingspunten yn dizze ynstallaasje</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ien foar ien útlein</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>It totaal is de som fan dizze groepen:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ek lêzen, net by it totaal opteld:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registeritems</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registeritems dy't wachtsje op in útwreiding dy't net aktyf is</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>de klasse bestiet net</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>hat de klasse %class nedich, dy't gjin aktive útwreiding leveret</translation>
     </message>
 </context>
 <context>

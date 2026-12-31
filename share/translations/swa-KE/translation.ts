@@ -28597,6 +28597,30 @@ Kumbuka: Usakinishaji wa vifurushi hautaondolewa.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba na sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>sehemu za kiendelezi katika usakinishaji huu</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>zimeelezwa moja baada ya nyingine</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Jumla ni hesabu ya vikundi hivi pamoja:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Yamesomwa pia, hayakuongezwa kwenye jumla:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>maingizo ya sajili</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>maingizo ya sajili yanayosubiri kiendelezi ambacho hakijawashwa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>the class does not exist</source>
         <translation>darasa halipo</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>inahitaji darasa %class, ambalo hakuna kiendelezi kilichowashwa kinacholeta</translation>
     </message>
 </context>
 <context>

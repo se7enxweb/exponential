@@ -26983,6 +26983,30 @@ Remarque : les paquetages ne seront pas désinstallés.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba et sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>points d'extension dans cette installation</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>expliqués un par un</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Le total est la somme de ces groupes :</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Également lus, non ajoutés au total :</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entrées de registre</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entrées de registre qui attendent une extension qui n'est pas active</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
@@ -61805,6 +61829,10 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
     <message>
         <source>the class does not exist</source>
         <translation>la classe n&apos;existe pas</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>nécessite la classe %class, qu'aucune extension active n'apporte</translation>
     </message>
 </context>
 <context>

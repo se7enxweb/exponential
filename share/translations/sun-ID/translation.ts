@@ -28599,6 +28599,30 @@ Catetan: Pakét moal dicabut pamasanganana.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba sareng sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>titik éksténsi dina pamasangan ieu</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>dijelaskeun hiji-hiji</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Jumlahna nyaéta total tina grup-grup ieu:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ogé dibaca, teu ditambahkeun kana jumlahna:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>éntri rékisi</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>éntri rékisi nu ngadagoan éksténsi nu teu aktip</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60464,6 +60488,10 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>kelas euweuh</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>butuh kelas %class, nu teu dibawa ku éksténsi aktip mana waé</translation>
     </message>
 </context>
 <context>

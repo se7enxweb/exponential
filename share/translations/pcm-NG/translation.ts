@@ -28599,6 +28599,30 @@ Note: Dem no go uninstall di packages.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>extension points wey dey dis installation</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>dem explain am one by one</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Di total na di sum of dis groups:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Dem read dis ones too, but dem no add am to di total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registry entries dem</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registry entries wey dey wait for extension wey no dey active</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60464,6 +60488,10 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>di class no dey</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>e need di class %class, wey no active extension bring</translation>
     </message>
 </context>
 <context>

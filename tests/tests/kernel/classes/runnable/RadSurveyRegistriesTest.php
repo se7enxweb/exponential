@@ -4,7 +4,7 @@
  * long-running worker.
  *
  *  RR-01 — Every registry of the installation's own settings is read entry by entry: the subitems columns (every
- *          Class, Handler and Template column, no built-in one), the ten content job types, the exp:ini actions
+ *          Class, Handler and Template column, no built-in one), the content job types, the exp:ini actions
  *          and scope providers, the ezjscore server functions; none of them is broken
  *  RR-02 — No point is counted twice: an entry naming a class is a setting already, only the others (template and
  *          Handler=<class>::<method> columns that the settings group does not have) are added, and the total is the
@@ -17,6 +17,7 @@
  *          worker) makes survey() read everything again, the same one returns the cached array
  *  RR-06 — The catalogue explains the two new mechanisms; setup/rad (admin, admin4) shows the per-group counts and
  *          setup/radsurvey has the registries section
+ *  RR-07 — The total does not depend on the PHP extensions mysqli and redis
  *
  * Reads the live installation's files and settings; no test database.
  *
@@ -84,11 +85,13 @@ class RadSurveyRegistriesTest extends PHPUnit\Framework\TestCase
         $this->assertContains( 'daysonline', $names );
 
         $jobs = self::$survey['content_jobs'];
-        $this->assertSame( array( 'remove', 'copy', 'move', 'hide', 'reveal', 'section', 'state', 'addlocation', 'removelocation', 'packageinstall' ),
-                           array_column( $jobs['types'], 'name' ) );
+        $this->assertSame( array( 'remove', 'copy', 'move', 'hide', 'reveal', 'section', 'state', 'addlocation', 'removelocation', 'packageinstall',
+                                  'auditexport', 'helpmanuals', 'transfer', 'moderation', 'contentexport', 'contentimport', 'pdfexport' ),
+                           array_column( array_filter( $jobs['types'], function ( $type ) { return $type['builtin']; } ), 'name' ), 'the job types of the kernel' );
         $this->assertSame( array(), $jobs['broken'] );
-        $this->assertSame( 10, self::$survey['counts']['content_job_types'] );
-        $this->assertSame( 0, self::$survey['counts']['content_job_types_registered'] );
+        // an extension may bring a job type of its own: it is counted with the others and as registered
+        $this->assertSame( count( $jobs['types'] ), self::$survey['counts']['content_job_types'] );
+        $this->assertSame( count( $jobs['types'] ) - 17, self::$survey['counts']['content_job_types_registered'] );
 
         $ini = array_column( $registries['inicommand']['entries'], 'value' );
         $this->assertContains( 'expIniActionGet', $ini );
@@ -134,6 +137,51 @@ class RadSurveyRegistriesTest extends PHPUnit\Framework\TestCase
         $inTotal = array_sum( array_column( array_filter( $groups, function ( $g ) { return $g['in_total']; } ), 'count' ) );
         $this->assertSame( $c['total'], $inTotal );
         $this->assertContains( 'registry_subitemscolumns', array_column( $groups, 'key' ) );
+    }
+
+    /**
+     * RR-07: the total is the same on a PHP with mysqli and redis and on one without them. The survey is read once as
+     * PHP is and once with the classes of the two extensions unknown, as they are where the extensions are missing.
+     */
+    public function testTheTotalDoesNotDependOnTheExtensionsOfPhp()
+    {
+        $there = array_filter( array( 'mysqli', 'Redis' ), function ( $class ) { return class_exists( $class, false ); } );
+        if ( !count( $there ) )
+            $this->markTestSkipped( 'this PHP has neither mysqli nor redis: there is nothing to take away' );
+
+        $survey  = new ReflectionProperty( 'expRADSurvey', 'Survey' );
+        $classes = new ReflectionProperty( 'expRADSurvey', 'Classes' );
+        if ( PHP_VERSION_ID < 80100 )
+        {
+            $survey->setAccessible( true );
+            $classes->setAccessible( true );
+        }
+        try
+        {
+            expRADSurvey::reset();
+            $with = expRADSurvey::survey();
+            foreach ( $with['settings'] as $setting )
+                $this->assertFalse( !$setting['by_name'] && expRADSurvey::isPhpClass( $setting['value'] ),
+                                    "{$setting['ini']} [{$setting['section']}] {$setting['variable']}={$setting['value']} is a class of PHP" );
+
+            $known = $classes->getValue();
+            foreach ( array_keys( $known ) as $class )
+                if ( strpos( $class, 'mysqli' ) === 0 || strpos( $class, 'redis' ) === 0 )
+                    unset( $known[$class] );
+            $this->assertLessThan( count( $classes->getValue() ), count( $known ) );
+            $survey->setValue( null, null );
+            $classes->setValue( null, $known );
+            $without = expRADSurvey::survey();
+
+            $this->assertSame( $with['counts']['total'], $without['counts']['total'] );
+            foreach ( array_keys( expRADSurvey::totalGroups() ) as $group )
+                $this->assertSame( $with['counts'][$group], $without['counts'][$group], $group );
+        }
+        finally
+        {
+            $classes->setValue( null, null );
+            $survey->setValue( null, self::$survey );
+        }
     }
 
     /** RR-03 */
@@ -210,11 +258,19 @@ class RadSurveyRegistriesTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( "'contentjobtype' => array(", $catalogue );
         $view = (string) file_get_contents( 'kernel/private/classes/views/setup/radsurvey.php' );
         $this->assertStringContainsString( "case 'registries':", $view );
-        $this->assertStringContainsString( 'rad_survey_groups', (string) file_get_contents( 'kernel/private/classes/views/setup/rad.php' ) );
+        $this->assertStringContainsString( 'expRADNumbers::page(', (string) file_get_contents( 'kernel/private/classes/views/setup/rad.php' ) );
+        // the per-group counts and the registries are in one template that both pages include
+        $page = expRADNumbers::page( self::$survey );
+        $this->assertCount( count( expRADSurvey::totalGroups() ), $page['groups'] );
+        $this->assertCount( count( self::$survey['registries'] ), $page['registries'] );
         foreach ( array( 'admin', 'admin4' ) as $design )
         {
-            $this->assertStringContainsString( 'rad_survey_groups', (string) file_get_contents( "design/$design/templates/setup/rad.tpl" ) );
-            $this->assertStringContainsString( 'survey_counts.registries', (string) file_get_contents( "design/$design/templates/setup/radsurvey.tpl" ) );
+            $total = (string) file_get_contents( "design/$design/templates/setup/rad_total.tpl" );
+            $this->assertStringContainsString( '{foreach $rad_numbers.groups as ', $total );
+            $this->assertStringContainsString( '{foreach $rad_numbers.registries as ', $total );
+            foreach ( array( 'rad', 'radsurvey' ) as $template )
+                $this->assertStringContainsString( "{include uri='design:setup/rad_total.tpl'", (string) file_get_contents( "design/$design/templates/setup/$template.tpl" ) );
+            $this->assertStringContainsString( 'survey_counts.registries_broken', (string) file_get_contents( "design/$design/templates/setup/radsurvey.tpl" ) );
         }
     }
 }

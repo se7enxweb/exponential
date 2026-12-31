@@ -28599,6 +28599,30 @@ Cathetan: Paket ora bakal dicopot pasangane.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba lan sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>titik ekstensi ing instalasi iki</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>diterangake siji-siji</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Gunggunge yaiku jumlah saka klompok-klompok iki:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Uga diwaca, ora ditambahake ing gunggunge:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entri registri</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entri registri sing ngenteni ekstensi sing ora aktif</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60464,6 +60488,10 @@ Panjenengan kudu ngowahi kelas simpul kasebut nganggo fungsi tukar.</translation
     <message>
         <source>the class does not exist</source>
         <translation>kelas ora ana</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>mbutuhake kelas %class, sing ora digawa dening ekstensi aktif apa wae</translation>
     </message>
 </context>
 <context>

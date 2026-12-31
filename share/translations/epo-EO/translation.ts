@@ -28599,6 +28599,30 @@ Noto: La pakoj ne estos malinstalitaj.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba kaj sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>etendaj punktoj en ĉi tiu instalaĵo</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>klarigitaj unuope</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>La tuto estas la sumo de ĉi tiuj grupoj:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ankaŭ legitaj, ne aldonitaj al la tuto:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registraj enskriboj</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registraj enskriboj, kiuj atendas etendaĵon, kiu ne estas aktiva</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>la klaso ne ekzistas</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>bezonas la klason %class, kiun neniu aktiva etendaĵo provizas</translation>
     </message>
 </context>
 <context>

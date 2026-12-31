@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ᱟᱨ sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ᱱᱚᱶᱟ ᱤᱱᱥᱴᱚᱞᱮᱥᱚᱱ ᱨᱮᱱᱟᱜ ᱥᱮᱸᱫᱽᱨᱟ ᱴᱷᱮᱜᱟ</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ᱢᱤᱫ ᱢᱤᱫ ᱛᱮ ᱵᱩᱡᱷᱟᱹᱣ ᱟᱠᱟᱱ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ᱡᱚᱛᱚ ᱮᱞ ᱫᱚ ᱱᱚᱶᱟ ᱜᱟᱫᱮᱞ ᱠᱚᱣᱟᱜ ᱢᱮᱥᱟ ᱠᱟᱱᱟ:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ᱱᱚᱶᱟ ᱠᱚ ᱦᱚᱸ ᱯᱟᱲᱦᱟᱣ ᱟᱠᱟᱱᱟ, ᱡᱚᱛᱚ ᱮᱞ ᱨᱮ ᱵᱟᱝ ᱢᱮᱥᱟ ᱟᱠᱟᱱᱟ:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ᱨᱮᱡᱤᱥᱴᱨᱤ ᱮᱱᱴᱨᱤ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ᱪᱟᱹᱞᱩ ᱵᱟᱝ ᱢᱮᱱᱟᱜ ᱮᱠᱥᱴᱮᱱᱥᱚᱱ ᱞᱟᱹᱜᱤᱫ ᱛᱟᱺᱜᱤ ᱨᱮ ᱢᱮᱱᱟᱜ ᱨᱮᱡᱤᱥᱴᱨᱤ ᱮᱱᱴᱨᱤ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ᱠᱞᱟᱥ ᱵᱟᱝ ᱢᱮᱱᱟᱜᱼᱟ</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class ᱠᱞᱟᱥ ᱞᱟᱹᱠᱛᱤ ᱠᱟᱱᱟ, ᱡᱟᱦᱟᱸ ᱫᱚ ᱪᱮᱫ ᱪᱟᱹᱞᱩ ᱮᱠᱥᱴᱮᱱᱥᱚᱱ ᱦᱚᱸ ᱵᱟᱭ ᱮᱢᱚᱜ ᱠᱟᱱᱟ</translation>
     </message>
 </context>
 <context>

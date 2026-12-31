@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ಮತ್ತು sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ಈ ಅನುಸ್ಥಾಪನೆಯಲ್ಲಿರುವ ವಿಸ್ತರಣೆ ಪಾಯಿಂಟ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ಒಂದೊಂದಾಗಿ ವಿವರಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ಒಟ್ಟು ಸಂಖ್ಯೆ ಈ ಗುಂಪುಗಳ ಮೊತ್ತವಾಗಿದೆ:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ಇವುಗಳನ್ನೂ ಓದಲಾಗಿದೆ, ಒಟ್ಟಿಗೆ ಸೇರಿಸಿಲ್ಲ:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ರಿಜಿಸ್ಟ್ರಿ ನಮೂದುಗಳು</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ಸಕ್ರಿಯವಲ್ಲದ ವಿಸ್ತರಣೆಗಾಗಿ ಕಾಯುತ್ತಿರುವ ರಿಜಿಸ್ಟ್ರಿ ನಮೂದುಗಳು</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ವರ್ಗ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class ವರ್ಗ ಬೇಕು, ಅದನ್ನು ಯಾವುದೇ ಸಕ್ರಿಯ ವಿಸ್ತರಣೆ ಒದಗಿಸುವುದಿಲ್ಲ</translation>
     </message>
 </context>
 <context>

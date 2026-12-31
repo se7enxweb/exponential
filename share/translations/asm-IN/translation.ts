@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba আৰু sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>এই ইনষ্টলেচনত থকা এক্সটেনচন বিন্দু</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>এটা এটাকৈ ব্যাখ্যা কৰা</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>মুঠ হ'ল এই গোটবোৰৰ যোগফল:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>এইবোৰো পঢ়া হৈছে, মুঠত যোগ কৰা হোৱা নাই:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ৰেজিষ্ট্ৰী প্ৰৱিষ্টি</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>সক্ৰিয় নোহোৱা এক্সটেনচনৰ বাবে অপেক্ষা কৰা ৰেজিষ্ট্ৰী প্ৰৱিষ্টি</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>শ্ৰেণীটো নাই</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class শ্ৰেণীটোৰ প্ৰয়োজন, যিটো কোনো সক্ৰিয় এক্সটেনচনে নিদিয়ে</translation>
     </message>
 </context>
 <context>

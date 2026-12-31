@@ -20,6 +20,7 @@ class Radsurvey extends \Exponential\Runnable\ModuleView
         $Module = $Params['Module'];
 
         require_once 'kernel/setup/expradsurvey.php';
+        require_once 'kernel/setup/expradnumbers.php';
         require_once 'kernel/setup/expradhealth.php';
 
         $tpl = \eZTemplate::factory();
@@ -246,11 +247,12 @@ class Radsurvey extends \Exponential\Runnable\ModuleView
                             'three' => $entry['ok'] ? ( $entry['counted'] ? \ezpI18n::tr( 'kernel/setup/rad', 'also a setting that names a class' )
                                                                          : ( $inTotal ? \ezpI18n::tr( 'kernel/setup/rad', 'counted here' )
                                                                                       : \ezpI18n::tr( 'kernel/setup/rad', 'checked, counted elsewhere' ) ) )
-                                                    : \ezpI18n::tr( 'kernel/setup/rad', $entry['why'] ),
+                                                    : \expRADSurvey::entryReason( $entry ),
                             'four'  => $entry['section'] === $entry['variable'] ? $entry['value'] : $entry['variable'] . '=' . $entry['value'],
                             'note'  => ( $entry['section'] === $entry['variable'] ? $entry['section'] : $registry['ini'] . ' [' . $entry['section'] . ']' )
                                        . ' (' . $entry['origin'] . ')',
-                            'state' => $entry['ok'] ? 'ok' : 'bad' );
+                            // one that waits for an extension is not wrong: the neutral mark
+                            'state' => $entry['ok'] ? 'ok' : ( empty( $entry['needs'] ) ? 'bad' : 'empty' ) );
                     foreach ( isset( $registry['problems'] ) ? $registry['problems'] : array() as $problem )
                         $rows[] = array(
                             'one'   => $problem['name'],
@@ -407,6 +409,7 @@ class Radsurvey extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'survey_health', $health );
         $tpl->setVariable( 'survey_check', isset( $Params['Check'] ) ? $Params['Check'] : '' );
         $tpl->setVariable( 'survey_check_url', '/setup/radsurvey/(show)/problems/(check)/classes' );
+        $tpl->setVariable( 'rad_numbers', \expRADNumbers::page( $survey ) );
         $tpl->setVariable( 'survey_counts', $counts );
         $tpl->setVariable( 'survey_tabs', $tabs );
         $tpl->setVariable( 'survey_show', $show );

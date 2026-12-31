@@ -28538,6 +28538,30 @@ Napomena: paketi neće biti deinstalirani.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba i sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>tačaka ekstenzija u ovoj instalaciji</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>objašnjeno jedna po jedna</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ukupan broj je zbir ovih grupa:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Takođe pročitano, nije dodato ukupnom broju:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>unosi registra</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>unosi registra koji čekaju ekstenziju koja nije aktivna</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Moraćete da promenite klasu čvora korišćenjem funkcije zamene.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klasa ne postoji</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>potrebna je klasa %class, koju ne donosi nijedna aktivna ekstenzija</translation>
     </message>
 </context>
 <context>

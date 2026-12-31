@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba සහ sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>මෙම ස්ථාපනයේ දිගු ස්ථාන</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>එකින් එක පැහැදිලි කර ඇත</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>මුළු ගණන මෙම කණ්ඩායම්වල එකතුවයි:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>මේවාද කියවන ලදී, මුළු ගණනට එකතු කර නැත:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>රෙජිස්ට්‍රි ඇතුළත් කිරීම්</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>සක්‍රිය නොවන දිගුවක් බලාපොරොත්තුවෙන් සිටින රෙජිස්ට්‍රි ඇතුළත් කිරීම්</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>පන්තිය නොපවතී</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class පන්තිය අවශ්‍යයි, එය කිසිදු සක්‍රිය දිගුවක් සපයන්නේ නැත</translation>
     </message>
 </context>
 <context>

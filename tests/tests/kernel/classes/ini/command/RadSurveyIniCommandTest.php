@@ -75,9 +75,12 @@ class RadSurveyIniCommandTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( "'inicommand'   => array(", $view );
         foreach ( array( 'admin', 'admin4' ) as $design )
         {
-            $this->assertStringContainsString( 'survey_counts.ini_actions', (string)file_get_contents( "design/$design/templates/setup/radsurvey.tpl" ) );
             $this->assertStringContainsString( 'survey_counts.ini_command_broken', (string)file_get_contents( "design/$design/templates/setup/radsurvey.tpl" ) );
-            $this->assertStringContainsString( 'rad_survey.counts.ini_actions', (string)file_get_contents( "design/$design/templates/setup/rad.tpl" ) );
         }
+        // the counts are among the registries both pages show, and in the report of exp:rad:survey
+        $this->assertContains( 'registry_inicommand', array_column( expRADSurvey::groupCounts( self::$survey ), 'key' ) );
+        $report = expRADNumbers::report( self::$survey );
+        $this->assertSame( self::$survey['counts']['ini_actions'], $report['not_added_to_total']['ini_actions'] );
+        $this->assertSame( self::$survey['counts']['ini_scope_providers'], $report['not_added_to_total']['ini_scope_providers'] );
     }
 }

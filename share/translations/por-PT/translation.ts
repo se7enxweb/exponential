@@ -28538,6 +28538,30 @@ Nota: os pacotes não serão desinstalados.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba e sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>pontos de extensão nesta instalação</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>explicados um a um</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>O total é a soma destes grupos:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Também lidos, não somados ao total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entradas de registo</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entradas de registo que esperam por uma extensão que não está ativa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Será necessário alterar a classe do nó utilizando a funcionalidade de troca.<
     <message>
         <source>the class does not exist</source>
         <translation>a classe não existe</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>precisa da classe %class, que nenhuma extensão ativa fornece</translation>
     </message>
 </context>
 <context>

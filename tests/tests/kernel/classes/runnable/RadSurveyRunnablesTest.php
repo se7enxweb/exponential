@@ -158,6 +158,8 @@ class RadSurveyRunnablesTest extends PHPUnit\Framework\TestCase
         $view = (string) file_get_contents( 'kernel/private/classes/views/setup/radsurvey.php' );
         $this->assertStringContainsString( "case 'runnables':", $view );
         foreach ( array( 'admin', 'admin4' ) as $design )
-            $this->assertStringContainsString( 'survey_counts.runnables', (string) file_get_contents( "design/$design/templates/setup/radsurvey.tpl" ) );
+            $this->assertStringContainsString( 'survey_counts.runnable_broken', (string) file_get_contents( "design/$design/templates/setup/radsurvey.tpl" ) );
+        // the count is one of the groups both pages show
+        $this->assertArrayHasKey( 'runnables', expRADSurvey::totalGroups() );
     }
 }

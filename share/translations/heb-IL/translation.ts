@@ -28540,6 +28540,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ו־sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>נקודות הרחבה בהתקנה זו</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>מוסברות אחת לאחת</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>המספר הכולל הוא סכום הקבוצות האלה:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>נקראו גם כן, לא נוספו למספר הכולל:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>רשומות מרשם</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>רשומות מרשם הממתינות להרחבה שאינה פעילה</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60397,6 +60421,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>המחלקה אינה קיימת</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>דורש את המחלקה %class, שאף הרחבה פעילה אינה מספקת</translation>
     </message>
 </context>
 <context>

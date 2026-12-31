@@ -28597,6 +28597,30 @@ Têbînî: Sazkirina pakêtan nayê rakirin.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba û sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>xalên pêvekirinê di vê sazkirinê de</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>yek bi yek hatine ravekirin</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Hejmara giştî berhevoka van koman e:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ev jî hatin xwendin, li hejmara giştî nehatin zêdekirin:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>tomarên qeydgehê</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>tomarên qeydgehê yên ku li benda pêvekeke neçalak in</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
     <message>
         <source>the class does not exist</source>
         <translation>çîn tune ye</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>pêdivî bi çîna %class heye, ku tu pêveka çalak nayne</translation>
     </message>
 </context>
 <context>

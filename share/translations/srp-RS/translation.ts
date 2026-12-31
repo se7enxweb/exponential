@@ -28538,6 +28538,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba и sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>тачака екстензија у овој инсталацији</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>објашњено једна по једна</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Укупан број је збир ових група:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Такође прочитано, није додато укупном броју:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>уноси регистра</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>уноси регистра који чекају екстензију која није активна</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>класа не постоји</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>потребна је класа %class, коју не доноси ниједна активна екстензија</translation>
     </message>
 </context>
 <context>

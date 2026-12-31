@@ -40,7 +40,9 @@ Katalog mit der Codestelle, der registrierenden Einstellung, dem Vertrag und der
 | Pakete und Shop | Paket-Handler, Zahlungs-Gateways, Mehrwertsteuer, Versand, Handler für Warenkorbinformationen und Wechselkurse | [Durch Einstellungen benannte Handler](../teil-3-erweiterungsentwickler/handler-ueber-einstellungen-benennen.md) |
 | Benutzer, Zugriff und Sprache | URL-Alias-Filter, Filter für Mobilgeräte, REST-Filter, Handler für die Benutzeranmeldung, zusätzliche Erweiterungswurzeln, Filter für Erweiterungswurzeln, Website-Erweiterung, Einstellungen aus Code schreiben, Erweiterung für Siteaccess-Einstellungen, Übersetzung, Handler für den RSS-Import | [Übersetzungen](../teil-3-erweiterungsentwickler/uebersetzungen-in-einer-erweiterung.md), [Einstellungen](../teil-3-erweiterungsentwickler/einstellungen-in-einer-erweiterung.md) |
 
-Der Katalog zählt 81 Erweiterungspunkte, 74 davon mit einem Werkzeug unter **Setup > RAD**.
+Wie viele Punkte der Katalog erklärt, wie viele ein Werkzeug unter **Setup > RAD** haben und wie viele
+Erweiterungspunkte eine frische Installation insgesamt hat:
+[Erweiterungspunkte in Zahlen](../../../bc/6.0/rad-erweiterungspunkte.md#erweiterungspunkte-in-zahlen).
 
 ## Was tatsächlich vorhanden ist
 

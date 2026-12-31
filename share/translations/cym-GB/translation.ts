@@ -28599,6 +28599,30 @@ Sylwer: ni fydd y pecynnau'n cael eu dadosod.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba a sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>pwyntiau estyn yn y gosodiad hwn</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>wedi'u hesbonio fesul un</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Swm y grwpiau hyn yw'r cyfanswm:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Darllenwyd hefyd, heb eu hychwanegu at y cyfanswm:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>cofnodion cofrestrfa</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>cofnodion cofrestrfa sy'n aros am estyniad nad yw'n weithredol</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>the class does not exist</source>
         <translation>nid yw'r dosbarth yn bodoli</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>mae angen y dosbarth %class, nad oes yr un estyniad gweithredol yn ei ddarparu</translation>
     </message>
 </context>
 <context>

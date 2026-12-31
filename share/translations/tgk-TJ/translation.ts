@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ва sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>нуқтаҳои васеъкунӣ дар ин насб</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>як ба як шарҳ дода шудаанд</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Шумораи умумӣ ҷамъи ин гурӯҳҳо мебошад:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Инчунин хонда шудаанд, ба шумораи умумӣ илова нашудаанд:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>сабтҳои феҳрист</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>сабтҳои феҳрист, ки мунтазири васеъшавии ғайрифаъол мебошанд</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>синф вуҷуд надорад</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>синфи %class лозим аст, ки ягон васеъшавии фаъол намедиҳад</translation>
     </message>
 </context>
 <context>

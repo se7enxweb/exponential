@@ -28599,6 +28599,30 @@ Nota: los paquetes nun se desinstalarán.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba y sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>puntos d'estensión nesta instalación</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>esplicaos ún a ún</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>El total ye la suma d'estos grupos:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Tamién lleíos, ensin sumar al total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entraes del rexistru</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entraes del rexistru qu'esperen por una estensión que nun ta activa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>la clas nun esiste</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>necesita la clas %class, que nenguna estensión activa apurre</translation>
     </message>
 </context>
 <context>

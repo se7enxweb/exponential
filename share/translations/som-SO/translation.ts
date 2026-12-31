@@ -28597,6 +28597,30 @@ Fiiro gaar ah: Xirmooyinka lama saari doono rakibaaddooda.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba iyo sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>goobo kordhin ah oo ku jira rakibaaddan</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>mid mid loo sharraxay</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Wadartu waa isugeynta kooxahan:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Sidoo kale waa la akhriyay, laguma darin wadarta:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>gelitaannada diiwaanka</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>gelitaannada diiwaanka ee sugaya kordhin aan firfircoonayn</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>the class does not exist</source>
         <translation>fasalku ma jiro</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>waxay u baahan tahay fasalka %class, oo aan kordhin firfircoon keenin</translation>
     </message>
 </context>
 <context>

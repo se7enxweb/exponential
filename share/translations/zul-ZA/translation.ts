@@ -28597,6 +28597,30 @@ Isaziso: Amaphakheji ngeke akhishwe.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba kanye ne-sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>amaphoyinti esandiso kulokhu kufakwa</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>achazwe ngalinye ngalinye</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Isamba siyisamba salawa maqembu:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Nakho kufundiwe, akwengezwanga esambeni:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>okufakiwe kurejista</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>okufakiwe kurejista okulinde isandiso esingasebenzi</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Kuzodingeka nishintshe isigaba sendawo yomsuka ngokusebenzisa umsebenzi wokushin
     <message>
         <source>the class does not exist</source>
         <translation>isigaba asikho</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>kudinga ikilasi elithi %class, elingalethwa yinoma yisiphi isandiso esisebenzayo</translation>
     </message>
 </context>
 <context>

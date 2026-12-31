@@ -28599,6 +28599,30 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba agus sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>puingean leudachaidh san stàladh seo</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>air am mìneachadh fear mu seach</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>'S e suim nam buidhnean seo an t-iomlan:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Air an leughadh cuideachd, gun chur ris an iomlan:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>inntrigidhean clàir-lorg</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>inntrigidhean clàir-lorg a tha a' feitheamh ri leudachan nach eil gnìomhach</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>chan eil an clas ann</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>feumaidh e an clas %class, nach eil leudachan gnìomhach sam bith a' toirt seachad</translation>
     </message>
 </context>
 <context>

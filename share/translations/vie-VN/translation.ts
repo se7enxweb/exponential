@@ -28599,6 +28599,30 @@ Lưu ý: Các gói sẽ không bị gỡ cài đặt.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba và sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>điểm mở rộng trong bản cài đặt này</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>được giải thích từng điểm một</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Tổng số là tổng của các nhóm sau:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Cũng được đọc, không cộng vào tổng số:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>mục sổ đăng ký</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>mục sổ đăng ký đang chờ một phần mở rộng chưa hoạt động</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
     <message>
         <source>the class does not exist</source>
         <translation>lớp không tồn tại</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>cần lớp %class, mà không phần mở rộng đang hoạt động nào cung cấp</translation>
     </message>
 </context>
 <context>

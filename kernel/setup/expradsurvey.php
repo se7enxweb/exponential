@@ -336,6 +336,14 @@ class expRADSurvey
                         if ( !$named && $source === '' )
                             continue;
 
+                        // A class of PHP itself (mysqli, Redis) is nothing a
+                        // setting plugs in, and which of them there are says
+                        // what the server's PHP was built with: counted, the
+                        // total would differ between two servers running the
+                        // same code.
+                        if ( !$named && self::isPhpClass( $value ) )
+                            continue;
+
                         $settings[] = array(
                             'ini'      => $file['ini'],
                             'origin'   => $file['origin'],
@@ -451,6 +459,7 @@ class expRADSurvey
         $entries  = 0;
         $added    = 0;
         $broken   = 0;
+        $waiting  = 0;
         $declared = 0;
         $declaredEntries = 0;
         $declaredBy = array();
@@ -465,6 +474,8 @@ class expRADSurvey
             $entries += count( $registry['entries'] );
             $added   += $inTotal ? $notCounted : 0;
             $broken  += count( $registry['broken'] );
+            self::$Survey['counts']['registry_' . $key . '_waiting'] = count( $registry['waiting'] );
+            $waiting += count( $registry['waiting'] );
             if ( !empty( $registry['declared'] ) )
             {
                 $declared++;
@@ -475,6 +486,7 @@ class expRADSurvey
         self::$Survey['counts']['registries']        = $entries;
         self::$Survey['counts']['registries_added']  = $added;
         self::$Survey['counts']['registries_broken'] = $broken;
+        self::$Survey['counts']['registries_waiting'] = $waiting;
         self::$Survey['counts']['registries_declared']         = $declared;
         self::$Survey['counts']['registries_declared_entries'] = $declaredEntries;
         self::$Survey['counts']['registries_declared_by']      = count( $declaredBy );
@@ -832,6 +844,42 @@ class expRADSurvey
         return $section === $pattern;
     }
 
+    /** Why an entry waits; %class is the class of the list it is checked against. */
+    const NEEDS_CLASS = 'needs the class %class, which no active extension brings';
+
+    /**
+     * The class of the list that the check in:<class>::<NAME> reads, when no active extension (nor the kernel) brings it.
+     * An extension can refer to what another one offers; while the other one is not active its entries wait.
+     *
+     * @param string $what the check of an entry
+     * @return string the class, or '' when it is there or the check is another one
+     */
+    public static function missingListClass( $what )
+    {
+        if ( strpos( $what, 'in:' ) !== 0 )
+            return '';
+        $class = explode( '::', substr( $what, 3 ), 2 )[0];
+        if ( !preg_match( self::CLASS_PATTERN, $class ) )
+            return '';
+        $file = self::fileOf( $class );
+        if ( $file === '' )
+            return class_exists( $class, false ) ? '' : $class;
+
+        return preg_match( '#(?:^|/)extension/([^/]+)/#', $file, $m ) && !self::isActiveOrigin( $m[1] ) ? $class : '';
+    }
+
+    /**
+     * Why an entry of a registry is not in order, in the language of the page.
+     *
+     * @param array $entry an entry of registries()
+     * @return string
+     */
+    public static function entryReason( array $entry )
+    {
+        return !empty( $entry['needs'] ) ? ezpI18n::tr( 'kernel/setup/rad', self::NEEDS_CLASS, null, array( '%class' => $entry['needs'] ) )
+                                         : ezpI18n::tr( 'kernel/setup/rad', $entry['why'] );
+    }
+
     /**
      * The lists read for List= and in: during this request, by <class>::<NAME>.
      *
@@ -895,7 +943,9 @@ class expRADSurvey
      * @param array|null $files iniFiles(), when the caller has them
      * @param array $settings the settings group, to tell which entries it already counts
      * @return array key => array( key, title, ini, entries (name, section, variable, value, what, origin, ok, why,
-     *               counted), broken, problems, declared, origin, in_total, description, doc, context )
+     *               counted, needs), broken, waiting, problems, declared, origin, in_total, description, doc, context );
+     *               waiting holds the entries that need a class of an extension that is not active: nothing is wrong
+     *               with them, so they are not in broken
      */
     public static function registries( $files = null, array $settings = array() )
     {
@@ -998,23 +1048,29 @@ class expRADSurvey
 
             $entries = array();
             $broken  = array();
+            $waiting = array();
             foreach ( $sections as $section )
             {
                 if ( !empty( $section['skip'] ) || empty( $section['entries'] ) )
                     continue;
                 foreach ( $section['entries'] as $entry )
                 {
-                    $entry['why']     = self::registryProblem( $entry['value'], $entry['what'], $known );
+                    // The kernel's own checks name classes of the kernel: one that is not there is a fault, never a wait
+                    $entry['needs']   = isset( $descriptor['origin'] ) && $descriptor['origin'] !== 'kernel' ? self::missingListClass( $entry['what'] ) : '';
+                    $entry['why']     = $entry['needs'] !== '' ? strtr( self::NEEDS_CLASS, array( '%class' => $entry['needs'] ) )
+                                                               : self::registryProblem( $entry['value'], $entry['what'], $known );
                     $entry['ok']      = $entry['why'] === '';
                     $entry['counted'] = isset( $inSettings[$descriptor['ini'] . '|' . $entry['section'] . '|' . $entry['variable'] . '|' . $entry['value']] );
                     $entries[] = $entry;
-                    if ( !$entry['ok'] )
+                    if ( $entry['needs'] !== '' )
+                        $waiting[] = $entry;
+                    elseif ( !$entry['ok'] )
                         $broken[] = $entry;
                 }
             }
 
             $registries[$key] = array( 'key' => $key, 'title' => $descriptor['title'], 'ini' => $descriptor['ini'],
-                                       'entries' => $entries, 'broken' => array_merge( $problems, $broken ), 'problems' => $problems,
+                                       'entries' => $entries, 'broken' => array_merge( $problems, $broken ), 'waiting' => $waiting, 'problems' => $problems,
                                        'declared' => $declared,
                                        'origin' => isset( $descriptor['origin'] ) ? $descriptor['origin'] : 'kernel',
                                        'in_total' => !isset( $descriptor['in_total'] ) || $descriptor['in_total'],
@@ -1097,7 +1153,7 @@ class expRADSurvey
             }
         }
         return array( 'key' => 'expservices', 'title' => 'Remote services (expservices)', 'ini' => 'ezjscore.ini',
-                      'entries' => $entries, 'broken' => $broken, 'problems' => array(), 'declared' => false,
+                      'entries' => $entries, 'broken' => $broken, 'waiting' => array(), 'problems' => array(), 'declared' => false,
                       'origin' => 'kernel', 'in_total' => true, 'description' => '', 'doc' => '', 'context' => 'kernel/setup/rad' );
     }
 
@@ -1638,6 +1694,17 @@ class expRADSurvey
         // Declared but not in a map: say so rather than say nothing, because
         // the caller reads an empty string as "there is no such class".
         return self::$Classes[$key] !== '' ? self::$Classes[$key] : '(declared at runtime)';
+    }
+
+    /**
+     * Whether PHP itself or one of its extensions declares the class.
+     *
+     * @param string $class
+     * @return bool
+     */
+    public static function isPhpClass( $class )
+    {
+        return ( class_exists( $class, false ) || interface_exists( $class, false ) ) && ( new ReflectionClass( $class ) )->isInternal();
     }
 
     /**

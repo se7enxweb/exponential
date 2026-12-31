@@ -28597,6 +28597,30 @@ Not: Paketler sistemden kaldırılmayacak (yüklemeleri geri alınmayacak).</tra
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ve sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bu kurulumdaki genişletme noktası</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>tek tek açıklandı</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Toplam, bu grupların toplamıdır:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Bunlar da okundu, toplama eklenmedi:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>kayıt defteri girdileri</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>etkin olmayan bir uzantıyı bekleyen kayıt defteri girdileri</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
     <message>
         <source>the class does not exist</source>
         <translation>sınıf mevcut değil</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>hiçbir etkin uzantının sağlamadığı %class sınıfı gerekli</translation>
     </message>
 </context>
 <context>

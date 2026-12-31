@@ -28599,6 +28599,30 @@ Ko: pakew tɛna sigili bɔ.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ani sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>farafɛn yɔrɔ minnu bɛ nin sigili in na</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ɲɛfɔlen kelen kelen</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Hakɛ bɛɛ ye nin kuluw kafolen ye:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>A kalanna fana, a ma fara hakɛ bɛɛ kan:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>tɔgɔsɛbɛyɔrɔ fɛnw</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>tɔgɔsɛbɛyɔrɔ fɛnw minnu bɛ farafɛn makɔnɔ min tɛ baara la</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>kilasi tɛ yen</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>a mago bɛ kilasi %class la, farafɛn baarakɛta si tɛ o di</translation>
     </message>
 </context>
 <context>

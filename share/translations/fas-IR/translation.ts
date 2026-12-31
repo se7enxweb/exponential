@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/، modules/&lt;module&gt;/، share/db_schema.dba و sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>نقاط توسعه در این نصب</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>یک‌به‌یک توضیح داده‌شده</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>مجموع، حاصل جمع این گروه‌هاست:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>همچنین خوانده شده، به مجموع افزوده نشده:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ورودی‌های رجیستری</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ورودی‌های رجیستری که منتظر افزونه‌ای غیرفعال هستند</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>کلاس وجود ندارد</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>به کلاس %class نیاز دارد که هیچ افزونهٔ فعالی آن را فراهم نمی‌کند</translation>
     </message>
 </context>
 <context>

@@ -1,9 +1,8 @@
 {* The RAD tools.
 
-   Every point this system can be extended at is listed, whether or not there is
-   a tool for it: what it is for, where the code goes, and what registers it -
-   which is the part that is otherwise only discoverable by reading the kernel.
-   A point with no tool is still worth knowing about. *}
+   The total of the extension points first (rad_total.tpl), then the points explained by hand, whether or not there
+   is a tool for them: what each is for, where the code goes, and what registers it - which is the part that is
+   otherwise only discoverable by reading the kernel. The survey (setup/radsurvey) lists every point. *}
 
 
 <div class="context-block a4-page a4-setup-rad">
@@ -15,39 +14,14 @@
 
 {* DESIGN: Content START *}<div class="box-ml"><div class="box-mr"><div class="box-content">
 
-<div class="context-attributes">
-<p>{'Every point this system can be extended at is listed below: what it is for, where the code goes, and what registers it. Where there is a tool it opens from here; where there is not, what is written here is what you would otherwise have to find by reading the kernel.'|i18n( 'design/admin/setup/rad' )}</p>
-</div>
+{include uri='design:setup/rad_total.tpl' rad_numbers=$rad_numbers}
 
 <div class="a4-setup-wz-summary">
-    <span><b>{$rad_coverage.total}</b> {'extension points written up'|i18n( 'design/admin/setup/rad' )}</span>
-    <span><b>{$rad_coverage.covered}</b> {'with a tool'|i18n( 'design/admin/setup/rad' )}</span>
+    <a class="a4-btn" href={'setup/radsurvey'|ezurl}>{'Extension point survey'|i18n( 'design/admin/setup/rad' )}</a>
     <span class="a4-meta">{'The rest are documented, and each is a tool waiting to be written.'|i18n( 'design/admin/setup/rad' )}</span>
 {if ne( $rad_filter, 'all' )}
     <span class="a4-meta">{'Showing %shown of them.'|i18n( 'design/admin/setup/rad',, hash( '%shown', $rad_shown ) )}</span>
 {/if}
-</div>
-
-{* The written list is the map. The survey is the territory, and it is a good
-   deal larger than the map - which is worth saying on the page rather than
-   leaving somebody to think forty odd points is the size of this system. *}
-<div class="a4-setup-rad-survey-note">
-<a class="a4-setup-rad-survey-link" href={'setup/radsurvey'|ezurl}>
-    <span class="a4-setup-rad-survey-count">{$rad_survey.counts.total}</span>
-    <span>
-        <b>{'Extension point survey'|i18n( 'design/admin/setup/rad' )}</b>
-        <span class="a4-meta">{'The list above is written by hand. This one is read off disk on every request: %settings settings that name a class across %ini ini files, %views module views, %repositories directories searched for handlers, and %contracts interfaces waiting to be implemented.'|i18n( 'design/admin/setup/rad',, hash( '%settings', $rad_survey.counts.settings, '%ini', $rad_survey.counts.ini, '%views', $rad_survey.counts.views, '%repositories', $rad_survey.counts.repositories, '%contracts', $rad_survey.counts.contracts ) )}</span>
-        <span class="a4-meta">{'%runnables commands, cronjob parts and views are classes a subclass named in site.ini can replace.'|i18n( 'design/admin/setup/rad',, hash( '%runnables', $rad_survey.counts.runnables ) )}</span>
-        <span class="a4-meta">{'exp:ini has %actions actions and %providers scope providers; an extension adds its own in ini.ini.'|i18n( 'design/admin/setup/rad',, hash( '%actions', $rad_survey.counts.ini_actions, '%providers', $rad_survey.counts.ini_scope_providers ) )}</span>
-        <span class="a4-meta">{'%registries registries are declared in rad.ini by %origins sources (the kernel and extensions), with %entries entries. %limitations policy limitations give the values the role editor offers.'|i18n( 'design/admin/setup/rad',, hash( '%registries', $rad_survey.counts.registries_declared, '%origins', $rad_survey.counts.registries_declared_by, '%entries', $rad_survey.counts.registries_declared_entries, '%limitations', $rad_survey.counts.limitations ) )}</span>
-        {if $rad_survey.counts.registries_broken|gt( 0 )}<span class="a4-meta">{'%broken registry entries cannot work and are shown as broken in the survey.'|i18n( 'design/admin/setup/rad',, hash( '%broken', $rad_survey.counts.registries_broken ) )}</span>{/if}
-    </span>
-</a>
-<ul class="a4-tabs a4-setup-rad-survey-groups">
-{foreach $rad_survey_groups as $rad_count}
-    <li{if $rad_count.in_total|not} class="is-inside"{/if}><a href={concat( 'setup/radsurvey/(show)/', $rad_count.section )|ezurl}{if and( is_set( $rad_count.description ), $rad_count.description )} title="{$rad_count.description|wash}"{/if}><b>{$rad_count.count}</b> {$rad_count.label|wash}{if and( $rad_count.in_total|not, $rad_count.counted|gt( 0 ) )} <span class="a4-meta">({'%counted of them counted as settings'|i18n( 'design/admin/setup/rad',, hash( '%counted', $rad_count.counted ) )})</span>{/if}</a></li>
-{/foreach}
-</ul>
 </div>
 
 {* Narrowing as you type. Everything is already on the page, so this hides

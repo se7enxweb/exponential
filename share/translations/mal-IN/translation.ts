@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba, sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ഈ ഇൻസ്റ്റാളേഷനിലെ എക്സ്റ്റൻഷൻ പോയിന്റുകൾ</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ഓരോന്നായി വിശദീകരിച്ചത്</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ആകെ എണ്ണം ഈ ഗ്രൂപ്പുകളുടെ തുകയാണ്:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ഇവയും വായിച്ചു, ആകെ എണ്ണത്തിൽ ചേർത്തിട്ടില്ല:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>രജിസ്ട്രി എൻട്രികൾ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>സജീവമല്ലാത്ത എക്സ്റ്റൻഷനായി കാത്തിരിക്കുന്ന രജിസ്ട്രി എൻട്രികൾ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ക്ലാസ് നിലവിലില്ല</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class ക്ലാസ് ആവശ്യമാണ്, അത് സജീവമായ ഒരു എക്സ്റ്റൻഷനും നൽകുന്നില്ല</translation>
     </message>
 </context>
 <context>

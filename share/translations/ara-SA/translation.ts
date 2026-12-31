@@ -28538,6 +28538,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/ و modules/&lt;module&gt;/ و share/db_schema.dba و sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>نقاط توسيع في هذا التثبيت</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>مشروحة واحدة تلو الأخرى</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>المجموع هو حاصل جمع هذه المجموعات:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>قُرئت أيضًا ولم تُضف إلى المجموع:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>إدخالات السجل</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>إدخالات سجل تنتظر امتدادًا غير نشط</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>الفئة غير موجودة</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>يحتاج إلى الفئة %class التي لا يوفرها أي امتداد نشط</translation>
     </message>
 </context>
 <context>

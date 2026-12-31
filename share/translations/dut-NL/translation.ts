@@ -26951,6 +26951,30 @@ Let op: de pakketten worden niet gedeïnstalleerd.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba en sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>uitbreidingspunten in deze installatie</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>één voor één uitgelegd</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Het totaal is de som van deze groepen:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ook gelezen, niet bij het totaal opgeteld:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registeritems</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registeritems die wachten op een extensie die niet actief is</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
@@ -61655,6 +61679,10 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>de klasse bestaat niet</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>heeft de klasse %class nodig, die geen enkele actieve extensie levert</translation>
     </message>
 </context>
 <context>
