@@ -29,7 +29,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-cc75a99d3b21b51bf68f16e591df92c0  .github/workflows/phpunit.yml
+dfdd6db2e0d26a7b2462878c5ca0b7fa  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -5057,7 +5057,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-22361f1af8c62d05cc8b51e3ffa85d1f  doc/changelogs/6.0/6.0.15.md
+3df3c939c244b92a15485366a292ba2f  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -10981,7 +10981,7 @@ ff468b8e02ccdb0729605357e6a63157  doc/eng-us/help/database-administrators/the-da
 62012bfcd6f730d0e61f3f6a5a6cedee  doc/eng-us/help/database-administrators/the-dba-schema-format.md
 f85e926222be76f7c7824babb37ab731  doc/eng-us/help/database-administrators/troubleshooting-database-errors.md
 af3f48bcdd35b6e2d502eaabd70ed791  doc/eng-us/help/database-administrators/upgrades-and-sql-update-files.md
-635f8ced421c70685dcaa34c5f38593f  doc/eng-us/help/database-support.md
+516a29806dfad18986354aec808efd50  doc/eng-us/help/database-support.md
 9839872697178f8aa366d091c7a02b2c  doc/eng-us/help/default-administrator-password.md
 2ddd3cd22544975c86c9b217d2ddfe49  doc/eng-us/help/demo-mode-faq.md
 dac637795aab4d352c9738272efd804c  doc/eng-us/help/demo-mode.md
@@ -16638,7 +16638,7 @@ cf9de1f9a615da45836f781d4267d654  doc/eng-us/standards/apis-and-protocols.md
 cb656231284cc62aab9930e9704740fa  doc/eng-us/standards/architecture/kernel-architecture.md
 c82ccb5029181dda770339fe7005bf37  doc/eng-us/standards/architecture/layering-and-naming.md
 585028648530ef0e897d4d1bcce0f31e  doc/eng-us/standards/coding-standards.md
-6d45ec4656affbe02cb47262a93417ae  doc/eng-us/standards/databases-and-sql.md
+6890b6eab248ca8dd843306c07489fde  doc/eng-us/standards/databases-and-sql.md
 ce3e3b34274d997932fc22e7ed871c80  doc/eng-us/standards/documentation-and-publishing.md
 e148172f2f32976d6af6da1528fb3a65  doc/eng-us/standards/header.txt
 7d89377256c7110a337d48b602dba6bc  doc/eng-us/standards/internationalization.md
@@ -16835,7 +16835,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-2d38a0e47f641f731a49f007bf17d934  doc/eng-us/translation-waves.md
+9ff280f3dcc649853027692f0816fd66  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -28502,7 +28502,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-927a9297885fd573020ad5e01e563ada  doc/ger-de/uebersetzungswellen.md
+9de016c47bc8c06610bd1a7ae6b38abb  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -32873,7 +32873,7 @@ b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 76c58c1982ef97bac781ec6c19282b24  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
-bde7aae24fb86468ee5c6941aeb848db  lib/ezdb/classes/ezpostgresqldb.php
+614ce339ef4de9c99b63a552d65b79ce  lib/ezdb/classes/ezpostgresqldb.php
 94d5b15d18538ecc04f72d4b0f418f97  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
@@ -37098,6 +37098,8 @@ a7f029689b1d92130c28be0634bddc0b  tests/tests/lib/ezdb/eZDBTransactionExceptionT
 dfcaea93fe1264998b71e46cee9923a1  tests/tests/lib/ezdb/eZMySQLiDBFKTest.php
 6e11be816b30c6ebce2ef593985efdef  tests/tests/lib/ezdb/eZMySQLiDBFailedQueryLogTest.php
 41dfc36a75f4b474368f3b90c179d72a  tests/tests/lib/ezdb/eZPostgreSQLDBEscapeStringNullTest.php
+201a139176e8f2d7d7d486990fc0383e  tests/tests/lib/ezdb/eZPostgreSQLDBMd5LiveTest.php
+32f207f30c6ec26f41caf63b834c4d92  tests/tests/lib/ezdb/eZPostgreSQLDBMd5Test.php
 797f0c7320c081eedb567d64552f82ac  tests/tests/lib/ezdb/eZPostgreSQLDBReconnectOnLossLiveTest.php
 e813e4ea19131ec4026b6088cbc606fa  tests/tests/lib/ezdb/eZPostgreSQLDBReconnectOnLossTest.php
 55228c796fd9f425e55224f024ad960e  tests/tests/lib/ezdb/eZPostgreSQLDBTest.php
