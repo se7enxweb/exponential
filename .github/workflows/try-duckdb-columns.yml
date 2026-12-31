@@ -4,66 +4,37 @@ on:
     branches: [measure-duckdb-columns]
 permissions:
   contents: read
-env:
-  CI_COMPOSER_FILE: composer.ci-try.json
-  COMPOSER_ROOT_VERSION: dev-main
 jobs:
-  try:
+  two:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.3', '8.5']
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    services:
-      postgresql:
-        image: postgres:18
-        env:
-          POSTGRES_HOST_AUTH_METHOD: trust
-        ports: ['5432:5432']
-        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=30
+        php: ['8.1', '8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, libxml, mbstring, json, iconv, session, simplexml, gd, intl, xsl, curl, zlib, ffi, pdo, pdo_sqlite, sqlite3, pgsql, pdo_pgsql, pcntl, posix, zip
-          ini-values: ffi.enable=true, memory_limit=1G
+          extensions: ffi
+          ini-values: ffi.enable=true
           coverage: none
-          tools: composer:v2
-      - name: Install
+      - name: Two libraries in one process
         run: |
-          cp composer.json "$CI_COMPOSER_FILE"
-          COMPOSER="$CI_COMPOSER_FILE" composer require --dev --no-update --no-interaction "phpunit/phpunit:>=11.5"
-          COMPOSER="$CI_COMPOSER_FILE" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb
-          php bin/php/ezpgenerateautoloads.php -s -e
-          psql -h 127.0.0.1 -U postgres -c "CREATE DATABASE testdb"
-          psql -h 127.0.0.1 -U postgres -d testdb -c "CREATE EXTENSION IF NOT EXISTS pgcrypto"
-          for v in 2.0.1 1.5.6; do
-            d="$RUNNER_TEMP/duckdb-$v"; mkdir -p "$d"; cd "$d"
-            base="https://github.com/duckdb/duckdb/releases/download/v$v"
-            if curl -fsSL --retry 3 -o lib.tgz "$base/duckdb-shared-libs-linux-amd64.tar.gz"; then tar xzf lib.tgz
-            else curl -fsSL --retry 3 -o lib.zip "$base/libduckdb-linux-amd64.zip"; unzip -oq lib.zip; fi
-          done
-      - name: Crash
-        run: |
-          (sudo apt-get update && sudo apt-get install -y gdb) > /dev/null 2>&1 || true
-          export EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
           set +e
-          B="$RUNNER_TEMP/duckdb-2.0.1/libduckdb.so"; A="$EXP_TEST_DUCKDB_LIBRARY"
-          round() {
-            for t in testDataTableConnection testBinding; do
-              n=0; for i in 1 2 3 4 5; do php vendor/bin/phpunit --testsuite duckdb-live --filter $t > out.txt 2>&1; c=$?; [ $c = 0 ] || n=$((n+1)); done; echo "RESULT $1 $t: $n of 5 not 0, last code $c"; done
-            for i in 1 2; do php vendor/bin/phpunit --testdox --display-skipped --testsuite duckdb-live > out.txt 2>&1; echo "RESULT $1 whole: $?"; done
-            tail -60 out.txt
-            for c in load use; do
-              php probe/two.php $A $B $c; echo "RESULT $1 script $c 1.5.6 first: $?"; php probe/two.php $B $A $c; echo "RESULT $1 script $c 2.0.1 first: $?"
-            done
-          }
-          round "new, one library"
-          export DUCKDB_LIBRARY="$B"; round "new, two libraries"; unset DUCKDB_LIBRARY
-          for f in $(cd probe/base && find . -type f); do cp "probe/base/$f" "$f"; done
-          round "old, one library"
-          export DUCKDB_LIBRARY="$B"; round "old, two libraries"
-          gdb -batch -ex run -ex bt --args php vendor/bin/phpunit --testsuite duckdb-live --filter testDataTableConnection 2>&1 | grep -v "New Thread\|exited\]" | tail -50
+          (sudo apt-get update && sudo apt-get install -y gdb strace) > /dev/null 2>&1
+          cd "$RUNNER_TEMP"; mkdir a b c
+          curl -fsSL --retry 3 -o b.tgz https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-shared-libs-linux-amd64.tar.gz && tar xzf b.tgz -C b
+          curl -fsSL --retry 3 -o a.zip https://github.com/duckdb/duckdb/releases/download/v1.5.6/libduckdb-linux-amd64.zip && unzip -oq a.zip -d a
+          cp a/libduckdb.so c/; ln -s "$PWD/a/libduckdb.so" link.so
+          A="$PWD/a/libduckdb.so"; B="$PWD/b/libduckdb.so"; C="$PWD/c/libduckdb.so"; L="$PWD/link.so"
+          cd "$GITHUB_WORKSPACE"; cp probe/base/lib/ezdb/classes/expduckdbffi.php lib/ezdb/classes/expduckdbffi.php
+          try() { for i in 1 2 3; do php probe/two.php "$2" "$3" "$4" > out.txt 2>&1; echo "RESULT $1 $4: $? $(tr '\n' ' ' < out.txt | cut -c1-120)"; done; }
+          for c in load use; do
+            try "1.5.6 then 2.0.1" "$A" "$B" $c; try "2.0.1 then 1.5.6" "$B" "$A" $c
+            try "copy of the same" "$A" "$C" $c; try "link to the same" "$A" "$L" $c; try "bare name after it" "$A" libduckdb.so $c
+          done
+          strace -f -e trace=openat php probe/two.php "$A" "$B" load 2>&1 | grep duckdb | tail -5
+          gdb -batch -ex run -ex bt --args php probe/two.php "$A" "$B" load 2>&1 | grep -v "New Thread\|exited\]" | tail -40 | cut -c1-250
           true
