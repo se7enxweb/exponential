@@ -85,7 +85,7 @@ AccessMode=auto
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `Library` | empty | the C library, an absolute path or a name the loader finds; empty: `DUCKDB_LIBRARY` of the environment, else `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`) |
+| `Library` | empty | the C library, an absolute path or a name the loader finds; empty: `DUCKDB_LIBRARY` of the environment, else `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`). Use one version of DuckDB in a PHP process: PHP 8.5 crashes when a second one is loaded. Data connections read this setting too, so one value is enough |
 | `AccessMode` | `auto` | `auto`: open the file read-only, and to write only for the first write or transaction of the request; `read_write`: always to write; `read_only`: never write (a published copy of a site) |
 | `LockWait` | empty | seconds an open waits while another process holds the file; empty: `LockWaitWeb` in a web request, `LockWaitCommandLine` on the command line |
 | `LockWaitWeb` | `10` | |

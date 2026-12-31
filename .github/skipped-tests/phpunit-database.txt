@@ -11,7 +11,8 @@
 112 an extension or a program
 
 # The live tests of the other engines: each engine has a job of its own
-672 a server or a service
+# The DuckDB job runs the six of expDuckDBLiveTest that came last (columns of tables with indexes, the repair of a file)
+678 a server or a service
 
 # Tests for Windows, for Oracle, for root, or with a locale the runner does not have
 15 another system or user

@@ -1724,7 +1724,9 @@ jobs:
           echo "b845005f5132a7d8180057c35e14a7626632258782f871a90861b19c1c03841b  lib.zip" | sha256sum -c -
           unzip -oq lib.zip
           cd "$GITHUB_WORKSPACE"
-          EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" php vendor/bin/phpunit --colors=always --display-skipped --fail-on-skipped --testsuite duckdb-live
+          # Both names: the data connection reads the second one, and two versions in one process crash PHP 8.5
+          export EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
+          php vendor/bin/phpunit --colors=always --display-skipped --fail-on-skipped --testsuite duckdb-live
 
       # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
       # login through PHP's built-in server

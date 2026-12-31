@@ -19,11 +19,12 @@ und den [Standards zur Internationalisierung](../../../standards/internationalis
 
 1. [Können wir in mehreren Sprachen veröffentlichen?](#können-wir-in-mehreren-sprachen-veröffentlichen)
 2. [Welche Sprachen sind möglich?](#welche-sprachen-sind-möglich)
-3. [Werden Sprachen mit Schreibrichtung von rechts nach links unterstützt?](#werden-sprachen-mit-schreibrichtung-von-rechts-nach-links-unterstützt)
-4. [Können Mitarbeitende die Administration in ihrer Sprache nutzen?](#können-mitarbeitende-die-administration-in-ihrer-sprache-nutzen)
-5. [Was geschieht, wenn eine Übersetzung fehlt?](#was-geschieht-wenn-eine-übersetzung-fehlt)
-6. [Können Übersetzungen vor dem Veröffentlichen freigegeben werden?](#können-übersetzungen-vor-dem-veröffentlichen-freigegeben-werden)
-7. [Gibt es maschinelle Übersetzung?](#gibt-es-maschinelle-übersetzung)
+3. [Wie viele Inhaltssprachen kann eine Installation haben?](#wie-viele-inhaltssprachen-kann-eine-installation-haben)
+4. [Werden Sprachen mit Schreibrichtung von rechts nach links unterstützt?](#werden-sprachen-mit-schreibrichtung-von-rechts-nach-links-unterstützt)
+5. [Können Mitarbeitende die Administration in ihrer Sprache nutzen?](#können-mitarbeitende-die-administration-in-ihrer-sprache-nutzen)
+6. [Was geschieht, wenn eine Übersetzung fehlt?](#was-geschieht-wenn-eine-übersetzung-fehlt)
+7. [Können Übersetzungen vor dem Veröffentlichen freigegeben werden?](#können-übersetzungen-vor-dem-veröffentlichen-freigegeben-werden)
+8. [Gibt es maschinelle Übersetzung?](#gibt-es-maschinelle-übersetzung)
 
 ## Können wir in mehreren Sprachen veröffentlichen?
 
