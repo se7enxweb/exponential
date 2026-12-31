@@ -11,4 +11,7 @@
   writes them down first, in the table `exp_duckdb_indexes`: after an error they are made again at once, after a killed
   process by the next upgrade step, migration step or change of a table. Not possible inside a transaction, which DuckDB
   refuses.
+- Fixed: On DuckDB 1.5 the database file could not be opened any more ("Failure while replaying WAL file") when the
+  process was killed right after a table with a serial id had been changed. The driver now brings the write-ahead log
+  into the file and opens it, with the change and all rows. DuckDB 2.0 does not have the fault.
 - Fixed: On DuckDB the schema handler changes the type of a column in place, so the column keeps its position.

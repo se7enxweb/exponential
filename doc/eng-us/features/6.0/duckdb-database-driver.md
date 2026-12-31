@@ -29,7 +29,7 @@ database server.
 
 | What | Where it comes from |
 |---|---|
-| DuckDB's C library, `libduckdb.so` (`libduckdb.dylib` on macOS, `duckdb.dll` on Windows) | DuckDB's releases on GitHub: `duckdb-shared-libs-linux-amd64.tar.gz` (2.0), `libduckdb-linux-amd64.zip` (1.x). Tested: 1.5.6 and 2.0.1 |
+| DuckDB's C library, `libduckdb.so` (`libduckdb.dylib` on macOS, `duckdb.dll` on Windows) | DuckDB's releases on GitHub: `duckdb-shared-libs-linux-amd64.tar.gz` (2.0), `libduckdb-linux-amd64.zip` (1.x). Recommended: 2.0, because DuckDB 1.5 may not open its file again after a process was killed while it changed a table (the driver repairs that, 2.0 does not have the fault). Tested: 1.5.6 and 2.0.1 |
 | PHP's FFI extension, `ffi` | bundled with PHP (`--with-ffi`); RHEL family and Remi `php-ffi`, Debian and Ubuntu `php<version>-ffi` |
 | `ffi.enable=true` in the `php.ini` of PHP-FPM (or Velocity) | PHP's default `ffi.enable=preload` allows FFI on the command line only; a web request then fails with a message that says so |
 
@@ -184,6 +184,7 @@ site installed with `exp:install --db=duckdb` on DuckDB 2.0.1.
 | Upgrade captions (the database dump before an upgrade or a migration run) | **does not** | no built-in dump for DuckDB: copy the file (or `EXPORT DATABASE`) yourself and run with `--no-backup` |
 | Schema upgrades: `ALTER TABLE ... ADD COLUMN` | works | |
 | Schema upgrades: changing or dropping a column, setting `NOT NULL`, on a table with an index | works, not in a transaction | DuckDB refuses it (`Cannot alter entry ... because there are entries that depend on it`), so the driver drops the indexes of the table, runs the statement and makes them again. It writes them down first, in the table `exp_duckdb_indexes`. If the process is killed, that table stays: the next upgrade step, migration step or change of a table makes the missing indexes again. Do not remove it before |
+| A process killed right after a table was changed, on DuckDB 1.5 | works | DuckDB 1.5 itself cannot open the file then (`Failure while replaying WAL file ... no default database set`) when the table's id comes from a sequence. The driver attaches the file to a database in memory, where DuckDB reads its log, and opens it again; nothing is lost. One process does it while the others wait up to `LockWait`, the `.wal` file stays until DuckDB has stored its content in the database file, and `warning.log` gets one line. With `AccessMode=read_only` it leaves the file alone and reports the error. By hand, in the `duckdb` program started without a file: `ATTACH 'the-file.duckdb' AS f; CHECKPOINT f; DETACH f;`. Keep the `.wal` file. DuckDB 2.0 does not have the fault |
 | Schema upgrades: renaming a table or a column, on a table with an index | **does not** | DuckDB refuses: drop the table's indexes, rename, create them again. The shipped `update/database/` files are written for MySQL, PostgreSQL and SQLite |
 | PostgreSQL's full-text column of the audit index (`tsvector`) | does not | the audit search falls back to `LIKE`, as on SQLite |
 | Types the kernel does not use (LIST, STRUCT, MAP, UNION, INTERVAL) | does not | read back only with a `CAST( ... AS VARCHAR )` in the query |
