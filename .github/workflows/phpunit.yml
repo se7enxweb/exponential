@@ -539,6 +539,24 @@ jobs:
             exit 1
           fi
 
+      # The PostgreSQL driver on the job's own server: one statement per call, a session the server ends, the list of
+      # tables. In the group "database", which phpunit.xml leaves out of the step above. A skipped test fails the step;
+      # only PostgreSQL 13 has no idle_session_timeout, which the test of the ended session needs.
+      - name: Run the PostgreSQL driver's live tests
+        if: matrix.db == 'postgresql'
+        run: |
+          failed=()
+          for test in eZPostgreSQLDBSingleStatementLiveTest eZPostgreSQLDBReconnectOnLossLiveTest eZPostgreSQLDBTest; do
+            strict=--fail-on-skipped
+            [ "$test ${{ matrix.pg }}" = "eZPostgreSQLDBReconnectOnLossLiveTest 13" ] && strict=
+            php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
+              --testdox --display-skipped $strict "tests/tests/lib/ezdb/$test.php" || failed+=("$test")
+          done
+          if [ ${#failed[@]} -gt 0 ]; then
+            printf '::error::failed: %s\n' "${failed[@]}"
+            exit 1
+          fi
+
       - name: Clean CI Composer overlay
         if: always()
         run: rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
