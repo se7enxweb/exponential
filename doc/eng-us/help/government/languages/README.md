@@ -52,7 +52,7 @@ Up: [Governments: start here](../government-start-here.md).
 | [Dates, numbers and currency per language](dates-numbers-and-currency-per-language.md) | Formats from the locale, time zones, limits |
 | [HTML language tags and accessibility](html-language-tags-and-accessibility.md) | `lang` on pages and parts, WCAG, what is audited |
 | [Removing a translation safely](removing-a-translation-safely.md) | Removing languages and translations without losing records |
-| [The 62 language limit](the-62-language-limit.md) | How many content languages an installation holds |
+| [The 62 language limit](the-62-language-limit.md) | How many content languages an installation holds, and how to have more |
 | [Testing a multilingual site](testing-a-multilingual-site.md) | The test language and the checks before launch |
 | [Languages checklist](languages-checklist.md) | Everything above as one list |
 

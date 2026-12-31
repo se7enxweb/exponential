@@ -103,7 +103,7 @@ anderen Sprache zu zeigen, kann verwirren. Entscheiden Sie notfalls je Produktka
 
 | Grenze | Wert | Quelle |
 |---|---|---|
-| Inhaltssprachen je Installation | höchstens 62 unter 64-Bit-PHP, 30 unter 32-Bit-PHP | [Sprachen, Abschnitt 11](../../../sprachen.md#11-die-grenze-von-62-inhaltssprachen) |
+| Inhaltssprachen je Installation | 62 Plätze unter 64-Bit-PHP, 30 unter 32-Bit-PHP; mehr auf dem Hauptzweig, wenn eingeschaltet ([Abschnitt 13 von Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)) | [Sprachen, Abschnitt 11](../../../sprachen.md#11-die-grenze-von-62-inhaltssprachen) |
 | Eine Sprache, die hinzugefügt und nie verwendet wurde | belegt ihren Platz trotzdem, bis sie entfernt wird | ebenda |
 | Administration in der eigenen Sprache des Redakteurs | vollständig in jeder mitgelieferten Übersetzung; Englisch für eine Sprache ohne Übersetzung | [Sprachen, Abschnitt 2](../../../sprachen.md#2-unterstützungsstufen) |
 | Die Standard-Inhaltssprache einer Website mit Inhalten ändern | kann Objekte verbergen, die es in der neuen Sprache nicht gibt | [10.14 Mehrsprachige Websites](../../../installation/10-nach-der-installation.md#1014-mehrsprachige-sites) |
@@ -120,7 +120,7 @@ Sprachplan für <Organisation>                                  <Datum>
 Inhalte im Umfang je Sprache: <ganze Website / Shop / wichtigste Seiten>
 Sprachen mit Rechts-nach-links-Schrift: <keine / Liste>
 Maschinell unterstützte Entwürfe: <ja, geprüft von ... / nein>
-Genutzte Inhaltssprachen: <n> von höchstens 62
+Genutzte Inhaltssprachen: <n> von 62 Plätzen
 ```
 
 ## Verwandte Seiten

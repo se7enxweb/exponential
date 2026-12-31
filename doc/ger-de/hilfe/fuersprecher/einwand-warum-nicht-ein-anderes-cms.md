@@ -64,7 +64,8 @@ Sagen Sie das selbst. Jeder Punkt ist dokumentiert in
 - Microsoft SQL Server ist auf einem Release vor 6.0.15 vorgeschrieben (ab 6.0.15 wird er unterstützt).
 - Ein reines Symfony-Projekt ohne den Legacy-Kernel: Dann ist Exponential Platform DXP das passende Familienmitglied.
 - Shared Hosting, das lang laufende Prozesse verbietet: Velocity kann dort meist nicht laufen.
-- Mehr als 62 Inhaltssprachen in einer Installation.
+- Mehr als 62 Inhaltssprachen in einer Installation auf einem Release: Es gibt sie auf dem Hauptzweig, standardmäßig aus
+  ([Abschnitt 13 von Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 - Eine vollständig übersetzte Administration in einer Sprache, die heute nicht vollständig ist.
 - Ein veröffentlichtes SLA-Dokument: Das Projekt veröffentlicht keines; Verträge kommen von Anbietern.
 

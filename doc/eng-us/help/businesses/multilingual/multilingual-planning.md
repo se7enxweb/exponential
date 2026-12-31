@@ -99,7 +99,7 @@ can confuse. Decide product by product category if necessary.
 
 | Limit | Value | Source |
 |---|---|---|
-| Content languages per installation | at most 62 on 64-bit PHP, 30 on 32-bit PHP | [Languages, section 11](../../../languages.md#11-the-limit-of-62-content-languages) |
+| Content languages per installation | 62 places on 64-bit PHP, 30 on 32-bit PHP; more on the main branch when switched on ([section 13 of Content languages](../../../guides/content-languages.md#13-more-than-62-languages)) | [Languages, section 11](../../../languages.md#11-the-limit-of-62-content-languages) |
 | A language added and never used | still takes its place until removed | same |
 | Administration in the editor's own language | complete in every shipped translation; English for a language without one | [Languages, section 2](../../../languages.md#2-support-levels) |
 | Changing the default content language of a site with content | can hide objects that do not exist in the new language | [10.14 Multi-language sites](../../../install/10-after-installing.md#1014-multi-language-sites) |
@@ -116,7 +116,7 @@ Language plan for <organization>                               <date>
 Content in scope per language: <whole site / shop / key pages>
 Right-to-left languages: <none / list>
 Machine-assisted drafts: <yes, reviewed by ... / no>
-Content languages in use: <n> of at most 62
+Content languages in use: <n> of 62 places
 ```
 
 ## Related pages

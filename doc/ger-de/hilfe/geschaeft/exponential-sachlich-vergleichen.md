@@ -158,7 +158,7 @@ ausgefüllt; die anderen Spalten überlassen Sie dem Käufer.
 | Published releases immutable      | Yes                                                 |          |          | SECURITY.md  |
 | Security reporting                | Private, first answer within one business day       |          |          | SECURITY.md  |
 | Multisite from one installation   | Yes (siteaccesses)                                  |          |          | README.md    |
-| Content languages                 | 368 locale files; at most 62 per installation       |          |          | doc/eng-us/languages.md |
+| Content languages                 | 368 locale files; 62 places, more on main           |          |          | doc/eng-us/languages.md |
 | Administration translations       | all complete (totals: languages page)               |          |          | doc/eng-us/languages.md |
 | Visual page builder               | Exponential Layouts                                 |          |          | layouts-editor |
 | Audit trail                       | Tamper-evident, on by default                       |          |          | audit-trail  |
@@ -176,7 +176,7 @@ Sprechen Sie diese Punkte selbst an. Jeder ist dokumentiert.
 | Mehrere Replikate, die sich eine SQLite-Datei teilen | Nicht möglich; mehrere Replikate brauchen einen Datenbankserver, vorrangig PostgreSQL | [Unterstützte Betriebssysteme](../betriebssystemunterstuetzung.md#container-cloud-und-hosting-panels) |
 | Shared Hosting, das lang laufende Prozesse verbietet | Velocity kann dort meist nicht laufen; Apache oder LiteSpeed mit `.htaccess` liefern die Site trotzdem aus | `README.md`, „When a traditional server is still the right answer“ |
 | Strikte Trennung mehrerer Kunden auf einem Server | Betreiben Sie je Site eine eigene Velocity-Instanz unter einem eigenen Systembenutzer | ebenda |
-| Mehr als 62 Inhaltssprachen in einer Installation | Die Grenze liegt bei 62 (30 unter 32-Bit-PHP) | [Sprachen in Exponential](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen) |
+| Mehr als 62 Inhaltssprachen in einer Installation | Nicht auf einem Release: 62 Plätze (30 unter 32-Bit-PHP). Auf dem Hauptzweig ja, wenn eingeschaltet; Inhalte werden in die weiteren Sprachen übersetzt, nicht in ihnen angelegt | [Abschnitt 13 von Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen) |
 | Eine vollständig übersetzte Administration in einer Sprache, die heute nicht vollständig ist | Jede mitgelieferte Übersetzung der Administration ist vollständig; eine Sprache ohne eigene zeigt Englisch (die aktuellen Gesamtzahlen stehen am Anfang der Seite Sprachen) | [Unterstützungsstufen](../../sprachen.md#2-unterstützungsstufen) |
 | Die Anforderung, MariaDB oder Oracle in der CI zu testen | Beide werden unterstützt, keine von beiden läuft in der CI des Projekts | [Testabdeckung](../datenbankunterstuetzung.md#testabdeckung-ci) |
 | Die Forderung nach einer veröffentlichten Support-Richtlinie oder einem SLA-Dokument | Das Projekt veröffentlicht keine einzelne Support-Richtlinie; die Zusagen stehen an den Stellen, die auf der Seite der Foundation aufgeführt sind; Vertragsbedingungen kommen von einem Dienstleister | [Die Support-Zusage](../wer-ist-die-exponential-foundation.md#die-zusage-zur-unterstützung) |

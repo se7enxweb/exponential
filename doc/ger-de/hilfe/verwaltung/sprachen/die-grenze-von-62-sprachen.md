@@ -3,8 +3,8 @@ title: Die Grenze von 62 Sprachen
 audience: government, admin, project-manager
 category: public-sector
 order: 290
-summary: Eine Exponential-Installation nimmt unter 64-Bit-PHP höchstens 62 Inhaltssprachen auf (unter 32-Bit-PHP 30). Warum, was zählt und was nicht, wie Sie einen Platz frei machen und was das für öffentliche Stellen mit vielen Sprachen oder vielen Websites in einer Installation bedeutet.
-keywords: Sprachgrenze, 62 Sprachen, maxCount, Sprachmaske, 64-Bit-PHP, Inhaltssprachen, viele Sprachen, Multisite, Kapazitätsplanung, language limit, 62 languages, language mask, 64-bit PHP, content languages, many languages, multisite, capacity planning
+summary: Eine Exponential-Installation hat unter 64-Bit-PHP 62 Plätze für Inhaltssprachen (unter 32-Bit-PHP 30), und auf dem Hauptzweig weitere Sprachen, wenn das eingeschaltet ist. Warum, was zählt und was nicht, wie Sie einen Platz frei machen, wie Sie mehr Sprachen bekommen und was das für öffentliche Stellen mit vielen Sprachen oder vielen Websites in einer Installation bedeutet.
+keywords: Sprachgrenze, 62 Sprachen, mehr als 62 Sprachen, exp:language:extra, maxCount, Sprachmaske, 64-Bit-PHP, Inhaltssprachen, viele Sprachen, Multisite, Kapazitätsplanung, language limit, 62 languages, language mask, 64-bit PHP, content languages, many languages, multisite, capacity planning
 type: help
 ---
 # Die Grenze von 62 Sprachen
@@ -20,7 +20,8 @@ zum Beispiel ein nationales Portal oder viele Websites, die sich eine Installati
 1. [Die Grenze](#die-grenze)
 2. [Was zählt](#was-zählt)
 3. [Einen Platz frei machen](#einen-platz-frei-machen)
-4. [Planung](#planung)
+4. [Mehr als 62 Sprachen](#mehr-als-62-sprachen)
+5. [Planung](#planung)
 
 ## Die Grenze
 
@@ -30,8 +31,9 @@ Markierung „Immer verfügbar“, und das Vorzeichenbit wird nicht verwendet. *
 Sprachen genutzt werden und wie viele noch hinzugefügt werden können; das Formular zum Hinzufügen verweigert eine
 Sprache jenseits der Grenze und sagt, wie Sie einen Platz frei machen.
 
-Das Projekt plant nicht, die Grenze anzuheben: Das würde das Datenbankschema und jede Abfrage ändern, die eine Maske
-prüft.
+Die 62 Plätze bleiben, wie sie sind, denn eigener Code, Extensions und Berichte lesen die Maske. Der Hauptzweig von
+Exponential kann daneben weitere Sprachen haben, wenn das eingeschaltet ist: siehe
+[Mehr als 62 Sprachen](#mehr-als-62-sprachen).
 
 ## Was zählt
 
@@ -47,13 +49,43 @@ Entfernen Sie eine Inhaltssprache, in der kein Objekt und keine Klasse eine Übe
 sicher entfernen“); ihr Bit wird frei, und die nächste hinzugefügte Sprache erhält das niedrigste freie Bit. Entfernen
 Sie die Testsprache, wenn Ihr Test abgeschlossen ist.
 
+## Mehr als 62 Sprachen
+
+Auf dem Hauptzweig (main) kann eine Installation mehr als 62 Inhaltssprachen haben. Das ist **standardmäßig aus**, und
+bei einer Website mit bis zu 62 Sprachen ändert sich nichts. Ist es eingeschaltet, nimmt eine weitere Sprache einen
+freien Platz, wenn es einen gibt, und ist sonst eine Sprache *ohne Platz*.
+
+| Eine Sprache ohne Platz | |
+|---|---|
+| Inhalte | werden in sie übersetzt und nie in ihr angelegt |
+| Hauptsprache | nie: Die Hauptsprache eines Objekts, einer Klasse, eines Objektzustands oder eines Tags hat einen der 62 Plätze |
+| Immer verfügbar | nie, denn das ist die Hauptsprache |
+| Wenn später ein Platz frei wird | bleibt sie eine Sprache ohne Platz |
+| Alles andere | ist gleich: Siteaccesses, der Editor, Versionen, Adressen, auf Sprachen begrenzte Rechte, Workflow-Ereignisse, Pakete |
+
+Geben Sie die 62 Plätze also den Sprachen, in denen Ihre Inhalte geschrieben werden.
+
+`./console exp:language:extra` zeigt den Zustand und was gegen das Einschalten spricht; derselbe Schalter ist unter
+**Setup > Sprachen**. Erstellen Sie zuerst eine Sicherung. Das Einschalten braucht zwei Schritte im Abstand von
+mindestens 6 Minuten, und Sie bestätigen dabei, dass keine andere Software auf derselben Datenbank Übersetzungen
+verlieren kann. Ein älteres Exponential würde sie verlieren: Schalten Sie nicht ein, solange eines die Datenbank
+benutzt.
+
+**Mit Exponential Platform auf derselben Datenbank.** Linie 6 liest diese Sprachen und verweigert das Speichern, damit
+keine Übersetzung verloren geht; das vollständige Speichern wird gerade fertiggestellt. Die Linien 5 und 4.6 verweigern
+das Speichern. Abschnitt 13 der Anleitung sagt, welche Versionen die Datenbank mitbenutzen dürfen; solange Ihre dort
+nicht steht, schalten Sie nicht ein.
+
+Jeder Schritt, die Kosten und was Sie nie tun dürfen: [Abschnitt 13 von
+Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen).
+
 ## Planung
 
 | Situation | Überlegung |
 |---|---|
 | Ein Land mit wenigen Amtssprachen | weit unter der Grenze |
 | Viele Websites in einer Installation, jede mit eigenen Sprachen | zählen Sie die Vereinigung aller Sprachen; regionale Varianten (`fre-FR`, `fre-CA`, `fre-BE`) belegen jeweils ein Bit |
-| Ein Portal, das in sehr vielen Sprachen veröffentlicht | prüfen Sie, ob regionale Varianten nötig sind, oder getrennte Installationen |
+| Ein Portal, das in sehr vielen Sprachen veröffentlicht | prüfen Sie, ob regionale Varianten nötig sind; dann mehr als 62 Sprachen (Hauptzweig) oder getrennte Installationen |
 
 Bevorzugen Sie eine Inhaltssprache pro Sprache, sofern sich eine Variante nicht wirklich inhaltlich unterscheidet; die
 Formate eines Landes können ohne eigene Inhaltssprache aus der `Locale` des Siteaccess kommen.

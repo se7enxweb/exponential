@@ -42,7 +42,8 @@ Stellen.
   ([Sprachen in Exponential](../../../sprachen.md)).
 - **Von rechts nach links**: 43 davon tragen `TextDirection=rtl` (gezählt in `share/locale/`; die Liste steht in
   Abschnitt 9 von [Sprachen in Exponential](../../../sprachen.md#9-sprachen-die-von-rechts-nach-links-geschrieben-werden)).
-- **Inhaltssprachen pro Installation**: höchstens 62 unter 64-Bit-PHP (siehe „Die Grenze von 62 Sprachen“).
+- **Inhaltssprachen pro Installation**: 62 Plätze unter 64-Bit-PHP; mehr auf dem Hauptzweig, wenn das
+  eingeschaltet ist (siehe „Die Grenze von 62 Sprachen“).
 - **Übersetzungen der Administration**: die Verzeichnisse von `share/translations/`, mit sehr unterschiedlicher
   Vollständigkeit; die aktuelle Tabelle steht in
   [Sprachen in Exponential, Abschnitt 4](../../../sprachen.md#4-alle-übersetzungen-der-administrationsoberfläche).

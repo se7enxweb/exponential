@@ -60,8 +60,10 @@ Timed version: [Demo scripts, Part 3: languages and right to left](../business/d
 - "Exponential is available in 368 languages." Say "368 locale files as content languages; administration translations (the current totals are at the top of [Languages in Exponential](../../languages.md))".
 - "All translations are perfect." Several complete translations were machine-assisted; a review is "the quickest
   win" ([Languages in Exponential, section 8](../../languages.md#8-adding-or-completing-an-administration-translation)).
-- "You can use as many content languages as you like." There is a documented limit of 62 content languages per
-  installation on 64-bit PHP ([section 11](../../languages.md#11-the-limit-of-62-content-languages)).
+- "You can use as many content languages as you like." An installation has 62 places on 64-bit PHP
+  ([section 11](../../languages.md#11-the-limit-of-62-content-languages)). Further languages are on the main branch, off
+  by default, and content is translated into them, not created in them ([section 13 of Content
+  languages](../../guides/content-languages.md#13-more-than-62-languages)).
 
 ## Turning a language community into contributors
 

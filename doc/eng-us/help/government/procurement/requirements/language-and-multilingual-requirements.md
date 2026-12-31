@@ -64,6 +64,9 @@ From [Internationalization standards](../../../../standards/internationalization
 - **Administration translations** are complete for some languages only; check the language you need in
   [Languages in Exponential](../../../../languages.md) before you make LAN-06 a "must".
 - **64-bit PHP** is needed for more than 30 content languages ([Requirements](../../../../install/02-requirements.md)).
+- **More than 62 content languages** need Exponential's main branch and are switched on separately; content is
+  translated into the further languages and not created in them ([section 13 of Content
+  languages](../../../../guides/content-languages.md#13-more-than-62-languages)).
 
 ## Pitfalls
 

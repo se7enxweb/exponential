@@ -59,8 +59,9 @@ Quelle: [Inhaltssprachen](../../../../anleitungen/inhaltssprachen.md), Abschnitt
 
 ### Häufige Fragen
 
-**Wie viele Inhaltssprachen kann eine Installation haben?** Höchstens 62 unter 64-Bit-PHP; jede ist ein Bit in einer
-Sprachmaske.
+**Wie viele Inhaltssprachen kann eine Installation haben?** 62 unter 64-Bit-PHP; jede ist ein Bit in einer
+Sprachmaske. Mehr auf dem Hauptzweig, wenn eingeschaltet ([Abschnitt 13 von
+Inhaltssprachen](../../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 **Ich habe Deutsch hinzugefügt, aber die Website zeigt nichts Neues.** Richtig: Übersetzen Sie Inhalte, fügen Sie
 `ger-DE` zur `SiteLanguageList` des Siteaccess hinzu, der sie anzeigen soll, und leeren Sie dann den INI- und den

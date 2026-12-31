@@ -175,14 +175,17 @@ A locale without its own translation falls back to another one of the same langu
 
 | Limit | Value | Source |
 |---|---|---|
-| Content languages per installation | at most 62 on 64-bit PHP, 30 on 32-bit PHP | [Languages, section 11](../../languages.md#11-the-limit-of-62-content-languages) |
+| Content languages per installation | 62 places on 64-bit PHP, 30 on 32-bit PHP; more on the main branch when switched on | [Languages, section 11](../../languages.md#11-the-limit-of-62-content-languages) |
 | A language added and never used | still takes its place until removed | same |
 | 64-bit PHP | recommended "for support of more than 30 languages" | [Operating system support](../os-support.md) |
 | Removing a language | only when no object and no class has a translation in it | [Content languages](../../guides/content-languages.md) |
 | SQLite and several machines | SQLite needs one host; several web servers need a database server | [Database support](../database-support.md) |
 
-The 62-language limit is deliberate: raising it would change the database schema for every installation, "to serve a
-case no known site has reached" ([Languages, section 11](../../languages.md#11-the-limit-of-62-content-languages)).
+The 62 places stay as they are, because custom code, extensions and reports read them
+([Languages, section 11](../../languages.md#11-the-limit-of-62-content-languages)). A project that needs more uses the
+main branch and switches further languages on: content is translated into them and not created in them, and other
+software on the same database has to be checked first ([section 13 of Content
+languages](../../guides/content-languages.md#13-more-than-62-languages)).
 
 ## Operations with many sites
 
@@ -224,7 +227,7 @@ Languages
 
 Per siteaccess: SiteLanguageList order, ShowUntranslatedObjects, always-available classes
 Cross-site links needed: <yes/no>     Per-site logs/caches: <yes/no>
-Content languages in use: <n> of at most 62
+Content languages in use: <n> of 62 places
 Open questions: <list>
 ```
 

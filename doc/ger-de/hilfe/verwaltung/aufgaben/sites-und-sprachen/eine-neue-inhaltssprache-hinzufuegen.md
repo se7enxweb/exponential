@@ -44,7 +44,7 @@ Die Karte der Sprache zeigt **Shown first by** oder das Etikett des Siteaccess; 
 |---|---|
 | *There is no locale ... in share/locale* | eine individuelle Sprache braucht zuerst eine Locale-Datei (siehe „Eine eigene Locale für eine Minderheitensprache hinzufügen“) |
 | Der Editor bietet die Sprache nicht an | fügen Sie den Richtlinien des Redakteurs die Einschränkung **Sprache** hinzu |
-| Das Formular lehnt ab: Grenze erreicht | alle 62 Plätze sind belegt; entfernen Sie eine ungenutzte Sprache |
+| Das Formular lehnt ab: Grenze erreicht | alle 62 Plätze sind belegt; entfernen Sie eine ungenutzte Sprache, oder schalten Sie mehr als 62 Sprachen ein (Hauptzweig, [Abschnitt 13 von Inhaltssprachen](../../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)) |
 
 ## Verwandte Seiten
 

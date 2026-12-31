@@ -53,7 +53,8 @@ Veröffentlichungsdaten; ob der Tag `v6.0.15` existiert, zeigt `git tag -l 'v6.0
 | Ein Land ohne eigene Übersetzung fällt auf eine verwandte zurück, zum Beispiel jedes deutschsprachige Land auf Deutsch. | [Sprachen in Exponential, Unterstützungsstufen](../../sprachen.md#2-unterstützungsstufen) |
 | Eine Seite mit Schreibrichtung von links nach rechts bleibt nach der Arbeit an rechts nach links „Byte für Byte dasselbe Markup“. | [Rechts nach links](../../funktionen/6.0/rechts-nach-links.md) |
 | Für die Sprachen ist zur Laufzeit keine PHP-Erweiterung nötig. | [Sprachen in Exponential, Abschnitt 10](../../sprachen.md#10-keine-php-extension-zur-laufzeit) |
-| Eine Installation kann auf 64-Bit-PHP höchstens 62 Inhaltssprachen enthalten. | [Sprachen in Exponential, Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen) |
+| Eine Installation hat auf 64-Bit-PHP Plätze für 62 Inhaltssprachen. | [Sprachen in Exponential, Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen) |
+| Auf dem Hauptzweig kann sie mehr haben, wenn das eingeschaltet ist; Inhalte werden in die weiteren Sprachen übersetzt, nicht in ihnen angelegt. | [Abschnitt 13 von Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen) |
 
 ## Wo die Quellen voneinander abweichen
 
@@ -65,7 +66,8 @@ Oktober in mehreren Schritten hinzu; verwenden Sie also die datierte Zahl der Sp
 
 - „Exponential ist in 368 Sprachen verfügbar.“ Sagen Sie „368 Locale-Dateien als Inhaltssprachen; Übersetzungen der Administration (die aktuellen Gesamtzahlen stehen am Anfang der Seite [Sprachen in Exponential](../../sprachen.md))“.
 - „Jede Übersetzung ist perfekt“ oder „professionell übersetzt“. Mehrere entstanden maschinell unterstützt.
-- „Unbegrenzt viele Inhaltssprachen.“ Die dokumentierte Grenze liegt bei 62 pro Installation auf 64-Bit-PHP.
+- „Unbegrenzt viele Inhaltssprachen.“ Eine Installation hat 62 Plätze auf 64-Bit-PHP; weitere Sprachen gibt es
+  auf dem Hauptzweig, standardmäßig aus, und sie sind nicht in jeder Hinsicht gleich.
 - „Unterstützung für Klingonisch“ als ernsthafte Funktion: Das README selbst sagt „(for fun)“.
 
 ## Blickwinkel und Ideen für Überschriften

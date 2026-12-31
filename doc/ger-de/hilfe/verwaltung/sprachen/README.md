@@ -53,7 +53,7 @@ Nach oben: [Verwaltungen: hier beginnen](../verwaltungen-hier-beginnen.md).
 | [Datum, Zahlen und Währung pro Sprache](datum-zahlen-und-waehrung-pro-sprache.md) | Formate aus der Locale, Zeitzonen, Grenzen |
 | [HTML-Sprachangaben und Barrierefreiheit](html-sprachangaben-und-barrierefreiheit.md) | `lang` auf Seiten und Seitenteilen, WCAG, was geprüft ist |
 | [Eine Übersetzung sicher entfernen](eine-uebersetzung-sicher-entfernen.md) | Sprachen und Übersetzungen entfernen, ohne Schriftgut zu verlieren |
-| [Die Grenze von 62 Sprachen](die-grenze-von-62-sprachen.md) | Wie viele Inhaltssprachen eine Installation aufnimmt |
+| [Die Grenze von 62 Sprachen](die-grenze-von-62-sprachen.md) | Wie viele Inhaltssprachen eine Installation aufnimmt und wie Sie mehr bekommen |
 | [Eine mehrsprachige Website testen](eine-mehrsprachige-website-testen.md) | Die Testsprache und die Prüfungen vor dem Start |
 | [Checkliste Sprachen](checkliste-sprachen.md) | Alles oben Genannte als eine Liste |
 

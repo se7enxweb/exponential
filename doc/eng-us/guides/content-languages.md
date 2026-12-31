@@ -98,6 +98,7 @@ one.
 
 **At most 62 languages** fit: PHP's integers have 64 bits, one is the sign and one the always-available flag
 (`eZContentLanguage::maxCount()`, 30 on 32-bit PHP). The page tells you how many more can be added.
+Further languages have no bit and are off until they are switched on: [section 13](#13-more-than-62-languages).
 
 Because languages are bits, the kernel answers "which objects are in German?" with one bit test per row
 (`language_mask & 4 > 0`), on every database engine it supports.

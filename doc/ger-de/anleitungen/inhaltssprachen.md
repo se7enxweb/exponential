@@ -106,7 +106,8 @@ Objekt entfernt werden, solange sie die Hauptsprache ist.
 
 **Höchstens 62 Sprachen** passen hinein: Die Ganzzahlen von PHP haben 64 Bit, eines davon ist das Vorzeichen und
 eines das Kennzeichen für „immer verfügbar“ (`eZContentLanguage::maxCount()`, 30 unter 32-Bit-PHP). Die Seite sagt
-Ihnen, wie viele noch hinzugefügt werden können.
+Ihnen, wie viele noch hinzugefügt werden können. Weitere Sprachen haben kein Bit und sind aus, bis sie eingeschaltet
+werden: [Abschnitt 13](#13-mehr-als-62-sprachen).
 
 Weil Sprachen Bits sind, beantwortet der Kernel die Frage „Welche Objekte sind auf Deutsch?“ mit einem Bit-Test je
 Zeile (`language_mask & 4 > 0`), auf jeder Datenbank-Engine, die er unterstützt.

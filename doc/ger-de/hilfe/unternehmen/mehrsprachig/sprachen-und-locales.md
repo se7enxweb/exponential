@@ -3,7 +3,7 @@ title: Sprachen und Locales
 audience: businesses, project-manager, admin
 category: business-solutions
 order: 20
-summary: Was Exponential bei Sprachen unterstützt, erklärt für Entscheider – Locales, Inhaltssprachen, Übersetzungen der Administration und Website-Locales, die drei Unterstützungsstufen, die Grenze von 62 Sprachen und wie Sie eine Sprache prüfen, bevor Sie sich auf einen Markt festlegen.
+summary: Was Exponential bei Sprachen unterstützt, erklärt für Entscheider – Locales, Inhaltssprachen, Übersetzungen der Administration und Website-Locales, die drei Unterstützungsstufen, die Grenze von 62 Sprachen, wie Sie mehr bekommen und wie Sie eine Sprache prüfen, bevor Sie sich auf einen Markt festlegen.
 keywords: Sprachen, Locales, Inhaltssprachen, Übersetzung der Administration, Sprache der Oberfläche, Unterstützungsstufen, 368 Locales, Übersetzungen der Administration, Grenze von 62 Sprachen, Ausweichsprache, Unternehmen, languages, locales, content languages, administration translation, interface language, support levels, limit of 62 languages, fallback, business
 type: help
 ---
@@ -83,13 +83,20 @@ zusätzlichen Aufwand.
 
 ## Die Grenze für Inhaltssprachen
 
-Eine Installation enthält höchstens **62 Inhaltssprachen unter 64-Bit-PHP** (30 unter 32-Bit-PHP). Jede Inhaltssprache
+Eine Installation hat Plätze für **62 Inhaltssprachen unter 64-Bit-PHP** (30 unter 32-Bit-PHP). Jede Inhaltssprache
 ist ein Bit einer Zahl, die jedes Objekt speichert. Setup > Sprachen zeigt, wie viele belegt sind und wie viele noch
 hinzugefügt werden können, und lehnt eine Sprache über der Grenze ab
 ([Sprachen, Abschnitt 11](../../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)).
 
-Die Referenzseite erklärt, warum die Grenze beibehalten wird: Sie anzuheben würde das Datenbankschema jeder
-Installation ändern, „für einen Fall, den keine bekannte Website erreicht hat“. Zwei Folgen für die Planung:
+**Mehr als 62.** Auf dem Hauptzweig (main) von Exponential kann eine Installation weitere Inhaltssprachen haben. Das ist
+standardmäßig aus und wird mit einem Befehl oder unter Setup > Sprachen eingeschaltet. Inhalte werden in eine weitere
+Sprache übersetzt und nie in ihr angelegt: Die Hauptsprache hat immer einen der 62 Plätze, und eine weitere Sprache ist
+nie *immer verfügbar*. Exponential Platform auf derselben Datenbank: Linie 6 liest diese Sprachen und verweigert das
+Speichern, damit keine Übersetzung verloren geht, und das vollständige Speichern wird gerade fertiggestellt; die Linien
+5 und 4.6 verweigern das Speichern. Lesen Sie [Abschnitt 13 von
+Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen), bevor Sie damit planen.
+
+Zwei Folgen für die Planung:
 
 - Eine Sprache, die hinzugefügt und nie verwendet wurde, belegt trotzdem einen Platz, bis sie entfernt wird.
 - 64-Bit-PHP wird empfohlen: `composer.json` schlägt es „for support of more than 30 languages“ vor

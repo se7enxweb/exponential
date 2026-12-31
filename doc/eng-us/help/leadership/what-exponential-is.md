@@ -165,8 +165,9 @@ The decision between them is the subject of
 
 - **368 locale files** (361 languages and countries, the test language Lorem Ipsum and 6 variations),
   43 of them written right to left, can be chosen as content languages; **administration translations** exist (the current totals are at the top of the languages page) ([Languages in Exponential](../../languages.md)).
-- One installation holds at most 62 content languages at a time on 64-bit PHP
-  ([Languages](../../languages.md#11-the-limit-of-62-content-languages)).
+- One installation has places for 62 content languages on 64-bit PHP
+  ([Languages](../../languages.md#11-the-limit-of-62-content-languages)); more on the main branch when switched on
+  ([section 13 of Content languages](../../guides/content-languages.md#13-more-than-62-languages)).
 - The administration turns around for right-to-left interface languages, and content in a right-to-left language is
   marked as such ([Right to left](../../features/6.0/right-to-left.md)).
 - The admin4 design is checked by tests for WCAG rules: color contrast of the tokens in light and dark mode and

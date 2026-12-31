@@ -42,8 +42,10 @@ Figures as counted for Exponential 6.0.15, October 2026.
 2. **Is the administration translation reviewed?** All complete translations except `eng-US` and `ger-DE` are
    machine-assisted, at least in part; a review by a native speaker is needed before a site relies on them. Budget it
    or say so in the offer.
-3. **How many content languages over the years?** An installation holds at most **62 content languages on 64-bit
-   PHP** (30 on 32-bit PHP). A language added and never used still takes a place until it is removed. Use 64-bit PHP.
+3. **How many content languages over the years?** An installation has places for **62 content languages on 64-bit
+   PHP** (30 on 32-bit PHP); more on the main branch when switched on
+   ([section 13 of Content languages](../../../guides/content-languages.md#13-more-than-62-languages)). A language added
+   and never used still takes a place until it is removed. Use 64-bit PHP.
 
 Source: [Languages and locales](../../businesses/multilingual/languages-and-locales.md).
 

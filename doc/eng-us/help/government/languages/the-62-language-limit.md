@@ -3,8 +3,8 @@ title: The 62 language limit
 audience: government, admin, project-manager
 category: public-sector
 order: 290
-summary: An Exponential installation holds at most 62 content languages on 64-bit PHP (30 on 32-bit PHP). Why, what counts and what does not, how to free a place, and what it means for public bodies with many languages or many sites in one installation.
-keywords: language limit, 62 languages, maxCount, language mask, 64-bit PHP, content languages, many languages, multisite, capacity planning
+summary: An Exponential installation has 62 places for content languages on 64-bit PHP (30 on 32-bit PHP), and on the main branch more languages when this is switched on. Why, what counts and what does not, how to free a place, how to have more, and what it means for public bodies with many languages or many sites in one installation.
+keywords: language limit, 62 languages, more than 62 languages, exp:language:extra, maxCount, language mask, 64-bit PHP, content languages, many languages, multisite, capacity planning
 type: help
 ---
 # The 62 language limit
@@ -20,7 +20,8 @@ national portal or many sites sharing one installation. The facts come from
 1. [The limit](#the-limit)
 2. [What counts](#what-counts)
 3. [Freeing a place](#freeing-a-place)
-4. [Planning](#planning)
+4. [More than 62 languages](#more-than-62-languages)
+5. [Planning](#planning)
 
 ## The limit
 
@@ -29,7 +30,8 @@ language is one bit of an integer, the language mask that objects, versions and 
 available" flag and the sign bit is not used. **Setup > Languages** shows how many languages are in use and how many
 more can be added; the add form refuses a language beyond the limit and says how to free a place.
 
-The project does not plan to raise it: it would change the database schema and every query that tests a mask.
+The 62 places stay as they are, because custom code, extensions and reports read the mask. Exponential's main branch can
+have further languages next to them when this is switched on: see [More than 62 languages](#more-than-62-languages).
 
 ## What counts
 
@@ -45,13 +47,41 @@ Remove a content language that no object and no class has a translation in (see 
 its bit becomes free and the next language added gets the lowest free bit. Remove the test language when your test
 is done.
 
+## More than 62 languages
+
+On the main branch an installation can have more than 62 content languages. This is **off by default**, and nothing
+changes for a site with up to 62 languages. When it is switched on, a further language takes a free place if there is
+one, and is otherwise a language *without a place*.
+
+| A language without a place | |
+|---|---|
+| Content | is translated into it and never created in it |
+| Main language | never: the main language of an object, a class, an object state or a tag has one of the 62 places |
+| Always available | never, because that is the main language |
+| When a place becomes free later | it keeps being a language without a place |
+| Everything else | is the same: siteaccesses, the editor, versions, addresses, permissions limited to languages, workflow events, packages |
+
+So give the 62 places to the languages your content is written in.
+
+`./console exp:language:extra` shows the state and what stands against switching on; the same switch is on **Setup >
+Languages**. Make a backup first. Switching on takes two steps, at least 6 minutes apart, and asks you to confirm that
+no other software on the same database could lose translations. An older Exponential would lose them: do not switch on
+while one uses the database.
+
+**With Exponential Platform on the same database.** Line 6 reads these languages, and refuses to save, so that no
+translation is lost; full saving is being finished. Lines 5 and 4.6 refuse to save. Section 13 of the guide says which
+versions may share the database; until it names yours, do not switch on.
+
+Every step, the costs and what never to do: [section 13 of Content
+languages](../../../guides/content-languages.md#13-more-than-62-languages).
+
 ## Planning
 
 | Situation | Consideration |
 |---|---|
 | A country with a few official languages | far below the limit |
 | Many sites in one installation, each with its own languages | count the union of all languages; regional variants (`fre-FR`, `fre-CA`, `fre-BE`) each take a bit |
-| A portal publishing in very many languages | consider whether regional variants are needed, or separate installations |
+| A portal publishing in very many languages | consider whether regional variants are needed; then more than 62 languages (main branch), or separate installations |
 
 Prefer one content language per language unless a variant really differs in content; formats of a country can come
 from the siteaccess's `Locale` without a separate content language.

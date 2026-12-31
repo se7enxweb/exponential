@@ -173,8 +173,9 @@ Die Entscheidung zwischen ihnen ist Thema von
 - **368 Gebietsschema-Dateien** (361 Sprachen und Länder, die Testsprache Lorem Ipsum und 6 Varianten),
   43 davon von rechts nach links geschrieben, können als Inhaltssprachen gewählt werden; es gibt
   **Übersetzungen der Administration** (die aktuellen Gesamtzahlen stehen am Anfang der Seite Sprachen) ([Sprachen in Exponential](../../sprachen.md)).
-- Eine Installation enthält auf 64-Bit-PHP höchstens 62 Inhaltssprachen gleichzeitig
-  ([Sprachen](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)).
+- Eine Installation hat auf 64-Bit-PHP Plätze für 62 Inhaltssprachen
+  ([Sprachen](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)); mehr auf dem Hauptzweig, wenn eingeschaltet
+  ([Abschnitt 13 von Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 - Die Administration dreht sich für Sprachen der Oberfläche um, die von rechts nach links geschrieben werden, und
   Inhalte in einer solchen Sprache werden entsprechend ausgezeichnet ([Von rechts nach links](../../funktionen/6.0/rechts-nach-links.md)).
 - Das Design admin4 wird durch Tests auf WCAG-Regeln geprüft: den Farbkontrast der Tokens im hellen und im dunklen Modus

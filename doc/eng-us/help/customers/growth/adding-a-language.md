@@ -37,7 +37,8 @@ From [Content languages](../../../guides/content-languages.md):
   (or `ShowUntranslatedObjects` is enabled).
 - A content language is not the interface language: buttons and menus come from the siteaccess's `Locale` and the
   translation files.
-- An installation holds at most 62 content languages.
+- An installation has places for 62 content languages; more on the main branch when switched on
+  ([section 13 of Content languages](../../../guides/content-languages.md#13-more-than-62-languages)).
 
 ## Decisions before you start
 

@@ -41,7 +41,10 @@ Each content language is one bit: its id is a power of two, and an object, a ver
 record all their languages in one integer, `language_mask`. That makes "which objects exist in German?" a bit test per
 row, which is why language filtering is cheap in every kernel query. The price is a limit: **at most 62 content
 languages on 64-bit PHP** (30 on 32-bit), from `eZContentLanguage::maxCount()`. Locales that are offered but not added
-do not count ([The limit of 62 content languages](../../languages.md#11-the-limit-of-62-content-languages)).
+do not count ([The limit of 62 content languages](../../languages.md#11-the-limit-of-62-content-languages)). On the main
+branch an installation can have further languages without a bit, kept in tables of their own, when this is switched on;
+code that reads `language_mask` or `language_id` itself does not see them ([section 13 of Content
+languages](../../guides/content-languages.md#13-more-than-62-languages)).
 
 Fallbacks decide what a visitor sees when a translation is missing ([Translation fallbacks](../../languages.md#13-translation-fallbacks),
 [Content object fallback locale](../../bc/6.0/content-object-fallback-locale.md)).

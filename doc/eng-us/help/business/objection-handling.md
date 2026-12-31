@@ -237,7 +237,7 @@ Some objections are right. Say so, and offer the alternative the sources name.
 |---|---|---|
 | A Symfony-only stack | Exponential 6 is not that | Exponential Platform DXP ([Which product is for you](../who-is-the-exponential-foundation.md#which-product-is-for-you)) |
 | A published SLA from the project | There is none | A service contract with a provider |
-| More than 62 content languages in one installation | Not possible | Split into installations, or check the real need ([The limit of 62](../../languages.md#11-the-limit-of-62-content-languages)) |
+| More than 62 content languages in one installation | Not on a release; on the main branch yes, switched on by a command ([section 13 of Content languages](../../guides/content-languages.md#13-more-than-62-languages)) | Check the real need, or split into installations ([The limit of 62](../../languages.md#11-the-limit-of-62-content-languages)) |
 | Velocity on shared hosting | Usually not possible | Apache or LiteSpeed with `.htaccess` (`README.md`) |
 | PHP 7.4 with new features | Yes from 6.0.15, without support and without the features that need PHP 8 | Upgrade PHP ([PHP versions](../who-is-the-exponential-foundation.md#php-versions)) |
 

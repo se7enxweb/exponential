@@ -154,7 +154,7 @@ the other columns for the buyer.
 | Published releases immutable      | Yes                                                 |          |          | SECURITY.md  |
 | Security reporting                | Private, first answer within one business day       |          |          | SECURITY.md  |
 | Multisite from one installation   | Yes (siteaccesses)                                  |          |          | README.md    |
-| Content languages                 | 368 locale files; at most 62 per installation       |          |          | doc/eng-us/languages.md |
+| Content languages                 | 368 locale files; 62 places, more on main           |          |          | doc/eng-us/languages.md |
 | Administration translations       | all complete (totals: languages page)               |          |          | doc/eng-us/languages.md |
 | Visual page builder               | Exponential Layouts                                 |          |          | layouts-editor |
 | Audit trail                       | Tamper-evident, on by default                       |          |          | audit-trail  |
@@ -172,7 +172,7 @@ Say these yourself. Each is documented.
 | Several replicas sharing one SQLite file | Not possible; several replicas need a database server, PostgreSQL first | [Operating system support](../os-support.md#containers-cloud-and-hosting-panels) |
 | Shared hosting that forbids long-running processes | Velocity usually cannot run; Apache or LiteSpeed with `.htaccess` still serve the site | `README.md`, "When a traditional server is still the right answer" |
 | Strict isolation of several customers on one server | Run one Velocity instance per site as its own system user | same |
-| More than 62 content languages in one installation | The limit is 62 (30 on 32-bit PHP) | [Languages in Exponential](../../languages.md#11-the-limit-of-62-content-languages) |
+| More than 62 content languages in one installation | Not on a release: 62 places (30 on 32-bit PHP). On the main branch yes, when switched on; content is translated into the further languages, not created in them | [Section 13 of Content languages](../../guides/content-languages.md#13-more-than-62-languages) |
 | An administration fully translated into a language that is not complete today | Every shipped administration translation is complete; a language without one shows English (the current totals are at the top of the languages page) | [Support levels](../../languages.md#2-support-levels) |
 | A requirement for CI-tested MariaDB or Oracle | Both are supported, neither is run in the project's CI | [Test coverage](../database-support.md#test-coverage-ci) |
 | A demand for a published support policy or SLA document | The project publishes no single support policy; commitments are in the places listed on the Foundation page; contract terms come from a service provider | [The support commitment](../who-is-the-exponential-foundation.md#the-support-commitment) |

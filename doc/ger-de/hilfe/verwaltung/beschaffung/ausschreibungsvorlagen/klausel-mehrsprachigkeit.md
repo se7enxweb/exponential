@@ -88,6 +88,8 @@ BCP-47-Tags ([Standards zur Internationalisierung](../../../../standards/interna
 - G.6 hängt von vorhandenen Übersetzungen ab; ein Bieter kann anbieten, eine zu vervollständigen und zurückzugeben
   ([Dokumentation und Übersetzungen beitragen](../../../partner/dokumentation-und-uebersetzungen-beitragen.md)).
 - Mehr als 30 Inhaltssprachen brauchen 64-Bit-PHP ([Anforderungen](../../../../installation/02-voraussetzungen.md)).
+  Mehr als 62 brauchen den Hauptzweig (main) von Exponential und werden eigens eingeschaltet ([Abschnitt 13 von
+  Inhaltssprachen](../../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 ## Verwandte Seiten
 - [Ausschreibungsvorlagen](README.md)

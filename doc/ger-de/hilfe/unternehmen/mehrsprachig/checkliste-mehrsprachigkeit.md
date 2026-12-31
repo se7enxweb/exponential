@@ -37,7 +37,9 @@ getroffen sind.
       ([Was Besucher sehen, wenn eine Übersetzung fehlt](mehrsprachigkeit-planen.md#was-besucher-sehen-wenn-eine-übersetzung-fehlt)).
 - [ ] Übersetzer, Freigebende und ein Sprachverantwortlicher sind benannt.
 - [ ] Die Zahl der genutzten Inhaltssprachen bleibt deutlich unter der Grenze von 62
-      ([Sprachen, Abschnitt 11](../../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)).
+      ([Sprachen, Abschnitt 11](../../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)), oder mehr sind so geplant,
+      wie [Abschnitt 13 von Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen) es
+      beschreibt (Hauptzweig).
 
 ## Einrichtung
 

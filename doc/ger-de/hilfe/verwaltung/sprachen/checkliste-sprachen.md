@@ -61,7 +61,8 @@ Bereichs, die ihn erklärt.
 - [ ] Der Übersetzungsrückstand pro Sprache ist überprüft.
 - [ ] Ungenutzte Sprachen sind sicher entfernt (siehe „Eine Übersetzung sicher entfernen“).
 - [ ] Die Suchstatistiken pro Sprache sind gelesen.
-- [ ] Die Zahl der Inhaltssprachen liegt deutlich unter der Grenze (siehe „Die Grenze von 62 Sprachen“).
+- [ ] Die Zahl der Inhaltssprachen liegt deutlich unter der Grenze, oder mehr als 62 sind geplant (siehe „Die Grenze von
+      62 Sprachen“).
 
 ## Verwandte Seiten
 
