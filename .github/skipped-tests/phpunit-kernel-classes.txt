@@ -8,10 +8,10 @@
 225 an installed site
 
 # The AWS SDK, oci8, age, LibreOffice; the AWS SDK alone is 53
-96 an extension or a program
+97 an extension or a program
 
 # The DFS and cluster tests have jobs of their own with their servers
-152 a server or a service
+153 a server or a service
 
 # Tests for Windows, for root, or with a locale the runner does not have
 10 another system or user

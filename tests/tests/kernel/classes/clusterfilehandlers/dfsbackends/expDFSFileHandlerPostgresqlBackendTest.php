@@ -56,7 +56,7 @@ class expDFSFileHandlerPostgresqlBackendTest extends ezpTestCase
 
     /**
      * A statement on a connection the server ended (a persistent worker kept it) opens it again and runs once more;
-     * inside a transaction it fails as before; a connection that cannot be opened again is tried once per handler.
+     * inside a transaction it fails as before; a connection that cannot be opened again is tried once, and once more after a pause.
      */
     public function testALostConnectionIsOpenedAgain()
     {
@@ -82,6 +82,15 @@ class expDFSFileHandlerPostgresqlBackendTest extends ezpTestCase
         $this->assertFalse( $probe->select( 'SELECT 2' ) );
         $this->assertSame( 1, $probe->connects );
         $this->assertSame( '08003', $probe->lastSqlState() );
+
+        // it is back: tried again after the pause, not before
+        $probe->reconnects = true;
+        $probe->secondsPass( 25 );
+        $this->assertFalse( $probe->select( 'SELECT 3' ) );
+        $this->assertSame( 1, $probe->connects );
+        $probe->secondsPass( 5 );
+        $this->assertInstanceOf( 'PDOStatement', $probe->select( 'SELECT name FROM ezdfsfile_cache' ) );
+        $this->assertSame( 2, $probe->connects );
 
         // a BEGIN on the lost connection: opened again, and the transaction counted once
         $probe = new expDFSPostgresqlLostConnectionProbe( 0 );
@@ -535,7 +544,13 @@ class expDFSPostgresqlCacheCommitProbe extends expDFSFileHandlerPostgresqlBacken
 class expDFSPostgresqlLostConnectionProbe extends expDFSFileHandlerPostgresqlBackend
 {
     public $connects = 0;
-    private $reconnects;
+    public $reconnects;
+
+    /** As if the last failed attempt to connect were $seconds longer ago */
+    public function secondsPass( $seconds )
+    {
+        $this->reconnectFailed -= $seconds;
+    }
 
     public function __construct( $lost, $reconnects = true )
     {

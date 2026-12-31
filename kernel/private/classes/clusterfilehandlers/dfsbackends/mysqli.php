@@ -62,6 +62,18 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
     protected $maxCopyTries;
 
     /**
+     * Seconds without another attempt to open a lost connection after one that failed (reconnect()).
+     */
+    const RECONNECT_PAUSE = 30;
+
+    /**
+     * When opening a lost connection again failed last (reconnect()), 0 when it did not.
+     *
+     * @var int
+     */
+    protected $reconnectFailed = 0;
+
+    /**
      * Constructor
      */
     public function __construct()
@@ -201,6 +213,48 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         {
             mysqli_close( $this->db );
             $this->db = null;
+        }
+    }
+
+    /**
+     * Whether an error number of a failed statement says the connection to the server is gone: it went away (2006),
+     * was lost during the query (2013, 2055), was ended by the server while it was idle (4031), by a shutdown (1053)
+     * or by an administrator (MariaDB's 1927). Every later statement on such a connection fails the same way.
+     *
+     * @param int|string $errno
+     * @return bool
+     * @since 6.0.15
+     */
+    protected static function isConnectionLost( $errno )
+    {
+        return in_array( (int)$errno, array( 2006, 2013, 2055, 4031, 1053, 1927 ), true );
+    }
+
+    /**
+     * Opens the lost connection again. After an attempt that failed there is none for RECONNECT_PAUSE seconds: with the
+     * server away, every statement of the request would otherwise wait for its own connect timeout.
+     *
+     * @param string $error what the lost connection answered
+     * @return bool whether there is a new connection
+     */
+    protected function reconnect( $error )
+    {
+        if ( abs( time() - $this->reconnectFailed ) < self::RECONNECT_PAUSE )
+            return false;
+        eZDebug::writeWarning( "The cluster database connection was lost ($error), opening it again", __METHOD__ );
+        $lost = $this->db;
+        try
+        {
+            $this->_connect();
+            return true;
+        }
+        catch ( Exception $e )
+        {
+            eZDebug::writeError( 'The cluster database connection could not be opened again: ' . $e->getMessage(), __METHOD__ );
+            // the error functions of mysqli need a connection, also a lost one
+            $this->db = $lost;
+            $this->reconnectFailed = time();
+            return false;
         }
     }
 
@@ -1440,7 +1494,23 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         {
             $this->_begin( $fname );
 
-            $result = call_user_func_array( $callback, $args );
+            try
+            {
+                $result = call_user_func_array( $callback, $args );
+            }
+            catch ( mysqli_sql_exception $e )
+            {
+                // the transaction is over: left open, it would count as the outer one of every later transaction
+                try
+                {
+                    $this->_rollback( $fname );
+                }
+                catch ( mysqli_sql_exception $rollbackError )
+                {
+                    // the connection is gone, and the server rolled the transaction back with it
+                }
+                throw $e;
+            }
 
             $errno = mysqli_errno( $this->db );
             if ( $errno == 1205 || // Error: 1205 SQLSTATE: HY000 (ER_LOCK_WAIT_TIMEOUT)
@@ -1537,16 +1607,33 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         // exceptions, PHP 8.1's default, the failed INSERT threw instead, and startCacheGeneration() caught it and
         // returned false: never the remaining generation time, and a timed-out generation was never taken over.
         // Measured: eZDFSFileHandlerTest::testStartCacheGeneration, "Failed asserting that false is of type int".
-        try
+        // A connection that is gone (isConnectionLost()) is opened again and the statement run once more, outside a
+        // transaction only: inside one, what the transaction did before is lost with the connection. BEGIN is its
+        // first statement; COMMIT and ROLLBACK (the count is 0 again) would answer for a transaction that is gone.
+        $repeatable = $query === 'BEGIN' || ( $this->transactionCount === 0 && $query !== 'COMMIT' && $query !== 'ROLLBACK' );
+        for ( $attempt = 1; ; ++$attempt )
         {
-            $res = mysqli_query( $this->db, $query );
+            $exception = null;
+            try
+            {
+                $res = mysqli_query( $this->db, $query );
+            }
+            catch ( mysqli_sql_exception $e )
+            {
+                $exception = $e;
+                $res = false;
+            }
+            if ( $res === false && $attempt === 1 && $repeatable )
+            {
+                $errno = $exception !== null ? $exception->getCode() : mysqli_errno( $this->db );
+                if ( self::isConnectionLost( $errno )
+                     && $this->reconnect( $errno . ': ' . ( $exception !== null ? $exception->getMessage() : mysqli_error( $this->db ) ) ) )
+                    continue;
+            }
+            break;
         }
-        catch ( mysqli_sql_exception $e )
-        {
-            if ( $reportError )
-                throw $e;
-            $res = false;
-        }
+        if ( $exception !== null && $reportError )
+            throw $exception;
         if ( !$res && $reportError )
         {
             $this->_error( $query, $fname );
