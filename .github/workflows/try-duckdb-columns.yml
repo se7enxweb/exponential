@@ -1,0 +1,26 @@
+name: Try DuckDB columns
+on:
+  push:
+    branches: [measure-duckdb-columns]
+permissions:
+  contents: read
+jobs:
+  try:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: ffi
+          ini-values: ffi.enable=true
+          coverage: none
+      - run: |
+          for v in 2.0.1 1.5.6; do
+            d="$RUNNER_TEMP/duckdb-$v"; mkdir -p "$d"; cd "$d"
+            base="https://github.com/duckdb/duckdb/releases/download/v$v"
+            if curl -fsSL --retry 3 -o lib.tgz "$base/duckdb-shared-libs-linux-amd64.tar.gz"; then tar xzf lib.tgz
+            else curl -fsSL --retry 3 -o lib.zip "$base/libduckdb-linux-amd64.zip"; unzip -oq lib.zip; fi
+            php "$GITHUB_WORKSPACE/probe/duckdb_columns.php" "$d/libduckdb.so"
+          done
