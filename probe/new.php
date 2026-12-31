@@ -181,27 +181,60 @@ CDEF;
         // the system's loader finds a name without a directory, and nobody else knows which file that is
         if ( PHP_OS_FAMILY !== 'Linux' || PHP_VERSION_ID < 80500 || PHP_SAPI === 'apache2handler' || strpos( $library, '/' ) === false )
             return $library;
-        // a PHP-FPM process can have the library of an earlier request
-        $loaded = self::loadedFiles( (string)@file_get_contents( '/proc/self/maps' ) );
-        if ( !$loaded || in_array( realpath( $library ), $loaded, true ) )
-            return $library;
+        // open_basedir and hardened systems forbid some of these files: no warning for a site that has one library
+        set_error_handler( static function () { return true; } );
+        try
+        {
+            // a PHP-FPM process can have the library of an earlier request
+            $maps = file_get_contents( '/proc/self/maps' );
+            $loaded = $maps === false ? self::loadedPaths() : self::loadedFiles( $maps );
+            if ( !$loaded || in_array( realpath( $library ), $loaded, true ) || self::isLoaded( $library ) )
+                return $library;
+            return self::copyOf( $library, $loaded );
+        }
+        finally
+        {
+            restore_error_handler();
+        }
+    }
+
+    /**
+     * Whether $library leads to a library this process has loaded, for example under a path whose file was replaced since.
+     * True without the C library of GNU, where nothing is known about a second library.
+     *
+     * @param string $library
+     * @return bool
+     */
+    protected static function isLoaded( $library )
+    {
         try
         {
             $loader = FFI::cdef( 'const char *gnu_get_libc_version(void); void *dlopen(const char *file, int mode); int dlclose(void *handle);' );
-            // RTLD_LAZY | RTLD_NOLOAD: only what is loaded already, for example under a path whose file was replaced since
+            // RTLD_LAZY | RTLD_NOLOAD
             $handle = $loader->dlopen( $library, 1 | 4 );
         }
         catch ( Throwable $e )
         {
-            // not the C library of GNU
-            return $library;
+            return true;
         }
-        if ( $handle !== null )
+        if ( $handle === null )
+            return false;
+        $loader->dlclose( $handle );
+        return true;
+    }
+
+    /**
+     * @return string[] the files of the libraries this request has loaded, for a system that does not tell loadedFiles()
+     */
+    protected static function loadedPaths()
+    {
+        $files = array();
+        foreach ( array_keys( self::$Libraries ) as $name )
         {
-            $loader->dlclose( $handle );
-            return $library;
+            if ( strpos( $name, '/' ) !== false )
+                $files[] = realpath( $name ) ?: $name;
         }
-        return self::copyOf( $library, $loaded );
+        return array_values( array_unique( $files ) );
     }
 
     /**

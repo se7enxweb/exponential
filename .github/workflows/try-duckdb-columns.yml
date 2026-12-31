@@ -39,6 +39,9 @@ jobs:
             for c in load use; do
               try "1.5.6 then 2.0.1" "$A" "$B" $c; try "2.0.1 then 1.5.6" "$B" "$A" $c; try "1.5.6 then 1.5.5" "$A" "$N" $c; try "1.5.5 then 1.5.6" "$N" "$A" $c
               try "copy of the same" "$A" "$C" $c; try "link to the same" "$A" "$L" $c; try "link, then the file" "$L" "$A" $c
+              for o in "$GITHUB_WORKSPACE:/tmp" "$GITHUB_WORKSPACE"; do
+                for x in "$A $A" "$A $C" "$A $B"; do php -d open_basedir="$o" -d display_errors=1 probe/two.php $x $c > out.txt 2>&1; echo "RESULT $d open_basedir ${o#$GITHUB_WORKSPACE} $x $c: $? $(tr '\n' ' ' < out.txt | cut -c1-600)"; done
+              done
               export LD_LIBRARY_PATH=$D/b; try "1.5.6, then bare name that is 2.0.1" "$A" libduckdb.so $c; try "bare name that is 2.0.1, then 1.5.6" libduckdb.so "$A" $c; unset LD_LIBRARY_PATH
             done
             for pair in "$A $A" "$A $B" "$A $N" "$A $C" "$A $L"; do
