@@ -62,7 +62,8 @@ Say these yourself. Each is documented in
 - Microsoft SQL Server is required on a release before 6.0.15 (it is supported from 6.0.15).
 - A Symfony-only project without the legacy kernel: then Exponential Platform DXP is the family member.
 - Shared hosting that forbids long-running processes: Velocity usually cannot run there.
-- More than 62 content languages in one installation.
+- More than 62 content languages in one installation on a release: they are on the main branch, off by default
+  ([section 13 of Content languages](../../guides/content-languages.md#13-more-than-62-languages)).
 - A fully translated administration in a language that is not complete today.
 - A published SLA document: the project publishes none; contracts come from providers.
 

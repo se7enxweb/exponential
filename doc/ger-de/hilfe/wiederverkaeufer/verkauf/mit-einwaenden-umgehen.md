@@ -64,7 +64,8 @@ Sagen Sie diese Punkte selbst; jeder ist unter [Exponential sachlich vergleichen
 
 - Microsoft SQL Server ist auf einem Release vor 6.0.15 erforderlich (ab 6.0.15 wird er unterstützt).
 - Mehrere Replikate, die sich eine SQLite-Datei teilen: nicht möglich; verwenden Sie einen Datenbankserver.
-- Mehr als 62 Inhaltssprachen in einer Installation: nicht möglich.
+- Mehr als 62 Inhaltssprachen in einer Installation: nicht auf einem Release; auf dem Hauptzweig, wenn eingeschaltet
+  ([Abschnitt 13 von Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 - Ein veröffentlichtes SLA-Dokument des Projekts: Das Projekt veröffentlicht keines; Leistungsbedingungen kommen von
   einem Anbieter.
 - Ein reines Symfony-Projekt ohne den Legacy-Kernel: ein anderes Produkt der Familie, nicht Exponential 6.

@@ -56,7 +56,9 @@ Source: [Content languages](../../../../guides/content-languages.md), sections 1
 
 ### Common questions
 
-**How many content languages can an installation have?** At most 62 on 64-bit PHP; each is a bit in a language mask.
+**How many content languages can an installation have?** 62 on 64-bit PHP; each is a bit in a language
+mask. More on the main branch when switched on ([section 13 of Content
+languages](../../../../guides/content-languages.md#13-more-than-62-languages)).
 
 **I added German, but the site shows nothing new.** Correct: translate content, and add `ger-DE` to the
 `SiteLanguageList` of the siteaccess that should show it, then clear the INI and content caches.

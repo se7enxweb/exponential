@@ -62,8 +62,10 @@ Fassung mit Zeitangaben: [Demo-Skripte, Teil 3: Sprachen und von rechts nach lin
 - „Exponential gibt es in 368 Sprachen.“ Sagen Sie: „368 Locale-Dateien als Inhaltssprachen; Übersetzungen der Administration (die aktuellen Gesamtzahlen stehen am Anfang der Seite [Sprachen in Exponential](../../sprachen.md)).“
 - „Alle Übersetzungen sind perfekt.“ Mehrere vollständige Übersetzungen wurden maschinell unterstützt erstellt; ein
   Gegenlesen ist „der schnellste Gewinn“ ([Sprachen in Exponential, Abschnitt 8](../../sprachen.md#8-eine-übersetzung-der-administrationsoberfläche-hinzufügen-oder-vervollständigen)).
-- „Sie können so viele Inhaltssprachen nutzen, wie Sie möchten.“ Es gibt eine dokumentierte Grenze von 62 Inhaltssprachen
-  pro Installation auf 64-Bit-PHP ([Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)).
+- „Sie können so viele Inhaltssprachen nutzen, wie Sie möchten.“ Eine Installation hat 62 Plätze auf 64-Bit-PHP
+  ([Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)). Weitere Sprachen gibt es auf dem Hauptzweig,
+  standardmäßig aus, und Inhalte werden in sie übersetzt, nicht in ihnen angelegt ([Abschnitt 13 von
+  Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 ## Aus einer Sprachgemeinschaft Beitragende machen
 

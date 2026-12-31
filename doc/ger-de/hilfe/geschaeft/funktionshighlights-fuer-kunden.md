@@ -147,8 +147,9 @@ einer mit `./console exp:install --apply` angelegten Installation, die Sites des
 - Ein einzelner Velocity-Serverprozess, der mehrere Sites bedient, „ist eine Bequemlichkeit beim Routing, keine
   Sicherheitsgrenze“; für eine Trennung auf Ebene des Betriebssystems betreiben Sie eine Instanz je Site (`README.md`,
   „When a traditional server is still the right answer“).
-- Eine Installation kann höchstens 62 Inhaltssprachen haben (30 unter 32-Bit-PHP)
-  ([Abschnitt 11 von Sprachen](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)).
+- Eine Installation hat Plätze für 62 Inhaltssprachen (30 unter 32-Bit-PHP)
+  ([Abschnitt 11 von Sprachen](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)); mehr auf dem Hauptzweig, wenn
+  eingeschaltet ([Abschnitt 13 von Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 ## Viele Sprachen, einschließlich Schreibrichtung von rechts nach links
 

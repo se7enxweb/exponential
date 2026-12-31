@@ -3,7 +3,7 @@ title: Languages and locales
 audience: businesses, project-manager, admin
 category: business-solutions
 order: 20
-summary: What Exponential supports for languages, explained for decision makers - locales, content languages, administration translations and site locales, the three support levels, the 62-language limit, and how to check a language before you commit to a market.
+summary: What Exponential supports for languages, explained for decision makers - locales, content languages, administration translations and site locales, the three support levels, the 62-language limit and how to have more, and how to check a language before you commit to a market.
 keywords: languages, locales, content languages, administration translation, interface language, support levels, 368 locales, administration translations, limit of 62 languages, fallback, business
 type: help
 ---
@@ -79,13 +79,19 @@ For a business that means an Austrian or Swiss team gets the German administrati
 
 ## The limit on content languages
 
-An installation holds at most **62 content languages on 64-bit PHP** (30 on 32-bit PHP). Each content language is
+An installation has places for **62 content languages on 64-bit PHP** (30 on 32-bit PHP). Each content language is
 one bit of a number every object stores. Setup > Languages shows how many are in use and how many can still be
 added, and refuses a language beyond the limit
 ([Languages, section 11](../../../languages.md#11-the-limit-of-62-content-languages)).
 
-The reference page explains why the limit is kept: raising it would change the database schema of every installation
-"to serve a case no known site has reached". Two consequences for planning:
+**More than 62.** On Exponential's main branch an installation can have further content languages. This is off by
+default and is switched on with a command or on Setup > Languages. Content is translated into a further language, never
+created in it: the main language always has one of the 62 places, and a further language is never *always available*.
+Exponential Platform on the same database: line 6 reads these languages and refuses to save, so that no translation is
+lost, and full saving is being finished; lines 5 and 4.6 refuse to save. Read [section 13 of Content
+languages](../../../guides/content-languages.md#13-more-than-62-languages) before you plan with it.
+
+Two consequences for planning:
 
 - A language added and never used still takes a place until it is removed.
 - 64-bit PHP is recommended: `composer.json` suggests it "for support of more than 30 languages"

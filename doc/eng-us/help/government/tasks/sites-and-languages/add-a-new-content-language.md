@@ -39,7 +39,7 @@ siteaccess.
 |---|---|
 | *There is no locale ... in share/locale* | a custom language needs a locale file first (see "Add a custom locale for a minority language") |
 | The editor does not offer the language | add the **Language** limitation to the editor's policies |
-| The add form refuses: limit reached | all 62 places are taken; remove an unused language |
+| The add form refuses: limit reached | all 62 places are taken; remove an unused language, or switch on more than 62 languages (main branch, [section 13 of Content languages](../../../../guides/content-languages.md#13-more-than-62-languages)) |
 
 ## Related pages
 

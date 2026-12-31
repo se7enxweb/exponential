@@ -43,7 +43,10 @@ Objektzustand halten alle ihre Sprachen in einer Ganzzahl fest, `language_mask`.
 Deutsch?" zu einem Bit-Test je Zeile, weshalb das Filtern nach Sprache in jeder Kernel-Abfrage günstig ist. Der Preis ist
 eine Grenze: **höchstens 62 Inhaltssprachen unter 64-Bit-PHP** (30 unter 32 Bit), aus `eZContentLanguage::maxCount()`.
 Angebotene, aber nicht hinzugefügte Gebietsschemata zählen nicht
-([Die Grenze von 62 Inhaltssprachen](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)).
+([Die Grenze von 62 Inhaltssprachen](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)). Auf dem Hauptzweig (main)
+kann eine Installation weitere Sprachen ohne Bit haben, die in eigenen Tabellen stehen, wenn das eingeschaltet ist;
+Code, der `language_mask` oder `language_id` selbst liest, sieht sie nicht ([Abschnitt 13 von
+Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 Rückfälle entscheiden, was ein Besucher sieht, wenn eine Übersetzung fehlt
 ([Rückfälle bei Übersetzungen](../../sprachen.md#13-übersetzungs-fallbacks),

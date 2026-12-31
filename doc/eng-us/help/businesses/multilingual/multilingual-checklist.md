@@ -35,7 +35,9 @@ project tracker and tick it off; each item links to the page that explains it. I
       ([What visitors see when a translation is missing](multilingual-planning.md#what-visitors-see-when-a-translation-is-missing)).
 - [ ] Translators, approvers and a language owner are named.
 - [ ] The number of content languages in use stays well below the limit of 62
-      ([Languages, section 11](../../../languages.md#11-the-limit-of-62-content-languages)).
+      ([Languages, section 11](../../../languages.md#11-the-limit-of-62-content-languages)), or more are planned as
+      [section 13 of Content languages](../../../guides/content-languages.md#13-more-than-62-languages) describes (main
+      branch).
 
 ## Setup
 

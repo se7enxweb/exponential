@@ -52,7 +52,8 @@ development line, which is not released.
 | A country without its own translation falls back to a related one, for example every German-speaking country to German. | [Languages in Exponential, Support levels](../../languages.md#2-support-levels) |
 | A left-to-right page stays "the same markup byte for byte" after the right-to-left work. | [Right to left](../../features/6.0/right-to-left.md) |
 | No PHP extension is needed at run time for the languages. | [Languages in Exponential, section 10](../../languages.md#10-no-php-extension-at-run-time) |
-| An installation can hold at most 62 content languages on 64-bit PHP. | [Languages in Exponential, section 11](../../languages.md#11-the-limit-of-62-content-languages) |
+| An installation has places for 62 content languages on 64-bit PHP. | [Languages in Exponential, section 11](../../languages.md#11-the-limit-of-62-content-languages) |
+| On the main branch it can have more when this is switched on; content is translated into the further languages, not created in them. | [Section 13 of Content languages](../../guides/content-languages.md#13-more-than-62-languages) |
 
 ## Where the sources differ
 
@@ -64,7 +65,8 @@ October in several steps, so use the dated figure from the languages page and gi
 
 - "Exponential is available in 368 languages." Say "368 locale files as content languages; administration translations (the current totals are at the top of [Languages in Exponential](../../languages.md))".
 - "Every translation is perfect" or "professionally translated". Several were machine-assisted.
-- "Unlimited content languages." The documented limit is 62 per installation on 64-bit PHP.
+- "Unlimited content languages." An installation has 62 places on 64-bit PHP; further languages are on the
+  main branch, off by default, and are not the same in every respect.
 - "Klingon support" as a serious feature: the README itself says "(for fun)".
 
 ## Angles and headline ideas

@@ -139,8 +139,9 @@ made with `./console exp:install --apply`, the sites of the multisite package
 - One Velocity server process serving several sites "is a routing convenience, not a security boundary"; for
   operating-system isolation run one instance per site (`README.md`, "When a traditional server is still the right
   answer").
-- An installation can have at most 62 content languages (30 on 32-bit PHP)
-  ([section 11 of Languages](../../languages.md#11-the-limit-of-62-content-languages)).
+- An installation has places for 62 content languages (30 on 32-bit PHP)
+  ([section 11 of Languages](../../languages.md#11-the-limit-of-62-content-languages)); more on the main branch when
+  switched on ([section 13 of Content languages](../../guides/content-languages.md#13-more-than-62-languages)).
 
 ## Many languages, including right to left
 

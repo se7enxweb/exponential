@@ -244,7 +244,7 @@ Manche Einwände treffen zu. Sagen Sie das, und bieten Sie die Alternative an, d
 |---|---|---|
 | Einen reinen Symfony-Stack | Das ist Exponential 6 nicht | Exponential Platform DXP ([Welches Produkt zu Ihnen passt](../wer-ist-die-exponential-foundation.md#welches-produkt-zu-ihnen-passt)) |
 | Ein veröffentlichtes SLA des Projekts | Es gibt keines | Ein Servicevertrag mit einem Anbieter |
-| Mehr als 62 Inhaltssprachen in einer Installation | Nicht möglich | Auf mehrere Installationen aufteilen oder den tatsächlichen Bedarf prüfen ([Die Grenze von 62](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)) |
+| Mehr als 62 Inhaltssprachen in einer Installation | Nicht auf einem Release; auf dem Hauptzweig ja, mit einem Befehl eingeschaltet ([Abschnitt 13 von Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)) | Den tatsächlichen Bedarf prüfen oder auf mehrere Installationen aufteilen ([Die Grenze von 62](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)) |
 | Velocity auf Shared Hosting | Meist nicht möglich | Apache oder LiteSpeed mit `.htaccess` (`README.md`) |
 | PHP 7.4 mit neuen Funktionen | Ja, ab 6.0.15, ohne Support und ohne die Funktionen, die PHP 8 brauchen | PHP aktualisieren ([PHP-Versionen](../wer-ist-die-exponential-foundation.md#php-versionen)) |
 

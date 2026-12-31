@@ -41,7 +41,8 @@ other pages of this section explain each topic for public bodies.
   ([Languages in Exponential](../../../languages.md)).
 - **Right to left**: 43 of them carry `TextDirection=rtl` (counted in `share/locale/`; the list is in section 9 of
   [Languages in Exponential](../../../languages.md#9-right-to-left-languages)).
-- **Content languages per installation**: at most 62 on 64-bit PHP (see "The 62 language limit").
+- **Content languages per installation**: 62 places on 64-bit PHP; more on the main branch when
+  this is switched on (see "The 62 language limit").
 - **Administration translations**: the directories of `share/translations/`, with very different completeness; the
   current table is in [Languages in Exponential, section 4](../../../languages.md#4-every-administration-translation).
 

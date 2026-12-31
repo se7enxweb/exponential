@@ -179,15 +179,17 @@ eigene Übersetzung greift auf eine andere derselben Sprache zurück, sofern es 
 
 | Grenze | Wert | Quelle |
 |---|---|---|
-| Inhaltssprachen pro Installation | höchstens 62 mit 64-Bit-PHP, 30 mit 32-Bit-PHP | [Sprachen, Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen) |
+| Inhaltssprachen pro Installation | 62 Plätze mit 64-Bit-PHP, 30 mit 32-Bit-PHP; mehr auf dem Hauptzweig, wenn eingeschaltet | [Sprachen, Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen) |
 | Eine hinzugefügte und nie verwendete Sprache | belegt trotzdem ihren Platz, bis sie entfernt wird | ebenda |
 | 64-Bit-PHP | empfohlen „für die Unterstützung von mehr als 30 Sprachen“ | [Unterstützte Betriebssysteme](../betriebssystemunterstuetzung.md) |
 | Eine Sprache entfernen | nur, wenn kein Objekt und keine Klasse eine Übersetzung in ihr hat | [Inhaltssprachen](../../anleitungen/inhaltssprachen.md) |
 | SQLite und mehrere Maschinen | SQLite braucht einen Host; mehrere Webserver brauchen einen Datenbankserver | [Datenbankunterstützung](../datenbankunterstuetzung.md) |
 
-Die Grenze von 62 Sprachen ist gewollt: Sie anzuheben würde das Datenbankschema jeder Installation ändern, „um einen
-Fall zu bedienen, den keine bekannte Site erreicht hat“
-([Sprachen, Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)).
+Die 62 Plätze bleiben, wie sie sind, denn eigener Code, Extensions und Berichte lesen sie
+([Sprachen, Abschnitt 11](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)). Ein Projekt, das mehr braucht, nimmt
+den Hauptzweig (main) und schaltet weitere Sprachen ein: Inhalte werden in sie übersetzt und nicht in ihnen angelegt,
+und andere Software auf derselben Datenbank ist vorher zu prüfen
+([Abschnitt 13 von Inhaltssprachen](../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 ## Betrieb mit vielen Sites
 
@@ -229,7 +231,7 @@ Languages
 
 Per siteaccess: SiteLanguageList order, ShowUntranslatedObjects, always-available classes
 Cross-site links needed: <yes/no>     Per-site logs/caches: <yes/no>
-Content languages in use: <n> of at most 62
+Content languages in use: <n> of 62 places
 Open questions: <list>
 ```
 

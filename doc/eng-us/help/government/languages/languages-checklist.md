@@ -57,7 +57,7 @@ language is added and once a year. Each item names the page of this section that
 - [ ] Translation backlog per language reviewed.
 - [ ] Unused languages removed safely (see "Removing a translation safely").
 - [ ] Search statistics per language read.
-- [ ] Number of content languages well below the limit (see "The 62 language limit").
+- [ ] Number of content languages well below the limit, or more than 62 planned (see "The 62 language limit").
 
 ## Related pages
 

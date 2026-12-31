@@ -43,9 +43,10 @@ Zahlen gezählt für Exponential 6.0.15, Oktober 2026.
 2. **Ist die Übersetzung der Administration geprüft?** Alle vollständigen Übersetzungen außer `eng-US` und `ger-DE`
    sind zumindest teilweise maschinengestützt; bevor sich eine Website auf sie verlässt, ist eine Prüfung durch
    einen Muttersprachler nötig. Planen Sie sie ein oder sagen Sie es im Angebot.
-3. **Wie viele Inhaltssprachen über die Jahre?** Eine Installation fasst höchstens **62 Inhaltssprachen bei
-   64-Bit-PHP** (30 bei 32-Bit-PHP). Eine hinzugefügte und nie genutzte Sprache belegt dennoch einen Platz, bis sie
-   entfernt wird. Verwenden Sie 64-Bit-PHP.
+3. **Wie viele Inhaltssprachen über die Jahre?** Eine Installation hat Plätze für **62 Inhaltssprachen bei
+   64-Bit-PHP** (30 bei 32-Bit-PHP); mehr auf dem Hauptzweig, wenn eingeschaltet
+   ([Abschnitt 13 von Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)). Eine
+   hinzugefügte und nie genutzte Sprache belegt dennoch einen Platz, bis sie entfernt wird. Verwenden Sie 64-Bit-PHP.
 
 Quelle: [Sprachen und Locales](../../unternehmen/mehrsprachig/sprachen-und-locales.md).
 

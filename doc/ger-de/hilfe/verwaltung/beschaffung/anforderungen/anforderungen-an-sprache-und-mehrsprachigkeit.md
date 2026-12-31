@@ -65,6 +65,9 @@ Aus den [Standards zur Internationalisierung](../../../../standards/internationa
 - **Übersetzungen der Administration** sind nur für manche Sprachen vollständig; prüfen Sie die benötigte Sprache in
   [Sprachen in Exponential](../../../../sprachen.md), bevor Sie LAN-06 zu einem „muss“ machen.
 - **64-Bit-PHP** wird für mehr als 30 Inhaltssprachen benötigt ([Anforderungen](../../../../installation/02-voraussetzungen.md)).
+- **Mehr als 62 Inhaltssprachen** brauchen den Hauptzweig (main) von Exponential und werden eigens eingeschaltet;
+  Inhalte werden in die weiteren Sprachen übersetzt und nicht in ihnen angelegt ([Abschnitt 13 von
+  Inhaltssprachen](../../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 ## Fallstricke
 

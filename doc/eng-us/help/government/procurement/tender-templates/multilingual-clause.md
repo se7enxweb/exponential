@@ -86,7 +86,9 @@ Exponential's internal locale codes have the form `ger-DE`, `ara-SA` and similar
 - Ask to see a right-to-left page and the editor in a right-to-left language during the demonstration.
 - G.6 depends on existing translations; a bidder may offer to complete one and contribute it back
   ([Contributing docs and translations](../../../partners/contributing-docs-and-translations.md)).
-- More than 30 content languages need 64-bit PHP ([Requirements](../../../../install/02-requirements.md)).
+- More than 30 content languages need 64-bit PHP ([Requirements](../../../../install/02-requirements.md)). More than 62
+  need Exponential's main branch and are switched on separately ([section 13 of Content
+  languages](../../../../guides/content-languages.md#13-more-than-62-languages)).
 
 ## Related pages
 - [Tender templates](README.md)

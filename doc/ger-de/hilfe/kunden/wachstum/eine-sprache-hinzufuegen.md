@@ -37,7 +37,8 @@ Aus [Inhaltssprachen](../../../anleitungen/inhaltssprachen.md):
   verborgen, es sei denn, sie sind *immer verfügbar* (oder `ShowUntranslatedObjects` ist eingeschaltet).
 - Eine Inhaltssprache ist nicht die Sprache der Oberfläche: Schaltflächen und Menüs kommen aus der `Locale` des
   Siteaccess und den Übersetzungsdateien.
-- Eine Installation kann höchstens 62 Inhaltssprachen enthalten.
+- Eine Installation hat Plätze für 62 Inhaltssprachen; mehr auf dem Hauptzweig, wenn eingeschaltet
+  ([Abschnitt 13 von Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 
 ## Entscheidungen, bevor Sie beginnen
 

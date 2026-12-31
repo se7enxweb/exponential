@@ -62,7 +62,8 @@ Say these yourself; each is documented on [Comparing Exponential factually](../.
 
 - Microsoft SQL Server is required on a release before 6.0.15 (it is supported from 6.0.15).
 - Several replicas sharing one SQLite file: not possible; use a database server.
-- More than 62 content languages in one installation: not possible.
+- More than 62 content languages in one installation: not on a release; on the main branch when switched on
+  ([section 13 of Content languages](../../../guides/content-languages.md#13-more-than-62-languages)).
 - A published project SLA document: the project publishes none; service terms come from a provider.
 - A Symfony-only project without the legacy kernel: a different product of the family, not Exponential 6.
 
