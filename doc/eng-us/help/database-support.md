@@ -352,7 +352,8 @@ sudo -u postgres createuser --pwprompt exponential
 sudo -u postgres createdb --owner=exponential --encoding=UTF8 --template=template0 exponential
 ```
 
-**pgcrypto.** The driver computes MD5 with `digest()` from `pgcrypto`. The installer runs
+**pgcrypto.** The driver computes MD5 with the built-in `md5()` of PostgreSQL; before 6.0.15 it used `digest()` from
+`pgcrypto`, and the installer still asks for that extension. It runs
 `CREATE EXTENSION IF NOT EXISTS pgcrypto`; as a trusted extension (PostgreSQL 13 and later) the database owner may
 create it. If the server lacks it, install your distribution's PostgreSQL contrib package and create it as the owner
 or a superuser. The wizard's message when it is missing reads "The 'digest' function is not available in your
