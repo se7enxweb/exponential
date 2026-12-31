@@ -35,9 +35,10 @@ Seite ist der Weg des Website-Erstellers hindurch.
   Siteaccess hat `ShowUntranslatedObjects=enabled`.
 - **Jedes Objekt hat eine Hauptsprache.**
 - Exponential kennt eine große Zahl von Locales, einschließlich solcher mit Schreibrichtung von rechts nach links
-  ([Sprachen in Exponential](../../../sprachen.md)). Mehr als 30 Inhaltssprachen erfordern ein 64-Bit-PHP, weil die
-  Sprachen eines Objekts als Bits einer einzigen Ganzzahl gespeichert werden
-  ([2.2 PHP](../../../installation/02-voraussetzungen.md#22-php)).
+  ([Sprachen in Exponential](../../../sprachen.md)). Exponential 6.0.15 (Hauptzweig main) hat keine feste
+  Höchstzahl an Inhaltssprachen; 62 davon können Hauptsprache von Inhalten sein. 6.0.14 und älter: höchstens 62
+  ([Die Grenze von 62 Sprachen](../../verwaltung/sprachen/die-grenze-von-62-sprachen.md)). Mehr als 30 erfordern ein
+  64-Bit-PHP ([2.2 PHP](../../../installation/02-voraussetzungen.md#22-php)).
 
 ## Schritt für Schritt: eine zweite Sprache hinzufügen
 

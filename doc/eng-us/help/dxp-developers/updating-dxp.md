@@ -29,13 +29,16 @@ adds the order of work and the checks that keep an update from surprising you.
 ## Updating Composer packages
 
 ```bash
-composer update                                              # everything within constraints
-composer update se7enxweb/exponential-platform-dxp-core     # a single package
+composer update                                                                  # everything within constraints
+composer update se7enxweb/exponential-platform-dxp --with-all-dependencies      # the Platform packages and what they need
 
 php bin/console doctrine:migration:migrate --allow-no-migration
 php bin/console cache:clear
 php bin/console exponential:reindex                          # if the content model schema may have changed
 ```
+
+The second command names the metapackage, because the Platform packages belong together: the core, the schema package and
+the bundles are tested as one set. Naming the core alone moves only the core and leaves the rest at the older versions.
 
 Then rebuild the admin assets if `se7enxweb/admin-ui` changed ([The admin UI](the-admin-ui.md#what-needs-a-rebuild)),
 run the tests, and commit `composer.lock`:

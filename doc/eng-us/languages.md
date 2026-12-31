@@ -411,7 +411,7 @@ Four things are easily mixed up:
 | **Siteaccess locale** | `site.ini [RegionalSettings] Locale` of a siteaccess | The locale a siteaccess formats with and the translation its interface uses. `SiteLanguageList[]` says which content languages it shows. |
 
 A locale file is all a content language needs. Adding a locale file only makes the language selectable: it adds no
-content language, changes no siteaccess and uses none of the at most 62 content language slots (30 on 32-bit PHP;
+content language, changes no siteaccess and uses none of the 62 places for content languages (30 on 32-bit PHP;
 see [section 11](#11-the-limit-of-62-content-languages)).
 
 The details are elsewhere and not repeated here:
@@ -1876,15 +1876,28 @@ catalogue is complete, registered and written in its script, and that a word wit
 Locales are plain INI files read by `eZINI` and `eZLocale` in PHP: no `intl`, no `mbstring`-only path, no ICU, and
 nothing that depends on 64-bit PHP. `intl` was used only to generate the 6.0.15 files (the interface language
 choice uses it, when present, for names in the reader's language and for sorting). The administration translations
-are XML read by `eZTSTranslator` and cached as PHP. (The number of content languages is a different limit: 62 on
-64-bit PHP, 30 on 32-bit, see [section 11](#11-the-limit-of-62-content-languages).)
+are XML read by `eZTSTranslator` and cached as PHP. (How many content languages there can be is
+a different matter: see [section 11](#11-the-limit-of-62-content-languages).)
 
 ## 11. The limit of 62 content languages
 
-An installation holds at most **62 content languages on 64-bit PHP** (30 on 32-bit PHP;
+**Exponential 6.0.15 (main branch): no fixed maximum number of content languages.** 62 of them can be the main language
+of content; every further one is a language for translations. The further ones are switched on once:
+`./console exp:language:extra`.
+
+**Exponential 6.0.14 and older:** at most 62 content languages (30 on 32-bit PHP). **Exponential Platform, Nexus, Legacy and
+DXP, all lines:** at most 62 content languages today.
+
+| Product and version | Content languages in total | Of these possible as main language | How to switch on |
+|---|---|---|---|
+| Exponential 6.0.15 (main branch) | **No fixed maximum** | 62 | The first 62: nothing to do. Every further one: once, `./console exp:language:extra` |
+| Exponential 6.0.14 and older | At most 62 (30 on 32-bit PHP) | All of them | Nothing to do |
+| Exponential Platform, Nexus, Legacy and DXP, all lines | At most 62 today | All of them | Nothing to do. Do not switch on further ones in a shared database |
+
+**The 62 places.** 62 languages have a bit on 64-bit PHP (30 on 32-bit PHP;
 `eZContentLanguage::maxCount()` is `8 * PHP_INT_SIZE - 2`). Setup > Languages shows how many are in use and how
-many more can be added; the add form says it in its introduction, and refuses a language beyond the limit with a
-message that says how to free a place.
+many more can be added; the add form says it in its introduction, and refuses a language beyond them with a
+message that says how to free a place, unless further languages are switched on.
 
 **Why.** Each content language is one bit. Its ID is a power of two (2, 4, 8, 16 ...), and an object, a version, a
 class and an object state record all their languages in one integer, `language_mask`; an attribute or a name row

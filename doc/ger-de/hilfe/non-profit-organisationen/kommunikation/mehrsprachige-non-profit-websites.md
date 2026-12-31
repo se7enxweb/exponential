@@ -95,7 +95,9 @@ Wird ein benötigtes Locale nicht mitgeliefert, lässt sich ein eigenes hinzufü
 
 ## Grenzen
 
-- Höchstens 62 Inhaltssprachen pro Installation unter 64-Bit-PHP ([Die Grenze von 62 Sprachen](../../verwaltung/sprachen/die-grenze-von-62-sprachen.md)).
+- Wie viele Inhaltssprachen: keine feste Höchstzahl in Exponential 6.0.15 (Hauptzweig main), wo 62 davon Hauptsprache von
+  Inhalten sein können; höchstens 62 in 6.0.14 und älter
+  ([Die Grenze von 62 Sprachen](../../verwaltung/sprachen/die-grenze-von-62-sprachen.md)).
   Kaum eine Non-Profit-Organisation kommt in die Nähe.
 - Jede Sprache vervielfacht den Bearbeitungsaufwand. Planen Sie Zeit für Übersetzungen im Budget ein ([Budgetposten](../foerdermittel/budgetposten-fuer-hosting-und-wartung.md)).
 

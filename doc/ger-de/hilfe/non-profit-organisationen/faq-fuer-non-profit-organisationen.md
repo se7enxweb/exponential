@@ -109,7 +109,8 @@ Ja. `ezwebin` liefert die Klassen `event`, `event_calendar` und `multicalendar` 
 keine Platzbegrenzung und keinen iCal-Export ([Veranstaltungen und Kalender](kommunikation/veranstaltungen-und-kalender-fuer-non-profit-organisationen.md)).
 
 **Wie viele Sprachen kann eine Website haben?**
-Bis zu 62 Inhaltssprachen pro Installation unter 64-Bit-PHP
+Exponential 6.0.15 (Hauptzweig main) hat keine feste Höchstzahl an Inhaltssprachen: 62 davon können Hauptsprache von
+Inhalten sein, jede weitere ist eine Sprache für Übersetzungen. 6.0.14 und älter: höchstens 62 (30 unter 32-Bit-PHP)
 ([Die Grenze von 62 Sprachen](../verwaltung/sprachen/die-grenze-von-62-sprachen.md)).
 
 ## Hosting und Betrieb der Website

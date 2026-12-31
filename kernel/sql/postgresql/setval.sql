@@ -99,3 +99,17 @@ SELECT setval('expusernotif_delivery_id_seq',max(id)+1) FROM expusernotif_delive
 SELECT setval('exp_encryption_key_id_seq',max(id)+1) FROM exp_encryption_key;
 SELECT setval('exp_encryption_setting_id_seq',max(id)+1) FROM exp_encryption_setting;
 SELECT setval('exp_encryption_audit_id_seq',max(id)+1) FROM exp_encryption_audit;
+SELECT setval('ezcobj_state_id_seq',max(id)+1) FROM ezcobj_state;
+SELECT setval('ezcobj_state_group_id_seq',max(id)+1) FROM ezcobj_state_group;
+SELECT setval('ezisbn_group_id_seq',max(id)+1) FROM ezisbn_group;
+SELECT setval('ezisbn_group_range_id_seq',max(id)+1) FROM ezisbn_group_range;
+SELECT setval('ezisbn_registrant_range_id_seq',max(id)+1) FROM ezisbn_registrant_range;
+SELECT setval('ezorder_nr_incr_id_seq',max(id)+1) FROM ezorder_nr_incr;
+SELECT setval('ezpending_actions_id_seq',max(id)+1) FROM ezpending_actions;
+SELECT setval('ezprest_authorized_clients_id_seq',max(id)+1) FROM ezprest_authorized_clients;
+SELECT setval('ezprest_clients_id_seq',max(id)+1) FROM ezprest_clients;
+SELECT setval('exp_url_redirect_id_seq',max(id)+1) FROM exp_url_redirect;
+SELECT setval('exp_urlmap_batch_id_seq',max(id)+1) FROM exp_urlmap_batch;
+SELECT setval('exp_urlmap_batch_item_id_seq',max(id)+1) FROM exp_urlmap_batch_item;
+SELECT setval('ezrss_export_opml_item_id_seq',max(id)+1) FROM ezrss_export_opml_item;
+SELECT setval('ezscheduled_script_id_seq',max(id)+1) FROM ezscheduled_script;

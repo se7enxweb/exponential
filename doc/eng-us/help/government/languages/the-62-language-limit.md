@@ -25,8 +25,21 @@ national portal or many sites sharing one installation. The facts come from
 
 ## The limit
 
-At most **62 content languages on 64-bit PHP** (30 on 32-bit PHP; `eZContentLanguage::maxCount()`). Each content
-language is one bit of an integer, the language mask that objects, versions and classes carry; bit 0 is the "always
+**Exponential 6.0.15 (main branch): no fixed maximum number of content languages.** 62 of them can be the main language
+of content; every further one is a language for translations. The further ones are switched on once:
+`./console exp:language:extra`.
+
+**Exponential 6.0.14 and older:** at most 62 content languages (30 on 32-bit PHP). **Exponential Platform, Nexus, Legacy and
+DXP, all lines:** at most 62 content languages today.
+
+| Product and version | Content languages in total | Of these possible as main language | How to switch on |
+|---|---|---|---|
+| Exponential 6.0.15 (main branch) | **No fixed maximum** | 62 | The first 62: nothing to do. Every further one: once, `./console exp:language:extra` |
+| Exponential 6.0.14 and older | At most 62 (30 on 32-bit PHP) | All of them | Nothing to do |
+| Exponential Platform, Nexus, Legacy and DXP, all lines | At most 62 today | All of them | Nothing to do. Do not switch on further ones in a shared database |
+
+62 languages have a place (30 on 32-bit PHP; `eZContentLanguage::maxCount()`). Each of them
+is one bit of an integer, the language mask that objects, versions and classes carry; bit 0 is the "always
 available" flag and the sign bit is not used. **Setup > Languages** shows how many languages are in use and how many
 more can be added; the add form refuses a language beyond the limit and says how to free a place.
 

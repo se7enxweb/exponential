@@ -26,7 +26,7 @@ Veranstaltungen angekündigt, hier laufen Spendenaufrufe, und oft finden Mensche
 |---|---|---|
 | Unterstützer-Newsletter | `cjw_newsletter`: Listen, Double-Opt-in, Ausgaben als Inhalte, Versand per Cronjob, Bounces, Sperrliste, Archiv | [cjw_newsletter](../../../funktionen/6.0/erweiterungen/cjw_newsletter.md) |
 | Veranstaltungen | die `ezwebin`-Klassen `event`, `event_calendar` und `multicalendar` mit Kalender- und Programmansichten | [Veranstaltungen und Kalender](../../unternehmen/mitglieder/veranstaltungen-und-kalender.md) |
-| Sprachen | bis zu 62 Inhaltssprachen pro Installation, Übersetzung pro Objekt, Sprachumschalter | [Die Grenze von 62 Sprachen](../../verwaltung/sprachen/die-grenze-von-62-sprachen.md) |
+| Sprachen | Inhaltssprachen: keine feste Höchstzahl in 6.0.15 (Hauptzweig main, 62 davon als Hauptsprache); höchstens 62 in 6.0.14 und älter. Übersetzung pro Objekt, Sprachumschalter | [Die Grenze von 62 Sprachen](../../verwaltung/sprachen/die-grenze-von-62-sprachen.md) |
 | Kampagnenseiten | Exponential Layouts mit Layout-Regeln, die sich nach Datum ein- und ausschalten lassen | [Landingpages mit Layouts](../../ersteller/website-ersteller/landingpages-mit-dem-layouts-editor.md) |
 | Feeds | RSS 2.0, Atom, Podcast-Feeds | [RSS-Feeds für Ihre Website](../../ersteller/website-ersteller/rss-feeds-fuer-ihre-website.md) |
 | Vorschauen in sozialen Medien | Titel, Beschreibung und Bild zum Teilen | [Metadaten und Teilen in sozialen Medien](../../ersteller/website-ersteller/metadaten-und-teilen-in-sozialen-medien.md) |

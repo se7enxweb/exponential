@@ -96,6 +96,9 @@ kickstarter, `exp:install`, containers), the web server and the steps after inst
   another extension's class by carrying a class of the same name, with no `composer.json` change and no settings file;
   `./console exp:autoload:overrides check` reports every override
   ([guide](doc/eng-us/features/6.0/autoload-overrides.md)).
+- **No fixed maximum number of content languages** in 6.0.15 (main branch): 62 of them can be the main language of
+  content, every further one is a language for translations and is switched on once with `./console exp:language:extra`
+  ([guide](doc/eng-us/guides/content-languages.md#13-more-than-62-languages)).
 - **A tamper-evident audit trail**, the **content finder**, background **content jobs** and the **job queue**,
   **packages** end to end in a classic or JSON format, more than 360 locales with right-to-left support, Microsoft SQL
   Server and Azure SQL, and the LoveStack improvements rebuilt with credit to Mugo Web.
