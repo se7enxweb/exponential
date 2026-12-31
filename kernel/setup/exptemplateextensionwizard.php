@@ -1201,7 +1201,7 @@ class expTemplateExtensionWizard extends expExtensionWizard
             $php .= "//     php bin/php/ezexec.php extension/" . $settings['name'] . "/doc/try.php\n\n";
             $php .= "\$tpl = eZTemplate::factory();\n";
             $php .= "\$tpl->setVariable( 'value', 'something' );\n\n";
-            $php .= "echo \$tpl->fetch( eZExtension::extensionPath( '" . $settings['name'] . "' ) . '/doc/try.tpl' ), PHP_EOL;\n\n";
+            $php .= "echo \$tpl->fetch( eZExtension::extensionPath( '" . $settings['name'] . "' ) . '/doc/try.tpl' ), \"\\n\";\n\n";
             $php .= "// Anything the engine complained about:\n";
             $php .= "print_r( \$tpl->errorLog() );\n";
             $php .= "print_r( \$tpl->warningLog() );\n\n\n";
