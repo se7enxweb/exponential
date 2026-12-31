@@ -26,7 +26,7 @@ own language.
 |---|---|---|
 | Supporter newsletter | `cjw_newsletter`: lists, double opt-in, editions as content, sending by cron, bounces, blacklist, archive | [cjw_newsletter](../../../features/6.0/extensions/cjw_newsletter.md) |
 | Events | `ezwebin` classes `event`, `event_calendar` and `multicalendar`, with calendar and program views | [Events and calendars](../../businesses/members/events-and-calendars.md) |
-| Languages | Up to 62 content languages per installation, translation per object, language switcher | [The 62-language limit](../../government/languages/the-62-language-limit.md) |
+| Languages | Content languages: no fixed maximum in 6.0.15 (main branch, 62 of them as main language); at most 62 in 6.0.14 and older. Translation per object, language switcher | [The 62-language limit](../../government/languages/the-62-language-limit.md) |
 | Campaign pages | Exponential Layouts, with layout rules that can switch on and off by date | [Landing pages with Layouts](../../creators/website-creators/landing-pages-with-layouts.md) |
 | Feeds | RSS 2.0, Atom, podcast feeds | [RSS feeds for your site](../../creators/website-creators/rss-feeds-for-your-site.md) |
 | Social previews | Title, description and image for sharing | [Metadata and social sharing](../../creators/website-creators/metadata-and-social-sharing.md) |

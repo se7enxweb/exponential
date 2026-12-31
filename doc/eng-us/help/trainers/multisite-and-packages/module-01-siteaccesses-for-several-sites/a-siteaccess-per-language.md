@@ -76,8 +76,10 @@ interface texts of the site; `ContentObjectLocale` is the language new content i
 **Why does the German site show English articles?** Because `eng-US` is the second entry of its
 `SiteLanguageList[]`: it is the fallback. Remove it to hide untranslated content.
 
-**How many content languages can an installation have?** More than 30 need a 64-bit PHP, because the languages of an
-object are stored as bits of one integer.
+**How many content languages can an installation have?** Exponential 6.0.15 (main branch) has
+no fixed maximum: 62 of them can be the main language of content, every further one is a language for translations and is
+switched on once ([section 13 of Content languages](../../../../guides/content-languages.md#13-more-than-62-languages)).
+6.0.14 and older: at most 62. On 32-bit PHP it is 30.
 
 **Is there a redirect from `/` to the visitor's language?** Yes, with `DefaultHostUriMatchMapItems[]`: lesson 2.4.
 

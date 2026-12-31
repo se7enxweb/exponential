@@ -61,7 +61,7 @@ kleinen Team gesund halten.
 | Jahresberichte, Vorstandsprotokolle | Dateien als Downloads, Ordner nach Jahren, Versionen | [Transparenz](transparenz/README.md) |
 | Newsletter für Unterstützer | `cjw_newsletter` mit Double-Opt-in | [Unterstützer-Newsletter](kommunikation/unterstuetzer-newsletter-mit-cjw-newsletter.md) |
 | Veranstaltungen | Die Klassen `event`, `event_calendar` und `multicalendar` aus `ezwebin`; kein Ticketverkauf, kein iCal-Export | [Veranstaltungen und Kalender](kommunikation/veranstaltungen-und-kalender-fuer-non-profit-organisationen.md) |
-| Mehrere Sprachen | Bis zu 62 Inhaltssprachen pro Installation | [Mehrsprachige Websites](kommunikation/mehrsprachige-non-profit-websites.md) |
+| Mehrere Sprachen | Keine feste Höchstzahl in 6.0.15 (Hauptzweig main, 62 davon als Hauptsprache); höchstens 62 in 6.0.14 und älter | [Mehrsprachige Websites](kommunikation/mehrsprachige-non-profit-websites.md) |
 | Barrierefreiheit | Hinweise für Templates, verpflichtende Alternativtexte, ein barrierefreies Administrationsdesign | [Barrierefreiheit](barrierefreiheit/README.md) |
 | Niedrige Betriebskosten | SQLite, Velocity, keine Lizenzgebühr | [Hosting mit kleinem Budget](betrieb/hosting-mit-kleinem-budget.md) |
 | Non-Profit-Preise im Partnerprogramm | **Keine veröffentlicht.** Die Partnerpläne haben eine einzige Preisliste | [Mit einem Partner arbeiten](betrieb/mit-einem-partner-arbeiten.md) |

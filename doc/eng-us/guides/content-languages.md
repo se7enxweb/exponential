@@ -32,8 +32,9 @@ practise on content people use; section 9 shows how to try it safely.
   included. The kernel refuses anything else, so removing a language never deletes content.
 - Removing an object's **translation** does delete content, for good: all its fields in that language, in every
   version. Translate first, make the new language the main one, then remove the old translation.
-- An installation has 62 places for content languages (on 64-bit PHP). Each one is a bit; an object records all its
-  translations in one number. More languages are possible once they are switched on: section 13.
+- **How many?** Exponential 6.0.15 (main branch) has no fixed maximum number of content languages. 62 of them can be the
+  main language of content; every further one is a language for translations and is switched on once (section 13).
+  6.0.14 and older: at most 62 (30 on 32-bit PHP). Exponential Platform, all lines: at most 62 today.
 
 ## Contents
 
@@ -96,9 +97,11 @@ has a language mask too, for the translations of its name and description.
 later. It is shown where no better translation exists, and it cannot be removed from the object while it is the main
 one.
 
-**At most 62 languages** fit: PHP's integers have 64 bits, one is the sign and one the always-available flag
-(`eZContentLanguage::maxCount()`, 30 on 32-bit PHP). The page tells you how many more can be added.
-Further languages have no bit and are off until they are switched on: [section 13](#13-more-than-62-languages).
+**62 languages have a bit**: PHP's integers have 64 bits, one is the sign and one the always-available flag
+(`eZContentLanguage::maxCount()`, 30 on 32-bit PHP). These 62 can be the main language of content. On the main branch
+every further language is kept in tables of its own, without a fixed maximum, once this is switched on:
+[section 13](#13-more-than-62-languages). In 6.0.14 and older, 62 is the maximum. The page tells you how many more can be
+added.
 
 Because languages are bits, the kernel answers "which objects are in German?" with one bit test per row
 (`language_mask & 4 > 0`), on every database engine it supports.
@@ -542,6 +545,21 @@ set `Locale` for the interface, `SiteLanguageList` for content.
 loaded: run `./console exp:velocity cache clear --apply`, and after an update of the kernel `./console exp:velocity deploy`.
 
 ## 13. More than 62 languages
+
+**Exponential 6.0.15 (main branch): no fixed maximum number of content languages.** 62 of them can be the main language
+of content; every further one is a language for translations. The further ones are switched on once:
+`./console exp:language:extra`.
+
+**Exponential 6.0.14 and older:** at most 62 content languages (30 on 32-bit PHP). **Exponential Platform, Nexus, Legacy and
+DXP, all lines:** at most 62 content languages today.
+
+| Product and version | Content languages in total | Of these possible as main language | How to switch on |
+|---|---|---|---|
+| Exponential 6.0.15 (main branch) | **No fixed maximum** | 62 | The first 62: nothing to do. Every further one: once, `./console exp:language:extra` |
+| Exponential 6.0.14 and older | At most 62 (30 on 32-bit PHP) | All of them | Nothing to do |
+| Exponential Platform, Nexus, Legacy and DXP, all lines | At most 62 today | All of them | Nothing to do. Do not switch on further ones in a shared database |
+
+Interface languages, the translations of the administration, are something else and are counted separately.
 
 An installation has 62 places for content languages. It can have more when this is switched on: a further language then
 takes a free place if there is one, and is otherwise a language *without a place*. Nobody has to do anything for a site

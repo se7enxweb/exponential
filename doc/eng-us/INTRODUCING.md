@@ -89,6 +89,9 @@ The 6.0.15 line also brings, among much else (the full list is in the
   currencies, for every inhabited country and territory; the administration in more than 150 languages, all of them
   complete (the current totals are at the top of [languages](languages.md)); right-to-left languages get
   `dir="rtl"` in content and in the administration ([right to left](features/6.0/right-to-left.md)).
+- **No fixed maximum number of content languages** on the main branch (6.0.15): 62 of them can be the main language of
+  content, every further one is a language for translations and is switched on once
+  ([more than 62 languages](guides/content-languages.md#13-more-than-62-languages)).
 - **Microsoft SQL Server and Azure SQL** on a driver of the kernel's own (`expSQLServerDB`), with installer entries
   and a DFS cluster backend, tested on SQL Server 2017, 2019, 2022 and 2025 and on Windows
   ([SQL Server driver](features/6.0/sqlserver-database-driver.md)).

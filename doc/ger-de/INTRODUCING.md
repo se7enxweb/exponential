@@ -91,6 +91,9 @@ Die Linie 6.0.15 bringt unter vielem anderen (die vollständige Liste steht im
   Währungsformaten, für jedes bewohnte Land und Gebiet; die Administration in mehr als 150 Sprachen, alle vollständig
   (die aktuellen Zahlen stehen oben in [Sprachen](sprachen.md)); Sprachen, die von rechts nach links geschrieben
   werden, erhalten `dir="rtl"` in Inhalten und Administration ([Rechts nach links](funktionen/6.0/rechts-nach-links.md)).
+- **Keine feste Höchstzahl an Inhaltssprachen** auf dem Hauptzweig (6.0.15): 62 davon können Hauptsprache von Inhalten
+  sein, jede weitere ist eine Sprache für Übersetzungen und wird einmal eingeschaltet
+  ([mehr als 62 Sprachen](anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
 - **Microsoft SQL Server und Azure SQL** auf einem eigenen Treiber des Kernels (`expSQLServerDB`), mit Einträgen in den
   Installationsprogrammen und einem DFS-Cluster-Backend, getestet mit SQL Server 2017, 2019, 2022 und 2025 und unter
   Windows ([SQL-Server-Treiber](funktionen/6.0/sqlserver-datenbanktreiber.md)).

@@ -92,7 +92,8 @@ If a locale you need is not shipped, a custom locale can be added
 
 ## Limits
 
-- At most 62 content languages per installation on 64-bit PHP ([The 62-language limit](../../government/languages/the-62-language-limit.md)).
+- How many content languages: no fixed maximum in Exponential 6.0.15 (main branch), where 62 can be the main language of
+  content; at most 62 in 6.0.14 and older ([The 62-language limit](../../government/languages/the-62-language-limit.md)).
   Few non-profits come close.
 - Every language multiplies the editing work. Budget translation time ([Budget lines](../grants/budget-lines-for-hosting-and-maintenance.md)).
 

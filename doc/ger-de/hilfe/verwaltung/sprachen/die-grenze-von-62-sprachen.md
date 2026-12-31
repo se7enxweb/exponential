@@ -25,8 +25,21 @@ zum Beispiel ein nationales Portal oder viele Websites, die sich eine Installati
 
 ## Die Grenze
 
-Höchstens **62 Inhaltssprachen unter 64-Bit-PHP** (30 unter 32-Bit-PHP; `eZContentLanguage::maxCount()`). Jede
-Inhaltssprache ist ein Bit einer Ganzzahl, der Sprachmaske, die Objekte, Versionen und Klassen tragen; Bit 0 ist die
+**Exponential 6.0.15 (Hauptzweig main): keine feste Höchstzahl an Inhaltssprachen.** 62 davon können Hauptsprache von
+Inhalten sein; jede weitere ist eine Sprache für Übersetzungen. Die weiteren werden einmal eingeschaltet:
+`./console exp:language:extra`.
+
+**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP). **Exponential Platform, Nexus, Legacy
+und DXP, alle Linien:** heute höchstens 62 Inhaltssprachen.
+
+| Produkt und Version | Inhaltssprachen insgesamt | Davon als Hauptsprache möglich | Einschalten |
+|---|---|---|---|
+| Exponential 6.0.15 (Hauptzweig main) | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal `./console exp:language:extra` |
+| Exponential 6.0.14 und älter | Höchstens 62 (30 unter 32-Bit-PHP) | Alle | Nichts zu tun |
+| Exponential Platform, Nexus, Legacy und DXP, alle Linien | Heute höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
+
+62 Sprachen haben einen Platz (30 unter 32-Bit-PHP; `eZContentLanguage::maxCount()`). Jede
+von ihnen ist ein Bit einer Ganzzahl, der Sprachmaske, die Objekte, Versionen und Klassen tragen; Bit 0 ist die
 Markierung „Immer verfügbar“, und das Vorzeichenbit wird nicht verwendet. **Setup > Sprachen** zeigt, wie viele
 Sprachen genutzt werden und wie viele noch hinzugefügt werden können; das Formular zum Hinzufügen verweigert eine
 Sprache jenseits der Grenze und sagt, wie Sie einen Platz frei machen.
