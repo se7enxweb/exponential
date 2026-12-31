@@ -8,6 +8,8 @@
  *  DS-03 - The kernel's share/db_schema.dba as DuckDB DDL, and kernel/sql/duckdb/kernel_schema.sql made from it
  *  DS-04 - Reading back: DuckDB's types and defaults as the standard schema's, lists of the catalog
  *  DS-05 - expDuckDBFFI: 128-bit integers, decimals, timestamps and floats as text
+ *  DS-06 - Changing a column: in place, the rows without a value filled before NOT NULL
+ *  DS-07 - expDuckDBIndexKeeper: the statements and errors it is for, the columns of an index
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -132,5 +134,31 @@ class expDuckDBSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '579', expDuckDBFFI::decimalAdd( '123', '456' ) );
         $this->assertSame( '56088', expDuckDBFFI::decimalMultiply( '123', '456' ) );
         $this->assertSame( '1', expDuckDBFFI::decimalSubtract( '1000', '999' ) );
+    }
+
+    /** DS-06 */
+    public function testChangingAColumn()
+    {
+        $handler = $this->handler();
+        $this->assertSame( "ALTER TABLE t ALTER n DROP DEFAULT;\nALTER TABLE t ALTER n TYPE bigint;\nALTER TABLE t ALTER n SET DEFAULT '0';\n"
+                           . "UPDATE t SET n = '0' WHERE n IS NULL;\nALTER TABLE t ALTER n SET NOT NULL;\n",
+                           $handler->generateAlterFieldSql( 't', 'n', array( 'type' => 'bigint', 'length' => 20, 'not_null' => '1', 'default' => '0' ), array() ) );
+        $this->assertSame( "ALTER TABLE t ALTER \"user\" DROP DEFAULT;\nALTER TABLE t ALTER \"user\" TYPE integer;\nALTER TABLE t ALTER \"user\" SET DEFAULT NULL;\n"
+                           . "ALTER TABLE t ALTER \"user\" DROP NOT NULL;\n",
+                           $handler->generateAlterFieldSql( 't', 'user', array( 'type' => 'int', 'length' => 11, 'not_null' => 0, 'default' => null ), array() ) );
+    }
+
+    /** DS-07 */
+    public function testWhatTheIndexKeeperIsFor()
+    {
+        $refused = 'Dependency Error: Cannot alter entry "t" because there are entries that depend on it.';
+        $this->assertSame( 't', expDuckDBIndexKeeper::refusedTable( 'ALTER TABLE t ALTER n SET NOT NULL', $refused ) );
+        $this->assertSame( 'My t', expDuckDBIndexKeeper::refusedTable( 'alter table "My t" drop column n', 'Catalog Error: Cannot drop this column: an index depends on it!' ) );
+        $this->assertNull( expDuckDBIndexKeeper::refusedTable( 'ALTER TABLE t RENAME COLUMN a TO b', $refused ) );
+        $this->assertNull( expDuckDBIndexKeeper::refusedTable( 'DROP TABLE t', $refused ) );
+        $this->assertNull( expDuckDBIndexKeeper::refusedTable( 'ALTER TABLE t ALTER n TYPE bigint', 'Conversion Error: Could not convert string' ) );
+        $this->assertSame( array( 'a', 'user' ), expDuckDBIndexKeeper::names( 'CREATE UNIQUE INDEX i ON t(A, "user")' ) );
+        $this->assertSame( array( 'a', 'b' ), expDuckDBIndexKeeper::names( 'CREATE INDEX i ON "t" (a, lower(b))' ) );
+        $this->assertSame( array( 'my b', 'c' ), expDuckDBIndexKeeper::names( "CREATE INDEX i ON \"t (x)\" ((replace(\"My b\", 'd ''e', 'f') || C))" ) );
     }
 }

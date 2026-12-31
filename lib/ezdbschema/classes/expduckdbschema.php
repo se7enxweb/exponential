@@ -11,11 +11,13 @@
  * The schema handler of DuckDB (expDuckDBDB): the database-independent schema (.dba) as DuckDB DDL, and a DuckDB
  * database read back into that schema (for the upgrade check and ezsqldumpschema.php).
  *
- * DuckDB takes PostgreSQL's DDL with three differences, so this is eZPgsqlSchema with them:
+ * DuckDB takes PostgreSQL's DDL with four differences, so this is eZPgsqlSchema with them:
  *
  * - A primary key is part of CREATE TABLE. DuckDB 2.0 has no ALTER TABLE ONLY, and 1.x refuses to add a primary key to
  *   a table that has an index already.
  * - CREATE SEQUENCE without CACHE, CREATE INDEX without USING btree (DuckDB's indexes are ART indexes).
+ * - A column is changed in place (ALTER ... TYPE), where eZPgsqlSchema makes a new one and copies the values. The
+ *   indexes of the table, which DuckDB lets nobody change a column under, are the driver's work (expDuckDBIndexKeeper).
  * - No setval() after the data: DuckDB 1.x has none; expDuckDBDB::correctSequenceValues() moves the sequences on
  *   after the data instead, as eZDBSchemaInterface::insertSchema() calls it.
  *
@@ -101,6 +103,27 @@ class expDuckDBSchema extends eZPgsqlSchema
         if ( $def['type'] === 'primary' )
             return "ALTER TABLE $table_name ADD PRIMARY KEY ( " . $this->indexColumnList( $def ) . ' )' . ( $withClosure ? ";\n" : '' );
         return self::withoutUsing( parent::generateAddIndexSql( $table_name, $index_name, $def, $params, $withClosure ) );
+    }
+
+    /**
+     * A column changed in place: the type, the default, the rows without a value, NOT NULL.
+     */
+    function generateAlterFieldSql( $table_name, $field_name, $def, $params )
+    {
+        $column = in_array( $field_name, $this->reservedKeywordList() ) ? '"' . $field_name . '"' : $field_name;
+        $alter = "ALTER TABLE $table_name ALTER $column ";
+        $serial = $def['type'] === 'auto_increment';
+        $type = $serial ? 'integer' : trim( substr( $this->generateFieldDef( $table_name, $field_name, $def, false ), strlen( $column ) ) );
+        // the old default first: it need not be a value of the new type
+        $sql = $alter . "DROP DEFAULT;\n" . $alter . "TYPE $type;\n";
+        $default = $serial ? "DEFAULT nextval('{$table_name}_{$field_name}_seq')" : trim( (string)$this->generateDefaultDef( false, false, $def, $params ) );
+        if ( $default !== '' )
+            $sql .= $alter . "SET $default;\n";
+        $notNull = $serial || !empty( $def['not_null'] );
+        $fill = $notNull && !$serial ? $this->generateFillExistingRowsSql( $table_name, $field_name, $def, $params ) : false;
+        if ( $fill )
+            $sql .= $fill . ";\n";
+        return $sql . $alter . ( $notNull ? 'SET' : 'DROP' ) . " NOT NULL;\n";
     }
 
     /**

@@ -14,6 +14,17 @@
  *  DL-08 - AccessMode=auto: read-only first, read-write at the first write; two processes read at once
  *  DL-09 - Another process writing: the open waits for the lock (LockWait) or fails with 55P03
  *  DL-10 - Integer division as in PostgreSQL; removeDatabase() empties the open database
+ *  DL-12 - Columns added, changed and dropped by the schema handler in a table with rows and indexes: values, indexes and
+ *          every other column stay
+ *  DL-13 - A change DuckDB refuses for another reason: the error is that one, the indexes are back; in a transaction
+ *          nothing is changed
+ *  DL-14 - Killed before each statement of a change in turn: what is missing is known, and made again
+ *  DL-15 - Killed after a change of a table with a serial id: the driver opens the file again, with the change and all
+ *          rows (DuckDB 1.5 alone does not); a connection that may only read leaves the file alone
+ *  DL-16 - That repair killed before each of its statements: the log is kept until the CHECKPOINT has succeeded; eight
+ *          processes that open the file at once: all read every row, one of them repairs, one line in the log
+ *  DL-17 - An index on an expression whose column is dropped, and the indexes of a table that was dropped after a killed
+ *          change: left out and named in the log, and later changes of this and of other tables go on
  *  DL-11 - A data table connection (engine duckdb): problems(), test(), open(), a table made, planned again: nothing
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -350,6 +361,368 @@ class expDuckDBLiveTest extends PHPUnit\Framework\TestCase
                     unlink( eZSys::rootDir() . '/' . $path );
         }
     }
+
+    /** A table with a primary key, indexes over several columns and rows */
+    private static function indexedTable( $db )
+    {
+        foreach ( array( 'DROP TABLE IF EXISTS t', 'DROP SEQUENCE IF EXISTS t_id_seq', 'CREATE SEQUENCE t_id_seq',
+                         "CREATE TABLE t ( id integer DEFAULT nextval('t_id_seq') NOT NULL, a integer DEFAULT 0 NOT NULL, b varchar DEFAULT '' NOT NULL,
+                                           c integer DEFAULT 0 NOT NULL, d integer, PRIMARY KEY ( id ) )",
+                         'CREATE INDEX t_a ON t ( a )', 'CREATE UNIQUE INDEX "t own" ON t ( c, id )', 'CREATE INDEX t_lower ON t ( lower( b ) )',
+                         "INSERT INTO t ( a, b, c, d ) VALUES ( 1, 'one', 10, NULL ), ( 2, 'it''s two', 20, 5 )" ) as $sql )
+            $db->query( $sql );
+    }
+
+    private static function indexesOf( $db )
+    {
+        return $db->arrayQuery( "SELECT index_name, is_unique, sql FROM duckdb_indexes() WHERE table_name = 't' ORDER BY index_name" );
+    }
+
+    private static function columnsOf( $db )
+    {
+        $columns = array();
+        foreach ( $db->arrayQuery( "SELECT column_name, data_type, is_nullable, column_default FROM duckdb_columns() WHERE table_name = 't' ORDER BY column_index" ) as $row )
+            $columns[$row['column_name']] = $row['data_type'] . ( in_array( strtolower( (string)$row['is_nullable'] ), array( '0', 'false' ), true ) ? ' NOT NULL' : '' );
+        return $columns;
+    }
+
+    /** DL-12 */
+    public function testColumnsOfATableWithIndexes()
+    {
+        $db = $this->db();
+        $handler = new expDuckDBSchema( array( 'instance' => $db ) );
+        $big = array( 'type' => 'bigint', 'length' => 20, 'not_null' => '1', 'default' => '0' );
+        $old = array( 'id' => 'INTEGER NOT NULL', 'a' => 'INTEGER NOT NULL', 'b' => 'VARCHAR NOT NULL', 'c' => 'INTEGER NOT NULL', 'd' => 'INTEGER' );
+        $rows = array( array( 'id' => '1', 'a' => '1', 'b' => 'one', 'c' => '10', 'd' => null ), array( 'id' => '2', 'a' => '2', 'b' => "it's two", 'c' => '20', 'd' => '5' ) );
+        $filled = $rows;
+        $filled[0]['d'] = '0';
+        $added = array( $rows[0] + array( 'n' => 'x' ), $rows[1] + array( 'n' => 'x' ) );
+        $without = function ( $column ) use ( $rows ) {
+            return array_map( function ( $row ) use ( $column ) { unset( $row[$column] ); return $row; }, $rows );
+        };
+        $cases = array(
+            'add a NOT NULL column' => array( $handler->generateAddFieldSql( 't', 'n', array( 'type' => 'varchar', 'length' => 20, 'not_null' => '1', 'default' => 'x' ), array() ),
+                                              $old + array( 'n' => 'VARCHAR NOT NULL' ), $added, array() ),
+            'change an indexed column' => array( $handler->generateAlterFieldSql( 't', 'a', $big, array() ), array( 'a' => 'BIGINT NOT NULL' ) + $old, $rows, array() ),
+            'change a column with a NULL to NOT NULL' => array( $handler->generateAlterFieldSql( 't', 'd', $big, array() ), array( 'd' => 'BIGINT NOT NULL' ) + $old, $filled, array() ),
+            'change a NOT NULL column to one that may be NULL' => array( $handler->generateAlterFieldSql( 't', 'c', array( 'type' => 'int', 'length' => 11, 'not_null' => 0, 'default' => null ), array() ),
+                                                                         array( 'c' => 'INTEGER' ) + $old, $rows, array() ),
+            'change a text column' => array( $handler->generateAlterFieldSql( 't', 'b', array( 'type' => 'longtext', 'not_null' => 0, 'default' => null ), array() ), array( 'b' => 'VARCHAR' ) + $old, $rows, array() ),
+            'drop an indexed column' => array( $handler->generateDropFieldSql( 't', 'a', array() ), array_diff_key( $old, array( 'a' => 1 ) ), $without( 'a' ), array( 't_a' ) ),
+            'drop a column without an index' => array( $handler->generateDropFieldSql( 't', 'd', array() ), array_diff_key( $old, array( 'd' => 1 ) ), $without( 'd' ), array() ),
+        );
+        foreach ( $cases as $name => $case )
+        {
+            self::indexedTable( $db );
+            $indexes = self::indexesOf( $db );
+            $this->assertCount( 3, $indexes );
+            expUpgradeCatalog::execute( $db, $case[0] );
+            $columns = self::columnsOf( $db );
+            $this->assertSame( array_keys( array_intersect_key( $old, $columns ) + $columns ), array_keys( $columns ), "$name: the order of the columns" );
+            $this->assertEquals( $case[1], $columns, "$name: the columns" );
+            $this->assertEquals( $case[2], $db->arrayQuery( 'SELECT * FROM t ORDER BY id' ), "$name: the rows" );
+            $kept = array_values( array_filter( $indexes, function ( $index ) use ( $case ) { return !in_array( $index['index_name'], $case[3], true ); } ) );
+            $this->assertSame( $kept, self::indexesOf( $db ), "$name: the indexes" );
+            $this->assertSame( array(), $db->unfinishedIndexes(), $name );
+            $this->assertNotContains( expDuckDBIndexKeeper::TABLE, $db->relationList(), $name );
+        }
+    }
+
+    /** DL-13 */
+    public function testAChangeThatFailsKeepsTheIndexes()
+    {
+        $db = $this->db();
+        self::indexedTable( $db );
+        $before = array( self::indexesOf( $db ), self::columnsOf( $db ) );
+        $db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
+        foreach ( array( 'ALTER TABLE t ALTER b TYPE integer' => 'Conver', 'ALTER TABLE t ALTER d SET NOT NULL' => 'NOT NULL constraint' ) as $sql => $error )
+        {
+            try
+            {
+                $db->query( $sql );
+                $this->fail( "no error: $sql" );
+            }
+            catch ( eZDBException $e )
+            {
+                $this->assertStringContainsString( $error, $e->getMessage() );
+            }
+            $this->assertSame( $before, array( self::indexesOf( $db ), self::columnsOf( $db ) ), $sql );
+            $this->assertNotContains( expDuckDBIndexKeeper::TABLE, $db->relationList(), $sql );
+        }
+        $db->begin();
+        try
+        {
+            $db->query( 'ALTER TABLE t ALTER a TYPE bigint' );
+            $this->fail( 'no error in a transaction' );
+        }
+        catch ( eZDBException $e )
+        {
+            $db->rollback();
+        }
+        $db->setErrorHandling( eZDB::ERROR_HANDLING_STANDARD );
+        $this->assertSame( $before, array( self::indexesOf( $db ), self::columnsOf( $db ) ), 'in a transaction' );
+        $this->assertNotContains( expDuckDBIndexKeeper::TABLE, $db->relationList() );
+    }
+
+    /** DL-14 */
+    public function testAKilledChangeIsFinishedLater()
+    {
+        if ( !function_exists( 'posix_kill' ) )
+            $this->markTestSkipped( 'PHP has no posix extension' );
+        $file = expDuckDBTestKit::tempFile( 'killed' );
+        $db = $this->db( $file );
+        self::indexedTable( $db );
+        $indexes = self::indexesOf( $db );
+        $rows = $db->arrayQuery( 'SELECT * FROM t ORDER BY id' );
+        $db->close();
+        $script = expDuckDBTestKit::tempFile( 'kill' ) . '.php';
+        file_put_contents( $script, '<?php
+foreach ( array( "expduckdbffi", "expduckdbindexkeeper" ) as $class )
+    require ' . var_export( self::root(), true ) . ' . "/lib/ezdb/classes/$class.php";
+class killedEngine extends expDuckDBFFI
+{
+    public $Left = 0;
+    public function query( $sql, $wantRows = true )
+    {
+        if ( preg_match( "/^(CREATE|INSERT|DROP|ALTER)/", $sql ) && --$this->Left === 0 )
+            posix_kill( getmypid(), 9 );
+        return parent::query( $sql, $wantRows );
+    }
+}
+$engine = new killedEngine( ' . var_export( $this->library, true ) . ' );
+if ( !$engine->open( $argv[1], array( "access_mode" => "READ_WRITE" ) ) ) { echo $engine->Error; exit( 1 ); }
+$engine->Left = (int)$argv[2];
+$keeper = new expDuckDBIndexKeeper( $engine );
+if ( $keeper->change( "ALTER TABLE t ALTER a TYPE " . $argv[3], "t" ) === false ) { echo $keeper->Error; exit( 1 ); }
+$engine->close();
+' );
+        $lost = 0;
+        for ( $stop = 1; $stop < 30; $stop++ )
+        {
+            $output = array();
+            exec( escapeshellarg( PHP_BINARY ) . ' -d ffi.enable=true ' . escapeshellarg( $script ) . ' ' . escapeshellarg( $file ) . " $stop " . ( $stop % 2 ? 'bigint' : 'integer' ) . ' 2>&1', $output, $code );
+            $this->assertContains( $code, array( 0, 137 ), implode( "\n", $output ) );
+            $db = $this->db( $file );
+            $missing = count( $indexes ) - count( self::indexesOf( $db ) );
+            $lost += $missing > 0 ? 1 : 0;
+            if ( $missing )
+                $this->assertArrayHasKey( 't', $db->unfinishedIndexes(), "stopped at $stop: $missing indexes are missing and nobody knows" );
+            $db->finishIndexes();
+            $this->assertSame( $indexes, self::indexesOf( $db ), "stopped at $stop" );
+            $this->assertSame( $rows, $db->arrayQuery( 'SELECT * FROM t ORDER BY id' ), "stopped at $stop" );
+            $this->assertSame( array(), $db->unfinishedIndexes() );
+            $db->close();
+            if ( $code === 0 )
+                break;
+        }
+        $this->assertSame( 0, $code, 'the change was never complete' );
+        $this->assertGreaterThan( 8, $stop, 'the change was stopped at each of its statements' );
+        $this->assertGreaterThan( 3, $lost, 'some of them had left indexes out' );
+    }
+
+    /** DL-15 */
+    public function testAFileWithAnUnreadLogIsOpened()
+    {
+        if ( !function_exists( 'posix_kill' ) )
+            $this->markTestSkipped( 'PHP has no posix extension' );
+        foreach ( array( 'ALTER TABLE s ALTER a TYPE bigint', 'ALTER TABLE s ADD COLUMN n integer DEFAULT 3', 'ALTER TABLE s DROP COLUMN b' ) as $sql )
+        {
+            $file = $this->killedAfter( $sql );
+
+            $plain = new expDuckDBFFI( $this->library );
+            $unread = !$plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) );
+            if ( $unread )
+            {
+                $this->assertTrue( expDuckDBDB::isUnreadLog( $plain->Error ), $plain->Error );
+                $log = md5_file( "$file.wal" );
+                try
+                {
+                    $this->db( $file, array( 'AccessMode' => 'read_only' ) );
+                    $this->fail( 'opened to read only' );
+                }
+                catch ( eZDBNoConnectionException $e )
+                {
+                    $this->assertSame( $log, md5_file( "$file.wal" ), 'the log is untouched' );
+                }
+            }
+            $plain->close();
+            if ( strpos( $plain->libraryVersion(), 'v1.5.6' ) === 0 )
+                $this->assertTrue( $unread, 'DuckDB 1.5.6 has the fault this test is about' );
+
+            $db = $this->db( $file );
+            $columns = array_column( $db->arrayQuery( "SELECT column_name || ' ' || data_type AS c FROM duckdb_columns() WHERE table_name = 's' ORDER BY column_index" ), 'c' );
+            $this->assertSame( array( array( 'id INTEGER', 'a BIGINT', 'b VARCHAR' ), array( 'id INTEGER', 'a INTEGER', 'b VARCHAR', 'n INTEGER' ), array( 'id INTEGER', 'a INTEGER' ) )
+                               [strpos( $sql, 'TYPE' ) ? 0 : ( strpos( $sql, 'ADD' ) ? 1 : 2 )], $columns );
+            $this->assertEquals( array( array( 'c' => 100, 's' => 5050 ) ), $db->arrayQuery( 'SELECT count(*) AS c, sum( a ) AS s FROM s' ) );
+            $db->query( 'INSERT INTO s ( a ) VALUES ( 1 )' );
+            $this->assertEquals( array( array( 'c' => 101 ) ), $db->arrayQuery( 'SELECT count( DISTINCT id ) AS c FROM s' ), 'the sequence goes on' );
+            $db->close();
+        }
+    }
+
+    /** The lines of warning.log about indexes that were left out */
+    private static function leftOut()
+    {
+        $lines = array();
+        foreach ( (array)glob( self::root() . '/var/{log,*/log}/warning.log', GLOB_BRACE ) as $file )
+            $lines = array_merge( $lines, preg_grep( '/indexes not made again/', file( $file ) ) );
+        return $lines;
+    }
+
+    /** DL-17 */
+    public function testIndexesWhoseTableOrColumnIsGone()
+    {
+        $db = $this->db();
+        $logged = count( self::leftOut() );
+        self::indexedTable( $db );
+        $db->query( 'ALTER TABLE t DROP COLUMN b' );
+        $this->assertSame( '', (string)$db->errorMessage(), 'the column of an index on an expression is dropped' );
+        $this->assertSame( array( 't own', 't_a' ), array_column( self::indexesOf( $db ), 'index_name' ) );
+        $this->assertSame( array(), $db->unfinishedIndexes() );
+        $db->query( 'ALTER TABLE t ALTER a TYPE bigint' );
+        $this->assertSame( 'BIGINT NOT NULL', self::columnsOf( $db )['a'], 'the next change of the table' );
+        $lines = self::leftOut();
+        $this->assertCount( $logged + 1, $lines );
+        $this->assertStringContainsString( 't_lower of t (gone: b)', end( $lines ) );
+        $db->close();
+
+        // stopped after the indexes were dropped, then the table is dropped too
+        $file = expDuckDBTestKit::tempFile( 'gone' );
+        $db = $this->db( $file );
+        self::indexedTable( $db );
+        $db->query( 'CREATE TABLE u ( id integer PRIMARY KEY, a integer )' );
+        $db->query( 'CREATE INDEX u_a ON u ( a )' );
+        $db->close();
+        $engine = new class( $this->library ) extends expDuckDBFFI
+        {
+            public function query( $sql, $wantRows = true )
+            {
+                if ( strpos( $sql, 'ALTER' ) === 0 )
+                    throw new RuntimeException( 'stopped' );
+                return parent::query( $sql, $wantRows );
+            }
+        };
+        $this->assertTrue( $engine->open( $file, array( 'access_mode' => 'READ_WRITE' ) ), $engine->Error );
+        try
+        {
+            ( new expDuckDBIndexKeeper( $engine ) )->change( 'ALTER TABLE t ALTER a TYPE bigint', 't' );
+            $this->fail( 'not stopped' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $engine->close();
+        }
+        $db = $this->db( $file );
+        $this->assertSame( array( 't' ), array_keys( $db->unfinishedIndexes() ) );
+        $db->query( 'DROP TABLE t' );
+        $db->query( 'ALTER TABLE u ALTER a TYPE bigint' );
+        $this->assertSame( '', (string)$db->errorMessage(), 'another table is changed' );
+        $this->assertEquals( array( array( 'n' => 'u_a' ) ), $db->arrayQuery( 'SELECT index_name AS n FROM duckdb_indexes()' ) );
+        $this->assertSame( array(), $db->unfinishedIndexes() );
+        $lines = self::leftOut();
+        $this->assertCount( $logged + 2, $lines );
+        $this->assertStringContainsString( 't_lower (the table t is gone)', end( $lines ) );
+    }
+
+    /** A file whose last process changed the table s, which has a serial id and 100 rows, and was killed after it */
+    private function killedAfter( $sql )
+    {
+        $script = expDuckDBTestKit::tempFile( 'log' ) . '.php';
+        file_put_contents( $script, '<?php
+require ' . var_export( self::root() . '/lib/ezdb/classes/expduckdbffi.php', true ) . ';
+$engine = new expDuckDBFFI( ' . var_export( $this->library, true ) . ' );
+if ( !$engine->open( $argv[1], array( "access_mode" => "READ_WRITE" ) ) || $engine->query( $argv[2] ) === false ) { echo $engine->Error; exit( 1 ); }
+posix_kill( getmypid(), 9 );
+' );
+        $file = expDuckDBTestKit::tempFile( "it's" );
+        $db = $this->db( $file );
+        $db->query( 'CREATE SEQUENCE s_s' );
+        $db->query( "CREATE TABLE s ( id integer DEFAULT nextval('s_s') NOT NULL, a integer DEFAULT 0 NOT NULL, b varchar, PRIMARY KEY ( id ) )" );
+        $db->query( "INSERT INTO s ( a, b ) SELECT range, 'x' FROM range( 1, 101 )" );
+        $db->close();
+        $output = array();
+        exec( escapeshellarg( PHP_BINARY ) . ' -d ffi.enable=true ' . escapeshellarg( $script ) . ' ' . escapeshellarg( $file ) . ' ' . escapeshellarg( $sql ) . ' 2>&1', $output, $code );
+        $this->assertSame( 137, $code, implode( "\n", $output ) );
+        return $file;
+    }
+
+    /** DL-16 */
+    public function testOneProcessRepairsAndKeepsTheLog()
+    {
+        if ( !function_exists( 'posix_kill' ) )
+            $this->markTestSkipped( 'PHP has no posix extension' );
+        $file = $this->killedAfter( 'ALTER TABLE s ALTER a TYPE bigint' );
+        $plain = new expDuckDBFFI( $this->library );
+        if ( $plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) ) )
+        {
+            $plain->close();
+            $this->markTestSkipped( 'DuckDB ' . $plain->libraryVersion() . ' reads its log itself: nothing to repair' );
+        }
+        // the driver in a process of its own, killed before the statement of the repair that begins with $argv[2]
+        $script = expDuckDBTestKit::tempFile( 'open' ) . '.php';
+        file_put_contents( $script, '<?php
+chdir( ' . var_export( self::root(), true ) . ' );
+require "autoload.php";
+$GLOBALS["eZDebugEnabled"] = false;
+class killedRepair extends expDuckDBFFI
+{
+    public $Stop = "";
+    public function query( $sql, $wantRows = true )
+    {
+        if ( $this->Stop !== "" && strpos( $sql, $this->Stop ) === 0 )
+            posix_kill( getmypid(), 9 );
+        return parent::query( $sql, $wantRows );
+    }
+}
+$library = ' . var_export( $this->library, true ) . ';
+$engine = new killedRepair( $library );
+$engine->Stop = isset( $argv[2] ) ? $argv[2] : "";
+try
+{
+    $db = new expDuckDBDB( array( "database" => $argv[1], "duckdb_engine" => $engine, "duckdb" => array( "Library" => $library, "LockWait" => 30, "Threads" => 1 ) ) );
+    $row = $db->arrayQuery( "SELECT count(*) AS c, sum( a ) AS s FROM s" );
+    echo "rows ", $row[0]["c"], " sum ", $row[0]["s"], "\n";
+    $db->close();
+}
+catch ( Exception $e )
+{
+    echo $e->getMessage(), "\n";
+}
+' );
+        $command = array( PHP_BINARY, '-d', 'ffi.enable=true', $script, $file );
+        $log = md5_file( "$file.wal" );
+        foreach ( array( 'ATTACH', 'CHECKPOINT' ) as $stop )
+        {
+            $output = array();
+            exec( implode( ' ', array_map( 'escapeshellarg', array_merge( $command, array( $stop ) ) ) ) . ' 2>&1', $output, $code );
+            $this->assertSame( 137, $code, implode( "\n", $output ) );
+            $this->assertSame( $log, md5_file( "$file.wal" ), "killed before $stop: the log is as it was" );
+        }
+
+        // more than once: whether two of them meet is a matter of the moment
+        for ( $round = 0; $round < 10; $round++ )
+        {
+            $processes = $pipes = array();
+            for ( $i = 0; $i < 8; $i++ )
+                $processes[$i] = proc_open( $command, array( 1 => array( 'pipe', 'w' ), 2 => array( 'redirect', 1 ) ), $pipes[$i] );
+            $answers = array();
+            foreach ( $processes as $i => $process )
+            {
+                $answers[] = stream_get_contents( $pipes[$i][1] );
+                proc_close( $process );
+            }
+            $this->assertSame( array_fill( 0, 8, "rows 100 sum 5050\n" ), $answers, "round $round" );
+            $lines = 0;
+            foreach ( (array)glob( self::root() . '/var/{log,*/log}/warning.log', GLOB_BRACE ) as $written )
+                $lines += substr_count( file_get_contents( $written ), "DuckDB could not open $file after a killed process" );
+            $this->assertSame( 1, $lines, "round $round: one process repaired and wrote one line" );
+            $this->assertTrue( $plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) ), $plain->Error );
+            $plain->close();
+            $file = $this->killedAfter( 'ALTER TABLE s ALTER a TYPE bigint' );
+            $command[4] = $file;
+        }
+    }
+
     /**
      * Runs a child process with the binding: 'read' prints the rows of t, 'hold' opens the file to write, inserts a
      * row and keeps it open for $seconds.

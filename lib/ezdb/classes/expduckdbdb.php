@@ -237,6 +237,64 @@ class expDuckDBDB extends eZDBInterface
     }
 
     /**
+     * Whether DuckDB 1.5 could not open the file because of its own write-ahead log. After a killed process the log can
+     * hold an ALTER TABLE of a table whose id comes from a sequence; reading it, DuckDB 1.5 looks for the sequence before
+     * a database is set. DuckDB 2.0 does not have the fault.
+     *
+     * @param string $message
+     * @return bool
+     */
+    public static function isUnreadLog( $message )
+    {
+        return (bool)preg_match( '/replaying WAL file.*GetDefaultDatabase with no default database set/s', (string)$message );
+    }
+
+    /**
+     * Brings such a log into the file: attached to a database in memory, DuckDB reads it completely. Only one process
+     * does it, the one that holds a lock on the log. DuckDB removes the log when the CHECKPOINT has succeeded, not
+     * before: after an error, or killed here, it is still there and the next process starts again.
+     *
+     * @return string|null the error; empty when the log is in the file; null when another process is doing it or has
+     *                     just done it: the file is to be opened again
+     */
+    protected function readLog()
+    {
+        $log = $this->Path . '.wal';
+        $lock = @fopen( $log, 'r+' );
+        if ( !$lock )
+        {
+            // gone, or there again for a moment: another process is at it
+            clearstatcache();
+            return is_file( $log ) && !is_writable( $log ) ? "$log cannot be written, so it cannot be brought into the database file" : null;
+        }
+        if ( !flock( $lock, LOCK_EX | LOCK_NB ) )
+        {
+            fclose( $lock );
+            return null;
+        }
+        // another process was here between the failed open and the lock: its log is gone, or already a new one
+        clearstatcache();
+        $held = fstat( $lock );
+        $now = @stat( $log );
+        if ( !$now || !$now['size'] || $now['ino'] !== $held['ino'] )
+        {
+            fclose( $lock );
+            return null;
+        }
+        $config = $this->openConfig( 'READ_WRITE' );
+        unset( $config['access_mode'] );
+        $done = $this->Engine->open( ':memory:', $config );
+        foreach ( array( "ATTACH '" . str_replace( "'", "''", $this->Path ) . "' AS exp_unread_log", 'CHECKPOINT exp_unread_log', 'DETACH exp_unread_log' ) as $sql )
+            $done = $done && $this->Engine->query( $sql, false ) !== false;
+        $error = $done ? '' : (string)$this->Engine->Error;
+        $this->Engine->close();
+        fclose( $lock );
+        if ( $done )
+            eZLog::write( "DuckDB could not open {$this->Path} after a killed process; its write-ahead log ($now[size] bytes) was brought into the file", 'warning.log' );
+        return $error;
+    }
+
+    /**
      * Opens the file in a mode, waiting for another process's lock up to lockWait(). Applies the connection settings
      * and replays this connection's SET statements.
      *
@@ -255,11 +313,20 @@ class expDuckDBDB extends eZDBInterface
         }
         $deadline = microtime( true ) + $this->lockWait();
         $sleep = 0.01;
+        $logRead = false;
         while ( true )
         {
             if ( $this->Engine->open( $this->Path, $this->openConfig( $mode ) ) )
                 break;
             $message = (string)$this->Engine->Error;
+            if ( !$logRead && $this->accessMode() !== 'read_only' && self::isUnreadLog( $message ) )
+            {
+                $error = $this->readLog();
+                $logRead = $error === '';
+                if ( $logRead )
+                    continue;
+                $message = $error === null ? "Could not set lock on file \"{$this->Path}\": another process brings its write-ahead log into it" : $error;
+            }
             if ( !expDuckDBDialect::isLockError( $message ) || microtime( true ) + $sleep > $deadline )
             {
                 $this->ErrorMessage = $message;
@@ -455,6 +522,13 @@ class expDuckDBDB extends eZDBInterface
         if ( $result === false && !$this->InSQLTransaction && $this->OpenMode === 'READ_ONLY'
              && expDuckDBDialect::isReadOnlyError( $this->Engine->Error ) && $this->ensureWritable() )
             $result = $this->Engine->query( $sent, $wantRows );
+        $error = $result === false ? $this->Engine : null;
+        // a column of a table with indexes: once more without them. Not in a transaction, where DuckDB refuses that too
+        if ( $result === false && !$this->InSQLTransaction && ( $table = expDuckDBIndexKeeper::refusedTable( $sent, $this->Engine->Error ) ) !== null )
+        {
+            $error = new expDuckDBIndexKeeper( $this->Engine );
+            $result = $error->change( $sent, $table );
+        }
         $this->NumQueries++;
         if ( $this->OutputSQL )
         {
@@ -466,8 +540,8 @@ class expDuckDBDB extends eZDBInterface
 
         if ( $result === false )
         {
-            $this->ErrorMessage = (string)$this->Engine->Error;
-            $this->ErrorNumber = expDuckDBDialect::errorCode( (int)$this->Engine->ErrorType, $this->ErrorMessage );
+            $this->ErrorMessage = (string)$error->Error;
+            $this->ErrorNumber = expDuckDBDialect::errorCode( (int)$error->ErrorType, $this->ErrorMessage );
             // DuckDB ends a transaction a statement failed in: it is rolled back at the next statement
             eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sent ), __CLASS__ );
             if ( $this->errorHandling == eZDB::ERROR_HANDLING_EXCEPTIONS )
@@ -479,6 +553,36 @@ class expDuckDBDB extends eZDBInterface
         $this->ErrorNumber = 0;
         eZDBQueryCache::noteWrite( $this, $sent );
         return $result;
+    }
+
+    /**
+     * The indexes a process left out that was killed while it changed a table (expDuckDBIndexKeeper).
+     *
+     * @return array[] table => names
+     */
+    public function unfinishedIndexes()
+    {
+        if ( !$this->IsConnected && !$this->reopenAfterRelease() )
+            return array();
+        return ( new expDuckDBIndexKeeper( $this->Engine ) )->unfinished() ?: array();
+    }
+
+    /**
+     * Makes those indexes again.
+     *
+     * @return array[] table => names, as unfinishedIndexes() before
+     * @throws RuntimeException when one cannot be made; the others and its statement are kept
+     */
+    public function finishIndexes()
+    {
+        $unfinished = $this->unfinishedIndexes();
+        if ( !$unfinished )
+            return array();
+        $keeper = new expDuckDBIndexKeeper( $this->Engine );
+        if ( !$this->ensureWritable() || !$keeper->finish() )
+            throw new RuntimeException( 'The indexes of ' . implode( ', ', array_keys( $unfinished ) ) . ' could not be made again: '
+                                        . ( $keeper->Error !== '' ? $keeper->Error : $this->ErrorMessage ) );
+        return $unfinished;
     }
 
     function query( $sql, $server = false )

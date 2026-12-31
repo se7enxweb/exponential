@@ -31,7 +31,7 @@ gibt es auf DuckDB nicht; ein Cluster aus Webservern braucht einen Datenbankserv
 
 | Was | Woher |
 |---|---|
-| DuckDBs C-Bibliothek, `libduckdb.so` (`libduckdb.dylib` unter macOS, `duckdb.dll` unter Windows) | DuckDBs Releases auf GitHub: `duckdb-shared-libs-linux-amd64.tar.gz` (2.0), `libduckdb-linux-amd64.zip` (1.x). Getestet: 1.5.6 und 2.0.1 |
+| DuckDBs C-Bibliothek, `libduckdb.so` (`libduckdb.dylib` unter macOS, `duckdb.dll` unter Windows) | DuckDBs Releases auf GitHub: `duckdb-shared-libs-linux-amd64.tar.gz` (2.0), `libduckdb-linux-amd64.zip` (1.x). Empfohlen: 2.0, weil DuckDB 1.5 seine Datei womöglich nicht mehr öffnet, nachdem ein Prozess beim Ändern einer Tabelle abgebrochen wurde (der Treiber repariert das, 2.0 hat den Fehler nicht). Getestet: 1.5.6 und 2.0.1 |
 | PHPs FFI-Erweiterung, `ffi` | gehört zu PHP (`--with-ffi`); RHEL-Familie und Remi `php-ffi`, Debian und Ubuntu `php<Version>-ffi` |
 | `ffi.enable=true` in der `php.ini` von PHP-FPM (oder Velocity) | PHPs Standard `ffi.enable=preload` erlaubt FFI nur auf der Kommandozeile; eine Web-Anfrage scheitert dann mit einer Meldung, die das sagt |
 
@@ -89,7 +89,7 @@ AccessMode=auto
 
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
-| `Library` | leer | die C-Bibliothek, ein absoluter Pfad oder ein Name, den der Lader findet; leer: `DUCKDB_LIBRARY` aus der Umgebung, sonst `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`) |
+| `Library` | leer | die C-Bibliothek, ein absoluter Pfad oder ein Name, den der Lader findet; leer: `DUCKDB_LIBRARY` aus der Umgebung, sonst `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`). Verwenden Sie in einem PHP-Prozess nur eine Version von DuckDB: PHP 8.5 stürzt ab, wenn eine zweite geladen wird. Auch Datenverbindungen lesen diese Einstellung, ein Wert genügt also |
 | `AccessMode` | `auto` | `auto`: die Datei nur lesend öffnen und erst für den ersten Schreibvorgang oder die erste Transaktion der Anfrage schreibend; `read_write`: immer schreibend; `read_only`: nie schreiben (eine veröffentlichte Kopie einer Site) |
 | `LockWait` | leer | Sekunden, die ein Öffnen wartet, solange ein anderer Prozess die Datei hält; leer: `LockWaitWeb` in einer Web-Anfrage, `LockWaitCommandLine` auf der Kommandozeile |
 | `LockWaitWeb` | `10` | |
@@ -160,7 +160,7 @@ Datei gesperrt), so dass Code, der einen doppelten Schlüssel von anderen Fehler
 funktioniert. Werte kommen als Text zurück, wie bei MySQL und PostgreSQL (`BOOLEAN` als 1 oder 0, `TIMESTAMP` als
 `Y-m-d H:i:s`).
 
-Der Schema-Handler `expDuckDBSchema` schreibt PostgreSQLs DDL mit drei Unterschieden: der Primärschlüssel ist Teil von
+Der Schema-Handler `expDuckDBSchema` schreibt PostgreSQLs DDL mit vier Unterschieden: eine Spalte wird an Ort und Stelle geändert, der Primärschlüssel ist Teil von
 `CREATE TABLE` (DuckDB 1.x lehnt es ab, einer Tabelle mit Index einen hinzuzufügen, 2.0 kennt kein
 `ALTER TABLE ONLY`), Sequenzen haben kein `CACHE`, Indizes kein `USING btree`. Indexnamen sind je Datenbank eindeutig,
 wie in PostgreSQL: ein Indexname, den eine andere Tabelle schon hat, wird zu `<Tabelle>__<Index>`.
@@ -190,7 +190,9 @@ Site, installiert mit `exp:install --db=duckdb` auf DuckDB 2.0.1.
 | Migrationen nach der Installation (`exp:migration:migrate`) | geht | 49 Migrationen: 4 angewendet, 40 nicht nötig, 0 gescheitert. Fünf, die die Indizes einer Tabelle lesen müssen, werden übersprungen („cannot tell"), weil die Migrationsprüfungen für DuckDB noch keine Katalogabfrage haben. Der Installer führt sie vor den Hilfe-Handbüchern aus, deren Aufbau ein Hintergrund-Worker ist, der die Datei 20 bis 30 Minuten hält |
 | Upgrade-Sicherungspunkte (der Datenbank-Dump vor einem Upgrade oder einem Migrationslauf) | **geht nicht** | kein eingebauter Dump für DuckDB: die Datei selbst kopieren (oder `EXPORT DATABASE`) und mit `--no-backup` ausführen |
 | Schema-Updates: `ALTER TABLE ... ADD COLUMN` | geht | |
-| Schema-Updates: Spaltentyp ändern, Tabelle umbenennen, Spalte löschen, bei einer Tabelle mit Index | **geht nicht** | DuckDB lehnt ab (`Cannot alter entry ... because there are entries that depend on it`): die Indizes der Tabelle löschen, ändern, wieder anlegen. Die mitgelieferten Dateien in `update/database/` sind für MySQL, PostgreSQL und SQLite geschrieben |
+| Schema-Updates: Spalte ändern oder löschen, `NOT NULL` setzen, bei einer Tabelle mit Index | geht, nicht in einer Transaktion | DuckDB lehnt es ab (`Cannot alter entry ... because there are entries that depend on it`), deshalb löscht der Treiber die Indizes der Tabelle, führt die Anweisung aus und legt sie wieder an. Vorher schreibt er sie auf, in die Tabelle `exp_duckdb_indexes`. Wird der Prozess abgebrochen, bleibt diese Tabelle stehen: der nächste Upgrade-Schritt, Migrationsschritt oder die nächste Änderung einer Tabelle legt die fehlenden Indizes wieder an. Sie vorher nicht löschen. Ein Index, dessen Spalte oder Tabelle gelöscht wurde, auch eine Spalte in einem Ausdruck, wird nicht wieder angelegt; `warning.log` nennt ihn |
+| Prozess abgebrochen, direkt nachdem eine Tabelle geändert wurde, mit DuckDB 1.5 | geht | DuckDB 1.5 selbst kann die Datei dann nicht öffnen (`Failure while replaying WAL file ... no default database set`), wenn die ID der Tabelle aus einer Sequenz kommt. Der Treiber hängt die Datei an eine Datenbank im Arbeitsspeicher an, wo DuckDB sein Protokoll liest, und öffnet sie wieder; nichts geht verloren. Ein Prozess macht das, während die anderen bis zu `LockWait` warten; die `.wal`-Datei bleibt, bis DuckDB ihren Inhalt in der Datenbankdatei gespeichert hat, und `warning.log` bekommt eine Zeile. Mit `AccessMode=read_only` lässt er die Datei unverändert und meldet den Fehler. Von Hand, im Programm `duckdb`, ohne Datei gestartet: `ATTACH 'die-datei.duckdb' AS f; CHECKPOINT f; DETACH f;`. Die `.wal`-Datei behalten. DuckDB 2.0 hat den Fehler nicht |
+| Schema-Updates: Tabelle oder Spalte umbenennen, bei einer Tabelle mit Index | **geht nicht** | DuckDB lehnt ab: die Indizes der Tabelle löschen, umbenennen, wieder anlegen. Die mitgelieferten Dateien in `update/database/` sind für MySQL, PostgreSQL und SQLite geschrieben |
 | PostgreSQLs Volltextspalte des Audit-Index (`tsvector`) | geht nicht | die Audit-Suche nimmt `LIKE`, wie bei SQLite |
 | Typen, die der Kernel nicht nutzt (LIST, STRUCT, MAP, UNION, INTERVAL) | geht nicht | nur mit `CAST( ... AS VARCHAR )` in der Abfrage zurücklesbar |
 | Datentabellen-Verbindung (Engine `duckdb`) | geht | unten |
@@ -239,6 +241,7 @@ darauf über `expDuckDBSchema` an und aktualisiert sie, und der Describer liest 
 | `lib/ezdb/classes/expduckdbffi.php` | `expDuckDBFFI`: die C-Deklarationen der stabilen C-API, Öffnen und Schließen mit einer Konfiguration, Anweisungen, das Ergebnis Chunk für Chunk und Vektor für Vektor gelesen, Werte als Text |
 | `lib/ezdb/classes/expduckdbdb.php` | `expDuckDBDB`: der eZDB-Treiber; Zugriffsarten, das Warten auf die Sperre, Transaktionen, IDs, der Katalog, Sequenzen |
 | `lib/ezdb/classes/expduckdbdialect.php` | `expDuckDBDialect`: was an einer Anweisung geändert wird, was als Schreibvorgang zählt, Escapen, Fehlernummern |
+| `lib/ezdb/classes/expduckdbindexkeeper.php` | `expDuckDBIndexKeeper`: ändert eine Spalte einer Tabelle mit Indizes und legt die Indizes wieder an |
 | `lib/ezdbschema/classes/expduckdbschema.php` | `expDuckDBSchema`: DDL aus `.dba`, eine Datenbank zurück in `.dba` gelesen |
 | `kernel/sql/duckdb/kernel_schema.sql` | das Kernel-Schema, von `expDuckDBSchema` aus `share/db_schema.dba` geschrieben |
 

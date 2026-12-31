@@ -554,7 +554,7 @@ jobs:
         if: matrix.db == 'postgresql'
         run: |
           failed=()
-          for test in eZPostgreSQLDBSingleStatementLiveTest eZPostgreSQLDBReconnectOnLossLiveTest eZPostgreSQLDBTest; do
+          for test in eZPostgreSQLDBSingleStatementLiveTest eZPostgreSQLDBReconnectOnLossLiveTest eZPostgreSQLDBTest eZPostgreSQLDBChangeColumnLiveTest; do
             strict=--fail-on-skipped
             [ "$test ${{ matrix.pg }}" = "eZPostgreSQLDBReconnectOnLossLiveTest 13" ] && strict=
             php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
@@ -1722,6 +1722,19 @@ jobs:
         run: |
           php vendor/bin/phpunit --colors=always --testsuite duckdb
           php vendor/bin/phpunit --colors=always --display-skipped --testsuite duckdb-live
+
+      # DuckDB 1.5 needs the driver to repair a file after a killed process, 2.0 does not: only this step proves it
+      - name: Run the live tests on DuckDB 1.5.6
+        if: matrix.duckdb != '1.5.6'
+        run: |
+          mkdir -p "$RUNNER_TEMP/duckdb-1.5.6" && cd "$RUNNER_TEMP/duckdb-1.5.6"
+          curl -fsSL --retry 3 -o lib.zip https://github.com/duckdb/duckdb/releases/download/v1.5.6/libduckdb-linux-amd64.zip
+          echo "b845005f5132a7d8180057c35e14a7626632258782f871a90861b19c1c03841b  lib.zip" | sha256sum -c -
+          unzip -oq lib.zip
+          cd "$GITHUB_WORKSPACE"
+          # Both names: the data connection reads the second one, and two versions in one process crash PHP 8.5
+          export EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
+          php vendor/bin/phpunit --colors=always --display-skipped --fail-on-skipped --testsuite duckdb-live
 
       # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
       # login through PHP's built-in server
