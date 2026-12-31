@@ -519,6 +519,14 @@ jobs:
             --testdox --display-skipped --fail-on-skipped \
             tests/tests/kernel/datatypes/ezobjectrelationlist/expRelationListRemovalDatabaseTest.php
 
+      # The driver's md5() against the job's own server, also without the extension pgcrypto. In the group "database" too.
+      - name: Run the PostgreSQL driver's md5 tests
+        if: matrix.db == 'postgresql'
+        run: |
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
+            --testdox --display-skipped --fail-on-skipped \
+            tests/tests/lib/ezdb/eZPostgreSQLDBMd5LiveTest.php
+
       # expworkflow's database tests (testsuite expworkflow, group "database", which phpunit.xml leaves out of every
       # other run) with expqueue and expworkflow loaded, a throwaway database per test class made from the kernel
       # schema on the MySQL service (tests/toolkit/ezpthrowawaydatabase.php). One PHPUnit process per test file: the
