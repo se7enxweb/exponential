@@ -1330,9 +1330,23 @@ You will need to change the class of the node by using the swap functionality.' 
                                                       array( "offset" => 0,
                                                              "length" => 1 ),
                                                       false );
+        self::checkRows( $rows );
         if ( count( $rows ) > 0 )
             return $rows[0]['id'];
         return false;
+    }
+
+    /**
+     * Stops when the database could not answer. "No such class" would be the wrong answer then: a package or a
+     * migration would create a class that is there already.
+     *
+     * @param array|null $rows What eZPersistentObject::fetchObjectList() gave: null after a failed query
+     * @throws eZDBException
+     */
+    private static function checkRows( $rows )
+    {
+        if ( $rows === null )
+            throw new eZDBException( 'The content classes could not be read from the database. The error log has the reason.' );
     }
 
     static function fetch( $id, $asObject = true, $version = eZContentClass::VERSION_STATUS_DEFINED, $user_id = false ,$parent_id = null )
@@ -1363,6 +1377,7 @@ You will need to change the class of the node by using the swap functionality.' 
                                                              "length" => 2 ),
                                                       false );
 
+            self::checkRows( $rows );
             if ( count( $rows ) == 0 )
             {
                 $contentClass = null;
@@ -1408,6 +1423,7 @@ You will need to change the class of the node by using the swap functionality.' 
                                                       array( "offset" => 0,
                                                              "length" => 2 ),
                                                       false );
+        self::checkRows( $rows );
         if ( count( $rows ) == 0 )
         {
             $contentClass = null;
@@ -1443,6 +1459,7 @@ You will need to change the class of the node by using the swap functionality.' 
                                                       false );
 
 
+        self::checkRows( $rows );
         if ( count( $rows ) == 0 )
         {
             $contentClass = null;
