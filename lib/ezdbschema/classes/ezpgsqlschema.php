@@ -954,9 +954,15 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         if ( $defaultSQL )
             $sql .= $defaultSQL . ";\n";
         $nullSQL = eZPGSQLSchema::generateNullDef( $table_name, $field_name, $def, $params );
-        if ( $nullSQL )
-            $sql .= $nullSQL . ";\n";
+        // the rows get their values before SET NOT NULL, which PostgreSQL refuses while one of them has none
         $sql .= "UPDATE $table_name SET $field_name=" . $field_name . "_tmp;\n";
+        if ( $nullSQL )
+        {
+            $fill = $this->generateFillExistingRowsSql( $table_name, $field_name, $def, $params );
+            if ( $fill )
+                $sql .= $fill . ";\n";
+            $sql .= $nullSQL . ";\n";
+        }
         $sql .= "ALTER TABLE $table_name DROP COLUMN " . $field_name . "_tmp;\n\n";
         return $sql;
     }

@@ -121,8 +121,26 @@ abstract class expUpgradeSchemaStep extends expUpgradeBaseStep
         return $result;
     }
 
+    /**
+     * DuckDB: the indexes a process left out that was killed while it changed a table (expDuckDBIndexKeeper).
+     *
+     * @param eZDBInterface $db
+     * @return string "<index> on <table>, ...", or ''
+     */
+    protected static function unfinishedIndexes( $db )
+    {
+        $names = array();
+        if ( $db instanceof expDuckDBDB )
+            foreach ( $db->unfinishedIndexes() as $table => $indexes )
+                $names[] = implode( ', ', $indexes ) . " on $table";
+        return implode( ', ', $names );
+    }
+
     public function detect( expUpgradeContext $context )
     {
+        $unfinished = self::unfinishedIndexes( $context->db() );
+        if ( $unfinished !== '' )
+            return self::effect( self::MISSING, "a change was stopped before the indexes were made again: $unfinished" );
         $missing = $this->missing( $context );
         $parts = self::describe( $missing );
         if ( $parts )
@@ -149,6 +167,9 @@ abstract class expUpgradeSchemaStep extends expUpgradeBaseStep
     public function plan( expUpgradeContext $context )
     {
         $lines = array();
+        $unfinished = self::unfinishedIndexes( $context->db() );
+        if ( $unfinished !== '' )
+            $lines[] = "make the indexes again a stopped change left out: $unfinished";
         foreach ( $this->statements( $context, $this->missing( $context ) ) as $item )
             $lines[] = $item['what'] . ( $item['sql'] !== '' ? ': ' . preg_replace( '/\s+/', ' ', trim( $item['sql'] ) ) : '' );
         return $lines;
@@ -157,10 +178,13 @@ abstract class expUpgradeSchemaStep extends expUpgradeBaseStep
     public function apply( expUpgradeContext $context )
     {
         $db = $context->db();
+        $done = array();
+        if ( $db instanceof expDuckDBDB )
+            foreach ( $db->finishIndexes() as $table => $indexes )
+                $done[] = "made the indexes of $table again a stopped change had left out: " . implode( ', ', $indexes );
         $missing = $this->missing( $context );
         if ( $missing['unknown'] )
             throw new RuntimeException( 'cannot tell what is missing: ' . implode( ', ', $missing['unknown'] ) );
-        $done = array();
         if ( $missing['tables'] )
         {
             $messages = array();

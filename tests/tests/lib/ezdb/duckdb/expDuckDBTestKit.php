@@ -11,6 +11,7 @@
  */
 
 foreach ( array( 'lib/ezdb/classes/expdbsqlhelpers.php', 'lib/ezdb/classes/expduckdbffi.php', 'lib/ezdb/classes/expduckdbdialect.php',
+                 'lib/ezdb/classes/expduckdbindexkeeper.php',
                  'lib/ezdb/classes/expduckdbdb.php', 'lib/ezdbschema/classes/ezdbschemainterface.php', 'lib/ezdbschema/classes/ezpgsqlschema.php',
                  'lib/ezdbschema/classes/expduckdbschema.php' ) as $file )
     require_once dirname( __DIR__, 5 ) . '/' . $file;

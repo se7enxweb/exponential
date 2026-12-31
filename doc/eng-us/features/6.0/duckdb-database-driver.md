@@ -154,7 +154,7 @@ missing column, `42601` syntax, `55P03` file locked), so code that tells a dupli
 unchanged. Values come back as text, as from MySQL and PostgreSQL (`BOOLEAN` as 1 or 0, `TIMESTAMP` as
 `Y-m-d H:i:s`).
 
-The schema handler `expDuckDBSchema` writes PostgreSQL's DDL with three differences: the primary key is part of
+The schema handler `expDuckDBSchema` writes PostgreSQL's DDL with four differences: a column is changed in place, the primary key is part of
 `CREATE TABLE` (DuckDB 1.x refuses to add one to a table that has an index, 2.0 has no `ALTER TABLE ONLY`), sequences
 have no `CACHE`, indexes no `USING btree`. Index names are unique per database, as in PostgreSQL: an index name another
 table has already becomes `<table>__<index>`. `kernel/sql/duckdb/kernel_schema.sql` is the kernel schema written by it.
@@ -183,7 +183,8 @@ site installed with `exp:install --db=duckdb` on DuckDB 2.0.1.
 | Migrations after the install (`exp:migration:migrate`) | works | 49 migrations: 4 applied, 40 not needed, 0 failed. Five that need to read a table's indexes are skipped ("cannot tell"), as the migration checks have no catalog query for DuckDB yet. The installer runs them before the help manuals, whose build is a background worker that holds the file for 20 to 30 minutes |
 | Upgrade captions (the database dump before an upgrade or a migration run) | **does not** | no built-in dump for DuckDB: copy the file (or `EXPORT DATABASE`) yourself and run with `--no-backup` |
 | Schema upgrades: `ALTER TABLE ... ADD COLUMN` | works | |
-| Schema upgrades: changing a column's type, renaming a table, dropping a column, on a table with an index | **does not** | DuckDB refuses (`Cannot alter entry ... because there are entries that depend on it`): drop the table's indexes, alter, create them again. The shipped `update/database/` files are written for MySQL, PostgreSQL and SQLite |
+| Schema upgrades: changing or dropping a column, setting `NOT NULL`, on a table with an index | works, not in a transaction | DuckDB refuses it (`Cannot alter entry ... because there are entries that depend on it`), so the driver drops the indexes of the table, runs the statement and makes them again. It writes them down first, in the table `exp_duckdb_indexes`. If the process is killed, that table stays: the next upgrade step, migration step or change of a table makes the missing indexes again. Do not remove it before |
+| Schema upgrades: renaming a table or a column, on a table with an index | **does not** | DuckDB refuses: drop the table's indexes, rename, create them again. The shipped `update/database/` files are written for MySQL, PostgreSQL and SQLite |
 | PostgreSQL's full-text column of the audit index (`tsvector`) | does not | the audit search falls back to `LIKE`, as on SQLite |
 | Types the kernel does not use (LIST, STRUCT, MAP, UNION, INTERVAL) | does not | read back only with a `CAST( ... AS VARCHAR )` in the query |
 | Data table connection (engine `duckdb`) | works | below |
@@ -232,6 +233,7 @@ another database can keep its analytics in DuckDB this way.
 | `lib/ezdb/classes/expduckdbffi.php` | `expDuckDBFFI`: the C declarations of the stable C API, open and close with a configuration, statements, the result read chunk by chunk and vector by vector, values as text |
 | `lib/ezdb/classes/expduckdbdb.php` | `expDuckDBDB`: the eZDB driver; access modes, the lock wait, transactions, ids, the catalogue, sequences |
 | `lib/ezdb/classes/expduckdbdialect.php` | `expDuckDBDialect`: what is changed in a statement, what counts as a write, escaping, error numbers |
+| `lib/ezdb/classes/expduckdbindexkeeper.php` | `expDuckDBIndexKeeper`: changes a column of a table with indexes, and makes the indexes again |
 | `lib/ezdbschema/classes/expduckdbschema.php` | `expDuckDBSchema`: DDL from `.dba`, a database read back into `.dba` |
 | `kernel/sql/duckdb/kernel_schema.sql` | the kernel schema, written by `expDuckDBSchema` from `share/db_schema.dba` |
 
