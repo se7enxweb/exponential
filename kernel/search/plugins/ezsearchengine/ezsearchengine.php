@@ -710,6 +710,7 @@ class eZSearchEngine implements ezpSearchEngine
                     // inside another word made "O'Brien's" (the words o, brien and s) find every object.
                     $words = array_values( array_unique( array_filter( preg_split( '/\s+/u', $searchTerm ), 'strlen' ) ) );
                     $objectIDs = null;
+                    $titleIDs = null;
                     foreach ( $words as $word )
                     {
                         $regex = '(?<![\p{L}\p{N}])' . preg_quote( $word, '/' ) . '(?![\p{L}\p{N}])';
@@ -723,6 +724,7 @@ class eZSearchEngine implements ezpSearchEngine
                             [ '$project' => [ '_id' => 0, 'id' => 1 ] ],
                         ] ) as $r )
                             $wordIDs[(int)$r['id']] = true;
+                        $titleIDs = $titleIDs === null ? $wordIDs : array_intersect_key( $titleIDs, $wordIDs );
 
                         // Objects matching by attribute text (optionally filtered by class attribute)
                         $attrMatch = [ 'data_text' => [ '$regex' => $regex, '$options' => 'i' ] ];
@@ -817,12 +819,25 @@ class eZSearchEngine implements ezpSearchEngine
                     }, $excludedPaths );
                 }
 
-                $nodeRows = $db->aggregate( 'ezcontentobject_tree', [
-                    [ '$match'  => $treeMatch ],
-                    [ '$skip'   => $searchOffset ],
-                    [ '$limit'  => $searchLimit  ],
-                    [ '$project' => [ 'node_id' => 1, '_id' => 0 ] ],
-                ] );
+                $sortArray = isset( $params['SortArray'] ) ? $params['SortArray'] : array();
+                if ( self::sortsByRelevance( $sortArray ) || ( !$sortArray && $searchTerm !== '' && self::defaultSortOrder() === 'relevance' ) )
+                {
+                    $nodeRows = $db->aggregate( 'ezcontentobject_tree', [
+                        [ '$match'  => $treeMatch ],
+                        [ '$project' => [ 'node_id' => 1, 'contentobject_id' => 1, '_id' => 0 ] ],
+                    ] );
+                    $nodeRows = $this->bestFirstOnMongoDB( $nodeRows, $idList, isset( $titleIDs ) ? $titleIDs : array(), isset( $words ) ? $searchTerm : '' );
+                    $nodeRows = array_slice( $nodeRows, $searchOffset, $searchLimit );
+                }
+                else
+                {
+                    $nodeRows = $db->aggregate( 'ezcontentobject_tree', [
+                        [ '$match'  => $treeMatch ],
+                        [ '$skip'   => $searchOffset ],
+                        [ '$limit'  => $searchLimit  ],
+                        [ '$project' => [ 'node_id' => 1, '_id' => 0 ] ],
+                    ] );
+                }
 
                 $searchResult = array();
                 foreach ( $nodeRows as $row )
@@ -891,6 +906,9 @@ class eZSearchEngine implements ezpSearchEngine
                 $sortArray = $params['SortArray'];
             else
                 $sortArray = array();
+            // no order asked for: the best matches first (site.ini [SearchSettings] DefaultSortOrder)
+            if ( !$sortArray && trim( $searchText ) !== '' && self::defaultSortOrder() === 'relevance' )
+                $sortArray = array( array( 'score', false ) );
 
             $ignoreVisibility = isset( $params['IgnoreVisibility'] ) ? $params['IgnoreVisibility'] : false;
 
@@ -1033,6 +1051,7 @@ class eZSearchEngine implements ezpSearchEngine
 
             $searchPartsArray = array();
             $wordIDHash = array();
+            $wildIDArray = array();
             $wildCardCount = 0;
             if ( trim( $searchText ) != '' )
             {
@@ -1275,7 +1294,7 @@ class eZSearchEngine implements ezpSearchEngine
                 }
                 else
                 {
-                    $stopWordArray[] = array( 'word' => $searchPart['text'] );
+                    $stopWordArray[] = array( 'word' => isset( $searchPart['text'] ) ? $searchPart['text'] : null );
                 }
             }
 
@@ -1356,8 +1375,25 @@ class eZSearchEngine implements ezpSearchEngine
             if ( $tmpTableCount > 1 )
                 $and = " AND ";
 
+            // The best matches first: their rank is worked out once, for the objects found
+            $rankTable = '';
+            if ( $tmpTableCount > 0 && $nonExistingWordCount <= 0 && ( $wordIDHash || $wildIDArray ) && self::sortsByRelevance( $sortArray ) )
+            {
+                $stopWords = array();
+                $rankedWildIDArray = $wildIDArray;
+                foreach ( $stopWordArray as $stopWord )
+                {
+                    if ( $stopWord['word'] === null )
+                        $rankedWildIDArray = array(); // the words of the wildcards are too frequent
+                    else
+                        $stopWords[$stopWord['word']] = true;
+                }
+                // the last table holds the objects with its word that the first one holds too: the fewest
+                $rankTable = $this->createRankTable( $this->getSavedTempTableName( $tmpTableCount - 1 ), $tmpTableCount, $searchWordArray, $wordIDHash, $rankedWildIDArray, $stopWords );
+            }
+
             // Generate ORDER BY SQL
-            $orderBySQLArray = $this->buildSortSQL( $sortArray );
+            $orderBySQLArray = $this->buildSortSQL( $sortArray, $rankTable );
             $orderByFieldsSQL = $orderBySQLArray['sortingFields'];
             $sortWhereSQL = $orderBySQLArray['whereSQL'];
             $sortFromSQL = $orderBySQLArray['fromSQL'];
@@ -1434,6 +1470,8 @@ class eZSearchEngine implements ezpSearchEngine
             // Drop tmp tables
             $db->dropTempTableList( $sqlPermissionChecking['temp_tables'] );
             $db->dropTempTableList( $this->getSavedTempTablesList() );
+            if ( $rankTable !== '' )
+                $db->dropTempTableList( array( $rankTable ) );
 
             return array( "SearchResult" => $objectRes,
                           "SearchCount" => $searchCount,
@@ -1447,11 +1485,205 @@ class eZSearchEngine implements ezpSearchEngine
         }
     }
 
+    /**
+     * The order of createRankTable() on MongoDB: all words in the name, then the search text word after word, then the
+     * rest; the newest change first within each.
+     *
+     * @param array $nodeRows node_id and contentobject_id of each object found
+     * @param int[] $objectIDs the objects found
+     * @param array $titleIDs object id => true for those with every word in the name
+     * @param string $searchText the normalized search text, '' for a search without words
+     * @return array $nodeRows in their order
+     */
+    protected function bestFirstOnMongoDB( $nodeRows, array $objectIDs, array $titleIDs, $searchText )
+    {
+        $db = eZDB::instance();
+        $words = $this->splitString( $searchText );
+        $phraseIDs = array();
+        if ( count( $words ) > 1 )
+        {
+            $regex = '(?<![\p{L}\p{N}])' . implode( '[^\p{L}\p{N}]+', array_map( function( $word ) { return preg_quote( $word, '/' ); }, $words ) ) . '(?![\p{L}\p{N}])';
+            foreach ( $db->aggregate( 'ezcontentobject_attribute', [
+                [ '$match' => [ 'contentobject_id' => [ '$in' => $objectIDs ], 'data_text' => [ '$regex' => $regex, '$options' => 'i' ] ] ],
+                [ '$group' => [ '_id' => '$contentobject_id' ] ],
+            ] ) as $row )
+                $phraseIDs[(int)$row['_id']] = true;
+        }
+        $modified = array();
+        foreach ( $db->aggregate( 'ezcontentobject', [
+            [ '$match'   => [ 'id' => [ '$in' => $objectIDs ] ] ],
+            [ '$project' => [ '_id' => 0, 'id' => 1, 'modified' => 1 ] ],
+        ] ) as $row )
+            $modified[(int)$row['id']] = (int)$row['modified'];
+
+        $keys = array();
+        foreach ( $nodeRows as $row )
+        {
+            $id = (int)$row['contentobject_id'];
+            $keys[] = array( isset( $titleIDs[$id] ) ? 2 : ( isset( $phraseIDs[$id] ) ? 1 : 0 ), isset( $modified[$id] ) ? $modified[$id] : 0, $id, (int)$row['node_id'] );
+        }
+        rsort( $keys );
+        return array_map( function( $key ) { return array( 'node_id' => $key[3] ); }, $keys );
+    }
+
+    /** @return string site.ini [SearchSettings] DefaultSortOrder: relevance, or date for the order before 6.0.15 */
+    public static function defaultSortOrder()
+    {
+        $ini = eZINI::instance();
+        return $ini->hasVariable( 'SearchSettings', 'DefaultSortOrder' ) && $ini->variable( 'SearchSettings', 'DefaultSortOrder' ) === 'date' ? 'date' : 'relevance';
+    }
+
+    /**
+     * Whether a SortArray, array( field, ascending ) or a list of them, asks for the best matches first.
+     *
+     * @param mixed $sortArray
+     * @return bool
+     */
+    public static function sortsByRelevance( $sortArray )
+    {
+        if ( !is_array( $sortArray ) || !$sortArray )
+            return false;
+        foreach ( is_array( reset( $sortArray ) ) ? $sortArray : array( $sortArray ) as $sortBy )
+        {
+            if ( is_array( $sortBy ) && in_array( reset( $sortBy ), array( 'score', 'relevance' ), true ) )
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * The attributes an object's name is made of, for all content classes: the title of a page, whatever its class
+     * calls it. An attribute that is not searchable has no words in the index and is never a title here.
+     *
+     * @return int[] class attribute ids
+     */
+    protected function titleAttributeIDs()
+    {
+        $ids = array();
+        foreach ( (array)eZDB::instance()->arrayQuery(
+            'SELECT ezcontentclass_attribute.id, ezcontentclass_attribute.identifier, ezcontentclass.contentobject_name
+               FROM ezcontentclass, ezcontentclass_attribute
+              WHERE ezcontentclass_attribute.contentclass_id = ezcontentclass.id
+                AND ezcontentclass_attribute.version = 0 AND ezcontentclass.version = 0', array(), eZDBInterface::SERVER_SLAVE ) as $row )
+        {
+            if ( in_array( (string)$row['identifier'], self::namePatternIdentifiers( $row['contentobject_name'] ), true ) )
+                $ids[] = (int)$row['id'];
+        }
+        return $ids;
+    }
+
+    /**
+     * The attribute identifiers in an object name pattern: "<short_name|name> (<number>)" has short_name, name, number.
+     *
+     * @param string $pattern
+     * @return string[]
+     */
+    public static function namePatternIdentifiers( $pattern )
+    {
+        $identifiers = array();
+        $depth = 0;
+        foreach ( preg_split( '/([<>])/', (string)$pattern, -1, PREG_SPLIT_DELIM_CAPTURE ) as $part )
+        {
+            if ( $part === '<' )
+                ++$depth;
+            else if ( $part === '>' )
+                $depth = max( 0, $depth - 1 );
+            else if ( $depth > 0 && preg_match_all( '/[a-zA-Z0-9_]+/', $part, $found ) )
+                $identifiers = array_merge( $identifiers, $found[0] );
+        }
+        return array_values( array_unique( $identifiers ) );
+    }
+
+    /**
+     * Ranks the objects found: 2 for one with all search words in its title, 1 for one with the search text as it was
+     * typed, word after word. The others have no row. Words that are too frequent to be searched for are not looked for
+     * in the title either; of the phrase, two of them side by side are taken as given, their place is still checked
+     * by the words around them.
+     *
+     * The words and their places come from the search index. For a few objects their own words are read, otherwise the
+     * rows of the search words, as the search itself reads them.
+     *
+     * @param string $foundTable the temporary table with the objects found (contentobject_id)
+     * @param int $tableNumber the first free number for a temporary table of the search
+     * @param string[] $searchWords the words of the search text in their order
+     * @param array $wordIDHash word => array( 'id' => ... )
+     * @param array $wildIDArray the words a wildcard stands for, each array( 'id' => ... )
+     * @param array $stopWords word => true
+     * @return string the name of the temporary table (contentobject_id, search_rank), '' when there is nothing to rank by
+     */
+    protected function createRankTable( $foundTable, $tableNumber, array $searchWords, array $wordIDHash, array $wildIDArray, array $stopWords )
+    {
+        $db = eZDB::instance();
+        $ranks = array();
+
+        $few = 500;
+        $found = array_column( (array)$db->arrayQuery( "SELECT contentobject_id FROM $foundTable", array( 'limit' => $few + 1 ), eZDBInterface::SERVER_SLAVE ), 'contentobject_id' );
+        if ( !$found )
+            return '';
+        $foundSQL = count( $found ) <= $few ? ' AND ' . $db->generateSQLINStatement( $found, 'contentobject_id', false, false, 'int' ) : '';
+
+        $wordIDs = array();
+        foreach ( $wordIDHash as $word => $wordInfo )
+        {
+            if ( !isset( $stopWords[$word] ) )
+                $wordIDs[(int)$wordInfo['id']] = (int)$wordInfo['id'];
+        }
+        $wildIDs = array();
+        foreach ( $wildIDArray as $wordInfo )
+        {
+            if ( !isset( $wordIDs[(int)$wordInfo['id']] ) )
+                $wildIDs[(int)$wordInfo['id']] = (int)$wordInfo['id'];
+        }
+        $titleAttributeIDs = $this->titleAttributeIDs();
+        if ( $titleAttributeIDs && ( $wordIDs || $wildIDs ) )
+        {
+            // the words a wildcard stands for count as one word
+            $word = 'word_id';
+            if ( $wildIDs )
+                $word = 'CASE WHEN ' . $db->generateSQLINStatement( array_values( $wildIDs ), 'word_id', false, false, 'int' ) . ' THEN 0 ELSE word_id END';
+            $ranks[] = 'SELECT contentobject_id, 2 AS search_rank FROM ezsearch_object_word_link WHERE '
+                     . $db->generateSQLINStatement( array_values( $wordIDs + $wildIDs ), 'word_id', false, false, 'int' ) . ' AND '
+                     . $db->generateSQLINStatement( $titleAttributeIDs, 'contentclass_attribute_id', false, false, 'int' ) . $foundSQL
+                     . " GROUP BY contentobject_id HAVING COUNT( DISTINCT $word ) = " . ( count( $wordIDs ) + ( $wildIDs ? 1 : 0 ) );
+        }
+
+        // Word n of the phrase stands at the phrase's place + n; each pair of neighbours is one row of the index
+        $pairs = array();
+        $searchWords = array_values( $searchWords );
+        for ( $i = 0; $i + 1 < count( $searchWords ); ++$i )
+        {
+            if ( !isset( $wordIDHash[$searchWords[$i]], $wordIDHash[$searchWords[$i + 1]] ) )
+            {
+                $pairs = array(); // a wildcard: no phrase
+                break;
+            }
+            $id = (int)$wordIDHash[$searchWords[$i]]['id'];
+            $nextID = (int)$wordIDHash[$searchWords[$i + 1]]['id'];
+            if ( !isset( $stopWords[$searchWords[$i]] ) )
+                $pairs[] = "SELECT contentobject_id, placement - $i AS phrase_start FROM ezsearch_object_word_link WHERE word_id = $id AND next_word_id = $nextID$foundSQL";
+            else if ( !isset( $stopWords[$searchWords[$i + 1]] ) )
+                $pairs[] = 'SELECT contentobject_id, placement - ' . ( $i + 1 ) . " AS phrase_start FROM ezsearch_object_word_link WHERE word_id = $nextID AND prev_word_id = $id$foundSQL";
+        }
+        if ( $pairs )
+            $ranks[] = 'SELECT contentobject_id, 1 AS search_rank FROM ( ' . implode( ' UNION ALL ', $pairs ) . ' ) phrase_pair'
+                     . ' GROUP BY contentobject_id, phrase_start HAVING COUNT(*) = ' . count( $pairs );
+        if ( !$ranks )
+            return '';
+
+        $table = $db->generateUniqueTempTableName( 'ezsearch_tmp_%', $tableNumber );
+        $db->createTempTable( "CREATE TEMPORARY TABLE $table ( contentobject_id int primary key not null, search_rank int )" );
+        $db->query( "INSERT INTO $table SELECT ranked.contentobject_id, MAX( ranked.search_rank ) FROM ( " . implode( ' UNION ALL ', $ranks )
+                    . " ) ranked INNER JOIN $foundTable ON ( $foundTable.contentobject_id = ranked.contentobject_id ) GROUP BY ranked.contentobject_id",
+                    eZDBInterface::SERVER_SLAVE );
+        return $table;
+    }
+
     /*!
      \private
+     \param $rankTable the table of createRankTable() for the sort field "score" ("relevance"), or ''
      \return an array of ORDER BY SQL
     */
-    function buildSortSQL( $sortArray )
+    function buildSortSQL( $sortArray, $rankTable = '' )
     {
         $sortCount = 0;
         $sortList = false;
@@ -1482,6 +1714,20 @@ class eZSearchEngine implements ezpSearchEngine
                     $sortField = $sortBy[0];
                     switch ( $sortField )
                     {
+                        case 'score':
+                        case 'relevance':
+                        {
+                            // best first, then the newest change first (the id keeps the pages apart); always so,
+                            // whatever direction was asked for
+                            if ( $rankTable !== '' && strpos( $selectSQL, 'search_rank' ) === false )
+                            {
+                                $selectSQL .= ", COALESCE( $rankTable.search_rank, 0 ) AS search_rank";
+                                $attributeFromSQL .= " LEFT JOIN $rankTable ON ($rankTable.contentobject_id = ezcontentobject.id)";
+                                $sortingFields .= 'search_rank DESC, ';
+                            }
+                            $sortingFields .= 'ezcontentobject.modified DESC, ezcontentobject.id';
+                            $sortBy[1] = false;
+                        } break;
                         case 'path':
                         {
                             $sortingFields .= 'path_string';

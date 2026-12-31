@@ -22,7 +22,8 @@
  *   of a document, such as PDF pages, folded into the document), when an installation has it.
  * - the built-in engine: fetch( 'content', 'search' ) with text, class_id, class_attribute_id, section_id,
  *   subtree_array, publish_timestamp and sort_by. It cannot filter by modification date, owner or language, find
- *   any of the words, count facets or sort by relevance; those filters are not offered (capabilities()).
+ *   any of the words or count facets; those filters are not offered (capabilities()). Its relevance is the order of
+ *   eZSearchEngine::createRankTable(): the title, the exact phrase, the rest by date.
  *
  * The parameters of the former content/advancedsearch (SearchContentClassID, SearchContentClassAttributeID,
  * SearchSectionID, SearchDate, SearchTimestamp, PhraseSearchText) are read as well (mapAdvancedSearch()), so
@@ -98,6 +99,8 @@ class expContentSearchFilters
      *        languages      locale => name
      *        extended_filters  the registered eZ Find filters that exist (names)
      *        allow_empty_search  bool: the built-in engine searches without words (site.ini AllowEmptySearch)
+     *        default_sort   relevance or date: site.ini [SearchSettings] DefaultSortOrder, for the built-in engine;
+     *                       '' for an engine of an extension, which is not offered relevance
      *        maximum_limit  site.ini [SearchSettings] MaximumSearchLimit
      *        maximum_words, maximum_length  the limits of the search text (Search::searchTextLimits())
      *        class_attributes  callable( class id ) => array( id => name ) of the searchable attributes
@@ -112,7 +115,7 @@ class expContentSearchFilters
         $this->engine = $engine === self::ENGINE_EZFIND ? self::ENGINE_EZFIND : self::ENGINE_KERNEL;
         $this->catalog = $catalog + array( 'classes' => array(), 'class_groups' => array(), 'sections' => array(),
                                            'languages' => array(), 'extended_filters' => array(),
-                                           'allow_empty_search' => false, 'maximum_limit' => 50,
+                                           'allow_empty_search' => false, 'default_sort' => 'relevance', 'maximum_limit' => 50,
                                            'maximum_words' => 16, 'maximum_length' => 1024,
                                            'class_attributes' => null, 'owner' => null, 'node' => null,
                                            'default_subtree' => array() );
@@ -120,6 +123,8 @@ class expContentSearchFilters
         // a search without words (filters only) runs only where site.ini AllowEmptySearch allows it, also with eZ Find:
         // eZSolr refuses such a query then, and the page would show an error instead of asking for words
         $this->capabilities['empty_search'] = (bool)$this->catalog['allow_empty_search'];
+        if ( $this->engine === self::ENGINE_KERNEL && $this->catalog['default_sort'] === '' )
+            $this->capabilities['sorts'] = array_values( array_diff( $this->capabilities['sorts'], array( 'relevance' ) ) );
         $now = $now === null ? time() : (int)$now;
         $this->parameters = $this->normalize( self::mapAdvancedSearch( $request, $now ), $now );
     }
@@ -146,7 +151,7 @@ class expContentSearchFilters
         return array( 'modes' => array( 'all', 'phrase' ), 'modified' => false, 'published' => true, 'owner' => false,
                       'language' => false, 'facets' => false, 'empty_search' => false, 'collapse' => false,
                       'spell_check' => false,
-                      'sorts' => array_values( array_diff( array_keys( self::SORTS ), array( 'relevance' ) ) ) );
+                      'sorts' => array_keys( self::SORTS ) );
     }
 
     /**
@@ -893,6 +898,7 @@ class expContentSearchFilters
                           ? \Exponential\View\Kernel\Content\Search::pathPrefixSubTreeArray( $ini->variable( 'SiteAccessSettings', 'PathPrefix' ) )
                           : array(),
                       'allow_empty_search' => $ini->variable( 'SearchSettings', 'AllowEmptySearch' ) === 'enabled',
+                      'default_sort' => strtolower( (string)$ini->variable( 'SearchSettings', 'SearchEngine' ) ) === 'ezsearchengine' ? eZSearchEngine::defaultSortOrder() : '',
                       'maximum_limit' => (int)$ini->variable( 'SearchSettings', 'MaximumSearchLimit' ),
                       'maximum_words' => $maximumWords,
                       'maximum_length' => $maximumLength,
@@ -1036,8 +1042,8 @@ class expContentSearchFilters
             $parameters['language'] = $r['Language'];
 
         $sort = isset( $r['SortBy'] ) && is_string( $r['SortBy'] ) ? $r['SortBy'] : '';
-        // without (or with an unknown) SortBy: relevance with eZ Find, the newest change first with the built-in
-        // engine, as the search always listed it
+        // without (or with an unknown) SortBy: relevance; the newest change first with the built-in engine where
+        // site.ini [SearchSettings] DefaultSortOrder=date keeps the former order
         $parameters['sort'] = in_array( $sort, $this->capabilities['sorts'], true ) ? $sort : $this->defaultSort();
 
         $limit = 10;
@@ -1187,7 +1193,7 @@ class expContentSearchFilters
     /** @return string the sort order without SortBy */
     public function defaultSort()
     {
-        return $this->engine === self::ENGINE_KERNEL ? 'modified_desc' : 'relevance';
+        return $this->engine === self::ENGINE_KERNEL && $this->catalog['default_sort'] !== 'relevance' ? 'modified_desc' : 'relevance';
     }
 
     private static function ezfindSort( $sort )

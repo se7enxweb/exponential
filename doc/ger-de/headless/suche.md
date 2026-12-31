@@ -34,7 +34,7 @@ EnabledSetList[]=search
 | `subtree`, `sections` | Knoten-IDs, Sektions-IDs, kommagetrennt |
 | `publishedAfter`, `publishedBefore` | ISO-8601-Datum oder -Zeit; 400 `bad_request` für alles andere |
 | `language` | `ger-DE` ... |
-| `sort` | `relevance` (Standard), `published`, `modified` (neueste zuerst), `name` (A bis Z) |
+| `sort` | `relevance` (Standard; mit der Suchmaschine des Kernels: Treffer im Titel, dann der genaue Wortlaut, dann der Rest nach Datum), `published`, `modified` (neueste zuerst), `name` (A bis Z) |
 | `facets` | `class`, `section`, kommagetrennt |
 | `limit`, `offset` | 1 bis 100 (Standard 10); 0 bis 10000 |
 
@@ -70,8 +70,8 @@ End dieselbe Seite zeichnet: dieselbe Suchmaschine, Sortierung, Seitengröße, d
 | `path` | die View-Parameter der Adresse nach `content/search`: `/(text)/ostern/(class)/2,16/(sort)/name_asc/(offset)/10`; leer: die leere Suchseite |
 
 Die Antwort: `requested` (false: die leere Seite), `engine`, `text`, `textShortened`, `failed`, `total`, `offset`,
-`limit` (Treffer je Seite), `sort` (die geltende Sortierung: mit der Suchmaschine des Kernels `modified_desc`, mit
-ezfind `relevance`) und `sorts` (die angebotenen), `hasFilters`, `query` (die Suche als View-Parameter ohne Seite:
+`limit` (Treffer je Seite), `sort` (die geltende Sortierung: als Standard `relevance`; `modified_desc` mit der Suchmaschine
+des Kernels und `site.ini [SearchSettings] DefaultSortOrder=date`) und `sorts` (die angebotenen), `hasFilters`, `query` (die Suche als View-Parameter ohne Seite:
 das Suffix der Seitenleiste), `chips` (jeder aktive Filter mit der `query` der Suche ohne ihn), `spellcheck`
 ("Meinten Sie", ezfind), `subtrees` (Knoten-IDs, auf die die Anfrage die Suche begrenzt), `classGroups` (der
 Inhaltstyp-Filter, wie die Seite ihn anbietet: nicht in `[SiteSearchSuggestSettings] ExcludeClasses`, in

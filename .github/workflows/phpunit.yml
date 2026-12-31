@@ -464,6 +464,10 @@ jobs:
             # addresses and object states in several languages, which have code of their own for MongoDB
             EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/language_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --fail-on-skipped tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
+            # the order of the search results; the tests left out are of words and tables MongoDB's search does not have
+            EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/order_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
+              --fail-on-skipped --filter '::test(Title|TheTitle|Pages|ThePhrase|TheOrder|NamePatterns)' \
+              tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test \
               --log-events-text "$RUNNER_TEMP/events.txt"
@@ -473,6 +477,17 @@ jobs:
       - name: Count the skipped tests
         if: ${{ !cancelled() && steps.tests.outcome != 'skipped' && matrix.db != 'mongodb' }}
         run: php .github/scripts/skipped_tests.php .github/skipped-tests/phpunit-database.txt "$RUNNER_TEMP/events.txt"
+
+      # The order of the search results, which SQLite shows in the PHPUnit job: here on the job's own server
+      - name: Run the search result order tests
+        if: matrix.db == 'mysql' || matrix.db == 'postgresql'
+        run: |
+          case "${{ matrix.db }}" in
+            mysql) mysql -h 127.0.0.1 -uroot -e "CREATE DATABASE order_test;"; dsn=mysql://root@127.0.0.1:3306/order_test ;;
+            postgresql) psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -c "CREATE DATABASE order_test;"; dsn=postgresql://postgres@127.0.0.1:5432/order_test ;;
+          esac
+          EXP_LANGUAGE_TEST_DSN="$dsn" php -d date.timezone=America/Los_Angeles vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
 
       # The skeleton of Exponential Platform Legacy 2.5 makes its tables from share/db_schema.dba without the index
       # lengths of settings/dbschema.ini; the same is done here on the servers such a site has
@@ -779,6 +794,13 @@ jobs:
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSOracleBackendIntegrationTest.php
           php vendor/bin/phpunit --colors=always \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerOracleBackendTest.php
+
+      # The search on Oracle, in a schema of its own: the test empties the tables of the user it signs in as
+      - name: Run the search result order tests
+        run: |
+          docker exec ${{ job.services.oracle.id }} createAppUser order_test ci-ordertest FREEPDB1
+          EXP_LANGUAGE_TEST_DSN=oracle://order_test:ci-ordertest@127.0.0.1:1521/FREEPDB1 php vendor/bin/phpunit --colors=always \
+            --fail-on-skipped tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
 
       - name: Clean CI Composer overlay
         if: always()

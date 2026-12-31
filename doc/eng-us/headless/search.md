@@ -34,7 +34,7 @@ EnabledSetList[]=search
 | `subtree`, `sections` | node ids, section ids, comma-separated |
 | `publishedAfter`, `publishedBefore` | ISO 8601 date or time; 400 `bad_request` for anything else |
 | `language` | `ger-DE` ... |
-| `sort` | `relevance` (default), `published`, `modified` (newest first), `name` (A to Z) |
+| `sort` | `relevance` (default; with the kernel's engine: matches in the title, then the exact phrase, then the rest by date), `published`, `modified` (newest first), `name` (A to Z) |
 | `facets` | `class`, `section`, comma-separated |
 | `limit`, `offset` | 1 to 100 (default 10); 0 to 10000 |
 
@@ -79,8 +79,8 @@ as the PHP page, from the same code (`fetch( 'content', 'filtered_search' )`).
 | `path` | the view parameters of the address after `content/search`: `/(text)/easter/(class)/2,16/(sort)/name_asc/(offset)/10`; empty: the empty search page |
 
 The answer: `requested` (false: the empty page, "Type the words to search for."), `engine`, `text`,
-`textShortened`, `failed`, `total`, `offset`, `limit` (hits per page), `sort` (the order in effect: `modified_desc`
-by default with the kernel's engine, `relevance` with ezfind) and `sorts` (those the engine offers), `hasFilters`,
+`textShortened`, `failed`, `total`, `offset`, `limit` (hits per page), `sort` (the order in effect: `relevance`
+by default; `modified_desc` with the kernel's engine and `site.ini [SearchSettings] DefaultSortOrder=date`) and `sorts` (those the engine offers), `hasFilters`,
 `query` (the search as view parameters without the page: the pager's suffix), `chips` (each active filter with the
 `query` of the search without it), `spellcheck` ("Did you mean", ezfind), `subtrees` (node ids the request limits
 the search to), `classGroups` (the content type filter as the page offers it: not in `[SiteSearchSuggestSettings]

@@ -159,18 +159,29 @@ class expContentSearchFiltersTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'modified', 'owner', 'language', 'facets', 'empty_search' ) as $name )
             $this->assertFalse( $capabilities[$name], $name );
         $this->assertSame( array( 'all', 'phrase' ), $capabilities['modes'] );
-        $this->assertNotContains( 'relevance', $capabilities['sorts'] );
+        $this->assertSame( array_keys( expContentSearchFilters::SORTS ), $capabilities['sorts'], 'also relevance: the title, the exact phrase, the rest by date' );
 
         $p = $filters->parameters();
         $this->assertSame( 'all', $p['mode'], 'any is not offered: the default' );
         $this->assertSame( '', $p['modified']['period'] );
         $this->assertSame( 0, $p['owner']['id'] );
         $this->assertSame( '', $p['language'] );
-        $this->assertSame( 'modified_desc', $p['sort'] );
+        $this->assertSame( 'relevance', $p['sort'] );
 
         $params = $filters->kernelParameters( 10 );
         $this->assertSame( array( 'text', 'offset', 'limit', 'sort_by', 'class_id', 'section_id', 'publish_timestamp' ), array_keys( $params ) );
-        $this->assertSame( array( array( 'modified', false ) ), $params['sort_by'] );
+        $this->assertSame( array( array( 'score', false ) ), $params['sort_by'] );
+        // site.ini [SearchSettings] DefaultSortOrder=date: the newest change first, relevance when asked for
+        $byDate = self::filters( array( 'SearchText' => 'solr' ), $kernel, array( 'default_sort' => 'date' ) );
+        $this->assertSame( array( array( 'modified', false ) ), $byDate->kernelParameters( 0 )['sort_by'] );
+        $this->assertSame( 'SearchText=solr', $byDate->queryString() );
+        $byDate = self::filters( array( 'SearchText' => 'solr', 'SortBy' => 'relevance' ), $kernel, array( 'default_sort' => 'date' ) );
+        $this->assertSame( array( array( 'score', false ) ), $byDate->kernelParameters( 0 )['sort_by'] );
+        $this->assertSame( 'SearchText=solr&SortBy=relevance', $byDate->queryString() );
+        // the engine of an extension: it is not offered the relevance of the built-in one
+        $other = self::filters( array( 'SearchText' => 'solr', 'SortBy' => 'relevance' ), $kernel, array( 'default_sort' => '' ) );
+        $this->assertNotContains( 'relevance', $other->capabilities()['sorts'] );
+        $this->assertSame( array( array( 'modified', false ) ), $other->kernelParameters( 0 )['sort_by'] );
         $this->assertSame( array( 2, 1 ), $params['class_id'] );
         $this->assertSame( 1, $params['section_id'] );
         $this->assertSame( array( mktime( 0, 0, 0, 1, 1, 2026 ), mktime( 23, 59, 59, 1, 31, 2026 ) ), $params['publish_timestamp'] );

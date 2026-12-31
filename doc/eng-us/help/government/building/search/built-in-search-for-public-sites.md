@@ -36,6 +36,7 @@ keeps its index in the database; it is enough for most sites ([Site search](../.
 | `AllowEmptySearch` | `disabled` | an empty search is refused |
 | `EnableWildcard`, `MinCharacterWildcard` | `false`, `3` | `term*` searches; costly on large sites |
 | `StopWordThresholdPercent` | `60` | words in more than this share of objects are ignored |
+| `DefaultSortOrder` | `relevance` | matches in the title first, then the exact phrase, then the rest by date; `date`: by date only |
 | `DelayedIndexing` | `disabled` | `enabled` or `classbased`: index by cron instead of on publish |
 | `LogSearchStats` | `disabled` | record search phrases |
 
@@ -45,7 +46,7 @@ keeps its index in the database; it is enough for most sites ([Site search](../.
 |---|---|
 | Find pages by words | yes |
 | Respect permissions | yes |
-| Relevance ranking | basic |
+| Relevance ranking | title, exact phrase, date |
 | Facets (filter by type, date, theme) | no |
 | Very many objects | slows down |
 | Stemming per language | no |

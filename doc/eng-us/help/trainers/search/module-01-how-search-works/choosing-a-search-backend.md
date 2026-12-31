@@ -42,8 +42,8 @@ Source: [Search backends](../../../hosting/basics/search-backends.md#offering-se
 
 1. **Five questions** (5 minutes). Write them on the board:
    1. Do visitors need to filter results (by type, tag, date), that is facets? Only Solr has them.
-   2. Must the best match come first, with boosting of titles or certain classes? Solr ranks by relevance; the
-      built-in engine does not.
+   2. Must the best match come first? The built-in engine puts matches in the title first, then the exact phrase, then
+      the rest by date. Solr scores every match and can boost certain fields or classes.
    3. How many objects, and how fast does the site grow? The built-in engine slows down with very large numbers.
    4. Who will run the Solr server, watch it and rebuild its index after a failure?
    5. Is the search used much at all? Search statistics (Module 3) answer that once they are switched on.
