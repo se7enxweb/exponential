@@ -23,6 +23,8 @@
  *          rows (DuckDB 1.5 alone does not); a connection that may only read leaves the file alone
  *  DL-16 - That repair killed before each of its statements: the log is kept until the CHECKPOINT has succeeded; eight
  *          processes that open the file at once: all read every row, one of them repairs, one line in the log
+ *  DL-17 - An index on an expression whose column is dropped, and the indexes of a table that was dropped after a killed
+ *          change: left out and named in the log, and later changes of this and of other tables go on
  *  DL-11 - A data table connection (engine duckdb): problems(), test(), open(), a table made, planned again: nothing
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -556,6 +558,70 @@ $engine->close();
             $this->assertEquals( array( array( 'c' => 101 ) ), $db->arrayQuery( 'SELECT count( DISTINCT id ) AS c FROM s' ), 'the sequence goes on' );
             $db->close();
         }
+    }
+
+    /** The lines of warning.log about indexes that were left out */
+    private static function leftOut()
+    {
+        $lines = array();
+        foreach ( (array)glob( self::root() . '/var/{log,*/log}/warning.log', GLOB_BRACE ) as $file )
+            $lines = array_merge( $lines, preg_grep( '/indexes not made again/', file( $file ) ) );
+        return $lines;
+    }
+
+    /** DL-17 */
+    public function testIndexesWhoseTableOrColumnIsGone()
+    {
+        $db = $this->db();
+        $logged = count( self::leftOut() );
+        self::indexedTable( $db );
+        $db->query( 'ALTER TABLE t DROP COLUMN b' );
+        $this->assertSame( '', (string)$db->errorMessage(), 'the column of an index on an expression is dropped' );
+        $this->assertSame( array( 't own', 't_a' ), array_column( self::indexesOf( $db ), 'index_name' ) );
+        $this->assertSame( array(), $db->unfinishedIndexes() );
+        $db->query( 'ALTER TABLE t ALTER a TYPE bigint' );
+        $this->assertSame( 'BIGINT NOT NULL', self::columnsOf( $db )['a'], 'the next change of the table' );
+        $lines = self::leftOut();
+        $this->assertCount( $logged + 1, $lines );
+        $this->assertStringContainsString( 't_lower of t (gone: b)', end( $lines ) );
+        $db->close();
+
+        // stopped after the indexes were dropped, then the table is dropped too
+        $file = expDuckDBTestKit::tempFile( 'gone' );
+        $db = $this->db( $file );
+        self::indexedTable( $db );
+        $db->query( 'CREATE TABLE u ( id integer PRIMARY KEY, a integer )' );
+        $db->query( 'CREATE INDEX u_a ON u ( a )' );
+        $db->close();
+        $engine = new class( $this->library ) extends expDuckDBFFI
+        {
+            public function query( $sql, $wantRows = true )
+            {
+                if ( strpos( $sql, 'ALTER' ) === 0 )
+                    throw new RuntimeException( 'stopped' );
+                return parent::query( $sql, $wantRows );
+            }
+        };
+        $this->assertTrue( $engine->open( $file, array( 'access_mode' => 'READ_WRITE' ) ), $engine->Error );
+        try
+        {
+            ( new expDuckDBIndexKeeper( $engine ) )->change( 'ALTER TABLE t ALTER a TYPE bigint', 't' );
+            $this->fail( 'not stopped' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $engine->close();
+        }
+        $db = $this->db( $file );
+        $this->assertSame( array( 't' ), array_keys( $db->unfinishedIndexes() ) );
+        $db->query( 'DROP TABLE t' );
+        $db->query( 'ALTER TABLE u ALTER a TYPE bigint' );
+        $this->assertSame( '', (string)$db->errorMessage(), 'another table is changed' );
+        $this->assertEquals( array( array( 'n' => 'u_a' ) ), $db->arrayQuery( 'SELECT index_name AS n FROM duckdb_indexes()' ) );
+        $this->assertSame( array(), $db->unfinishedIndexes() );
+        $lines = self::leftOut();
+        $this->assertCount( $logged + 2, $lines );
+        $this->assertStringContainsString( 't_lower (the table t is gone)', end( $lines ) );
     }
 
     /** A file whose last process changed the table s, which has a serial id and 100 rows, and was killed after it */

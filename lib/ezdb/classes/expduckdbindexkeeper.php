@@ -14,7 +14,8 @@
  *
  * The indexes are written down in the table exp_duckdb_indexes before the first one is dropped. After an error they are
  * made again at once. After a killed process the table is still there: unfinished() tells, finish() makes them again. An
- * index on a column that was dropped is left out, as PostgreSQL does.
+ * index on a column that was dropped, also inside an expression, or on a table that was dropped is left out, as
+ * PostgreSQL does, and named in warning.log. The columns are written down with the index, so that it shows.
  *
  * Used by expDuckDBDB for a statement DuckDB refused for this reason; the kernel's upgrade and migration steps finish
  * what a killed process left.
@@ -68,11 +69,15 @@ class expDuckDBIndexKeeper
         $recorded = $this->recorded();
         if ( $existing === false || $recorded === false )
             return false;
+        $columns = $this->columnsOfTable( $table );
+        if ( $columns === false )
+            return false;
         $rows = array();
         foreach ( $existing as $name => $definition )
             if ( !isset( $recorded[$table][$name] ) )
-                $rows[] = '( ' . self::text( $table ) . ', ' . self::text( $name ) . ', ' . self::text( $definition ) . ' )';
-        if ( $rows && ( !$this->run( 'CREATE TABLE IF NOT EXISTS ' . self::TABLE . ' ( table_name VARCHAR NOT NULL, index_name VARCHAR NOT NULL, definition VARCHAR NOT NULL )' )
+                $rows[] = '( ' . implode( ', ', array_map( array( __CLASS__, 'text' ),
+                                                           array( $table, $name, $definition, json_encode( array_values( array_intersect( self::names( $definition ), $columns ) ) ) ) ) ) . ' )';
+        if ( $rows && ( !$this->run( 'CREATE TABLE IF NOT EXISTS ' . self::TABLE . ' ( table_name VARCHAR NOT NULL, index_name VARCHAR NOT NULL, definition VARCHAR NOT NULL, column_names VARCHAR NOT NULL )' )
                         || !$this->run( 'INSERT INTO ' . self::TABLE . ' VALUES ' . implode( ', ', $rows ) ) ) )
             return false;
         $result = true;
@@ -104,7 +109,8 @@ class expDuckDBIndexKeeper
     }
 
     /**
-     * Makes the indexes again that are written down and not there, then drops the table that holds them.
+     * Makes the indexes again that are written down and not there, then drops the table that holds them. Those whose
+     * table or column is gone are left out: DuckDB would refuse them each time, and with them every later change.
      *
      * @return bool false with $Error; what is written down stays then
      */
@@ -113,33 +119,54 @@ class expDuckDBIndexKeeper
         $recorded = $this->recorded();
         if ( $recorded === false )
             return false;
+        $leftOut = array();
         foreach ( $recorded as $table => $indexes )
         {
-            $columns = $this->rows( 'SELECT lower( column_name ) AS name FROM duckdb_columns() WHERE database_name = current_database() AND schema_name = current_schema() AND table_name = ' . self::text( $table ) );
+            $columns = $this->columnsOfTable( $table );
             $existing = $this->indexes( $table );
             if ( $columns === false || $existing === false )
                 return false;
-            foreach ( array_diff_key( $indexes, $existing ) as $definition )
-                if ( !array_diff( self::columns( $definition ), array_column( $columns, 'name' ) ) && $this->run( $definition ) === false )
+            foreach ( array_diff_key( $indexes, $existing ) as $name => $index )
+            {
+                $gone = array_diff( $index['columns'], $columns );
+                if ( !$columns )
+                    $leftOut[] = "$name (the table $table is gone)";
+                else if ( $gone )
+                    $leftOut[] = "$name of $table (gone: " . implode( ', ', $gone ) . ')';
+                else if ( $this->run( $index['definition'] ) === false )
                     return false;
+            }
         }
-        return $this->run( 'DROP TABLE IF EXISTS ' . self::TABLE ) !== false;
+        if ( $this->run( 'DROP TABLE IF EXISTS ' . self::TABLE ) === false )
+            return false;
+        if ( $leftOut && class_exists( 'eZLog' ) )
+            eZLog::write( 'DuckDB: indexes not made again, because their table or column was dropped: ' . implode( '; ', $leftOut ), 'warning.log' );
+        return true;
     }
 
     /**
-     * The columns a CREATE INDEX statement names, in lower case; an expression is not looked into.
+     * The names in the brackets of a CREATE INDEX statement, in lower case: its columns, also those inside an expression,
+     * and other words of an expression. Texts and the names of functions are not among them.
      *
      * @param string $definition
      * @return string[]
      */
-    public static function columns( $definition )
+    public static function names( $definition )
     {
         $names = array();
-        if ( preg_match( '/\sON\s[^(]*\((.*)\)/is', $definition, $m ) )
-            foreach ( explode( ',', $m[1] ) as $part )
-                if ( preg_match( '/^\s*(?:"([^"]+)"|(\w+))\s*$/', $part, $name ) )
-                    $names[] = strtolower( $name[1] !== '' ? $name[1] : $name[2] );
-        return $names;
+        if ( preg_match( '/\sON\s+(?:"(?:[^"]|"")+"|[^\s("]+)(?:\.(?:"(?:[^"]|"")+"|[^\s("]+))*[^(]*\((.*)\)/is', $definition, $m )
+             && preg_match_all( '/\'(?:[^\']|\'\')*\'|"((?:[^"]|"")+)"|\b([a-z_]\w*)\b(?!\s*\()/i', $m[1], $found, PREG_SET_ORDER ) )
+            foreach ( $found as $name )
+                if ( isset( $name[1] ) )
+                    $names[] = strtolower( $name[1] !== '' ? str_replace( '""', '"', $name[1] ) : $name[2] );
+        return array_values( array_unique( $names ) );
+    }
+
+    /** @return string[]|bool the columns of a table in lower case, none when it is not there; false with $Error */
+    protected function columnsOfTable( $table )
+    {
+        $rows = $this->rows( 'SELECT lower( column_name ) AS name FROM duckdb_columns() WHERE database_name = current_database() AND schema_name = current_schema() AND table_name = ' . self::text( $table ) );
+        return $rows === false ? false : array_column( $rows, 'name' );
     }
 
     /** @return string[]|bool name => the statement that makes it; a primary key is part of the table and not among them */
@@ -162,18 +189,18 @@ class expDuckDBIndexKeeper
         return $indexes;
     }
 
-    /** @return array[]|bool table => name => statement */
+    /** @return array[]|bool table => name => array( definition, columns ) */
     protected function recorded()
     {
         $there = $this->rows( 'SELECT table_name FROM duckdb_tables() WHERE database_name = current_database() AND schema_name = current_schema() AND table_name = ' . self::text( self::TABLE ) );
         if ( !$there )
             return $there;
-        $rows = $this->rows( 'SELECT table_name, index_name, definition FROM ' . self::TABLE . ' ORDER BY table_name, index_name' );
+        $rows = $this->rows( 'SELECT table_name, index_name, definition, column_names FROM ' . self::TABLE . ' ORDER BY table_name, index_name' );
         if ( $rows === false )
             return false;
         $recorded = array();
         foreach ( $rows as $row )
-            $recorded[$row['table_name']][$row['index_name']] = $row['definition'];
+            $recorded[$row['table_name']][$row['index_name']] = array( 'definition' => $row['definition'], 'columns' => (array)json_decode( $row['column_names'], true ) );
         return $recorded;
     }
 

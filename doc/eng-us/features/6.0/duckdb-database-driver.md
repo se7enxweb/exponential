@@ -183,7 +183,7 @@ site installed with `exp:install --db=duckdb` on DuckDB 2.0.1.
 | Migrations after the install (`exp:migration:migrate`) | works | 49 migrations: 4 applied, 40 not needed, 0 failed. Five that need to read a table's indexes are skipped ("cannot tell"), as the migration checks have no catalog query for DuckDB yet. The installer runs them before the help manuals, whose build is a background worker that holds the file for 20 to 30 minutes |
 | Upgrade captions (the database dump before an upgrade or a migration run) | **does not** | no built-in dump for DuckDB: copy the file (or `EXPORT DATABASE`) yourself and run with `--no-backup` |
 | Schema upgrades: `ALTER TABLE ... ADD COLUMN` | works | |
-| Schema upgrades: changing or dropping a column, setting `NOT NULL`, on a table with an index | works, not in a transaction | DuckDB refuses it (`Cannot alter entry ... because there are entries that depend on it`), so the driver drops the indexes of the table, runs the statement and makes them again. It writes them down first, in the table `exp_duckdb_indexes`. If the process is killed, that table stays: the next upgrade step, migration step or change of a table makes the missing indexes again. Do not remove it before |
+| Schema upgrades: changing or dropping a column, setting `NOT NULL`, on a table with an index | works, not in a transaction | DuckDB refuses it (`Cannot alter entry ... because there are entries that depend on it`), so the driver drops the indexes of the table, runs the statement and makes them again. It writes them down first, in the table `exp_duckdb_indexes`. If the process is killed, that table stays: the next upgrade step, migration step or change of a table makes the missing indexes again. Do not remove it before. An index whose column or table was dropped, also a column inside an expression, is not made again; `warning.log` names it |
 | A process killed right after a table was changed, on DuckDB 1.5 | works | DuckDB 1.5 itself cannot open the file then (`Failure while replaying WAL file ... no default database set`) when the table's id comes from a sequence. The driver attaches the file to a database in memory, where DuckDB reads its log, and opens it again; nothing is lost. One process does it while the others wait up to `LockWait`, the `.wal` file stays until DuckDB has stored its content in the database file, and `warning.log` gets one line. With `AccessMode=read_only` it leaves the file alone and reports the error. By hand, in the `duckdb` program started without a file: `ATTACH 'the-file.duckdb' AS f; CHECKPOINT f; DETACH f;`. Keep the `.wal` file. DuckDB 2.0 does not have the fault |
 | Schema upgrades: renaming a table or a column, on a table with an index | **does not** | DuckDB refuses: drop the table's indexes, rename, create them again. The shipped `update/database/` files are written for MySQL, PostgreSQL and SQLite |
 | PostgreSQL's full-text column of the audit index (`tsvector`) | does not | the audit search falls back to `LIKE`, as on SQLite |
@@ -241,7 +241,8 @@ another database can keep its analytics in DuckDB this way.
 ## Tests
 
 `tests/tests/lib/ezdb/duckdb/` (DB-less, testsuite `duckdb`) and `.../duckdb/live/` (testsuite `duckdb-live`; skipped
-without FFI or without `EXP_TEST_DUCKDB_LIBRARY`, the path of `libduckdb.so`). The GitHub job `duckdb` runs both on
+without FFI or without `EXP_TEST_DUCKDB_LIBRARY`, the path of `libduckdb.so`). The GitHub job `duckdb` runs the live tests on both
+versions, also for a pull request, and a push runs both on
 DuckDB 2.0.1 (PHP 8.5) and 1.5.6 (PHP 8.3), and on 2.0.1 installs a whole site with `exp:install --db=duckdb` and
 fetches its front page and the admin login.
 
