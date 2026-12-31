@@ -20,7 +20,7 @@ a8b253dd11acd84e316a13e7fe77b8d7  .github/scripts/run-with-windows-exit-code.ps1
 b3037b334801164d18805e43aec58664  .github/skipped-tests/phpunit-lib.txt
 28775fb3880cf28097e0ee98dc610ca2  .github/skipped-tests/phpunit-other.txt
 e8ca10669c394a15fd8f1a8850450979  .github/skipped-tests/sqlserver-localdb.txt
-f78459170f879f5193d7dee0f3c377e6  .github/skipped-tests/windows.txt
+b6eb000732a31cb6b8685d8ea02e0752  .github/skipped-tests/windows.txt
 97744f968bee29d5f51e33e0ee6d081f  .github/workflows/ci-health.yml
 535040d1b5274ef45de36d58436ed63a  .github/workflows/codeql.yml
 78c08ce3dc362bed480e3e4fdd8dc8f5  .github/workflows/customtags.yml
@@ -5054,7 +5054,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-53887ae3a6247277d28c86790b34726a  doc/changelogs/6.0/6.0.15.md
+1045bcbc3691426be14dc6cba22d8696  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5234,7 +5234,7 @@ e2a516f7c4bc0c989a595f527c163d15  doc/eng-us/bc/6.0/frankenphp.md
 0e2c6e7e224b88704ec2751a68e242f2  doc/eng-us/bc/6.0/help-content-workflow-feedback.md
 574676e730c70304294db7266381f8b6  doc/eng-us/bc/6.0/http-caching.md
 ac6e038afa43bb7abe89a1cfd1a6533e  doc/eng-us/bc/6.0/http2-and-cache-warming.md
-5be7188fa608d0e4cf5da3aca0ffeab0  doc/eng-us/bc/6.0/httpcache.md
+917070271d702b035f7cf17905700300  doc/eng-us/bc/6.0/httpcache.md
 869d3527557d514a7afb1bb6a5062513  doc/eng-us/bc/6.0/image-aliases-on-demand.md
 3063772f7b708ed38627a17d73e51136  doc/eng-us/bc/6.0/image-focal-point.md
 788ee1d6886d70a21bd15319e4ee9478  doc/eng-us/bc/6.0/image-storage-files.md
@@ -16831,7 +16831,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-c26be0971ebc90367dfa6463050da794  doc/eng-us/translation-waves.md
+8e7cd0e30213945b576483276c0226c4  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -17205,7 +17205,7 @@ cf889b0a0d4dd069a1e712446b41dc27  doc/ger-de/bc/6.0/hilfeinhalte-dita-ebooks-rev
 51e8b49f488658854f6e5be9919c8014  doc/ger-de/bc/6.0/hilfeinhalte-pruefablauf-rueckmeldung.md
 2f85d280cc30fec78fa498042ebfa2d7  doc/ger-de/bc/6.0/http-caching.md
 43d676b154295b51022f71acc225fb5f  doc/ger-de/bc/6.0/http2-und-cache-vorwaermen.md
-22e6a65a0824f3fe81539a3c166c1f7a  doc/ger-de/bc/6.0/httpcache.md
+32fccee8cc1e5ed325922f69273e2eb7  doc/ger-de/bc/6.0/httpcache.md
 4403130fa41612b509a226976f28e138  doc/ger-de/bc/6.0/inhalte-entfernen-pruefungen.md
 8107aa0cf2211154ed82e4dabc525a55  doc/ger-de/bc/6.0/inhaltsjobs.md
 8f0969a969c6db8b47b441c1ae4bd03b  doc/ger-de/bc/6.0/kernel-dienste.md
@@ -28496,7 +28496,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-ccbcd45288390501fe69d03a96ea7bc8  doc/ger-de/uebersetzungswellen.md
+5ae5036ebc60a2097abf9f904c5f5a8a  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30389,7 +30389,7 @@ d638db854cf58d6b14b5ddfaa10eda60  kernel/classes/datatypes/ezfloat/ezfloattype.p
 82cbd972bfba03e2d68c5863e2deef22  kernel/classes/datatypes/ezimage/expimagecopy.php
 7c7fe9be7457ef7c8fff9a9d7a582c58  kernel/classes/datatypes/ezimage/ezimagealiashandler.php
 e15182be1b8f18785685a32e605a2711  kernel/classes/datatypes/ezimage/ezimagefile.php
-c26bc808992c7c96eaac0b774ed4e8d1  kernel/classes/datatypes/ezimage/ezimagetype.php
+ddabf36fd5690aeca99a4a14caf320a1  kernel/classes/datatypes/ezimage/ezimagetype.php
 97d9c3a24bb91eb97f3c221c4da87028  kernel/classes/datatypes/ezinisetting/ezinisettingtype.php
 fc55cb27d76c2119ce48d5dfec8f3f0a  kernel/classes/datatypes/ezinteger/ezintegertype.php
 48a9036955bb967d1ba1dd8f7c43897f  kernel/classes/datatypes/ezisbn/ezisbn10to13converter.php
@@ -31925,7 +31925,7 @@ f151a6f3750ed48018a2fbd5d3bdf0f4  kernel/private/classes/cronjobs/exphelp.php
 50d1feb07154573ca065cefef3111918  kernel/private/classes/cronjobs/explogrotate.php
 b377fd2908ce611d62dc230c8bb8d1c8  kernel/private/classes/cronjobs/graphqlwebhooks.php
 f721d023fd0b34dc1d2625c01ce461ff  kernel/private/classes/cronjobs/hide.php
-f754fb3c55c715866c6f74b34b2542ac  kernel/private/classes/cronjobs/httpcache_cleanup.php
+faa1bb85dd92804f52f787fa0e38cc96  kernel/private/classes/cronjobs/httpcache_cleanup.php
 abba4506f753faedcb18fdee867e655d  kernel/private/classes/cronjobs/imagealiasbacklog.php
 982d7daff72d2de7585cb5413052e344  kernel/private/classes/cronjobs/indexcontent.php
 757dd42455a6b8b414a51cdc30121531  kernel/private/classes/cronjobs/internal_drafts_cleanup.php
@@ -32008,7 +32008,7 @@ bb22146ba89ac105febf760ff22ccecf  kernel/private/classes/ezscriptclusterpurge.ph
 46bad331fd7475453a1156decf7167a6  kernel/private/classes/ezscripttrashpurge.php
 d9e6ec4058836415bdbe003c424fd159  kernel/private/classes/global_functions.php
 bd72c374868a1e4b37e6b5b3595e8c73  kernel/private/classes/httpcache/exprenderswitch.php
-f8ae58669be17d78178f12cbf8d528b2  kernel/private/classes/httpcache/ezphttpcachecontract.php
+beaec753d5421729cfc1d123f24e3ea4  kernel/private/classes/httpcache/ezphttpcachecontract.php
 92e8779fda4f87fd8fb93638822e96b1  kernel/private/classes/httpcache/ezphttpcacheearlyexit.php
 2f264801b65d195fa37b1f3b224225e2  kernel/private/classes/httpcache/ezphttpcachelistener.php
 fd4a2dbdf56f759504388d14823bd41f  kernel/private/classes/httpcache/ezphttpcacheworkerdebug.php
@@ -33528,7 +33528,7 @@ e87b6557bf97b4e7a43f052afcca7015  settings/ezxml.ini
 fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 bc7108be1cb15980b984f5082a6e8cb4  settings/file.ini
 698fa5b359aeed7bab732795d403989a  settings/graphql.ini
-19779d7e1a3818109beb15a6617f59e3  settings/httpcache.ini
+253bc3253b976346af0dfab85ce22a4a  settings/httpcache.ini
 b4c9baca80b48a5a5df258c8f4bd3dd1  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
 5fff22cd63fa78d1e33d216b53985290  settings/image.ini
@@ -35690,6 +35690,7 @@ d9b417591fa84ccf842bea2c06c1ecbe  tests/tests/kernel/classes/datatypes/eZDataTyp
 27b982648031e3ab4705e08c9571f96e  tests/tests/kernel/classes/datatypes/eZISBNAndAuthorDatatypesTest.php
 cb5b9e148aef8056637d77d06e0e4a77  tests/tests/kernel/classes/datatypes/eZIdentifierAndRangeOptionDatatypesTest.php
 38e3bcdb35affc02d458c8be19970677  tests/tests/kernel/classes/datatypes/eZImageTypeAltTextTest.php
+4260b734d6625f43adb84edc9b710089  tests/tests/kernel/classes/datatypes/eZImageTypeImportDirectoriesTest.php
 4829503b8387362fa9fb75cd8be9fb7e  tests/tests/kernel/classes/datatypes/eZIniSettingDatatypeTest.php
 c7a979463957b31af5341565b3cea11e  tests/tests/kernel/classes/datatypes/eZMatrixAndOptionDatatypesTest.php
 c7b25607f2bd3704c20b23ca6ef35a0a  tests/tests/kernel/classes/datatypes/eZMultiOption2EditInputTest.php
@@ -36086,7 +36087,7 @@ c400a4746cf4d52ce9587ca3eb8a2c2c  tests/tests/kernel/classes/help/expHelpSearchH
 90347c35f56a99772336f8767c7b39b9  tests/tests/kernel/classes/help/expHelpTranslatedDocumentationTest.php
 d1690ad860c851fdb4dd34960d25c6c2  tests/tests/kernel/classes/help/expHelpViewerFoldedLongPageTest.php
 adac5192811bf518d52266dd4a6b0e72  tests/tests/kernel/classes/help/fixtures/branch-overview-svn.txt
-34f52ba59250ff9750aaec65ece94173  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
+83061bc8a79b5149c82a7b12b78c3551  tests/tests/kernel/classes/httpcache/ezpHttpCacheContractTest.php
 1f191f294be69795ae419cdf939b7b17  tests/tests/kernel/classes/httpcache/ezpHttpCacheDebugViewerTest.php
 8e0808580e979d519cc0c9347676a7c1  tests/tests/kernel/classes/httpcache/ezpHttpCacheModulePagesTest.php
 abaa50eab07c41af927a8d5470468bf1  tests/tests/kernel/classes/httpcache/ezpHttpCachePersonalAnswerTest.php
