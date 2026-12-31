@@ -5057,7 +5057,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-cf575d7707e322512451bf300b48fd65  doc/changelogs/6.0/6.0.15.md
+86f0f6cf498fc607bbe037b4d3cd6183  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9433,7 +9433,7 @@ d6e990cd38a2f63ea5ccb97e2d1cf564  doc/eng-us/guides/cloudflare/security.md
 fc6e2dffd1873aeecd103931a403f380  doc/eng-us/guides/cloudflare/storage-and-media.md
 3152cc284088510408225ad1cd3e2c20  doc/eng-us/guides/collected-information.md
 a94049905edd33b0e2e840ef24521023  doc/eng-us/guides/content-history.md
-8a7f4c03d3befe9b5baa6045239f3d3e  doc/eng-us/guides/content-languages.md
+2290b8c1faf943cbf0a91a9c5cec0d16  doc/eng-us/guides/content-languages.md
 9d935a48c2378e8c3ac44f2fa582f788  doc/eng-us/guides/content-model-and-editing.md
 b771e77a312cac5ddfd45aeda70aeb6a  doc/eng-us/guides/contributing-to-expcomponents.md
 88a479f21678467c1dcda9c05032d0b3  doc/eng-us/guides/cronjobs.md
@@ -9838,7 +9838,7 @@ f2f2c83e230abbb59285b645407ee3d0  doc/eng-us/help/advocates/objection-can-we-fin
 85079d078096404a83a7e3b717185fb8  doc/eng-us/help/advocates/objection-is-it-still-alive.md
 5db7b3858d804d41b1aba1e6b42ce3bf  doc/eng-us/help/advocates/objection-open-source-security.md
 32e8d5da75ddac2b52cdaceb93c20a24  doc/eng-us/help/advocates/objection-php-and-modern-technology.md
-4a51009c3ecdc6c98b304af4b777fea5  doc/eng-us/help/advocates/objection-why-not-another-cms.md
+94fafbeea4635da635157757229f3c3b  doc/eng-us/help/advocates/objection-why-not-another-cms.md
 bc0f1e8e641a314c15ffebcdf8a5a9fb  doc/eng-us/help/advocates/one-page-fact-sheet.md
 751f551bd1a1a610d6d8a82bde9d1a98  doc/eng-us/help/advocates/pointing-to-the-right-help-page.md
 f296ac789a7d50faf91e855528327526  doc/eng-us/help/advocates/presenting-at-a-user-group-or-class.md
@@ -9867,7 +9867,7 @@ c16521f17c4689990e1b36abe4ecdbde  doc/eng-us/help/advocates/talking-points-acces
 46fdc4f9036c7d2ffef39ccc6846e667  doc/eng-us/help/advocates/talking-points-for-editors.md
 efb9012bd7ea54345a5de0f63417f28a  doc/eng-us/help/advocates/talking-points-help-and-free-documentation.md
 cd60c6aa5b6eba65e43a12e9ba64397e  doc/eng-us/help/advocates/talking-points-hosting-databases-and-freedom.md
-1c9d0ce0197b4f57c8e211a1bcac1f17  doc/eng-us/help/advocates/talking-points-languages-and-right-to-left.md
+5a500fdb853ae3a72e6d1d617a557290  doc/eng-us/help/advocates/talking-points-languages-and-right-to-left.md
 7ebdc30b10b72fb8350a77c1bba48173  doc/eng-us/help/advocates/talking-points-longevity-and-history.md
 580cc13306f0dba916315db5a2bafd05  doc/eng-us/help/advocates/talking-points-open-source-and-licensing.md
 bf94573b5ae19749a8341eee01fdf6da  doc/eng-us/help/advocates/talking-points-security.md
@@ -10338,12 +10338,12 @@ f59067152a19c99bf7eef4e88e56525a  doc/eng-us/help/bundlers/versions-tags-and-pin
 be1e7c7752171587eeb409e6fff7ea11  doc/eng-us/help/business/brand-and-naming-rules.md
 c5b66a3fc8f601a5988c94f29279bc26  doc/eng-us/help/business/case-studies-and-content-marketing.md
 f9dadc16ae509094568e4ae672066a19  doc/eng-us/help/business/community-and-ecosystem.md
-aa6193c95baed94ea940fea20dc00bfc  doc/eng-us/help/business/comparing-exponential-factually.md
+e98e8fcbed8da2c685dcae5e59787d87  doc/eng-us/help/business/comparing-exponential-factually.md
 3651e7d6c33ade16a01310b758464e6a  doc/eng-us/help/business/demo-scripts.md
-b8274e54a4f343d7e01b4b89b38423ea  doc/eng-us/help/business/feature-highlights-for-customers.md
+fd650bab5541bef689c8ba1de716fd29  doc/eng-us/help/business/feature-highlights-for-customers.md
 64fd172bde336d9cc3693b9a60137868  doc/eng-us/help/business/growing-the-community.md
 b35e257e1e3f4b17341300d6932f2002  doc/eng-us/help/business/licensing-for-buyers.md
-492308f1f92009673244076586304028  doc/eng-us/help/business/objection-handling.md
+10e65707bdbd7a2b07ec0644febdb65f  doc/eng-us/help/business/objection-handling.md
 dbf99d6a3f80b86730754c537a845b58  doc/eng-us/help/business/positioning-and-value-proposition.md
 49cda6603ee048d56ac4cb914cd6ee04  doc/eng-us/help/business/sales-and-marketing-start-here.md
 0a7548e0af2bce4b79d7208470256f4a  doc/eng-us/help/business/who-exponential-is-for.md
@@ -10431,9 +10431,9 @@ b13e251588378ee8de46aa33d9f466c3  doc/eng-us/help/businesses/mobile-and-headless
 222bb3c2ade96e63ae56c1bfd869d723  doc/eng-us/help/businesses/multilingual/README.md
 b8fc54c6727ab5fefa2be2301d476d38  doc/eng-us/help/businesses/multilingual/assisted-translation-with-exponential-intelligence.md
 ab76f8fef268071a653f411c233dbb09  doc/eng-us/help/businesses/multilingual/currencies-dates-and-formats.md
-a8e02a4877d45f638c6cd8f51952fd6f  doc/eng-us/help/businesses/multilingual/languages-and-locales.md
-b5568dcce605389c681ec0804010b1af  doc/eng-us/help/businesses/multilingual/multilingual-checklist.md
-d2ce6e0d478a832474578b23ed567f3b  doc/eng-us/help/businesses/multilingual/multilingual-planning.md
+38b8ec3d8870135062c5c4846a188d0a  doc/eng-us/help/businesses/multilingual/languages-and-locales.md
+0efac84c9ddb6bde6842cb21d9f0d006  doc/eng-us/help/businesses/multilingual/multilingual-checklist.md
+8dd3ab2d0201deb36d5ef00b9e4151c0  doc/eng-us/help/businesses/multilingual/multilingual-planning.md
 4b90bcd22f96de7bf2bb24666a21cc30  doc/eng-us/help/businesses/multilingual/right-to-left-markets.md
 1301e5c295204a12b1c3a7c5da121e4e  doc/eng-us/help/businesses/multilingual/translation-workflow.md
 deda196e0f0453ab0a785bf9c7bfa39e  doc/eng-us/help/businesses/multisite/README.md
@@ -10841,7 +10841,7 @@ a963a2fe3f3ad2e0c49ebfc854e7b7de  doc/eng-us/help/customers/day-to-day/team-role
 5c70d17e70264c2dc9b4457fadf7761a  doc/eng-us/help/customers/day-to-day/weekly-owner-routine.md
 2ab46ab31beb6e4a54ae0a5e87eff6ee  doc/eng-us/help/customers/first-30-days-as-owner.md
 bd35afa9133a43d10c1598df10acb2ca  doc/eng-us/help/customers/growth/README.md
-80e3587b7e96fad579ff9082e99f7722  doc/eng-us/help/customers/growth/adding-a-language.md
+90c8041507913fa0fdf8170ca3eaa797  doc/eng-us/help/customers/growth/adding-a-language.md
 6e5fa9f1cdba284ac6f8917316d0e276  doc/eng-us/help/customers/growth/adding-a-site.md
 9a384559afa915ac1e6ea624588c29ea  doc/eng-us/help/customers/growth/campaign-landing-page-checklist.md
 e50d48287cac0b86df848a78479f4317  doc/eng-us/help/customers/growth/exponential-intelligence.md
@@ -11888,7 +11888,7 @@ c01855605fa14bfb59bc31226e98b27f  doc/eng-us/help/government/faq/training-faq.md
 69149e005fe6ec1478819cc3c911f755  doc/eng-us/help/government/glossary/terms-m-to-r.md
 8bfd5096a27a4d742add7249e60a375b  doc/eng-us/help/government/glossary/terms-s-to-z.md
 24cd71173477faa253afad9b57d9d04c  doc/eng-us/help/government/government-start-here.md
-19d8706f06908a68b419efa5a9b03064  doc/eng-us/help/government/languages/README.md
+0c636a24de99291e84e6997b220de449  doc/eng-us/help/government/languages/README.md
 3cb7f31aab796d7fb8562b66bb3d7f80  doc/eng-us/help/government/languages/a-siteaccess-per-language.md
 c6b27bf939cf1599ec70f852a4f94fbf  doc/eng-us/help/government/languages/adding-a-content-language.md
 ff601bc74931230631d830ab421be4f9  doc/eng-us/help/government/languages/administration-interface-languages.md
@@ -11902,8 +11902,8 @@ c5c32dbcb8ef7d660d139fab5fab4926  doc/eng-us/help/government/languages/html-lang
 ca59529f07d2d93069a603fce0685145  doc/eng-us/help/government/languages/indigenous-languages-of-the-americas.md
 443cb661aaa86c8d6ae8085e8e25a21b  doc/eng-us/help/government/languages/interface-translation-fallbacks.md
 f1aa200fb88181905102f1ebbc36c466  doc/eng-us/help/government/languages/language-addresses-path-or-host.md
-1df943de43d882898e3181106559959e  doc/eng-us/help/government/languages/languages-at-a-glance.md
-ebf10f0f0a45672c704ae30e75c1587b  doc/eng-us/help/government/languages/languages-checklist.md
+0a2241da11cb45fb9b30647ef695b3ab  doc/eng-us/help/government/languages/languages-at-a-glance.md
+6eff4861f12d07f9b59038be02692181  doc/eng-us/help/government/languages/languages-checklist.md
 489fafc26c553161b9ce49298a36b6a6  doc/eng-us/help/government/languages/main-language-of-an-item.md
 6fdd09667564903b5c3635a78f7fe501  doc/eng-us/help/government/languages/minority-and-regional-languages.md
 9e33010435140e47bec35e153b3a889d  doc/eng-us/help/government/languages/multilingual-search.md
@@ -11914,7 +11914,7 @@ d50a16418fff84bc6a6630e73a4f27a3  doc/eng-us/help/government/languages/right-to-
 64fd2d15eacd7bbb9ed597bfa85ad2ae  doc/eng-us/help/government/languages/right-to-left-languages-on-public-sites.md
 ca3fbe7f306e6469b013486f341a1d6d  doc/eng-us/help/government/languages/second-and-third-official-languages.md
 d8d77a82f13e5e7c45ec5d94f9ea4944  doc/eng-us/help/government/languages/testing-a-multilingual-site.md
-a946da0bd4399e537e09a65929bfd30d  doc/eng-us/help/government/languages/the-62-language-limit.md
+8671493441fdc7206c3cb69d00df7ec8  doc/eng-us/help/government/languages/the-62-language-limit.md
 bfb9a6ceb549eabc85f4b41e7204c5c7  doc/eng-us/help/government/languages/the-language-switcher.md
 bd8f1ba64b087746a4eda3d3b137b278  doc/eng-us/help/government/languages/translating-an-item-step-by-step.md
 8521df5eec3962cb3867148eb862fe0a  doc/eng-us/help/government/languages/translation-workflow-and-approval.md
@@ -12195,7 +12195,7 @@ f1aceef3a44c844d975a51cb8a42230e  doc/eng-us/help/government/procurement/require
 8134f19d5adbc2e604b77dea4fac1f5e  doc/eng-us/help/government/procurement/requirements/hosting-and-data-location-requirements.md
 4520731ef7240ee5a9505d03c01f09d1  doc/eng-us/help/government/procurement/requirements/how-to-write-verifiable-requirements.md
 ddb095605f1a75e71000420c9fbcdc41  doc/eng-us/help/government/procurement/requirements/integration-and-api-requirements.md
-55d5b00cce2d7ea53723926e03ff2f76  doc/eng-us/help/government/procurement/requirements/language-and-multilingual-requirements.md
+b077787e0680225713ba2c5fbb440b88  doc/eng-us/help/government/procurement/requirements/language-and-multilingual-requirements.md
 015781cf46bd140e2c2f3004db47d201  doc/eng-us/help/government/procurement/requirements/mapping-requirements-to-evidence.md
 43f8b23ab146dd0c28a97112e8aa7a76  doc/eng-us/help/government/procurement/requirements/open-source-and-licensing-requirements.md
 d9f79bdf13e2f45ca3e1dff42ac9da29  doc/eng-us/help/government/procurement/requirements/operations-and-monitoring-requirements.md
@@ -12211,7 +12211,7 @@ d9f79bdf13e2f45ca3e1dff42ac9da29  doc/eng-us/help/government/procurement/require
 9117c4e857ea7c912309c569651a5952  doc/eng-us/help/government/procurement/tender-templates/exit-and-data-return-clause.md
 2caba6c7e6830f9a75d1e24929a7979b  doc/eng-us/help/government/procurement/tender-templates/hosting-and-data-location-clause.md
 f0899f13241ad3ee2b9400bc8f83e0ae  doc/eng-us/help/government/procurement/tender-templates/intellectual-property-of-custom-work-clause.md
-477b9c1a9f1962f6e82b9a5190312a17  doc/eng-us/help/government/procurement/tender-templates/multilingual-clause.md
+37602f8a31c8eb41410f189531f51259  doc/eng-us/help/government/procurement/tender-templates/multilingual-clause.md
 8e950e52c53ed5ccb2b84f5dcaa7ab6f  doc/eng-us/help/government/procurement/tender-templates/open-source-license-and-source-availability-clause.md
 200c51a80d70ad8e5d7123ce835dc5d8  doc/eng-us/help/government/procurement/tender-templates/privacy-and-data-processing-clause.md
 99fd919641e89d8fea2681e829df71f7  doc/eng-us/help/government/procurement/tender-templates/rfp-outline.md
@@ -12539,7 +12539,7 @@ e95d2d8ea12ff916c512799839af755e  doc/eng-us/help/government/tasks/publishing/up
 f7280958fec2f7c65729eb87d22f784a  doc/eng-us/help/government/tasks/sites-and-languages/add-a-language-switcher.md
 9c0790088ca6490792143fa7f542990d  doc/eng-us/help/government/tasks/sites-and-languages/add-a-license-field-to-a-dataset-class.md
 e08924c5e51f6ad4c51c0378a5e44c6c  doc/eng-us/help/government/tasks/sites-and-languages/add-a-map-location-to-a-service-point.md
-fe683bcd90bbb606697fa176a9c19671  doc/eng-us/help/government/tasks/sites-and-languages/add-a-new-content-language.md
+62204c4d5d550667277e32a128d76fcc  doc/eng-us/help/government/tasks/sites-and-languages/add-a-new-content-language.md
 3ede9d227bdb6a2e2ddc84b906b05b30  doc/eng-us/help/government/tasks/sites-and-languages/add-a-newsletter-list-for-alerts.md
 d97ddbc9fb489b6189f27e25c644d6ea  doc/eng-us/help/government/tasks/sites-and-languages/add-a-right-to-left-language-site.md
 c89182443dc6b2df19ee91013de0f91b  doc/eng-us/help/government/tasks/sites-and-languages/change-the-main-language-of-an-item.md
@@ -13508,7 +13508,7 @@ b16d84109ce2b74811efe3823775a2db  doc/eng-us/help/leadership/becoming-a-communit
 1b77295ff8932d55f7f56211bbbe320f  doc/eng-us/help/leadership/estimating-and-scoping-with-extensions.md
 5a9449936d618b025a0066f11d43c109  doc/eng-us/help/leadership/kpis-from-logs-and-audit.md
 f164d156ea1b513d68b65635162fb17c  doc/eng-us/help/leadership/leadership-reading-path.md
-48db566cd9a38137b995eed3cc8fd489  doc/eng-us/help/leadership/multisite-and-multilingual-planning.md
+c56706542f0e1e3d8f16ed9cba6d5119  doc/eng-us/help/leadership/multisite-and-multilingual-planning.md
 e602b0993bcdef3c2ec2e1111c535896  doc/eng-us/help/leadership/planning-an-exponential-project.md
 e75bcf128f2c85e0f82ffdebe0094e37  doc/eng-us/help/leadership/project-managers-start-here.md
 d9d1b521d4db9e6ae074ffc5479ae0f9  doc/eng-us/help/leadership/project-templates.md
@@ -13516,7 +13516,7 @@ e9f4e723e4e39d35dbf1776fd9680047  doc/eng-us/help/leadership/quality-gates-and-a
 3e0829b78dec75d2037d37c2161ff21c  doc/eng-us/help/leadership/release-and-upgrade-planning.md
 df83b7601ad7830b43ca07231609b105  doc/eng-us/help/leadership/risk-management.md
 138094bad4be5fece4ed0f71693f107f  doc/eng-us/help/leadership/running-a-team-on-git.md
-b33523861690c2a96800974428e456d8  doc/eng-us/help/leadership/what-exponential-is.md
+e7a09c9bae707ad0f1e9e4321e5e7001  doc/eng-us/help/leadership/what-exponential-is.md
 8d61e8f5d772e4bf6a332b17bcae4dec  doc/eng-us/help/leadership/working-together.md
 9f2474ca13637416c272f8e411cdf071  doc/eng-us/help/leadership/working-with-the-community.md
 4eb52c126a283e1bd09623bfeb29fb53  doc/eng-us/help/local-businesses/a-fast-free-brochure-site-for-your-business.md
@@ -14188,7 +14188,7 @@ a9b24a13f1ab535b08d6f9c014447027  doc/eng-us/help/press/story-free-documentation
 a036f08a1a2448312c8432ffadfd7be2  doc/eng-us/help/press/story-how-velocity-figures-are-measured.md
 15c86d8c57c1ac26a46d5f77b88e2f57  doc/eng-us/help/press/story-install-in-one-command.md
 bb2bd8d825652f9db893a5997b9e5f00  doc/eng-us/help/press/story-jquery-4-and-the-end-of-yui.md
-0dc661964b4d1093ea2c172ff605af55  doc/eng-us/help/press/story-languages-and-right-to-left.md
+aa1d35376280348bf38bff52e4ae29f5  doc/eng-us/help/press/story-languages-and-right-to-left.md
 04bce47ecc29c085aa0c331f0a5e90cc  doc/eng-us/help/press/story-longevity.md
 fe22e159b50e0fb1f13a954213085195  doc/eng-us/help/press/story-maintenance-mode-and-operations.md
 f3063b9600009de4cf5807c5e51451c7  doc/eng-us/help/press/story-mongodb.md
@@ -14363,7 +14363,7 @@ abdb871776f2e6f820b70fd0b2cea2ec  doc/eng-us/help/resellers/offers/e-commerce-of
 9e63e710820d8f6f3f69ecb7be92b1d5  doc/eng-us/help/resellers/offers/hosting-requirements-for-offers.md
 0bb25e78726da41c93df6418b7d00b0d  doc/eng-us/help/resellers/offers/margin-and-cost-worksheet.md
 06e89c6bb850a3798784d9bb051915bf  doc/eng-us/help/resellers/offers/multi-site-offers.md
-f3dd10a4e326cffdf621415a8537de99  doc/eng-us/help/resellers/offers/multilingual-offers.md
+705039e003ed1dcad0f7ac8ba693a831  doc/eng-us/help/resellers/offers/multilingual-offers.md
 91039ea34713350dbc7d97e9241cffc4  doc/eng-us/help/resellers/offers/packaging-offers-in-tiers.md
 0ea43d5641226baa18b75284870afab8  doc/eng-us/help/resellers/offers/pricing-worksheet.md
 9faf1aef1ed900e29b11dce51d4f36a7  doc/eng-us/help/resellers/offers/pricing-your-offer.md
@@ -14379,7 +14379,7 @@ f3dd10a4e326cffdf621415a8537de99  doc/eng-us/help/resellers/offers/multilingual-
 ec66bbf191222b2f0aa5d220c6460f8e  doc/eng-us/help/resellers/responsibilities/security-responsibilities.md
 edb484df975ad61530671bd279b365d2  doc/eng-us/help/resellers/sales/case-studies.md
 850e66ab58a49218ada5e95c035b59ac  doc/eng-us/help/resellers/sales/factual-comparisons.md
-d1b3fddc90a689ed81f267e980d1c770  doc/eng-us/help/resellers/sales/handling-objections.md
+4925a7c72791ba1498d7183eec1a265d  doc/eng-us/help/resellers/sales/handling-objections.md
 dbbe64ddc3663c76a4e1cc2c265ca530  doc/eng-us/help/resellers/sales/lead-handoffs.md
 27906fdfc26e9926c7891b91fa988237  doc/eng-us/help/resellers/sales/marketing-kit.md
 a5222d6181149b9dc971b6b0e7f50ec8  doc/eng-us/help/resellers/sales/naming-and-brand.md
@@ -14493,7 +14493,7 @@ b5a173de7fbbcf4fb8e5e0f4f5f7733e  doc/eng-us/help/software-engineers/exponential
 9c2f302ca8896e3ad7345fb277e0bf35  doc/eng-us/help/software-engineers/git-workflow.md
 7d93f547408e729d47bc65360d8e3c0c  doc/eng-us/help/software-engineers/glossary-for-software-engineers.md
 5e8a8e67a5a61c361232522b0689b51d  doc/eng-us/help/software-engineers/http-security-csp-and-proxies.md
-aa346c4e427a0ab1071682bce92f6e0a  doc/eng-us/help/software-engineers/i18n-and-right-to-left.md
+5ec37d3940080774c92e0062c37756ff  doc/eng-us/help/software-engineers/i18n-and-right-to-left.md
 0f27d10fdb2be0b5bb7f052d52b4f675  doc/eng-us/help/software-engineers/incident-handling.md
 e85ae4119222d905b1bac798c79aa3ca  doc/eng-us/help/software-engineers/kernel-lib-and-extensions.md
 41402c72ed94d1225e02856e62fb0f94  doc/eng-us/help/software-engineers/migrations-for-software-engineers.md
@@ -15174,7 +15174,7 @@ e648733cd07ef92a116e47f0e571530a  doc/eng-us/help/trainers/site-administrators/m
 a6161ee1fc76dab20e60be623a885364  doc/eng-us/help/trainers/site-administrators/module-03-roles-and-policies/roles-policies-and-limitations.md
 04ffa7f4c8db5c542ee40f3fa0ac24b3  doc/eng-us/help/trainers/site-administrators/module-03-roles-and-policies/testing-what-a-user-may-do.md
 a79495e808eef269ec480fc03d87a886  doc/eng-us/help/trainers/site-administrators/module-04-sections-siteaccesses-and-states/README.md
-6a5bf381695a2c798021d169e30f888a  doc/eng-us/help/trainers/site-administrators/module-04-sections-siteaccesses-and-states/content-languages.md
+38e4c54c4a1df889ba3053265f499ad1  doc/eng-us/help/trainers/site-administrators/module-04-sections-siteaccesses-and-states/content-languages.md
 1fa81ee81587185aeaf98d148dec968b  doc/eng-us/help/trainers/site-administrators/module-04-sections-siteaccesses-and-states/object-states.md
 17a539a530d2659a71fc5cac67a4ec8e  doc/eng-us/help/trainers/site-administrators/module-04-sections-siteaccesses-and-states/sections.md
 b28e97c2b408be8b399e6713b6b1c621  doc/eng-us/help/trainers/site-administrators/module-04-sections-siteaccesses-and-states/siteaccesses-for-administrators.md
@@ -16835,7 +16835,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-9ff280f3dcc649853027692f0816fd66  doc/eng-us/translation-waves.md
+1821e0e438ac50b9b207b902e81babbf  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -17025,7 +17025,7 @@ a112654cf252d9f6aeadced5e29898ce  doc/ger-de/anleitungen/haproxy/topologien.md
 79aac653572eeb930b4393d072ec1e84  doc/ger-de/anleitungen/ihre-geraete-und-sitzungen.md
 885d3b7c7bc4fd22e0233531eea6d8eb  doc/ger-de/anleitungen/inhalte-aus-php-schreiben.md
 4d38533637ba2e7df8f317c5a2a6bedf  doc/ger-de/anleitungen/inhaltsmodell-und-bearbeitung.md
-174f3ad69acafea3486c58b2147b0a91  doc/ger-de/anleitungen/inhaltssprachen.md
+7782f38a7eed625365babaa34c093400  doc/ger-de/anleitungen/inhaltssprachen.md
 4655d8bbfbafc40c91f5844c20a95036  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
@@ -23470,14 +23470,14 @@ f76bb156e20afd1ef98a8e422a9031ac  doc/ger-de/hilfe/fuehrung/hosting-datenbank-un
 8bc7bc68acca06e116f9071e16d955ff  doc/ger-de/hilfe/fuehrung/kennzahlen-aus-logs-und-audit.md
 065805e2168f81e225642ffec3454bf6  doc/ger-de/hilfe/fuehrung/lesepfad-fuer-fuehrungskraefte.md
 1ef6c7e9067dd37709d17634890ea2f7  doc/ger-de/hilfe/fuehrung/mit-der-community-arbeiten.md
-29ab00bd53350d0f303d6bfe46ab9947  doc/ger-de/hilfe/fuehrung/multisite-und-mehrsprachigkeit-planen.md
+17ddc9ec1d528e6774440b9bf617aaf2  doc/ger-de/hilfe/fuehrung/multisite-und-mehrsprachigkeit-planen.md
 a7c9fe52c41aede2634beaad144a3e11  doc/ger-de/hilfe/fuehrung/projektleiter-hier-beginnen.md
 c98641650244b4cc1e3ea0aceb77e219  doc/ger-de/hilfe/fuehrung/projektvorlagen.md
 613ce466e62565d82dbb9e78585abfb2  doc/ger-de/hilfe/fuehrung/qualitaetsschranken-und-abnahme.md
 6ea99b27804a7186a7a7b39e29c7755a  doc/ger-de/hilfe/fuehrung/release-und-upgrade-planung.md
 d7929a8f83f9a7d3fc9fd98131aec2f9  doc/ger-de/hilfe/fuehrung/risikomanagement.md
 abc371e20212b733ef9a142558fff293  doc/ger-de/hilfe/fuehrung/schaetzen-und-abgrenzen-mit-erweiterungen.md
-d85ba774f53db50bafe85d55200ce1bb  doc/ger-de/hilfe/fuehrung/was-exponential-ist.md
+1f8ba7e35d0882c344e8da99073adc4d  doc/ger-de/hilfe/fuehrung/was-exponential-ist.md
 4417fa9148486f29d72a20a2b79d0c09  doc/ger-de/hilfe/fuehrung/workshops-zur-inhaltsmodellierung.md
 51c7185880eaae7468dc302419c289ad  doc/ger-de/hilfe/fuehrung/zusammenarbeiten.md
 56ef31e19c7ab38f7c3c75f4b6795b76  doc/ger-de/hilfe/fuersprecher/7x-und-die-foundation.md
@@ -23517,7 +23517,7 @@ c75eef94ee3415e659034c08cea2788e  doc/ger-de/hilfe/fuersprecher/einwand-fachkrae
 ef75faadcd87bbd984a0b4d9fe83a8cc  doc/ger-de/hilfe/fuersprecher/einwand-lebt-es-noch.md
 615e231e45d6c973a3fe35eacc6d68fa  doc/ger-de/hilfe/fuersprecher/einwand-php-und-moderne-technik.md
 6d1ad77efb56aa70f643681b3d760580  doc/ger-de/hilfe/fuersprecher/einwand-sicherheit-von-open-source.md
-22294bb6ea3c36805052d678ae1cff24  doc/ger-de/hilfe/fuersprecher/einwand-warum-nicht-ein-anderes-cms.md
+333d0a9f1e7105c1470a26630dd3fe02  doc/ger-de/hilfe/fuersprecher/einwand-warum-nicht-ein-anderes-cms.md
 ca779d3504f68a617e5697313df7a590  doc/ger-de/hilfe/fuersprecher/faktenblatt.md
 0d05102a5145e8db51eb717ce83a35dc  doc/ger-de/hilfe/fuersprecher/faq-fuer-fuersprecher.md
 be4064267c6e77f5c7327a893cc91383  doc/ger-de/hilfe/fuersprecher/faq-fuer-neue.md
@@ -23546,7 +23546,7 @@ d99a17619866011de02aea3e5ee25bdd  doc/ger-de/hilfe/fuersprecher/gespraechspunkte
 5de3892c8d9b3318d155dba9c324260f  doc/ger-de/hilfe/fuersprecher/gespraechspunkte-langlebigkeit-und-geschichte.md
 e1b628126268b15383a6797e2489049a  doc/ger-de/hilfe/fuersprecher/gespraechspunkte-open-source-und-lizenzierung.md
 9fdfc9464911a914bf43f93c85440308  doc/ger-de/hilfe/fuersprecher/gespraechspunkte-sicherheit.md
-d728700f0e36f4dcb5677e5763292f3e  doc/ger-de/hilfe/fuersprecher/gespraechspunkte-sprachen-und-rtl.md
+3d82f6e14008a24c679c6ad119b7c606  doc/ger-de/hilfe/fuersprecher/gespraechspunkte-sprachen-und-rtl.md
 5770f7ef7aa60a632c4b7eafa02309c1  doc/ger-de/hilfe/fuersprecher/github-fuer-fuersprecher.md
 0dd5888cb42495c30f5a64df4b34ebf6  doc/ger-de/hilfe/fuersprecher/glossar-fuer-fuersprecher.md
 943fa0093afd37cd50782716c0c40a1a  doc/ger-de/hilfe/fuersprecher/ideen-fuer-anerkennung.md
@@ -23632,11 +23632,11 @@ d1f442442cf9a852a0e7ab8313ab98a3  doc/ger-de/hilfe/gemeinschaft/so-funktioniert-
 7f4b90bd13c9366d07476b8921e4f15b  doc/ger-de/hilfe/geschaeft/community-und-oekosystem.md
 4568fbc126361babe7545b1d88ed29e9  doc/ger-de/hilfe/geschaeft/demo-drehbuecher.md
 9a07fdf1301bd6a0b991b1721558db72  doc/ger-de/hilfe/geschaeft/die-community-wachsen-lassen.md
-11b23351a2cfa66cbc5b166464df31ee  doc/ger-de/hilfe/geschaeft/einwandbehandlung.md
-6549d0aa4fad35a47799f02e2b048f75  doc/ger-de/hilfe/geschaeft/exponential-sachlich-vergleichen.md
+c5bb6208e2ffab356a74f2b95c65f021  doc/ger-de/hilfe/geschaeft/einwandbehandlung.md
+3d67a38741aa743ef7442febc0863e03  doc/ger-de/hilfe/geschaeft/exponential-sachlich-vergleichen.md
 e5a00928e73cd820946918344f9586d1  doc/ger-de/hilfe/geschaeft/fallstudien-und-content-marketing.md
 d4d42b2022ae4b93c1ffa661f5cfbc6b  doc/ger-de/hilfe/geschaeft/fuer-wen-exponential-ist.md
-a2d4a4fb53f201f2980610efd41ce654  doc/ger-de/hilfe/geschaeft/funktionshighlights-fuer-kunden.md
+de17272b70770a5a9090f7edb24acd9b  doc/ger-de/hilfe/geschaeft/funktionshighlights-fuer-kunden.md
 754682749d4ad31a17d4e0b691618ace  doc/ger-de/hilfe/geschaeft/lizenzen-fuer-kaeufer.md
 30bcbb8324eab25c5175fd9241992738  doc/ger-de/hilfe/geschaeft/marken-und-namensregeln.md
 10cff6c0c6fcf218de9b2826f087be36  doc/ger-de/hilfe/geschaeft/positionierung-und-nutzenversprechen.md
@@ -24197,7 +24197,7 @@ c03f05aa8bd89bd4bc39125820516406  doc/ger-de/hilfe/kunden/wachstum/README.md
 c8910c28268916f994a9c458727b2a42  doc/ger-de/hilfe/kunden/wachstum/arbeitsblatt-wachstums-roadmap.md
 9efea0f2176e853843d333bca7d3023f  doc/ger-de/hilfe/kunden/wachstum/checkliste-kampagnen-landingpages.md
 d769d89b42664c11754cfd64e22f090d  doc/ger-de/hilfe/kunden/wachstum/eine-integration-planen.md
-c43cfecb7b075c1502677a7dd15a671a  doc/ger-de/hilfe/kunden/wachstum/eine-sprache-hinzufuegen.md
+24e29d2f347c128ec0885b2be0c47ae2  doc/ger-de/hilfe/kunden/wachstum/eine-sprache-hinzufuegen.md
 19eaa9f53b0e9750647609f3643e32d4  doc/ger-de/hilfe/kunden/wachstum/eine-website-hinzufuegen.md
 846e221ca92c1726a91698850fa7e063  doc/ger-de/hilfe/kunden/wachstum/exponential-intelligence.md
 1c7310beeede8ea0e91e8dfaa5fd1126  doc/ger-de/hilfe/kunden/wachstum/formulare-und-gesammelte-informationen.md
@@ -24879,7 +24879,7 @@ f6be1ea148c5aa484d60d6a719335de5  doc/ger-de/hilfe/presse/thema-multisite.md
 9e12d9cb678e4ed1bf8b1a52e51d98a0  doc/ger-de/hilfe/presse/thema-open-source-und-lizenzen.md
 8ea1951e8d423c5953e99c1fb4e3057c  doc/ger-de/hilfe/presse/thema-sechs-datenbanken.md
 eb293b9a2b2c554bd7e7b5ad57542e52  doc/ger-de/hilfe/presse/thema-sicherheit.md
-54af4defa0f14f9f30ff40eb8f7bc05a  doc/ger-de/hilfe/presse/thema-sprachen-und-rechts-nach-links.md
+c4f161ac20e4547bad993206b96bba67  doc/ger-de/hilfe/presse/thema-sprachen-und-rechts-nach-links.md
 a8549f9eb3fb2124b2364102e99deed7  doc/ger-de/hilfe/presse/thema-sqlite-als-standard.md
 bb7df75ca333e26b76fb4e7d0201a5ef  doc/ger-de/hilfe/presse/thema-suche.md
 27a816469b5754fcaab11b1d47a27ec8  doc/ger-de/hilfe/presse/thema-wie-die-velocity-zahlen-gemessen-werden.md
@@ -25167,7 +25167,7 @@ d8eec73719e30ae6b2d8734787236d5e  doc/ger-de/hilfe/softwareingenieure/datenbanke
 71fe1ec8fd5d9a62e01499670c157dbf  doc/ger-de/hilfe/softwareingenieure/git-arbeitsablauf.md
 f63297f52a23d6b5168b7a6968a77566  doc/ger-de/hilfe/softwareingenieure/glossar-fuer-softwareingenieure.md
 8d9c0466c088dcbc1266733a8c62d4ec  doc/ger-de/hilfe/softwareingenieure/http-sicherheit-csp-und-proxys.md
-80c4ab891fefdde190372a0a1a55a3c4  doc/ger-de/hilfe/softwareingenieure/i18n-und-rechts-nach-links.md
+3bc592dd7c95f03f016cb086b776ba3e  doc/ger-de/hilfe/softwareingenieure/i18n-und-rechts-nach-links.md
 d236a154eed13360483c0ed581c41fca  doc/ger-de/hilfe/softwareingenieure/inhaltsmodell-fuer-ingenieure.md
 463542f114a699d1b81561671022d101  doc/ger-de/hilfe/softwareingenieure/installationen-mit-mehreren-websites.md
 d702cef1e6eb44cd220774fabdcce50b  doc/ger-de/hilfe/softwareingenieure/kernel-lib-und-erweiterungen.md
@@ -25871,7 +25871,7 @@ ca3c9268437b550d21a257d99f254225  doc/ger-de/hilfe/trainer/website-administrator
 be74a13b8d609083855fcdb6234bc1f4  doc/ger-de/hilfe/trainer/website-administratoren/modul-03-rollen-und-richtlinien/rollen-zuweisen.md
 ec5d35cb69092dabb9c6098214440be0  doc/ger-de/hilfe/trainer/website-administratoren/modul-03-rollen-und-richtlinien/testen-was-ein-benutzer-darf.md
 dc10a8b06b001985d56f8115c689da39  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/README.md
-fbf0da397c8b74ed37c13201e16e43e5  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/inhaltssprachen.md
+4fe063527b3e34d82cb946e54cb9af12  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/inhaltssprachen.md
 df4bf5e0a8b127de3aa429d6ed66057e  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/objektzustaende.md
 9f0be6e85e6c2766fe69a515de807b3e  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/sektionen.md
 63e7cc2501d7c0f3662df74117bb2bd2  doc/ger-de/hilfe/trainer/website-administratoren/modul-04-sektionen-siteaccesses-und-zustaende/siteaccesses-fuer-administratoren.md
@@ -25998,10 +25998,10 @@ a8785cb5d302f13197c748ce3e9a8cca  doc/ger-de/hilfe/unternehmen/kosten/durchgerec
 72fcbcde651f1c9e8fec4d3131f8864c  doc/ger-de/hilfe/unternehmen/kosten/wofuer-sie-nicht-bezahlen.md
 ff2358bf51fadc566b9924ca5564a412  doc/ger-de/hilfe/unternehmen/lesepfad-fuer-unternehmen.md
 b9d07e55ae9d5ed9bf9026c2a05ac707  doc/ger-de/hilfe/unternehmen/mehrsprachig/README.md
-530128daf77874f6381c804710feafe5  doc/ger-de/hilfe/unternehmen/mehrsprachig/checkliste-mehrsprachigkeit.md
+a9126c34c33b6c8b70d86e0cc7a502f7  doc/ger-de/hilfe/unternehmen/mehrsprachig/checkliste-mehrsprachigkeit.md
 6b94ff10b381ea827ce4b6d120480d22  doc/ger-de/hilfe/unternehmen/mehrsprachig/maerkte-mit-rechts-nach-links-schrift.md
-f618dd1fc0640e1dfe6acd9bd4801938  doc/ger-de/hilfe/unternehmen/mehrsprachig/mehrsprachigkeit-planen.md
-84986e1a07a9bd1c32e9ca2bcc41bb75  doc/ger-de/hilfe/unternehmen/mehrsprachig/sprachen-und-locales.md
+f7e45e6c2be241ed5083a246d727149d  doc/ger-de/hilfe/unternehmen/mehrsprachig/mehrsprachigkeit-planen.md
+90707d533bff3657cfee914b97d28120  doc/ger-de/hilfe/unternehmen/mehrsprachig/sprachen-und-locales.md
 16862f815ee2f93a364d4f01329e9c13  doc/ger-de/hilfe/unternehmen/mehrsprachig/uebersetzungsablauf.md
 219179c166f8708f00a52e0fbb3ce9f0  doc/ger-de/hilfe/unternehmen/mehrsprachig/unterstuetzte-uebersetzung-mit-exponential-intelligence.md
 fdcf308cb382a15bd34e1cff3f21e0a7  doc/ger-de/hilfe/unternehmen/mehrsprachig/waehrungen-datumsangaben-und-formate.md
@@ -26405,7 +26405,7 @@ f5e2a5c4714e738a86ec1f534b9eff2c  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und
 d239e0e24ff415d014f0c2b7ca017043  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-eigene-locale-fuer-eine-minderheitensprache-hinzufuegen.md
 61cb87389935f5b04f8eea3b29c022ca  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-falsche-uebersetzung-sicher-entfernen.md
 7e9b9cf0a87b85178bc4f32dc4438be3  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-liste-von-inhalten-als-csv-exportieren.md
-49ab245d9c257380e55657f574a1f22c  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-neue-inhaltssprache-hinzufuegen.md
+c2dd2bb81b79d1e609a8e3dee0d0624c  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-neue-inhaltssprache-hinzufuegen.md
 fb5f2c3c171337bcef2ef5954b94684e  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-newsletter-liste-fuer-warnmeldungen-hinzufuegen.md
 14a5ca57479e3d390d3b3ae0e4349534  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-seite-in-die-zweite-amtssprache-uebersetzen.md
 5ab8998adafee8de26cd875572e45066  doc/ger-de/hilfe/verwaltung/aufgaben/sites-und-sprachen/eine-seite-zwischen-zwei-sites-teilen.md
@@ -26535,7 +26535,7 @@ c4db741aad3ee14660813e07f8b3d89c  doc/ger-de/hilfe/verwaltung/beschaffung/anford
 c9c31f99de8bdad053b58430eaac1713  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/anforderungen-an-integration-und-api.md
 77e8f9c9931efc1f0c7caf617074632b  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/anforderungen-an-open-source-und-lizenzierung.md
 dea472897c3c6295b5fbf5c9f2f9be37  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/anforderungen-an-schriftgut-und-audit.md
-1a5bc9b41a553c1a891e8313dece37b5  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/anforderungen-an-sprache-und-mehrsprachigkeit.md
+76b0201fd1b19381f212b271bc07dfa2  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/anforderungen-an-sprache-und-mehrsprachigkeit.md
 477c24e51b4f661b166c867b2bba9f22  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/anforderungen-an-support-und-wartung.md
 b12e4c073f91830a0f1b84e91c170eb1  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/anforderungen-nachweisen-zuordnen.md
 9bdf151bc8edfe12d0cf4009e8f3e319  doc/ger-de/hilfe/verwaltung/beschaffung/anforderungen/funktionale-anforderungen-an-ein-oeffentliches-cms.md
@@ -26550,7 +26550,7 @@ b82c29961130d352cbcfc3232928f104  doc/ger-de/hilfe/verwaltung/beschaffung/aussch
 39b15a441c1e4a5cc8923b4c9be53adf  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-datenschutz-und-auftragsverarbeitung.md
 2045025624a98d8d71a2fdc4d5fff792  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-dokumentation.md
 45d91e238feba1ac5d375860ed4d377d  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-hosting-und-datenstandort.md
-3305cd2becbdeed3697dc9d7baabda7e  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-mehrsprachigkeit.md
+28e1834fa9b1053ad4e884d38c39e0ef  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-mehrsprachigkeit.md
 d42c39cbdc45dd83d31c47bc246a9e0f  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-offenlegung-von-schwachstellen-und-patches.md
 9c2dfa44e22dc564bf3234e006df11de  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-open-source-lizenz-und-quellcode.md
 93a614fd094d5454fc2ca26d20564830  doc/ger-de/hilfe/verwaltung/beschaffung/ausschreibungsvorlagen/klausel-rechte-an-individuellen-entwicklungen.md
@@ -26985,12 +26985,12 @@ d71225afa52c2b57257cbc3314f2d372  doc/ger-de/hilfe/verwaltung/souveraenitaet/sic
 a4e7cdaff75ec273c0977d452d0d0cb9  doc/ger-de/hilfe/verwaltung/souveraenitaet/wahl-der-datenbank.md
 c54c68c95e3fb618d29c4857c2f9f465  doc/ger-de/hilfe/verwaltung/souveraenitaet/was-die-gpl-fuer-eine-oeffentliche-stelle-bedeutet.md
 eb407b2f2ed59b810390880ea57537f9  doc/ger-de/hilfe/verwaltung/souveraenitaet/zu-pruefende-dienste-von-drittanbietern.md
-dee2c0d087551f8a270041a44c96a3db  doc/ger-de/hilfe/verwaltung/sprachen/README.md
+396017a61356843dc5f7680824edf6a6  doc/ger-de/hilfe/verwaltung/sprachen/README.md
 37e5dc4481448ab47aa56b7c88809180  doc/ger-de/hilfe/verwaltung/sprachen/begriffsglossare.md
-4e3fa290309dee3232c630d38b3b1891  doc/ger-de/hilfe/verwaltung/sprachen/checkliste-sprachen.md
+98367d6e12decd4574ccd98e0574c408  doc/ger-de/hilfe/verwaltung/sprachen/checkliste-sprachen.md
 e3e30e089762799b7e549daa3325811a  doc/ger-de/hilfe/verwaltung/sprachen/datum-zahlen-und-waehrung-pro-sprache.md
 8ff0d0f7af06ce96562ffb9788c8c104  doc/ger-de/hilfe/verwaltung/sprachen/der-sprachumschalter.md
-c6e4676da28224c58e8253b3f973a94d  doc/ger-de/hilfe/verwaltung/sprachen/die-grenze-von-62-sprachen.md
+fded8d39e21c930bab2515715706fdd6  doc/ger-de/hilfe/verwaltung/sprachen/die-grenze-von-62-sprachen.md
 bcc0a9fc293c470115b6c6dfb3dc023e  doc/ger-de/hilfe/verwaltung/sprachen/eigene-locales-fuer-nicht-gelistete-sprachen.md
 62ad57b11fc6f785a41a1d5bce0f43e5  doc/ger-de/hilfe/verwaltung/sprachen/ein-siteaccess-pro-sprache.md
 bc782ea2647a650dced4bd60dba0fc34  doc/ger-de/hilfe/verwaltung/sprachen/eine-inhaltssprache-hinzufuegen.md
@@ -27011,7 +27011,7 @@ b4027e28172108866d3e6cc3a4258095  doc/ger-de/hilfe/verwaltung/sprachen/rechts-na
 417959e6908251cd0645b344d1b9cd16  doc/ger-de/hilfe/verwaltung/sprachen/rechts-nach-links-sprachen-auf-oeffentlichen-websites.md
 6f34573692c40e03566a8797bd401438  doc/ger-de/hilfe/verwaltung/sprachen/rollen-und-rechte-fuer-uebersetzer.md
 ca9831bc02a517c7b3de9a6060300dc3  doc/ger-de/hilfe/verwaltung/sprachen/sprachadressen-pfad-oder-host.md
-c3bc8883634e8b7848f8b45f48880ab3  doc/ger-de/hilfe/verwaltung/sprachen/sprachen-auf-einen-blick.md
+7bef23a832930c0b0339de2564d7efb9  doc/ger-de/hilfe/verwaltung/sprachen/sprachen-auf-einen-blick.md
 986f2d696c0eef7cef55b7bf524cece0  doc/ger-de/hilfe/verwaltung/sprachen/sprachen-der-administrationsoberflaeche.md
 5ddc9dc447fee386b21c4fc8f4ca9bbe  doc/ger-de/hilfe/verwaltung/sprachen/uebersetzungsablauf-und-freigabe.md
 da9d39bc4c92b53247739867ea600a9a  doc/ger-de/hilfe/verwaltung/sprachen/verstaendlich-schreiben.md
@@ -27107,7 +27107,7 @@ a85711f6e21881ed1d2e13f7981ff1e2  doc/ger-de/hilfe/wiederverkaeufer/angebote/arb
 04bd206a0a9d99da6fa6047141b25b0b  doc/ger-de/hilfe/wiederverkaeufer/angebote/demo-websites.md
 bd9637062620f60ab3df6b691b2eb0ec  doc/ger-de/hilfe/wiederverkaeufer/angebote/e-commerce-angebote.md
 7c76be99d8a6f7583cb49d765cfbf1c7  doc/ger-de/hilfe/wiederverkaeufer/angebote/hosting-anforderungen-fuer-angebote.md
-9f57562e460f18ce5d7da6f5cb7c3526  doc/ger-de/hilfe/wiederverkaeufer/angebote/mehrsprachige-angebote.md
+67afe1e568820b77dc857815076dbe8a  doc/ger-de/hilfe/wiederverkaeufer/angebote/mehrsprachige-angebote.md
 97000c9edbb5a01892440c173609640d  doc/ger-de/hilfe/wiederverkaeufer/angebote/multisite-angebote.md
 949a39126e529166a2830c3483a9f9a3  doc/ger-de/hilfe/wiederverkaeufer/angebote/preisgestaltung-ihres-angebots.md
 8b887380a886acd24b26fe73111a32f6  doc/ger-de/hilfe/wiederverkaeufer/angebote/service-levels-gestalten.md
@@ -27148,7 +27148,7 @@ f5547677b932b85fb686a2572c772602  doc/ger-de/hilfe/wiederverkaeufer/verkauf/fall
 8e6e03123e57c6a95234dbb620fe86e0  doc/ger-de/hilfe/wiederverkaeufer/verkauf/fragen-und-antworten-im-pre-sales.md
 233972df0ea3a70a009c9476b43b58e1  doc/ger-de/hilfe/wiederverkaeufer/verkauf/leads-uebergeben.md
 0de996d80f1b5ad01bd059ae0cb67ec5  doc/ger-de/hilfe/wiederverkaeufer/verkauf/marketing-kit.md
-c156359f65f3cf93481de08d796464fb  doc/ger-de/hilfe/wiederverkaeufer/verkauf/mit-einwaenden-umgehen.md
+2b6081f046b80dd2d8b57d7ee34588d5  doc/ger-de/hilfe/wiederverkaeufer/verkauf/mit-einwaenden-umgehen.md
 c56ad9f163c5831e0813a958dea9c402  doc/ger-de/hilfe/wiederverkaeufer/verkauf/namen-und-marke.md
 78dcec92774d7aa3575c911e418451ed  doc/ger-de/hilfe/wiederverkaeufer/verkauf/powered-by-exponential.md
 a1bf2b5fdbaa9194791585c44a316444  doc/ger-de/hilfe/wiederverkaeufer/verkauf/sachliche-vergleiche.md
@@ -28502,7 +28502,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-9de016c47bc8c06610bd1a7ae6b38abb  doc/ger-de/uebersetzungswellen.md
+6e236524607b842a34c9279451e04bdb  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
