@@ -8,10 +8,10 @@
 225 an installed site
 
 # mysqli, pgsql, pdo_pgsql, mongodb and oci8 are not loaded here, and git is not found by the tests
-474 an extension or a program
+475 an extension or a program
 
 # The DFS, cluster and engine tests run on Linux
-70 a server or a service
+71 a server or a service
 
 # Unix file modes, symbolic links, fork, signals, crontab, setsid and POSIX shells
 205 another system or user

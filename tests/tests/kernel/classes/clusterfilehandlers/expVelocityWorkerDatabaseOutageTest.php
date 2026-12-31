@@ -57,7 +57,7 @@ class expVelocityWorkerDatabaseOutageTest extends ezpTestCase
                          'an account other than root' => !function_exists( 'posix_geteuid' ) || posix_geteuid() !== 0 ) as $what => $there )
         {
             if ( !$there )
-                $this->markTestSkipped( "needs $what" );
+                $this->markTestSkipped( "$what is not available" );
         }
 
         $this->dir = sys_get_temp_dir() . '/exp-outage-' . getmypid() . '-' . bin2hex( random_bytes( 3 ) );
