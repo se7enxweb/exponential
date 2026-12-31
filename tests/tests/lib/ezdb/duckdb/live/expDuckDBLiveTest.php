@@ -21,6 +21,8 @@
  *  DL-14 - Killed before each statement of a change in turn: what is missing is known, and made again
  *  DL-15 - Killed after a change of a table with a serial id: the driver opens the file again, with the change and all
  *          rows (DuckDB 1.5 alone does not); a connection that may only read leaves the file alone
+ *  DL-16 - That repair killed before each of its statements: the log is kept until the CHECKPOINT has succeeded; eight
+ *          processes that open the file at once: all read every row, one of them repairs, one line in the log
  *  DL-11 - A data table connection (engine duckdb): problems(), test(), open(), a table made, planned again: nothing
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -521,24 +523,9 @@ $engine->close();
     {
         if ( !function_exists( 'posix_kill' ) )
             $this->markTestSkipped( 'PHP has no posix extension' );
-        $script = expDuckDBTestKit::tempFile( 'log' ) . '.php';
-        file_put_contents( $script, '<?php
-require ' . var_export( self::root() . '/lib/ezdb/classes/expduckdbffi.php', true ) . ';
-$engine = new expDuckDBFFI( ' . var_export( $this->library, true ) . ' );
-if ( !$engine->open( $argv[1], array( "access_mode" => "READ_WRITE" ) ) || $engine->query( $argv[2] ) === false ) { echo $engine->Error; exit( 1 ); }
-posix_kill( getmypid(), 9 );
-' );
         foreach ( array( 'ALTER TABLE s ALTER a TYPE bigint', 'ALTER TABLE s ADD COLUMN n integer DEFAULT 3', 'ALTER TABLE s DROP COLUMN b' ) as $sql )
         {
-            $file = expDuckDBTestKit::tempFile( "it's" );
-            $db = $this->db( $file );
-            $db->query( 'CREATE SEQUENCE s_s' );
-            $db->query( "CREATE TABLE s ( id integer DEFAULT nextval('s_s') NOT NULL, a integer DEFAULT 0 NOT NULL, b varchar, PRIMARY KEY ( id ) )" );
-            $db->query( "INSERT INTO s ( a, b ) SELECT range, 'x' FROM range( 1, 101 )" );
-            $db->close();
-            $output = array();
-            exec( escapeshellarg( PHP_BINARY ) . ' -d ffi.enable=true ' . escapeshellarg( $script ) . ' ' . escapeshellarg( $file ) . ' ' . escapeshellarg( $sql ) . ' 2>&1', $output, $code );
-            $this->assertSame( 137, $code, implode( "\n", $output ) );
+            $file = $this->killedAfter( $sql );
 
             $plain = new expDuckDBFFI( $this->library );
             $unread = !$plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) );
@@ -569,6 +556,99 @@ posix_kill( getmypid(), 9 );
             $this->assertEquals( array( array( 'c' => 101 ) ), $db->arrayQuery( 'SELECT count( DISTINCT id ) AS c FROM s' ), 'the sequence goes on' );
             $db->close();
         }
+    }
+
+    /** A file whose last process changed the table s, which has a serial id and 100 rows, and was killed after it */
+    private function killedAfter( $sql )
+    {
+        $script = expDuckDBTestKit::tempFile( 'log' ) . '.php';
+        file_put_contents( $script, '<?php
+require ' . var_export( self::root() . '/lib/ezdb/classes/expduckdbffi.php', true ) . ';
+$engine = new expDuckDBFFI( ' . var_export( $this->library, true ) . ' );
+if ( !$engine->open( $argv[1], array( "access_mode" => "READ_WRITE" ) ) || $engine->query( $argv[2] ) === false ) { echo $engine->Error; exit( 1 ); }
+posix_kill( getmypid(), 9 );
+' );
+        $file = expDuckDBTestKit::tempFile( "it's" );
+        $db = $this->db( $file );
+        $db->query( 'CREATE SEQUENCE s_s' );
+        $db->query( "CREATE TABLE s ( id integer DEFAULT nextval('s_s') NOT NULL, a integer DEFAULT 0 NOT NULL, b varchar, PRIMARY KEY ( id ) )" );
+        $db->query( "INSERT INTO s ( a, b ) SELECT range, 'x' FROM range( 1, 101 )" );
+        $db->close();
+        $output = array();
+        exec( escapeshellarg( PHP_BINARY ) . ' -d ffi.enable=true ' . escapeshellarg( $script ) . ' ' . escapeshellarg( $file ) . ' ' . escapeshellarg( $sql ) . ' 2>&1', $output, $code );
+        $this->assertSame( 137, $code, implode( "\n", $output ) );
+        return $file;
+    }
+
+    /** DL-16 */
+    public function testOneProcessRepairsAndKeepsTheLog()
+    {
+        if ( !function_exists( 'posix_kill' ) )
+            $this->markTestSkipped( 'PHP has no posix extension' );
+        $file = $this->killedAfter( 'ALTER TABLE s ALTER a TYPE bigint' );
+        $plain = new expDuckDBFFI( $this->library );
+        if ( $plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) ) )
+        {
+            $plain->close();
+            $this->markTestSkipped( 'DuckDB ' . $plain->libraryVersion() . ' reads its log itself: nothing to repair' );
+        }
+        // the driver in a process of its own, killed before the statement of the repair that begins with $argv[2]
+        $script = expDuckDBTestKit::tempFile( 'open' ) . '.php';
+        file_put_contents( $script, '<?php
+chdir( ' . var_export( self::root(), true ) . ' );
+require "autoload.php";
+$GLOBALS["eZDebugEnabled"] = false;
+class killedRepair extends expDuckDBFFI
+{
+    public $Stop = "";
+    public function query( $sql, $wantRows = true )
+    {
+        if ( $this->Stop !== "" && strpos( $sql, $this->Stop ) === 0 )
+            posix_kill( getmypid(), 9 );
+        return parent::query( $sql, $wantRows );
+    }
+}
+$library = ' . var_export( $this->library, true ) . ';
+$engine = new killedRepair( $library );
+$engine->Stop = isset( $argv[2] ) ? $argv[2] : "";
+try
+{
+    $db = new expDuckDBDB( array( "database" => $argv[1], "duckdb_engine" => $engine, "duckdb" => array( "Library" => $library, "LockWait" => 30, "Threads" => 1 ) ) );
+    $row = $db->arrayQuery( "SELECT count(*) AS c, sum( a ) AS s FROM s" );
+    echo "rows ", $row[0]["c"], " sum ", $row[0]["s"], "\n";
+    $db->close();
+}
+catch ( Exception $e )
+{
+    echo $e->getMessage(), "\n";
+}
+' );
+        $command = array( PHP_BINARY, '-d', 'ffi.enable=true', $script, $file );
+        $log = md5_file( "$file.wal" );
+        foreach ( array( 'ATTACH', 'CHECKPOINT' ) as $stop )
+        {
+            $output = array();
+            exec( implode( ' ', array_map( 'escapeshellarg', array_merge( $command, array( $stop ) ) ) ) . ' 2>&1', $output, $code );
+            $this->assertSame( 137, $code, implode( "\n", $output ) );
+            $this->assertSame( $log, md5_file( "$file.wal" ), "killed before $stop: the log is as it was" );
+        }
+
+        $processes = $pipes = array();
+        for ( $i = 0; $i < 8; $i++ )
+            $processes[$i] = proc_open( $command, array( 1 => array( 'pipe', 'w' ), 2 => array( 'redirect', 1 ) ), $pipes[$i] );
+        $answers = array();
+        foreach ( $processes as $i => $process )
+        {
+            $answers[] = stream_get_contents( $pipes[$i][1] );
+            proc_close( $process );
+        }
+        $this->assertSame( array_fill( 0, 8, "rows 100 sum 5050\n" ), $answers );
+        $lines = 0;
+        foreach ( (array)glob( self::root() . '/var/{log,*/log}/warning.log', GLOB_BRACE ) as $written )
+            $lines += substr_count( file_get_contents( $written ), "DuckDB could not open $file after a killed process" );
+        $this->assertSame( 1, $lines, 'one process repaired and wrote one line' );
+        $this->assertTrue( $plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) ), $plain->Error );
+        $plain->close();
     }
 
     /**

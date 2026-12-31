@@ -250,13 +250,33 @@ class expDuckDBDB extends eZDBInterface
     }
 
     /**
-     * Brings such a log into the file: attached to a database in memory, DuckDB reads it completely. Killed here, the
-     * log is still there and the next process does it.
+     * Brings such a log into the file: attached to a database in memory, DuckDB reads it completely. Only one process
+     * does it, the one that holds a lock on the log. DuckDB removes the log when the CHECKPOINT has succeeded, not
+     * before: after an error, or killed here, it is still there and the next process starts again.
      *
-     * @return string the error, empty when the file can be opened again
+     * @return string|null the error; empty when the log is in the file, also when another process did it; null while
+     *                     another process is doing it
      */
     protected function readLog()
     {
+        $log = $this->Path . '.wal';
+        $lock = @fopen( $log, 'r+' );
+        if ( !$lock )
+            return is_file( $log ) ? "$log cannot be opened to write, so it cannot be brought into the database file" : '';
+        if ( !flock( $lock, LOCK_EX | LOCK_NB ) )
+        {
+            fclose( $lock );
+            return null;
+        }
+        // another process was here between the failed open and the lock: its log is gone, or already a new one
+        clearstatcache();
+        $held = fstat( $lock );
+        $now = @stat( $log );
+        if ( !$now || !$now['size'] || $now['ino'] !== $held['ino'] )
+        {
+            fclose( $lock );
+            return '';
+        }
         $config = $this->openConfig( 'READ_WRITE' );
         unset( $config['access_mode'] );
         $done = $this->Engine->open( ':memory:', $config );
@@ -264,8 +284,9 @@ class expDuckDBDB extends eZDBInterface
             $done = $done && $this->Engine->query( $sql, false ) !== false;
         $error = $done ? '' : (string)$this->Engine->Error;
         $this->Engine->close();
+        fclose( $lock );
         if ( $done )
-            eZDebug::writeWarning( "The write-ahead log of {$this->Path}, left by a killed process, was brought into the file", __CLASS__ );
+            eZLog::write( "DuckDB could not open {$this->Path} after a killed process; its write-ahead log ($now[size] bytes) was brought into the file", 'warning.log' );
         return $error;
     }
 
@@ -296,10 +317,11 @@ class expDuckDBDB extends eZDBInterface
             $message = (string)$this->Engine->Error;
             if ( !$logRead && $this->accessMode() !== 'read_only' && self::isUnreadLog( $message ) )
             {
-                $message = $this->readLog();
-                $logRead = $message === '';
+                $error = $this->readLog();
+                $logRead = $error === '';
                 if ( $logRead )
                     continue;
+                $message = $error === null ? "Could not set lock on file \"{$this->Path}\": another process brings its write-ahead log into it" : $error;
             }
             if ( !expDuckDBDialect::isLockError( $message ) || microtime( true ) + $sleep > $deadline )
             {
