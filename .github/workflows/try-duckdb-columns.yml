@@ -4,23 +4,59 @@ on:
     branches: [measure-duckdb-columns]
 permissions:
   contents: read
+env:
+  CI_COMPOSER_FILE: composer.ci-try.json
+  COMPOSER_ROOT_VERSION: dev-main
 jobs:
   try:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
+    services:
+      postgresql:
+        image: postgres:18
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['5432:5432']
+        options: --health-cmd="pg_isready -U postgres" --health-interval=5s --health-timeout=5s --health-retries=30
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: ffi, pcntl, posix
-          ini-values: ffi.enable=true
+          extensions: dom, libxml, mbstring, json, iconv, session, simplexml, gd, intl, xsl, curl, zlib, ffi, pdo, pdo_sqlite, sqlite3, pgsql, pdo_pgsql, pcntl, posix, zip
+          ini-values: ffi.enable=true, memory_limit=1G
           coverage: none
-      - run: |
+          tools: composer:v2
+      - name: Install
+        run: |
+          cp composer.json "$CI_COMPOSER_FILE"
+          COMPOSER="$CI_COMPOSER_FILE" composer require --dev --no-update --no-interaction "phpunit/phpunit:^11.5"
+          COMPOSER="$CI_COMPOSER_FILE" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb
+          php bin/php/ezpgenerateautoloads.php -s -e
+          psql -h 127.0.0.1 -U postgres -c "CREATE DATABASE testdb"
+          psql -h 127.0.0.1 -U postgres -d testdb -c "CREATE EXTENSION IF NOT EXISTS pgcrypto"
           for v in 2.0.1 1.5.6; do
             d="$RUNNER_TEMP/duckdb-$v"; mkdir -p "$d"; cd "$d"
             base="https://github.com/duckdb/duckdb/releases/download/v$v"
             if curl -fsSL --retry 3 -o lib.tgz "$base/duckdb-shared-libs-linux-amd64.tar.gz"; then tar xzf lib.tgz
             else curl -fsSL --retry 3 -o lib.zip "$base/libduckdb-linux-amd64.zip"; unzip -oq lib.zip; fi
-            php "$GITHUB_WORKSPACE/probe/duckdb_killed.php" "$d/libduckdb.so"
           done
+      - name: Before (these tests must fail)
+        run: |
+          mkdir -p "$RUNNER_TEMP/new"; for f in $(cd probe/base && find . -type f); do mkdir -p "$RUNNER_TEMP/new/$(dirname $f)"; cp "$f" "$RUNNER_TEMP/new/$f"; cp "probe/base/$f" "$f"; done
+          bad=0
+          php tests/runtests.php --dsn postgresql://postgres@127.0.0.1/testdb --db-per-test --group database --testdox --display-skipped --fail-on-skipped tests/tests/lib/ezdb/eZPostgreSQLDBChangeColumnLiveTest.php && bad=1
+          for v in 2.0.1 1.5.6; do
+            EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-$v/libduckdb.so" php vendor/bin/phpunit --testdox --testsuite duckdb-live --filter testColumnsOfATableWithIndexes && bad=1
+          done
+          (cd "$RUNNER_TEMP/new" && find . -type f) | while read f; do cp "$RUNNER_TEMP/new/$f" "$f"; done
+          exit $bad
+      - name: PostgreSQL
+        if: always()
+        run: php tests/runtests.php --dsn postgresql://postgres@127.0.0.1/testdb --db-per-test --group database --testdox --display-skipped --fail-on-skipped tests/tests/lib/ezdb/eZPostgreSQLDBChangeColumnLiveTest.php
+      - name: DuckDB 2.0.1
+        if: always()
+        run: EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-2.0.1/libduckdb.so" php vendor/bin/phpunit --testdox --display-skipped --testsuite duckdb,duckdb-live
+      - name: DuckDB 1.5.6
+        if: always()
+        run: EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" php vendor/bin/phpunit --testdox --display-skipped --testsuite duckdb,duckdb-live

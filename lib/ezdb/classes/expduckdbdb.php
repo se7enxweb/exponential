@@ -237,6 +237,39 @@ class expDuckDBDB extends eZDBInterface
     }
 
     /**
+     * Whether DuckDB 1.5 could not open the file because of its own write-ahead log. After a killed process the log can
+     * hold an ALTER TABLE of a table whose id comes from a sequence; reading it, DuckDB 1.5 looks for the sequence before
+     * a database is set. DuckDB 2.0 does not have the fault.
+     *
+     * @param string $message
+     * @return bool
+     */
+    public static function isUnreadLog( $message )
+    {
+        return (bool)preg_match( '/replaying WAL file.*GetDefaultDatabase with no default database set/s', (string)$message );
+    }
+
+    /**
+     * Brings such a log into the file: attached to a database in memory, DuckDB reads it completely. Killed here, the
+     * log is still there and the next process does it.
+     *
+     * @return string the error, empty when the file can be opened again
+     */
+    protected function readLog()
+    {
+        $config = $this->openConfig( 'READ_WRITE' );
+        unset( $config['access_mode'] );
+        $done = $this->Engine->open( ':memory:', $config );
+        foreach ( array( "ATTACH '" . str_replace( "'", "''", $this->Path ) . "' AS exp_unread_log", 'CHECKPOINT exp_unread_log', 'DETACH exp_unread_log' ) as $sql )
+            $done = $done && $this->Engine->query( $sql, false ) !== false;
+        $error = $done ? '' : (string)$this->Engine->Error;
+        $this->Engine->close();
+        if ( $done )
+            eZDebug::writeWarning( "The write-ahead log of {$this->Path}, left by a killed process, was brought into the file", __CLASS__ );
+        return $error;
+    }
+
+    /**
      * Opens the file in a mode, waiting for another process's lock up to lockWait(). Applies the connection settings
      * and replays this connection's SET statements.
      *
@@ -255,11 +288,19 @@ class expDuckDBDB extends eZDBInterface
         }
         $deadline = microtime( true ) + $this->lockWait();
         $sleep = 0.01;
+        $logRead = false;
         while ( true )
         {
             if ( $this->Engine->open( $this->Path, $this->openConfig( $mode ) ) )
                 break;
             $message = (string)$this->Engine->Error;
+            if ( !$logRead && $this->accessMode() !== 'read_only' && self::isUnreadLog( $message ) )
+            {
+                $message = $this->readLog();
+                $logRead = $message === '';
+                if ( $logRead )
+                    continue;
+            }
             if ( !expDuckDBDialect::isLockError( $message ) || microtime( true ) + $sleep > $deadline )
             {
                 $this->ErrorMessage = $message;
