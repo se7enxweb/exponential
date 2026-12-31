@@ -633,22 +633,28 @@ catch ( Exception $e )
             $this->assertSame( $log, md5_file( "$file.wal" ), "killed before $stop: the log is as it was" );
         }
 
-        $processes = $pipes = array();
-        for ( $i = 0; $i < 8; $i++ )
-            $processes[$i] = proc_open( $command, array( 1 => array( 'pipe', 'w' ), 2 => array( 'redirect', 1 ) ), $pipes[$i] );
-        $answers = array();
-        foreach ( $processes as $i => $process )
+        // more than once: whether two of them meet is a matter of the moment
+        for ( $round = 0; $round < 10; $round++ )
         {
-            $answers[] = stream_get_contents( $pipes[$i][1] );
-            proc_close( $process );
+            $processes = $pipes = array();
+            for ( $i = 0; $i < 8; $i++ )
+                $processes[$i] = proc_open( $command, array( 1 => array( 'pipe', 'w' ), 2 => array( 'redirect', 1 ) ), $pipes[$i] );
+            $answers = array();
+            foreach ( $processes as $i => $process )
+            {
+                $answers[] = stream_get_contents( $pipes[$i][1] );
+                proc_close( $process );
+            }
+            $this->assertSame( array_fill( 0, 8, "rows 100 sum 5050\n" ), $answers, "round $round" );
+            $lines = 0;
+            foreach ( (array)glob( self::root() . '/var/{log,*/log}/warning.log', GLOB_BRACE ) as $written )
+                $lines += substr_count( file_get_contents( $written ), "DuckDB could not open $file after a killed process" );
+            $this->assertSame( 1, $lines, "round $round: one process repaired and wrote one line" );
+            $this->assertTrue( $plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) ), $plain->Error );
+            $plain->close();
+            $file = $this->killedAfter( 'ALTER TABLE s ALTER a TYPE bigint' );
+            $command[4] = $file;
         }
-        $this->assertSame( array_fill( 0, 8, "rows 100 sum 5050\n" ), $answers );
-        $lines = 0;
-        foreach ( (array)glob( self::root() . '/var/{log,*/log}/warning.log', GLOB_BRACE ) as $written )
-            $lines += substr_count( file_get_contents( $written ), "DuckDB could not open $file after a killed process" );
-        $this->assertSame( 1, $lines, 'one process repaired and wrote one line' );
-        $this->assertTrue( $plain->open( $file, array( 'access_mode' => 'READ_ONLY' ) ), $plain->Error );
-        $plain->close();
     }
 
     /**

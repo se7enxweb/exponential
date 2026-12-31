@@ -254,15 +254,19 @@ class expDuckDBDB extends eZDBInterface
      * does it, the one that holds a lock on the log. DuckDB removes the log when the CHECKPOINT has succeeded, not
      * before: after an error, or killed here, it is still there and the next process starts again.
      *
-     * @return string|null the error; empty when the log is in the file, also when another process did it; null while
-     *                     another process is doing it
+     * @return string|null the error; empty when the log is in the file; null when another process is doing it or has
+     *                     just done it: the file is to be opened again
      */
     protected function readLog()
     {
         $log = $this->Path . '.wal';
         $lock = @fopen( $log, 'r+' );
         if ( !$lock )
-            return is_file( $log ) ? "$log cannot be opened to write, so it cannot be brought into the database file" : '';
+        {
+            // gone, or there again for a moment: another process is at it
+            clearstatcache();
+            return is_file( $log ) && !is_writable( $log ) ? "$log cannot be written, so it cannot be brought into the database file" : null;
+        }
         if ( !flock( $lock, LOCK_EX | LOCK_NB ) )
         {
             fclose( $lock );
@@ -275,7 +279,7 @@ class expDuckDBDB extends eZDBInterface
         if ( !$now || !$now['size'] || $now['ino'] !== $held['ino'] )
         {
             fclose( $lock );
-            return '';
+            return null;
         }
         $config = $this->openConfig( 'READ_WRITE' );
         unset( $config['access_mode'] );
