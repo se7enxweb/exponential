@@ -37,13 +37,28 @@ class HttpcacheCleanup extends \Exponential\Runnable\CronjobPart
             return;
         }
 
+        $ini = \eZINI::instance( 'httpcache.ini' );
+        $setting = function ( $name, $default ) use ( $ini ) {
+            return max( 0, $ini->hasVariable( 'HttpCacheCleanupSettings', $name )
+                ? (float)$ini->variable( 'HttpCacheCleanupSettings', $name ) : $default );
+        };
         $start = microtime( true );
-        $counts = $contract->gc();
-        $cli->output( sprintf(
+        $counts = $contract->gc( 120, array(
+            'files' => (int)$setting( 'MaxFilesPerRun', 0 ),
+            'seconds' => (int)$setting( 'MaxRunTime', 1800 ),
+            'load' => $setting( 'MaxLoad', 0 ),
+            'continue' => true,
+        ) );
+        $lines = array( sprintf(
             "HTTP cache cleanup: removed %d entries, %d bodies, %d user records, %d temporary files; kept %d entries (%.2fs)",
             $counts['entries'], $counts['bodies'], $counts['records'], $counts['tmp'], $counts['kept'],
             microtime( true ) - $start
+        ), sprintf(
+            "HTTP cache cleanup: looked at %d files, waited %d s for the load; %s",
+            $counts['looked'], $counts['waited'],
+            $counts['complete'] ? 'complete' : 'a limit was reached, the next run continues there'
         ) );
+        $cli->output( implode( "\n", $lines ) );
     }
 }
 
