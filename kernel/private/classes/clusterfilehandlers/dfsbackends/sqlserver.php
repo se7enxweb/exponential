@@ -1470,10 +1470,14 @@ class expDFSFileHandlerSQLServerBackend implements eZClusterEventNotifier, expDF
         if ( $this->transactionCount == 1 )
         {
             $this->transactionFailed = false;
-            if ( !$this->db || $this->db->run( 'BEGIN TRANSACTION' ) === false )
+            // nothing ran in the transaction yet: a connection that is gone is opened again, once (_query())
+            for ( $attempt = 1; !$this->db || $this->db->run( 'BEGIN TRANSACTION' ) === false; ++$attempt )
             {
-                $this->recordError( $this->db ? $this->db->error() : false );
-                return false;
+                $error = $this->db ? $this->db->error() : false;
+                $this->recordError( $error );
+                if ( $attempt > 1 || ( $this->db && !self::isConnectionLost( $error ) ) || !$this->reconnect() )
+                    return false;
+                $this->transactionCount = 1;
             }
         }
         return true;
@@ -1669,6 +1673,50 @@ class expDFSFileHandlerSQLServerBackend implements eZClusterEventNotifier, expDF
     }
 
     /**
+     * Whether an error of the transport says the connection to the server is gone (expSQLServerErrorMap).
+     *
+     * @param array|null|false $error number, state and message
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isConnectionLost( $error )
+    {
+        if ( !is_array( $error ) )
+            return false;
+        return expSQLServerErrorMap::isConnectionLost( expSQLServerErrorMap::category(
+            isset( $error['number'] ) ? $error['number'] : null,
+            isset( $error['state'] ) ? $error['state'] : null,
+            isset( $error['message'] ) ? (string)$error['message'] : '' ) );
+    }
+
+    /**
+     * Opens the lost connection again, once per handler: with the server away, every statement of the request would
+     * otherwise wait for its own connect timeout. _connect() starts the transaction count again; the caller sets it.
+     *
+     * @return bool whether there is a new connection
+     */
+    protected function reconnect()
+    {
+        if ( $this->reconnectFailed )
+            return false;
+        eZDebug::writeWarning( 'The cluster database connection was lost (' . $this->lastErrorText() . '), opening it again', __METHOD__ );
+        try
+        {
+            if ( $this->db )
+                $this->db->close();
+            $this->_connect();
+            return true;
+        }
+        catch ( Exception $e )
+        {
+            eZDebug::writeError( 'The cluster database connection could not be opened again: ' . $e->getMessage(), __METHOD__ );
+            $this->db = null;
+            $this->reconnectFailed = true;
+            return false;
+        }
+    }
+
+    /**
      * Runs a statement, with $params as bound variables, and returns the statement, or false on failure (the
      * SQL Server error number and message are kept, see lastErrorText()). Inside a transaction it is part of
      * that transaction, else it is committed on its own. A missing table throws eZDFSFileHandlerTableNotFoundException, as the
@@ -1688,9 +1736,18 @@ class expDFSFileHandlerSQLServerBackend implements eZClusterEventNotifier, expDF
 
         $this->lastError = null;
         list( $sql, $values ) = self::positionalParameters( $query, $params );
-        $result = $this->db ? $this->db->run( $sql, $values ) : false;
-        if ( $result === false )
-            $this->recordError( $this->db ? $this->db->error() : false );
+        // A connection that is gone is opened again and the statement run once more, outside a transaction only: inside
+        // one, what the transaction did before is lost with the connection, and the transaction fails as before.
+        for ( $attempt = 1; ; ++$attempt )
+        {
+            $result = $this->db ? $this->db->run( $sql, $values ) : false;
+            if ( $result !== false )
+                break;
+            $error = $this->db ? $this->db->error() : false;
+            $this->recordError( $error );
+            if ( $attempt > 1 || $this->transactionCount > 0 || ( $this->db && !self::isConnectionLost( $error ) ) || !$this->reconnect() )
+                break;
+        }
 
         $time = microtime( true ) - $time;
         eZDebug::accumulatorStop( 'sqlserver_cluster_query' );
@@ -2232,6 +2289,13 @@ class expDFSFileHandlerSQLServerBackend implements eZClusterEventNotifier, expDF
      * @var array|null
      */
     protected $lastError = null;
+
+    /**
+     * Whether opening a lost connection again failed once already (reconnect()).
+     *
+     * @var bool
+     */
+    protected $reconnectFailed = false;
 
     /**
      * Distributed filesystem backend

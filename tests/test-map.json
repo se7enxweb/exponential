@@ -3780,9 +3780,25 @@
     "lib/ezutils/classes/ezhttpfile.php": [
       "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
     ],
+    "kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSBackendLostConnectionTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerOracleBackendTest.php",
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSBackendLostConnectionTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerSQLServerBackendTest.php",
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSBackendLostConnectionTest.php"
+    ],
+    "kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php": [
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerPostgresqlBackendTest.php",
+      "tests/tests/kernel/classes/clusterfilehandlers/expVelocityWorkerDatabaseOutageTest.php"
+    ],
     "kernel/private/classes/clusterfilehandlers/expdispatchclusterfilehandler.php": [
       "tests/tests/kernel/classes/clusterfilehandlers/expDispatchClusterFileHandlerTest.php",
-      "tests/tests/kernel/classes/clusterfilehandlers/expClusterConnectionsBeforeForkTest.php"
+      "tests/tests/kernel/classes/clusterfilehandlers/expClusterConnectionsBeforeForkTest.php",
+      "tests/tests/kernel/classes/clusterfilehandlers/expVelocityWorkerDatabaseOutageTest.php"
     ],
     "lib/ezutils/classes/expexpirystorage.php": [
       "tests/tests/lib/ezutils/expExpiryStorageTest.php"

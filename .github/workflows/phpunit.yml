@@ -640,6 +640,8 @@ jobs:
           fi
           # the S3 file backend's tests need the AWS SDK for PHP (only suggested in composer.json)
           COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "aws/aws-sdk-php:^3.300"
+          # Velocity is only suggested too; one test runs it with the cluster file handler
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "se7enxweb/exponential-velocity:~0.0.5.0"
           for attempt in 1 2 3; do
             COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php && break
             [ "$attempt" = 3 ] && exit 1
@@ -684,6 +686,12 @@ jobs:
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSMySQLiBackendParityTest.php
           php vendor/bin/phpunit --colors=always \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerPostgresqlBackendTest.php
+          # connections the server ends, on MySQL with KILL (SQL Server and Oracle without a server)
+          php vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSBackendLostConnectionTest.php
+          # Velocity with a PostgreSQL server of the test's own (the runner's programs) that is stopped and started
+          php vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/classes/clusterfilehandlers/expVelocityWorkerDatabaseOutageTest.php
           # SQLite needs no server: one file, the processes of one machine (pcntl and posix for the parallel checks)
           php vendor/bin/phpunit --colors=always --fail-on-skipped \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSSQLiteBackendIntegrationTest.php

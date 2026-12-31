@@ -331,7 +331,7 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
         $this->db = null;
         eZDebug::accumulatorStart( 'oracle_cluster_connect', 'Oracle Cluster', 'Cluster database connection' );
         // a persistent connection stays open when it is closed: not in the process Velocity forks its workers from
-        $this->persistent = self::$dbparams['persistent_connection'] && !eZDBInterface::isBeforeFork();
+        $this->persistent = self::$dbparams['persistent_connection'] && !eZDBInterface::isBeforeFork() && !$this->reopening;
         for ( $tries = 0; $tries < $maxTries; ++$tries )
         {
             $connect = $this->persistent ? 'oci_pconnect' : 'oci_new_connect';
@@ -1469,7 +1469,10 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
     {
         $this->transactionCount++;
         if ( $this->transactionCount == 1 )
+        {
             $this->transactionFailed = false;
+            $this->transactionUsed = false;
+        }
         return true;
     }
 
@@ -1493,9 +1496,9 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
             eZDebug::writeError( "A statement of the transaction failed, it was rolled back: " . $this->lastErrorText(), $fname ? "$fname::_commit" : "_commit" );
             return false;
         }
-        if ( !@oci_commit( $this->db ) )
+        if ( !$this->db || !@oci_commit( $this->db ) )
         {
-            $this->recordError( oci_error( $this->db ) );
+            $this->recordError( $this->db ? oci_error( $this->db ) : false );
             $this->rollbackConnection();
             $this->_error( 'COMMIT', $fname ? "$fname::_commit" : "_commit" );
             return false;
@@ -1663,6 +1666,72 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
     }
 
     /**
+     * Whether an Oracle error number says the session or the connection to the server is gone: killed (28), not logged
+     * on (1012), the instance starting, stopping or away (1033, 1034, 1089, 1090, 1092), ended for being idle (2396),
+     * end of file on the channel (3113, 3114, 3135) or a network error (12537, 12547, 12570, 12571, 25408).
+     *
+     * @param int|string|null $code
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isConnectionLost( $code )
+    {
+        return in_array( (int)$code, array( 28, 1012, 1033, 1034, 1089, 1090, 1092, 2396, 3113, 3114, 3135,
+                                            12537, 12547, 12570, 12571, 25408 ), true );
+    }
+
+    /**
+     * Opens the lost connection again, once per handler: with the server away, every statement of the request would
+     * otherwise wait for its own connect timeout. _connect() starts the transaction count again; the caller sets it.
+     *
+     * @return bool whether there is a new connection
+     */
+    protected function reconnect()
+    {
+        if ( $this->reconnectFailed )
+            return false;
+        eZDebug::writeWarning( 'The cluster database connection was lost (' . $this->lastErrorText() . '), opening it again', __METHOD__ );
+        try
+        {
+            // a persistent connection could be given back as it is, lost
+            $this->reopening = true;
+            $this->_connect();
+            return true;
+        }
+        catch ( Exception $e )
+        {
+            eZDebug::writeError( 'The cluster database connection could not be opened again: ' . $e->getMessage(), __METHOD__ );
+            $this->db = null;
+            $this->reconnectFailed = true;
+            return false;
+        }
+    }
+
+    /**
+     * Sends one statement on the connection there is.
+     *
+     * @param string $query
+     * @param array $params
+     * @return array the statement (false when it failed), the error of a failure as oci_error() gives it, and the rows
+     */
+    protected function execute( $query, array $params )
+    {
+        $stmt = $this->db ? @oci_parse( $this->db, $query ) : false;
+        if ( !$stmt )
+            return array( false, $this->db ? oci_error( $this->db ) : false, 0 );
+        // bound by reference: the values must outlive the execution
+        $values = array();
+        foreach ( $params as $name => $value )
+        {
+            $values[$name] = $value === null ? null : (string)$value;
+            oci_bind_by_name( $stmt, $name, $values[$name], -1 );
+        }
+        if ( @oci_execute( $stmt, $this->transactionCount > 0 ? OCI_NO_AUTO_COMMIT : OCI_COMMIT_ON_SUCCESS ) )
+            return array( $stmt, false, oci_num_rows( $stmt ) );
+        return array( false, oci_error( $stmt ), 0 );
+    }
+
+    /**
      * Runs a statement, with $params as bound variables, and returns the statement, or false on failure (the
      * Oracle error number and message are kept, see lastErrorText()). Inside a transaction it runs without auto
      * commit, else it commits on success. A missing table throws eZDFSFileHandlerTableNotFoundException, as the
@@ -1681,21 +1750,26 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
         $time = microtime( true );
 
         $this->lastError = null;
-        $stmt = $this->db ? @oci_parse( $this->db, $query ) : false;
-        $ok = false;
-        if ( $stmt )
+        // A connection that is gone (isConnectionLost()) is opened again and the statement run once more, unless a
+        // transaction did something before: that is lost with the connection, and the transaction fails as before.
+        for ( $attempt = 1; ; ++$attempt )
         {
-            // bound by reference: the values must outlive the execution
-            $values = array();
-            foreach ( $params as $name => $value )
-            {
-                $values[$name] = $value === null ? null : (string)$value;
-                oci_bind_by_name( $stmt, $name, $values[$name], -1 );
-            }
-            $ok = @oci_execute( $stmt, $this->transactionCount > 0 ? OCI_NO_AUTO_COMMIT : OCI_COMMIT_ON_SUCCESS );
+            list( $stmt, $error, $rows ) = $this->execute( $query, $params );
+            $ok = $stmt !== false;
+            if ( $ok )
+                break;
+            $transactions = $this->transactionCount;
+            $failedBefore = $this->transactionFailed;
+            $this->recordError( $error );
+            if ( $attempt > 1 || ( $transactions > 0 && ( $this->transactionUsed || $failedBefore ) )
+                 || ( $this->db && !self::isConnectionLost( is_array( $error ) && isset( $error['code'] ) ? $error['code'] : null ) )
+                 || !$this->reconnect() )
+                break;
+            // _connect() starts the count again
+            $this->transactionCount = $transactions;
         }
-        if ( !$ok )
-            $this->recordError( $stmt ? oci_error( $stmt ) : ( $this->db ? oci_error( $this->db ) : false ) );
+        if ( $ok && $this->transactionCount > 0 )
+            $this->transactionUsed = true;
 
         $time = microtime( true ) - $time;
         eZDebug::accumulatorStop( 'oracle_cluster_query' );
@@ -1710,7 +1784,7 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
             return false;
         }
 
-        $this->_report( $query, $fname, $time, oci_num_rows( $stmt ) );
+        $this->_report( $query, $fname, $time, $rows );
         return $stmt;
     }
 
@@ -2207,6 +2281,27 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
      * @var array|null
      */
     protected $lastError = null;
+
+    /**
+     * Whether opening a lost connection again failed once already (reconnect()).
+     *
+     * @var bool
+     */
+    protected $reconnectFailed = false;
+
+    /**
+     * Whether the connection is being opened again after it was lost: never a persistent one then (reconnect()).
+     *
+     * @var bool
+     */
+    protected $reopening = false;
+
+    /**
+     * Whether a statement of the open transaction succeeded: Oracle has no BEGIN that would find a lost connection.
+     *
+     * @var bool
+     */
+    protected $transactionUsed = false;
 
     /**
      * Distributed filesystem backend
