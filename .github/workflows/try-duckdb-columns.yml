@@ -57,6 +57,15 @@ jobs:
             tail -30 out.txt
           }
           round new
-          gdb -batch -ex run -ex bt -ex 'info sharedlibrary' --args php vendor/bin/phpunit --testsuite duckdb-live 2>&1 | grep -v "New Thread\|exited\]" | tail -90
+          export DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-2.0.1/libduckdb.so"
+          round new-two-libraries
+          gdb -batch -ex run -ex bt --args php vendor/bin/phpunit --testsuite duckdb-live --filter testDataTableConnection 2>&1 | grep -v "New Thread\|exited\]" | tail -50
+          A="$EXP_TEST_DUCKDB_LIBRARY"; B="$DUCKDB_LIBRARY"
+          for c in load use; do
+            php probe/two.php $A $B $c; echo "RESULT two $c 1.5.6 first: $?"; php probe/two.php $B $A $c; echo "RESULT two $c 2.0.1 first: $?"
+          done
+          unset DUCKDB_LIBRARY
           for f in $(cd probe/base && find . -type f); do cp "probe/base/$f" "$f"; done
           round old
+          export DUCKDB_LIBRARY="$B"
+          round old-two-libraries
