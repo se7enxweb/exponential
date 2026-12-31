@@ -1905,11 +1905,16 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
     }
 
     /**
-     * Whether opening a lost connection again failed once already (reconnect()).
-     *
-     * @var bool
+     * Seconds without another attempt to open a lost connection after one that failed (reconnect()).
      */
-    protected $reconnectFailed = false;
+    const RECONNECT_PAUSE = 30;
+
+    /**
+     * When opening a lost connection again failed last (reconnect()), 0 when it did not.
+     *
+     * @var int
+     */
+    protected $reconnectFailed = 0;
 
     /**
      * Opens the connection again after it was lost (_query()). The listeners of the backend stay registered.
@@ -1919,9 +1924,9 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
      */
     protected function reconnect( PDOException $lost )
     {
-        // one failed attempt is enough for this handler: with the server away, every statement of the request would
-        // otherwise wait for its own connect timeout
-        if ( $this->reconnectFailed )
+        // no other attempt for a while after one that failed: with the server away, every statement of the request
+        // would otherwise wait for its own connect timeout
+        if ( abs( time() - $this->reconnectFailed ) < self::RECONNECT_PAUSE )
             return false;
         eZDebug::writeWarning( 'The cluster database connection was lost (' . $lost->getMessage() . '), opening it again', __METHOD__ );
         try
@@ -1933,7 +1938,7 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         {
             eZDebug::writeError( 'The cluster database connection could not be opened again: ' . $e->getMessage(), __METHOD__ );
             $this->db = null;
-            $this->reconnectFailed = true;
+            $this->reconnectFailed = time();
             return false;
         }
     }

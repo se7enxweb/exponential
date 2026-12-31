@@ -8,11 +8,11 @@
 709 an installed site
 
 # As in the jobs without a database server
-112 an extension or a program
+113 an extension or a program
 
 # The live tests of the other engines: each engine has a job of its own
 # The DuckDB job runs the six of expDuckDBLiveTest that came last (columns of tables with indexes, the repair of a file)
-678 a server or a service
+679 a server or a service
 
 # Tests for Windows, for Oracle, for root, or with a locale the runner does not have
 15 another system or user
