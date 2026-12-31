@@ -47,25 +47,23 @@ jobs:
           done
       - name: Crash
         run: |
-          sudo apt-get install -y gdb > /dev/null
+          (sudo apt-get update && sudo apt-get install -y gdb) > /dev/null 2>&1 || true
           export EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
           set +e
+          B="$RUNNER_TEMP/duckdb-2.0.1/libduckdb.so"; A="$EXP_TEST_DUCKDB_LIBRARY"
           round() {
-            for t in testDataTableConnection testIntegerDivisionAndRemoveDatabase testBinding; do
-              n=0; for i in 1 2 3 4 5 6; do php vendor/bin/phpunit --testsuite duckdb-live --filter $t > out.txt 2>&1; c=$?; [ $c = 0 ] || n=$((n+1)); done; echo "RESULT $1 $t: $n of 6 not 0, last code $c"; done
-            for i in 1 2 3; do php vendor/bin/phpunit --testdox --testsuite duckdb-live > out.txt 2>&1; echo "RESULT $1 whole: $?"; done
-            tail -30 out.txt
+            for t in testDataTableConnection testBinding; do
+              n=0; for i in 1 2 3 4 5; do php vendor/bin/phpunit --testsuite duckdb-live --filter $t > out.txt 2>&1; c=$?; [ $c = 0 ] || n=$((n+1)); done; echo "RESULT $1 $t: $n of 5 not 0, last code $c"; done
+            for i in 1 2; do php vendor/bin/phpunit --testdox --display-skipped --testsuite duckdb-live > out.txt 2>&1; echo "RESULT $1 whole: $?"; done
+            tail -60 out.txt
+            for c in load use; do
+              php probe/two.php $A $B $c; echo "RESULT $1 script $c 1.5.6 first: $?"; php probe/two.php $B $A $c; echo "RESULT $1 script $c 2.0.1 first: $?"
+            done
           }
-          round new
-          export DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-2.0.1/libduckdb.so"
-          round new-two-libraries
-          gdb -batch -ex run -ex bt --args php vendor/bin/phpunit --testsuite duckdb-live --filter testDataTableConnection 2>&1 | grep -v "New Thread\|exited\]" | tail -50
-          A="$EXP_TEST_DUCKDB_LIBRARY"; B="$DUCKDB_LIBRARY"
-          for c in load use; do
-            php probe/two.php $A $B $c; echo "RESULT two $c 1.5.6 first: $?"; php probe/two.php $B $A $c; echo "RESULT two $c 2.0.1 first: $?"
-          done
-          unset DUCKDB_LIBRARY
+          round "new, one library"
+          export DUCKDB_LIBRARY="$B"; round "new, two libraries"; unset DUCKDB_LIBRARY
           for f in $(cd probe/base && find . -type f); do cp "probe/base/$f" "$f"; done
-          round old
-          export DUCKDB_LIBRARY="$B"
-          round old-two-libraries
+          round "old, one library"
+          export DUCKDB_LIBRARY="$B"; round "old, two libraries"
+          gdb -batch -ex run -ex bt --args php vendor/bin/phpunit --testsuite duckdb-live --filter testDataTableConnection 2>&1 | grep -v "New Thread\|exited\]" | tail -50
+          true

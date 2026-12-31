@@ -113,6 +113,9 @@ CDEF;
     /** @var FFI[] one FFI instance per library file, for the whole process: loading the library again costs ~10 ms */
     protected static $Libraries = array();
 
+    /** @var string[] the version of the first library this process has loaded, and its file */
+    protected static $Loaded = array();
+
     /** @var FFI */
     protected $FFI;
 
@@ -140,7 +143,8 @@ CDEF;
      * @param string $library the shared library: an absolute path, or a name the system's loader finds
      *                        (libduckdb.so, libduckdb.dylib, duckdb.dll)
      * @throws RuntimeException without the FFI extension, with FFI switched off for this process
-     *                          (ffi.enable=preload outside the command line), or a library that does not load
+     *                          (ffi.enable=preload outside the command line), a library that does not load, or one of
+     *                          another version than this process has loaded already: PHP crashes with two versions
      */
     public function __construct( $library )
     {
@@ -154,13 +158,20 @@ CDEF;
         {
             try
             {
-                self::$Libraries[$library] = FFI::cdef( self::CDEF, $library );
+                $ffi = FFI::cdef( self::CDEF, $library );
+                $version = (string)self::text( $ffi->duckdb_library_version() );
             }
             catch ( Throwable $e )
             {
                 $hint = ini_get( 'ffi.enable' ) === 'preload' && PHP_SAPI !== 'cli' ? ' (ffi.enable=preload allows FFI on the command line only: set ffi.enable=true)' : '';
                 throw new RuntimeException( "The DuckDB library $library could not be loaded: " . $e->getMessage() . $hint, 0, $e );
             }
+            if ( !self::$Loaded )
+                self::$Loaded = array( $version, $library );
+            else if ( self::$Loaded[0] !== $version )
+                throw new RuntimeException( "The DuckDB library $library is $version, and this PHP process uses " . self::$Loaded[0] . ' already (' . self::$Loaded[1]
+                                            . '). Two versions in one process crash PHP: name one library in [DuckDBSettings] Library and in DUCKDB_LIBRARY' );
+            self::$Libraries[$library] = $ffi;
         }
         $this->FFI = self::$Libraries[$library];
     }

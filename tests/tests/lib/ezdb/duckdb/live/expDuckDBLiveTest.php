@@ -25,6 +25,7 @@
  *          processes that open the file at once: all read every row, one of them repairs, one line in the log
  *  DL-17 - An index on an expression whose column is dropped, and the indexes of a table that was dropped after a killed
  *          change: left out and named in the log, and later changes of this and of other tables go on
+ *  DL-18 - The library under a second path works; another version in the same process is refused with a message
  *  DL-11 - A data table connection (engine duckdb): problems(), test(), open(), a table made, planned again: nothing
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -557,6 +558,43 @@ $engine->close();
             $db->query( 'INSERT INTO s ( a ) VALUES ( 1 )' );
             $this->assertEquals( array( array( 'c' => 101 ) ), $db->arrayQuery( 'SELECT count( DISTINCT id ) AS c FROM s' ), 'the sequence goes on' );
             $db->close();
+        }
+    }
+
+    /** DL-18 */
+    public function testOneVersionInAProcess()
+    {
+        $first = new expDuckDBFFI( $this->library );
+        $links = array();
+        foreach ( array( 'same', 'other' ) as $name )
+        {
+            $links[$name] = expDuckDBTestKit::tempFile( $name ) . '.so';
+            $this->assertTrue( symlink( realpath( $this->library ), $links[$name] ) );
+        }
+        $loaded = new ReflectionProperty( 'expDuckDBFFI', 'Loaded' );
+        $before = $loaded->getValue();
+        try
+        {
+            $same = new expDuckDBFFI( $links['same'] );
+            $this->assertTrue( $same->open( ':memory:' ), $same->Error );
+            $this->assertNotFalse( $same->query( 'SELECT 1' ), $same->Error );
+            $same->close();
+
+            $loaded->setValue( null, array( 'v0.9.0', '/first/libduckdb.so' ) );
+            try
+            {
+                new expDuckDBFFI( $links['other'] );
+                $this->fail( 'a second version is loaded' );
+            }
+            catch ( RuntimeException $e )
+            {
+                $this->assertStringContainsString( $first->libraryVersion() . ', and this PHP process uses v0.9.0 already (/first/libduckdb.so)', $e->getMessage() );
+            }
+        }
+        finally
+        {
+            $loaded->setValue( null, $before );
+            array_map( 'unlink', $links );
         }
     }
 
