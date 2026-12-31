@@ -160,7 +160,7 @@ Datei gesperrt), so dass Code, der einen doppelten Schlüssel von anderen Fehler
 funktioniert. Werte kommen als Text zurück, wie bei MySQL und PostgreSQL (`BOOLEAN` als 1 oder 0, `TIMESTAMP` als
 `Y-m-d H:i:s`).
 
-Der Schema-Handler `expDuckDBSchema` schreibt PostgreSQLs DDL mit drei Unterschieden: der Primärschlüssel ist Teil von
+Der Schema-Handler `expDuckDBSchema` schreibt PostgreSQLs DDL mit vier Unterschieden: eine Spalte wird an Ort und Stelle geändert, der Primärschlüssel ist Teil von
 `CREATE TABLE` (DuckDB 1.x lehnt es ab, einer Tabelle mit Index einen hinzuzufügen, 2.0 kennt kein
 `ALTER TABLE ONLY`), Sequenzen haben kein `CACHE`, Indizes kein `USING btree`. Indexnamen sind je Datenbank eindeutig,
 wie in PostgreSQL: ein Indexname, den eine andere Tabelle schon hat, wird zu `<Tabelle>__<Index>`.
@@ -190,7 +190,8 @@ Site, installiert mit `exp:install --db=duckdb` auf DuckDB 2.0.1.
 | Migrationen nach der Installation (`exp:migration:migrate`) | geht | 49 Migrationen: 4 angewendet, 40 nicht nötig, 0 gescheitert. Fünf, die die Indizes einer Tabelle lesen müssen, werden übersprungen („cannot tell"), weil die Migrationsprüfungen für DuckDB noch keine Katalogabfrage haben. Der Installer führt sie vor den Hilfe-Handbüchern aus, deren Aufbau ein Hintergrund-Worker ist, der die Datei 20 bis 30 Minuten hält |
 | Upgrade-Sicherungspunkte (der Datenbank-Dump vor einem Upgrade oder einem Migrationslauf) | **geht nicht** | kein eingebauter Dump für DuckDB: die Datei selbst kopieren (oder `EXPORT DATABASE`) und mit `--no-backup` ausführen |
 | Schema-Updates: `ALTER TABLE ... ADD COLUMN` | geht | |
-| Schema-Updates: Spaltentyp ändern, Tabelle umbenennen, Spalte löschen, bei einer Tabelle mit Index | **geht nicht** | DuckDB lehnt ab (`Cannot alter entry ... because there are entries that depend on it`): die Indizes der Tabelle löschen, ändern, wieder anlegen. Die mitgelieferten Dateien in `update/database/` sind für MySQL, PostgreSQL und SQLite geschrieben |
+| Schema-Updates: Spalte ändern oder löschen, `NOT NULL` setzen, bei einer Tabelle mit Index | geht, nicht in einer Transaktion | DuckDB lehnt es ab (`Cannot alter entry ... because there are entries that depend on it`), deshalb löscht der Treiber die Indizes der Tabelle, führt die Anweisung aus und legt sie wieder an. Vorher schreibt er sie auf, in die Tabelle `exp_duckdb_indexes`. Wird der Prozess abgebrochen, bleibt diese Tabelle stehen: der nächste Upgrade-Schritt, Migrationsschritt oder die nächste Änderung einer Tabelle legt die fehlenden Indizes wieder an. Sie vorher nicht löschen |
+| Schema-Updates: Tabelle oder Spalte umbenennen, bei einer Tabelle mit Index | **geht nicht** | DuckDB lehnt ab: die Indizes der Tabelle löschen, umbenennen, wieder anlegen. Die mitgelieferten Dateien in `update/database/` sind für MySQL, PostgreSQL und SQLite geschrieben |
 | PostgreSQLs Volltextspalte des Audit-Index (`tsvector`) | geht nicht | die Audit-Suche nimmt `LIKE`, wie bei SQLite |
 | Typen, die der Kernel nicht nutzt (LIST, STRUCT, MAP, UNION, INTERVAL) | geht nicht | nur mit `CAST( ... AS VARCHAR )` in der Abfrage zurücklesbar |
 | Datentabellen-Verbindung (Engine `duckdb`) | geht | unten |
@@ -239,6 +240,7 @@ darauf über `expDuckDBSchema` an und aktualisiert sie, und der Describer liest 
 | `lib/ezdb/classes/expduckdbffi.php` | `expDuckDBFFI`: die C-Deklarationen der stabilen C-API, Öffnen und Schließen mit einer Konfiguration, Anweisungen, das Ergebnis Chunk für Chunk und Vektor für Vektor gelesen, Werte als Text |
 | `lib/ezdb/classes/expduckdbdb.php` | `expDuckDBDB`: der eZDB-Treiber; Zugriffsarten, das Warten auf die Sperre, Transaktionen, IDs, der Katalog, Sequenzen |
 | `lib/ezdb/classes/expduckdbdialect.php` | `expDuckDBDialect`: was an einer Anweisung geändert wird, was als Schreibvorgang zählt, Escapen, Fehlernummern |
+| `lib/ezdb/classes/expduckdbindexkeeper.php` | `expDuckDBIndexKeeper`: ändert eine Spalte einer Tabelle mit Indizes und legt die Indizes wieder an |
 | `lib/ezdbschema/classes/expduckdbschema.php` | `expDuckDBSchema`: DDL aus `.dba`, eine Datenbank zurück in `.dba` gelesen |
 | `kernel/sql/duckdb/kernel_schema.sql` | das Kernel-Schema, von `expDuckDBSchema` aus `share/db_schema.dba` geschrieben |
 

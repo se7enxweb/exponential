@@ -256,6 +256,9 @@ class expMigrationStepSchemaChange extends expMigrationStepTypeBase implements e
     public function apply( array $step, $context )
     {
         $what = self::describe( $step );
+        // DuckDB: the indexes a process left out that was killed in the middle of a change
+        if ( $context->db() instanceof expDuckDBDB )
+            $context->db()->finishIndexes();
         $state = $this->done( $step, $context );
         if ( $state === true )
             return self::result( array( "$what: done already" ), array( 'changed' => false ) );

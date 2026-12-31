@@ -455,6 +455,13 @@ class expDuckDBDB extends eZDBInterface
         if ( $result === false && !$this->InSQLTransaction && $this->OpenMode === 'READ_ONLY'
              && expDuckDBDialect::isReadOnlyError( $this->Engine->Error ) && $this->ensureWritable() )
             $result = $this->Engine->query( $sent, $wantRows );
+        $error = $result === false ? $this->Engine : null;
+        // a column of a table with indexes: once more without them. Not in a transaction, where DuckDB refuses that too
+        if ( $result === false && !$this->InSQLTransaction && ( $table = expDuckDBIndexKeeper::refusedTable( $sent, $this->Engine->Error ) ) !== null )
+        {
+            $error = new expDuckDBIndexKeeper( $this->Engine );
+            $result = $error->change( $sent, $table );
+        }
         $this->NumQueries++;
         if ( $this->OutputSQL )
         {
@@ -466,8 +473,8 @@ class expDuckDBDB extends eZDBInterface
 
         if ( $result === false )
         {
-            $this->ErrorMessage = (string)$this->Engine->Error;
-            $this->ErrorNumber = expDuckDBDialect::errorCode( (int)$this->Engine->ErrorType, $this->ErrorMessage );
+            $this->ErrorMessage = (string)$error->Error;
+            $this->ErrorNumber = expDuckDBDialect::errorCode( (int)$error->ErrorType, $this->ErrorMessage );
             // DuckDB ends a transaction a statement failed in: it is rolled back at the next statement
             eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sent ), __CLASS__ );
             if ( $this->errorHandling == eZDB::ERROR_HANDLING_EXCEPTIONS )
@@ -479,6 +486,36 @@ class expDuckDBDB extends eZDBInterface
         $this->ErrorNumber = 0;
         eZDBQueryCache::noteWrite( $this, $sent );
         return $result;
+    }
+
+    /**
+     * The indexes a process left out that was killed while it changed a table (expDuckDBIndexKeeper).
+     *
+     * @return array[] table => names
+     */
+    public function unfinishedIndexes()
+    {
+        if ( !$this->IsConnected && !$this->reopenAfterRelease() )
+            return array();
+        return ( new expDuckDBIndexKeeper( $this->Engine ) )->unfinished() ?: array();
+    }
+
+    /**
+     * Makes those indexes again.
+     *
+     * @return array[] table => names, as unfinishedIndexes() before
+     * @throws RuntimeException when one cannot be made; the others and its statement are kept
+     */
+    public function finishIndexes()
+    {
+        $unfinished = $this->unfinishedIndexes();
+        if ( !$unfinished )
+            return array();
+        $keeper = new expDuckDBIndexKeeper( $this->Engine );
+        if ( !$this->ensureWritable() || !$keeper->finish() )
+            throw new RuntimeException( 'The indexes of ' . implode( ', ', array_keys( $unfinished ) ) . ' could not be made again: '
+                                        . ( $keeper->Error !== '' ? $keeper->Error : $this->ErrorMessage ) );
+        return $unfinished;
     }
 
     function query( $sql, $server = false )

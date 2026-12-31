@@ -21,6 +21,7 @@ return array(
       'expDuckDBDB'                                                  => 'lib/ezdb/classes/expduckdbdb.php',
       'expDuckDBDialect'                                             => 'lib/ezdb/classes/expduckdbdialect.php',
       'expDuckDBFFI'                                                 => 'lib/ezdb/classes/expduckdbffi.php',
+      'expDuckDBIndexKeeper'                                         => 'lib/ezdb/classes/expduckdbindexkeeper.php',
       'expDuckDBSchema'                                              => 'lib/ezdbschema/classes/expduckdbschema.php',
       'expChangelogFragments'                                        => 'kernel/classes/changelog/expchangelogfragments.php',
       'expClickHouseDB'                                              => 'lib/ezdb/classes/expclickhousedb.php',
