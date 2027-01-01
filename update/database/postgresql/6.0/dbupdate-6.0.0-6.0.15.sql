@@ -20,6 +20,17 @@ UPDATE ezsite_data SET value='1' WHERE name='ezpublish-release';
 ALTER TABLE ezuser ALTER COLUMN password_hash TYPE VARCHAR(255);
 
 --
+-- ezcontentclass_attribute.data_text1 takes a default value of up to 255 characters.
+--
+-- It holds the default value of a text line, among others. With 50 characters a longer one
+-- cannot be stored, in an Exponential Platform on the same database either, which
+-- accepts 255. Widening keeps every value, and on a column that is already
+-- 255 wide it changes nothing.
+--
+
+ALTER TABLE ezcontentclass_attribute ALTER COLUMN data_text1 TYPE VARCHAR(255);
+
+--
 -- ezcontentobject_trash.trashed: the time an object was moved to the trash.
 --
 -- The 6.0 kernel writes it when content goes to the trash and sorts and

@@ -528,7 +528,7 @@ CREATE TABLE IF NOT EXISTS ezcontentclass_attribute (
   data_int2 integer DEFAULT NULL,
   data_int3 integer DEFAULT NULL,
   data_int4 integer DEFAULT NULL,
-  data_text1 character varying(50) DEFAULT NULL,
+  data_text1 character varying(255) DEFAULT NULL,
   data_text2 character varying(50) DEFAULT NULL,
   data_text3 character varying(50) DEFAULT NULL,
   data_text4 character varying(255) DEFAULT NULL,

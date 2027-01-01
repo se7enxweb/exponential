@@ -35,7 +35,7 @@ class eZIdentifierType extends eZDataType
 
     const DATA_TYPE_STRING = "ezidentifier";
 
-    /// data_text1/data_text2 (pre- and post-text) are varchar(50) columns
+    /// data_text2 (post-text) is a varchar(50) column; data_text1 (pre-text) keeps the same limit
     const TEXT_MAX_LENGTH = 50;
     /// data_int1/data_int3 are signed 32 bit int(11) columns
     const START_VALUE_MAX = 2147483647;

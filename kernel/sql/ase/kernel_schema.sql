@@ -581,7 +581,7 @@ CREATE TABLE ezcontentclass_attribute (
   data_int2 INT NULL,
   data_int3 INT NULL,
   data_int4 INT NULL,
-  data_text1 UNIVARCHAR(50) NULL,
+  data_text1 UNIVARCHAR(255) NULL,
   data_text2 UNIVARCHAR(50) NULL,
   data_text3 UNIVARCHAR(50) NULL,
   data_text4 UNIVARCHAR(255) NULL,
