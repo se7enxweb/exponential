@@ -206,8 +206,11 @@ class expGraphQLWriterSectionsStatesSqliteTest extends TestCase
         $states = (array)eZContentObject::fetch( $objectId )->attribute( 'state_id_array' );
         $this->assertContains( (int)$approved->attribute( 'id' ), array_map( 'intval', $states ) );
 
-        foreach ( array( array( 'review/nonsense' ), array( 'approved' ), array( 'ez_lock/locked' ) ) as $states )
+        foreach ( array( array( 'review/nonsense' ), array( 'approved' ), array( 'ez_lock/locked' ), array( 'ibexa_lock/locked' ) ) as $states )
         {
+            // the lock group has one of its two names
+            if ( $states === array( 'ibexa_lock/locked' ) )
+                $this->assertNotFalse( $this->db->query( "UPDATE ezcobj_state_group SET identifier = 'ibexa_lock' WHERE identifier = 'ez_lock'" ) );
             try
             {
                 $this->writer( 14 )->setObjectStates( $objectId, $states );

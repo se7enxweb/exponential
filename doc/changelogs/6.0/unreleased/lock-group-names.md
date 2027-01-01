@@ -1,0 +1,10 @@
+## 2027-01-01: The built-in lock group of object states is recognized under both of its names
+
+### Fixed
+
+- Fixed: in a database made by the installer of Exponential Platform the built-in lock group is called `ibexa_lock`
+  instead of `ez_lock`. Exponential now treats both the same: locked content is shown as locked in the "Locked" column
+  and in the status badge, the group is not edited or removed, its states are not assigned by hand, and roles,
+  workflows, the moderation, the GraphQL API and migrations do not use it. Other groups whose identifier starts with
+  `ibexa_` stay groups of the site. Nothing has to be run: a stored list of role limits is read without the group.
+  Databases with `ez_lock` work as before.

@@ -1,0 +1,199 @@
+<?php
+/**
+ * The state groups of the system: the built-in lock group is found under both of its names, "ez_lock" and "ibexa_lock".
+ * The checks run on every engine the same way: SQLite in process (eZSystemStateGroupSqliteTest), MySQL and PostgreSQL
+ * (eZSystemStateGroupDatabaseTest), MongoDB (eZSystemStateGroupMongoDBTest). Each gives a connection with the kernel
+ * schema and the clean data. Besides the lock group there are two groups of the site: "sg_review" and "ibexa_review".
+ *
+ *  SG-1 the lock group is the system's, the two others are not; its name is reserved
+ *  SG-2 no role limit for it, also when a stored list still has one
+ *  SG-3 its states are not in the list of states for a policy
+ *  SG-4 nobody assigns its states: with all rights, and with a policy that has a limit
+ *  SG-5 the column "Locked" and the status badge say that an object is locked
+ *  SG-6 the moderation does not offer its states
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package tests
+ */
+
+require_once dirname( __DIR__ ) . '/migration/expMigrationRunnerEngineChecks.php';
+
+trait eZSystemStateGroupEngineChecks
+{
+    use expMigrationRunnerEngineChecks;
+
+    public static function lockNames()
+    {
+        return array( 'ez_lock' => array( 'ez_lock' ), 'ibexa_lock' => array( 'ibexa_lock' ) );
+    }
+
+    /** The two groups of the site, with one state each: 9001 and 9002 */
+    private function fillGroups()
+    {
+        foreach ( array( 9001 => 'sg_review', 9002 => 'ibexa_review' ) as $id => $identifier )
+        {
+            foreach ( array( "INSERT INTO ezcobj_state_group ( id, default_language_id, identifier, language_mask ) VALUES ( $id, 2, '$identifier', 3 )",
+                             "INSERT INTO ezcobj_state_group_language ( contentobject_state_group_id, description, language_id, real_language_id, name ) VALUES ( $id, '', 3, 2, 'Group $id' )",
+                             "INSERT INTO ezcobj_state ( id, default_language_id, group_id, identifier, language_mask, priority ) VALUES ( $id, 2, $id, 'draft', 3, 0 )",
+                             "INSERT INTO ezcobj_state_language ( contentobject_state_id, description, language_id, name ) VALUES ( $id, '', 3, 'State $id' )" ) as $sql )
+                $this->assertNotFalse( eZDB::instance()->query( $sql ), $sql );
+        }
+    }
+
+    /** Gives the lock group of the clean data (2, with the states 1 and 2) this name */
+    private function nameLock( $name )
+    {
+        $this->assertNotFalse( eZDB::instance()->query( "UPDATE ezcobj_state_group SET identifier = '$name' WHERE id = 2" ) );
+        $this->forget();
+        $group = eZContentObjectStateGroup::fetchByIdentifier( $name );
+        $this->assertInstanceOf( 'eZContentObjectStateGroup', $group );
+        $this->assertSame( 2, (int)$group->attribute( 'id' ) );
+        return $group;
+    }
+
+    private function forget()
+    {
+        $this->cachedLimitations()->setValue( null, null );
+        eZContentObject::clearCache();
+    }
+
+    private function cachedLimitations()
+    {
+        $property = new ReflectionProperty( 'eZContentObjectStateGroup', 'limitationsCache' );
+        if ( PHP_VERSION_ID < 80100 )
+            $property->setAccessible( true );
+        return $property;
+    }
+
+    private static function ids( $list )
+    {
+        $ids = array_map( 'intval', array_values( $list ) );
+        sort( $ids );
+        return $ids;
+    }
+
+    /** SG-1 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testTheLockGroupIsTheSystems( $name )
+    {
+        $this->assertTrue( $this->nameLock( $name )->isInternal() );
+        $this->assertFalse( eZContentObjectStateGroup::fetchByIdentifier( 'sg_review' )->isInternal() );
+        $this->assertFalse( eZContentObjectStateGroup::fetchByIdentifier( 'ibexa_review' )->isInternal() );
+
+        foreach ( array( $name => false, 'ibexa_locks' => true ) as $identifier => $valid )
+        {
+            $group = new eZContentObjectStateGroup( array( 'identifier' => $identifier ) );
+            $languages = eZContentLanguage::fetchList();
+            $group->translationByLocale( reset( $languages )->attribute( 'locale' ) )->setAttribute( 'name', 'New' );
+            $messages = array();
+            $this->assertSame( $valid, $group->isValid( $messages ), $identifier . ': ' . implode( ' ', $messages ) );
+            if ( !$valid )
+                $this->assertStringContainsString( 'reserved', implode( ' ', $messages ) );
+        }
+    }
+
+    /** SG-2 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testNoRoleLimitForIt( $name )
+    {
+        $this->nameLock( $name );
+        eZExpiryHandler::instance()->setTimestamp( 'state-limitations', time() + 1 );
+        $expected = array( 'StateGroup_ibexa_review', 'StateGroup_sg_review' );
+        $keys = array_keys( eZContentObjectStateGroup::limitations() );
+        sort( $keys );
+        $this->assertSame( $expected, $keys );
+
+        // the file as an earlier release stored it, with the lock group in it
+        eZExpiryHandler::instance()->setTimestamp( 'state-limitations', time() - 10 );
+        $stored = eZContentObjectStateGroup::limitations() + array( "StateGroup_$name" => array( 'name' => "StateGroup_$name", 'values' => array() ) );
+        $file = new eZPHPCreator( eZSys::cacheDirectory(), 'statelimitations_' . md5( eZDB::instance()->DB ) . '.php', '', array( 'clustering' => 'statelimitations' ) );
+        $file->addVariable( 'state_limitations', $stored );
+        $file->store();
+        $this->cachedLimitations()->setValue( null, null );
+        $keys = array_keys( eZContentObjectStateGroup::limitations() );
+        sort( $keys );
+        $this->assertSame( $expected, $keys, 'from the stored list' );
+    }
+
+    /** SG-3 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testItsStatesAreNotForAPolicy( $name )
+    {
+        $this->nameLock( $name );
+        $this->assertSame( array( 'ibexa_review/draft', 'sg_review/draft' ), array_column( eZContentObjectState::limitationList(), 'name' ) );
+    }
+
+    /** SG-4 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testNobodyAssignsItsStates( $name )
+    {
+        $this->nameLock( $name );
+        $object = eZContentObject::fetch( 1 );
+        $all = new eZSystemStateGroupTestUser( array( 'accessWord' => 'yes' ) );
+        $this->assertSame( array( 9001, 9002 ), self::ids( $object->allowedAssignStateIDList( $all ) ) );
+
+        // with a limited policy the states that the object has now are in the list as well
+        $own = self::ids( $object->attribute( 'state_id_array' ) );
+        $section = new eZSystemStateGroupTestUser( array( 'accessWord' => 'limited', 'policies' => array( 'p' => array( 'Section' => array( $object->attribute( 'section_id' ) ) ) ) ) );
+        $this->assertSame( self::ids( array_unique( array_merge( array( 9001, 9002 ), $own ) ) ), self::ids( $object->allowedAssignStateIDList( $section ) ) );
+        $this->assertNotContains( $own === array( 1 ) ? 2 : 1, self::ids( $object->allowedAssignStateIDList( $section ) ) );
+
+        $groups = array_map( function ( $row ) { return $row['group']->attribute( 'identifier' ); }, $object->allowedAssignStateList( $all ) );
+        sort( $groups );
+        $this->assertSame( array( 'ibexa_review', 'sg_review' ), $groups );
+    }
+
+    /** SG-5 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testALockedObjectIsShownAsLocked( $name )
+    {
+        $this->nameLock( $name );
+        $column = ( new ReflectionClass( 'expSubitemsObjectColumn' ) )->newInstanceWithoutConstructor();
+        $locked = new ReflectionMethod( 'expSubitemsObjectColumn', 'fieldLocked' );
+        if ( PHP_VERSION_ID < 80100 )
+            $locked->setAccessible( true );
+        foreach ( array( 1 => false, 2 => true ) as $state => $expected )
+        {
+            $this->assertNotFalse( eZDB::instance()->query( 'DELETE FROM ezcobj_state_link WHERE contentobject_id = 1' ) );
+            $this->assertNotFalse( eZDB::instance()->query( "INSERT INTO ezcobj_state_link ( contentobject_id, contentobject_state_id ) VALUES ( 1, $state )" ) );
+            eZContentObject::clearCache();
+            $node = eZContentObjectTreeNode::fetch( 2 );
+            $this->assertSame( array( $name . ( $expected ? '/locked' : '/not_locked' ) ), $node->attribute( 'object' )->stateIdentifierArray() );
+            $this->assertSame( $expected, $locked->invoke( $column, $node ) );
+
+            $tpl = eZTemplate::factory();
+            $tpl->setVariable( 'node', $node );
+            $html = $tpl->fetch( 'file:' . self::runnerRoot() . '/design/standard/templates/subitems/columns/statusbadge.tpl' );
+            $this->assertStringContainsString( $expected ? 'exp-subitems-badge-locked' : 'exp-subitems-badge-visible', $html );
+        }
+    }
+
+    /** SG-6 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testTheModerationDoesNotOfferIt( $name )
+    {
+        $this->nameLock( $name );
+        $groups = array_column( expModerationAdmin::stateChoices(), 'group' );
+        sort( $groups );
+        $this->assertSame( array( 'Group 9001', 'Group 9002' ), $groups );
+    }
+}
+
+/** A user with the access to state/assign that the test gives it */
+class eZSystemStateGroupTestUser extends eZUser
+{
+    /** @var array */
+    private $access;
+
+    public function __construct( array $access )
+    {
+        parent::__construct( array( 'contentobject_id' => 14, 'login' => 'state_group_test' ) );
+        $this->access = $access;
+    }
+
+    function hasAccessTo( $module, $function = false )
+    {
+        return $this->access;
+    }
+}
