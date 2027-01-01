@@ -3,13 +3,13 @@ title: site.ini [SearchSettings]
 audience: developer, admin
 category: examples
 summary: "Die Einstellungen von [SearchSettings] in site.ini: SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard ..."
-keywords: Einstellung, site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, ExcludedSubtreeNodeIDs, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
+keywords: Einstellung, site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, DefaultSortOrder, ExcludedSubtreeNodeIDs, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [SearchSettings]
 
-Der Block `[SearchSettings]` von `settings/site.ini`, mit 15 Einstellung(en).
+Der Block `[SearchSettings]` von `settings/site.ini`, mit 16 Einstellung(en).
 
 > Einstellungen für das Suchmaschinen-Framework von Exponential  
 
@@ -182,6 +182,25 @@ Standard: `60`.
 # settings/override/site.ini.append.php
 [SearchSettings]
 StopWordThresholdPercent=60
+*/ ?>
+```
+
+## DefaultSortOrder
+
+> Die Reihenfolge der Ergebnisse der eingebauten Suchmaschine, wenn eine Suche keine verlangt. (eZ Find hat eine eigene Bewertung.)  
+> relevance - zuerst die Objekte mit allen Suchwörtern im Titel (den Attributen, aus denen ihre Klasse den Objektnamen  
+>             bildet), dann die mit dem Suchtext genau so, wie er eingegeben wurde, dann der Rest; innerhalb jeder Gruppe die neueste Änderung zuerst  
+> date      - wie vor 6.0.15: auf der Suchseite die neueste Änderung zuerst, für fetch( 'content', 'search' ),  
+>             eZSearch::search() und die APIs die älteste Veröffentlichung zuerst  
+> Besucher können auf der Suchseite weiterhin eine andere Reihenfolge wählen, und eine Suche, die eine nennt, bekommt sie immer.  
+
+Standard: `relevance`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SearchSettings]
+DefaultSortOrder=relevance
 */ ?>
 ```
 

@@ -39,6 +39,7 @@ Suchmaschine, die ihren Index in der Datenbank hält; für die meisten Sites gen
 | `AllowEmptySearch` | `disabled` | eine leere Suche wird abgelehnt |
 | `EnableWildcard`, `MinCharacterWildcard` | `false`, `3` | Suchen nach `term*`; auf großen Sites aufwendig |
 | `StopWordThresholdPercent` | `60` | Wörter in mehr als diesem Anteil der Objekte werden ignoriert |
+| `DefaultSortOrder` | `relevance` | zuerst Treffer im Titel, dann der genaue Wortlaut, dann der Rest nach Datum; `date`: nur nach Datum |
 | `DelayedIndexing` | `disabled` | `enabled` oder `classbased`: per Cron indizieren statt beim Veröffentlichen |
 | `LogSearchStats` | `disabled` | Suchbegriffe aufzeichnen |
 
@@ -48,7 +49,7 @@ Suchmaschine, die ihren Index in der Datenbank hält; für die meisten Sites gen
 |---|---|
 | Seiten nach Wörtern finden | ja |
 | Berechtigungen beachten | ja |
-| Relevanzsortierung | einfach |
+| Relevanzsortierung | Titel, genauer Wortlaut, Datum |
 | Facetten (nach Typ, Datum, Thema filtern) | nein |
 | Sehr viele Objekte | wird langsam |
 | Stammformreduktion je Sprache | nein |

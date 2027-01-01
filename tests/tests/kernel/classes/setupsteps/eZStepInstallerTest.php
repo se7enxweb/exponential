@@ -15,6 +15,42 @@
 
 require_once __DIR__ . '/eZSetupStepTestHelper.php';
 
+/**
+ * A PostgreSQL driver without a connection, as eZPostgreSQLDB is when PHP has no extension pgsql. Counts what it is asked.
+ */
+class eZStepInstallerTestUnconnectedDB extends eZNullDB
+{
+    public static $made = 0;
+    public static $queries = array();
+
+    public function __construct( $parameters )
+    {
+        parent::__construct( $parameters );
+        self::$made++;
+    }
+
+    public function databaseName()
+    {
+        return 'postgresql';
+    }
+
+    public function isConnected()
+    {
+        return false;
+    }
+
+    public function databaseServerVersion()
+    {
+        return false;
+    }
+
+    public function arrayQuery( $sql, $params = array(), $server = false )
+    {
+        self::$queries[] = $sql;
+        return false;
+    }
+}
+
 #[\PHPUnit\Framework\Attributes\Group('kernel')]
 class eZStepInstallerTest extends PHPUnit\Framework\TestCase
 {
@@ -238,6 +274,33 @@ class eZStepInstallerTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( $inText, $error['text'] );
         $this->assertSame( $code, $error['number'], 'the number names the error that happened' );
         $this->assertArrayHasKey( 'url', $error );
+    }
+
+    public function testAFailedConnectionIsNotReportedAsAMissingDigestFunction()
+    {
+        $this->helper->injectSite( array( 'DatabaseSettings' => array( 'ImplementationAlias' => array( 'ezpostgresql' => 'eZStepInstallerTestUnconnectedDB' ) ) ) );
+        $step = $this->installer( array( 'database_info' => array( 'type' => 'pgsql', 'server' => '127.0.0.1', 'port' => '', 'user' => 'u', 'password' => 'p', 'socket' => '', 'database' => '', 'dbname' => 'k1edb' ) ) );
+        eZStepInstallerTestUnconnectedDB::$made = 0;
+        eZStepInstallerTestUnconnectedDB::$queries = array();
+
+        // the guard of a test run refuses every driver by its name; this one opens nothing
+        $guard = getenv( expTestRunDatabase::VARIABLE, true );
+        putenv( expTestRunDatabase::VARIABLE );
+        try
+        {
+            $warnings = $this->helper->warningsOf( function () use ( $step, &$result ) { $result = $step->checkDatabaseRequirements(); } );
+        }
+        finally
+        {
+            if ( $guard !== false )
+                putenv( expTestRunDatabase::VARIABLE . '=' . $guard );
+        }
+
+        $this->assertSame( 1, eZStepInstallerTestUnconnectedDB::$made, 'the driver of this test was asked' );
+        $this->assertFalse( $result['connected'] );
+        $this->assertSame( eZStepInstaller::DB_ERROR_CONNECTION_FAILED, $result['error_code'] );
+        $this->assertSame( array(), eZStepInstallerTestUnconnectedDB::$queries, 'nothing is asked without a connection' );
+        $this->assertSame( array(), $warnings );
     }
 
     public function testNoErrorIsNoMessage()

@@ -89,7 +89,7 @@ AccessMode=auto
 
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
-| `Library` | leer | die C-Bibliothek, ein absoluter Pfad oder ein Name, den der Lader findet; leer: `DUCKDB_LIBRARY` aus der Umgebung, sonst `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`). Verwenden Sie in einem PHP-Prozess nur eine Version von DuckDB: PHP 8.5 stürzt ab, wenn eine zweite geladen wird. Auch Datenverbindungen lesen diese Einstellung, ein Wert genügt also |
+| `Library` | leer | die C-Bibliothek, ein absoluter Pfad oder ein Name, den der Lader findet; leer: `DUCKDB_LIBRARY` aus der Umgebung, sonst `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`). Verwenden Sie in einem PHP-Prozess nur eine Bibliothek, siehe unten. Datenverbindungen lesen diese Einstellung ebenfalls, ein Wert genügt also |
 | `AccessMode` | `auto` | `auto`: die Datei nur lesend öffnen und erst für den ersten Schreibvorgang oder die erste Transaktion der Anfrage schreibend; `read_write`: immer schreibend; `read_only`: nie schreiben (eine veröffentlichte Kopie einer Site) |
 | `LockWait` | leer | Sekunden, die ein Öffnen wartet, solange ein anderer Prozess die Datei hält; leer: `LockWaitWeb` in einer Web-Anfrage, `LockWaitCommandLine` auf der Kommandozeile |
 | `LockWaitWeb` | `10` | |
@@ -101,6 +101,19 @@ AccessMode=auto
 | `Config[<Name>]` | | weitere DuckDB-Einstellungen für das Öffnen (`Config[preserve_insertion_order]=false`) |
 
 Im Code: `new expDuckDBDB( array( 'database' => '/pfad/site.duckdb', 'duckdb' => array( 'AccessMode' => 'read_only' ) ) )`.
+
+**Eine DuckDB-Bibliothek in einem PHP-Prozess.** PHP 8.5 und neuer stürzt unter Linux ab, wenn ein Prozess eine zweite,
+andere `libduckdb.so` lädt; das PHP-Modul von Apache ist nicht betroffen. Der Treiber sieht vor dem Laden nach, welche
+Bibliotheken schon geladen sind:
+
+- Dieselbe Datei, ein Link darauf oder eine identische Kopie: Die geladene Bibliothek wird benutzt.
+- Eine andere Bibliothek: Die Verbindung scheitert mit einer Meldung, die beide nennt. Tragen Sie in
+  `[DuckDBSettings] Library`, in den Datenverbindungen und in `DUCKDB_LIBRARY` dieselbe Bibliothek ein. Starten Sie PHP
+  nach einer Aktualisierung der Bibliothek neu.
+- Ein Name ohne Verzeichnis, etwa `libduckdb.so`: Der Treiber weiß nicht, welche Datei das System findet, und prüft
+  nichts. PHP kann weiterhin abstürzen, wenn es eine andere Version als die geladene ist. Geben Sie den absoluten Pfad an.
+- Darf PHP `/proc/self/maps` nicht lesen (`open_basedir`, gehärtete Hosts), kennt der Treiber nur die Bibliotheken der
+  laufenden Anfrage. Darf es auch die Dateien der Bibliotheken nicht lesen, prüft er nichts.
 
 ## Gleichzeitigkeit: immer nur ein schreibender Prozess
 

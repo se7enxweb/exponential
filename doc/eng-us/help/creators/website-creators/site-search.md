@@ -62,6 +62,7 @@ view, the number of results and paging. Tell the visitor when nothing was found 
 | `AllowEmptySearch` | `disabled` | an empty search is refused (costly) |
 | `EnableWildcard`, `MinCharacterWildcard` | `false`, `3` | `term*` searches; costly on large sites |
 | `StopWordThresholdPercent` | `60` | words in more than this share of objects are ignored |
+| `DefaultSortOrder` | `relevance` | matches in the title first, then the exact phrase, then the rest by date; `date`: by date only |
 | `DelayedIndexing` | `disabled` | `enabled` or `classbased`: index by cron instead of on publish |
 | `LogSearchStats` | `disabled` | record search phrases |
 

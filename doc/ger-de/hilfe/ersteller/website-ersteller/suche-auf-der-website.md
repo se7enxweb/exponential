@@ -64,6 +64,7 @@ wenn nichts gefunden wurde und was er stattdessen versuchen kann.
 | `AllowEmptySearch` | `disabled` | eine leere Suche wird abgelehnt (aufwendig) |
 | `EnableWildcard`, `MinCharacterWildcard` | `false`, `3` | Suchen nach `term*`; aufwendig auf großen Websites |
 | `StopWordThresholdPercent` | `60` | Wörter, die in mehr als diesem Anteil der Objekte vorkommen, werden ignoriert |
+| `DefaultSortOrder` | `relevance` | zuerst Treffer im Titel, dann der genaue Wortlaut, dann der Rest nach Datum; `date`: nur nach Datum |
 | `DelayedIndexing` | `disabled` | `enabled` oder `classbased`: per Cron statt beim Veröffentlichen indexieren |
 | `LogSearchStats` | `disabled` | Suchbegriffe aufzeichnen |
 

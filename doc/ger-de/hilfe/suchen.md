@@ -94,7 +94,9 @@ gesendet.
 - die Überschrift **Treffer für „Wörter“ (Anzahl)**;
 - jeder aktive Filter als Chip: Klicken Sie ihn an, um ohne diesen Filter erneut zu suchen;
 - **Sortieren nach**: Relevanz, Name A–Z oder Z–A, geändert oder veröffentlicht, neueste oder älteste zuerst. Die
-  Seiten behalten die Sortierung und alle Filter;
+  Seiten behalten die Sortierung und alle Filter. Am Anfang gilt **Relevanz**: Mit der eingebauten Suche kommen zuerst
+  die Objekte mit allen Ihren Wörtern im Titel, dann die mit den Wörtern genau so, wie Sie sie eingegeben haben, dann
+  der Rest, die neueste Änderung zuerst;
 - **Meinten Sie:** mit einem Schreibvorschlag, wenn die Suchmaschine einen anbietet.
 
 Jeder Treffer zeigt seinen Typ, seinen Namen mit seinem Platz im Baum und den gefundenen Wörtern, wann er geändert
@@ -105,7 +107,7 @@ installiert ist.
 
 Was die Filter können, hängt von der Suchmaschine ab. Mit exp_find sind alle da, mit Zahlen neben den Inhaltstypen,
 Sektionen und Sprachen. Mit der eingebauten Suche gibt es kein **Eines der Wörter**, kein **Geändert**, keinen
-**Eigentümer**, keine **Sprache**, keine Zahlen und keine Sortierung nach Relevanz, und eine Suche braucht Wörter.
+**Eigentümer**, keine **Sprache** und keine Zahlen, und eine Suche braucht Wörter.
 
 ## Ein Objekt über seine Nummer oder Adresse öffnen
 

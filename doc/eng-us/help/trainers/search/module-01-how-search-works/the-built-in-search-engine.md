@@ -50,7 +50,10 @@ Source: `settings/site.ini [SearchSettings]`, [Site search](../../../creators/we
 3. **Words and phrases** (3 minutes). Several words find items that contain all of them. Words in double quotes,
    `"healthy breakfast"`, are a phrase: the words must stand next to each other in that order. Typographic quotes count
    as straight ones.
-4. **Limits** (5 minutes). Show the shipped values with `exp:ini get` (exercise). Explain each:
+4. **Order of the results** (2 minutes). First the items with all search words in the title, then those with the search
+   text exactly as typed, then the rest; the newest change first within each. The title is what the class makes the
+   object name of. `DefaultSortOrder=date` brings back the order by date alone.
+5. **Limits** (5 minutes). Show the shipped values with `exp:ini get` (exercise). Explain each:
    `MaximumSearchLimit=30` (most results per request), `MaximumSearchTextWords=16` and
    `MaximumSearchTextLength=1024` (longer texts are cut), `AllowEmptySearch=disabled`, `EnableWildcard=false` with
    `MinCharacterWildcard=3`, and the stop word rule `StopWordThresholdValue=100` with
@@ -75,8 +78,8 @@ index ([Search backends](../../../hosting/basics/search-backends.md)).
 
 - **Reading the INI file directly.** Learners open `settings/site.ini` and take its values as the truth. Overrides
   can change them. Teach `exp:ini where`, which shows every file and the value in effect.
-- **Expecting relevance ranking.** The built-in engine has no relevance model like Solr's. Do not promise better
-  ordering than it gives.
+- **Expecting a score.** The built-in engine knows three steps: title, exact phrase, the rest by date. It does not
+  count how often a word appears and has no boosting; that is what Solr adds.
 
 ## Hands-on exercise
 
