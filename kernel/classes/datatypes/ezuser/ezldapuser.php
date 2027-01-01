@@ -19,6 +19,26 @@
 */
 class eZLDAPUser extends eZUser
 {
+    /** @var bool whether a user group could not be looked up in the database during this sign-in */
+    private static $groupsUnread = false;
+
+    /**
+     * The rows of a user group query. When the database could not be read it notes that in $groupsUnread: the
+     * account then keeps its groups, and a new account is not made.
+     *
+     * @param string $query
+     * @return array
+     */
+    private static function groupRows( $query )
+    {
+        $rows = eZDB::instance()->arrayQuery( $query );
+        if ( is_array( $rows ) )
+            return $rows;
+        self::$groupsUnread = true;
+        eZDebug::writeError( 'A user group could not be read from the database; the groups of the account stay as they are', __METHOD__ );
+        return array();
+    }
+
     /*!
     \static
      Logs in the user if applied username and password is
@@ -26,6 +46,7 @@ class eZLDAPUser extends eZUser
     */
     static function loginUser( $login, $password, $authenticationMatch = false )
     {
+        self::$groupsUnread = false;
         $http = eZHTTPTool::instance();
         $db = eZDB::instance();
 
@@ -321,7 +342,7 @@ class eZLDAPUser extends eZUser
                                                 WHERE ezcontentobject.name like '$groupName'
                                                   AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
                                                   AND ezcontentobject.contentclass_id=$userGroupClassID";
-                                $groupObject = $db->arrayQuery( $groupQuery );
+                                $groupObject = self::groupRows( $groupQuery );
                                 if ( $groupObject and $key == 0 )
                                 {
                                     $defaultUserPlacement = $groupObject[0]['node_id'];
@@ -340,7 +361,7 @@ class eZLDAPUser extends eZUser
                                             WHERE ezcontentobject.name like '$groupName'
                                               AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
                                               AND ezcontentobject.contentclass_id=$userGroupClassID";
-                            $groupObject = $db->arrayQuery( $groupQuery );
+                            $groupObject = self::groupRows( $groupQuery );
 
                             if ( $groupObject  )
                             {
@@ -360,7 +381,7 @@ class eZLDAPUser extends eZUser
                                                 WHERE ezcontentobject.id='$groupID'
                                                   AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
                                                   AND ezcontentobject.contentclass_id=$userGroupClassID";
-                                $groupObject = $db->arrayQuery( $groupQuery );
+                                $groupObject = self::groupRows( $groupQuery );
                                 if ( $groupObject and $key == 0 )
                                 {
                                     $defaultUserPlacement = $groupObject[0]['node_id'];
@@ -379,7 +400,7 @@ class eZLDAPUser extends eZUser
                                             WHERE ezcontentobject.id='$groupID'
                                               AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
                                               AND ezcontentobject.contentclass_id=$userGroupClassID";
-                            $groupObject = $db->arrayQuery( $groupQuery );
+                            $groupObject = self::groupRows( $groupQuery );
 
                             if ( $groupObject  )
                             {
@@ -487,7 +508,7 @@ class eZLDAPUser extends eZUser
                                                         WHERE ezcontentobject.name like '$remmapedGroupName'
                                                           AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
                                                           AND ezcontentobject.contentclass_id=$userGroupClassID";
-                                        $groupRow = $db->arrayQuery( $groupQuery );
+                                        $groupRow = self::groupRows( $groupQuery );
 
                                         if ( count( $groupRow ) > 0 )
                                         {
@@ -712,6 +733,12 @@ class eZLDAPUser extends eZUser
 
         if ( $createNewUser )
         {
+            if ( self::$groupsUnread )
+            {
+                eZDebug::writeError( 'The user groups could not be read, no account is made.', __METHOD__ );
+                return false;
+            }
+
             if ( !isset( $first_name ) or empty( $first_name ) or
                  !isset( $last_name ) or empty( $last_name ) or
                  !isset( $email ) or empty( $email ) )
@@ -908,7 +935,7 @@ class eZLDAPUser extends eZUser
             $keepGroupAssignment = ( $LDAPIni->hasVariable( 'LDAPSettings', 'KeepGroupAssignment' ) ) ?
                 ( $LDAPIni->variable( 'LDAPSettings', 'KeepGroupAssignment' ) == "enabled" ) : false;
 
-            if ( $keepGroupAssignment == false )
+            if ( $keepGroupAssignment == false && !self::$groupsUnread )
             {
                 $objectIsChanged = false;
 
@@ -1413,7 +1440,10 @@ class eZLDAPUser extends eZUser
                        WHERE ezcontentobject.name like '$groupNameEscaped'
                        AND ezcontentobject.id = ezcontentobject_tree.contentobject_id
                        AND ezcontentobject.contentclass_id = $userGroupClassID";
-        $groupRows = $db->arrayQuery( $groupQuery );
+        $groupRows = self::groupRows( $groupQuery );
+        // not read is not "missing": no second group of this name is made
+        if ( self::$groupsUnread )
+            return;
 
         if ( count( $groupRows ) > 0 and $isFirstGroupAssignment )
         {

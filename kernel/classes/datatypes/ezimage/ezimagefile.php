@@ -253,11 +253,16 @@ class eZImageFile extends eZPersistentObject
      *
      * @param string $filepath
      * @param int $contentObjectAttributeID an attribute of the object that asks
-     * @return bool
+     * @return bool also true when the database could not be read: the file then stays at its address for the others
      */
     static function isNamedByOtherObject( $filepath, $contentObjectAttributeID )
     {
-        $objectIDs = eZImageFile::objectIDsNaming( $filepath );
+        $objectIDs = eZPersistentObject::rowsOrFalse( function () use ( $filepath )
+        {
+            return eZImageFile::objectIDsNaming( $filepath );
+        } );
+        if ( $objectIDs === false )
+            return true;
         unset( $objectIDs[(int)eZImageFile::contentObjectIDOfAttribute( $contentObjectAttributeID )] );
         return count( $objectIDs ) > 0;
     }
@@ -276,11 +281,14 @@ class eZImageFile extends eZPersistentObject
         return isset( $objectIDs[(int)eZImageFile::contentObjectIDOfAttribute( $contentObjectAttributeID )] );
     }
 
-    /** @return bool[] the ids of the content objects with a row for $filepath, as keys */
+    /** @return bool[]|false the ids of the content objects with a row for $filepath, as keys; false: not read */
     private static function objectIDsNaming( $filepath )
     {
         $objectIDs = array();
-        foreach ( eZImageFile::fetchListByFilePath( $filepath ) as $row )
+        $rows = eZImageFile::fetchListByFilePath( $filepath );
+        if ( !is_array( $rows ) )
+            return false;
+        foreach ( $rows as $row )
         {
             $objectID = eZImageFile::contentObjectIDOfAttribute( $row['contentobject_attribute_id'] );
             if ( $objectID !== false )
@@ -337,6 +345,9 @@ class eZImageFile extends eZPersistentObject
      * $conditions takes either 'id' with 'exclude_version' and
      * 'exclude_language' - other versions or translations of one attribute -
      * or 'other_than_id', for any attribute but that one.
+     *
+     * When the database cannot be read the answer is 1: the caller deletes a file nobody names, and not known is
+     * not "nobody".
      */
     protected static function mongoReferenceCount( $filepath, array $conditions )
     {
@@ -346,8 +357,13 @@ class eZImageFile extends eZPersistentObject
         // route conditions through translateConditions(), which rewrites a
         // top-level $or into something else entirely.
         $attributeIDs = array();
-        foreach ( (array) $db->aggregate( 'ezimagefile', array(
-            array( '$match' => array( 'filepath' => (string) $filepath ) ) ) ) as $imageRow )
+        $imageRows = eZPersistentObject::rowsOrFalse( function () use ( $db, $filepath )
+        {
+            return $db->aggregate( 'ezimagefile', array( array( '$match' => array( 'filepath' => (string) $filepath ) ) ) );
+        } );
+        if ( $imageRows === false )
+            return 1;
+        foreach ( $imageRows as $imageRow )
         {
             $imageRow = (array) $imageRow;
             if ( isset( $imageRow['contentobject_attribute_id'] ) )
@@ -379,10 +395,15 @@ class eZImageFile extends eZPersistentObject
             );
         }
 
-        $counted = (array) $db->aggregate( 'ezcontentobject_attribute', array(
-            array( '$match' => $filter ),
-            array( '$count' => 'n' ),
-        ) );
+        $counted = eZPersistentObject::rowsOrFalse( function () use ( $db, $filter )
+        {
+            return $db->aggregate( 'ezcontentobject_attribute', array(
+                array( '$match' => $filter ),
+                array( '$count' => 'n' ),
+            ) );
+        } );
+        if ( $counted === false )
+            return 1;
 
         if ( !$counted )
             return 0;
@@ -439,7 +460,8 @@ class eZImageFile extends eZPersistentObject
             )
         );
 
-        return (int)$rows[0]['count'] > 0;
+        // not read is not "not used"
+        return !isset( $rows[0]['count'] ) || (int)$rows[0]['count'] > 0;
     }
 
     /**
@@ -475,7 +497,8 @@ class eZImageFile extends eZPersistentObject
             )
         );
 
-        return (int)$rows[0]['count'] > 0;
+        // not read is not "not used"
+        return !isset( $rows[0]['count'] ) || (int)$rows[0]['count'] > 0;
     }
 
 

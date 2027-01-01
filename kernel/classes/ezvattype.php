@@ -145,6 +145,8 @@ class eZVatType extends eZPersistentObject
 
         $db = eZDB::instance();
         $rslt = $db->arrayQuery( $query );
+        if ( !isset( $rslt[0]['count'] ) )
+            throw new RuntimeException( "Could not read which products use the VAT type $vatID" );
         $nProducts = $rslt[0]['count'];
         return $nProducts;
     }
@@ -167,6 +169,8 @@ class eZVatType extends eZPersistentObject
 
         $db = eZDB::instance();
         $rslt = $db->arrayQuery( $query );
+        if ( !isset( $rslt[0]['count'] ) )
+            throw new RuntimeException( "Could not read which classes use the VAT type $vatID" );
         $nClasses = $rslt[0]['count'];
         return $nClasses;
     }
@@ -210,6 +214,8 @@ class eZVatType extends eZPersistentObject
             for ( $offset = 0; true; $offset += 50 )
             {
                 $rows = $db->arrayQuery( $selectProductsQuery, array( 'offset' => $offset, 'limit' => 50 ) );
+                if ( !is_array( $rows ) )
+                    throw new RuntimeException( "Could not read which products use the VAT type $oldVAT" );
                 if ( !$rows )
                     break;
 

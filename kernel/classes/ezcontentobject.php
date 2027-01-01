@@ -2579,7 +2579,7 @@ class eZContentObject extends eZPersistentObject
                          ezproductcollection_item.productcollection_id=ezwishlist.productcollection_id ) AND
                        ezproductcollection_item.contentobject_id=' . $delID;
                 $rows = $db->arrayQuery( $sql );
-                if ( count( $rows ) > 0 )
+                if ( $rows )
                 {
                     $countElements = 50;
                     $deletedArray = array();

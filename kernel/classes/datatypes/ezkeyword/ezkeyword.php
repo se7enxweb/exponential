@@ -225,10 +225,16 @@ class eZKeyword
             foreach ( $allKwRows as $kw )
             {
                 $kwID = (int)$kw['id'];
-                $linkCount = $db->aggregate( 'ezkeyword_attribute_link', [
-                    [ '$match' => [ 'keyword_id' => $kwID ] ],
-                    [ '$count' => 'n' ],
-                ] );
+                $linkCount = eZPersistentObject::rowsOrFalse( function () use ( $db, $kwID )
+                {
+                    return $db->aggregate( 'ezkeyword_attribute_link', [
+                        [ '$match' => [ 'keyword_id' => $kwID ] ],
+                        [ '$count' => 'n' ],
+                    ] );
+                } );
+                // not read is not "no links"
+                if ( $linkCount === false )
+                    break;
                 if ( empty( $linkCount ) || $linkCount[0]['n'] == 0 )
                     $db->deleteWhere( 'ezkeyword', [ 'id' => $kwID ] );
             }

@@ -230,6 +230,21 @@ class eZMedia extends eZPersistentObject
     }
 
     /**
+     * How many rows name the file $filename, for the code that moves or deletes it when nobody else does.
+     *
+     * @param string $filename
+     * @return int PHP_INT_MAX when the database could not be read: the file then stays where it is
+     */
+    static function countByFileName( $filename )
+    {
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $filename )
+        {
+            return eZMedia::fetchByFileName( $filename, null, false );
+        } );
+        return $rows === false ? PHP_INT_MAX : count( $rows );
+    }
+
+    /**
      * Fetch media objects by content object id
      * @param int $contentObjectID contentobject id
      * @param string $languageCode language code

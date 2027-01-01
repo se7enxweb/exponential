@@ -1590,13 +1590,20 @@ class eZImageAliasHandler
      */
     private function isNamedByOtherTranslation( $filepath )
     {
-        $rows = eZPersistentObject::fetchObjectList(
-            eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
-            array( 'contentobject_id' => (int)$this->ContentObjectAttributeData['contentobject_id'],
-                   'data_type_string' => 'ezimage',
-                   'id' => array( '!=', (int)$this->ContentObjectAttributeData['id'] ) ), null, null, false );
+        $data = $this->ContentObjectAttributeData;
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $data )
+        {
+            return eZPersistentObject::fetchObjectList(
+                eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
+                array( 'contentobject_id' => (int)$data['contentobject_id'],
+                       'data_type_string' => 'ezimage',
+                       'id' => array( '!=', (int)$data['id'] ) ), null, null, false );
+        } );
+        // not read is not "not named"
+        if ( $rows === false )
+            return true;
         $url = 'url="' . htmlspecialchars( $filepath, ENT_XML1 | ENT_COMPAT ) . '"';
-        foreach ( (array)$rows as $row )
+        foreach ( $rows as $row )
         {
             if ( strpos( (string)$row['data_text'], $url ) !== false )
                 return true;

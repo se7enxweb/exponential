@@ -37,6 +37,23 @@ class eZDBGarbageCollector
     */
     const ITEM_LIMIT = 3000;
 
+    /**
+     * The values of a column of a MongoDB collection, for a collector that removes what is not among them.
+     *
+     * @param eZDBInterface $db
+     * @param string $table
+     * @param string $column
+     * @return array|false false when the collection could not be read: everything would look unused
+     */
+    private static function usedValues( $db, $table, $column )
+    {
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $db, $table, $column )
+        {
+            return $db->aggregate( $table, array( array( '$project' => array( '_id' => 0, $column => 1 ) ) ) );
+        } );
+        return $rows === false ? false : array_column( $rows, $column );
+    }
+
     /*!
      \static
      Removes all baskets which are missing a session entry.
@@ -108,9 +125,9 @@ WHERE ezsession.session_key IS NULL";
             if ( $db->databaseName() === 'mongo' )
             {
                 // Baskets with no matching session: find basket.session_id values not in ezsession
-                $sessionKeys = array_column( $db->aggregate( 'ezsession', [
-                    [ '$project' => [ '_id' => 0, 'session_key' => 1 ] ],
-                ] ), 'session_key' );
+                $sessionKeys = self::usedValues( $db, 'ezsession', 'session_key' );
+                if ( $sessionKeys === false )
+                    break;
                 $rows = $db->aggregate( 'ezbasket', [
                     [ '$match'  => [ 'session_id' => [ '$nin' => $sessionKeys ] ] ],
                     [ '$limit'  => $limit ],
@@ -121,7 +138,7 @@ WHERE ezsession.session_key IS NULL";
             {
                 $rows = $db->arrayQuery( $sql, array( 'offset' => 0, 'limit' => $limit ) );
             }
-            if ( count( $rows ) == 0 )
+            if ( !$rows )
                 break;
 
             $productCollectionIDList = array();
@@ -244,11 +261,14 @@ WHERE ezproductcollection_used.id IS NULL";
             if ( $db->databaseName() === 'mongo' )
             {
                 // Product collections not referenced by orders, wishlists, or baskets
-                $usedIDs = array_merge(
-                    array_column( $db->aggregate( 'ezorder',    [ [ '$project' => [ '_id' => 0, 'productcollection_id' => 1 ] ] ] ), 'productcollection_id' ),
-                    array_column( $db->aggregate( 'ezwishlist', [ [ '$project' => [ '_id' => 0, 'productcollection_id' => 1 ] ] ] ), 'productcollection_id' ),
-                    array_column( $db->aggregate( 'ezbasket',   [ [ '$project' => [ '_id' => 0, 'productcollection_id' => 1 ] ] ] ), 'productcollection_id' )
-                );
+                $usedIDs = array();
+                foreach ( array( 'ezorder', 'ezwishlist', 'ezbasket' ) as $table )
+                {
+                    $ids = self::usedValues( $db, $table, 'productcollection_id' );
+                    if ( $ids === false )
+                        break 2;
+                    $usedIDs = array_merge( $usedIDs, $ids );
+                }
                 $usedIDs = array_values( array_unique( array_map( 'intval', $usedIDs ) ) );
                 $rows = $db->aggregate( 'ezproductcollection', [
                     [ '$match'  => [ 'id' => [ '$nin' => $usedIDs ] ] ],
@@ -260,7 +280,7 @@ WHERE ezproductcollection_used.id IS NULL";
             {
                 $rows = $db->arrayQuery( $sql, array( 'offset' => 0, 'limit' => $limit ) );
             }
-            if ( count( $rows ) == 0 )
+            if ( !$rows )
                 break;
 
             $idList = array();
@@ -360,9 +380,9 @@ WHERE ezproductcollection.id IS NULL";
             if ( $db->databaseName() === 'mongo' )
             {
                 // Items with no matching parent collection
-                $collectionIDs = array_column( $db->aggregate( 'ezproductcollection', [
-                    [ '$project' => [ '_id' => 0, 'id' => 1 ] ],
-                ] ), 'id' );
+                $collectionIDs = self::usedValues( $db, 'ezproductcollection', 'id' );
+                if ( $collectionIDs === false )
+                    break;
                 $collectionIDs = array_map( 'intval', $collectionIDs );
                 $rows = $db->aggregate( 'ezproductcollection_item', [
                     [ '$match'  => [ 'productcollection_id' => [ '$nin' => $collectionIDs ] ] ],
@@ -374,7 +394,7 @@ WHERE ezproductcollection.id IS NULL";
             {
                 $rows = $db->arrayQuery( $sql, array( 'offset' => 0, 'limit' => $limit ) );
             }
-            if ( count( $rows ) == 0 )
+            if ( !$rows )
                 break;
 
             $idList = array();
@@ -466,9 +486,9 @@ WHERE ezproductcollection_item.id IS NULL";
             if ( $db->databaseName() === 'mongo' )
             {
                 // Item options with no matching parent item
-                $itemIDs = array_column( $db->aggregate( 'ezproductcollection_item', [
-                    [ '$project' => [ '_id' => 0, 'id' => 1 ] ],
-                ] ), 'id' );
+                $itemIDs = self::usedValues( $db, 'ezproductcollection_item', 'id' );
+                if ( $itemIDs === false )
+                    break;
                 $itemIDs = array_map( 'intval', $itemIDs );
                 $rows = $db->aggregate( 'ezproductcollection_item_opt', [
                     [ '$match'  => [ 'item_id' => [ '$nin' => $itemIDs ] ] ],
@@ -480,7 +500,7 @@ WHERE ezproductcollection_item.id IS NULL";
             {
                 $rows = $db->arrayQuery( $sql, array( 'offset' => 0, 'limit' => $limit ) );
             }
-            if ( count( $rows ) == 0 )
+            if ( !$rows )
                 break;
 
             $idList = array();

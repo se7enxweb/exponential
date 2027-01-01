@@ -443,10 +443,41 @@ class expUserManager
      */
     public static function administratorIDs()
     {
+        try
+        {
+            return self::readAdministratorIDs();
+        }
+        catch ( RuntimeException $e )
+        {
+            eZDebug::writeError( $e->getMessage(), __METHOD__ );
+            return array();
+        }
+    }
+
+    /**
+     * @param array|false $rows from arrayQuery()
+     * @return array
+     * @throws RuntimeException when the database could not be read
+     */
+    private static function rowsRead( $rows )
+    {
+        if ( !is_array( $rows ) )
+            throw new RuntimeException( 'The accounts with every right could not be read from the database' );
+        return $rows;
+    }
+
+    /**
+     * administratorIDs(), for a decision that must not take "not read" for "none".
+     *
+     * @return int[]
+     * @throws RuntimeException
+     */
+    protected static function readAdministratorIDs()
+    {
         $db = eZDB::instance();
         $holders = array();
-        foreach ( (array)$db->arrayQuery( "SELECT DISTINCT ur.contentobject_id, ur.limit_identifier FROM ezuser_role ur"
-                                          . " INNER JOIN ezpolicy p ON p.role_id = ur.role_id WHERE p.module_name = '*'" ) as $row )
+        foreach ( self::rowsRead( $db->arrayQuery( "SELECT DISTINCT ur.contentobject_id, ur.limit_identifier FROM ezuser_role ur"
+                                          . " INNER JOIN ezpolicy p ON p.role_id = ur.role_id WHERE p.module_name = '*'" ) ) as $row )
             if ( trim( (string)$row['limit_identifier'] ) === '' )
                 $holders[(int)$row['contentobject_id']] = (int)$row['contentobject_id'];
         if ( !$holders )
@@ -454,17 +485,17 @@ class expUserManager
         $accounts = $holders;
         $paths = $db->arrayQuery( 'SELECT path_string FROM ezcontentobject_tree WHERE '
                                   . $db->generateSQLINStatement( array_values( $holders ), 'contentobject_id', false, true, 'int' ) );
-        foreach ( (array)$paths as $path )
+        foreach ( self::rowsRead( $paths ) as $path )
         {
             $like = $db->escapeString( (string)$path['path_string'] );
-            foreach ( (array)$db->arrayQuery( "SELECT DISTINCT t.contentobject_id FROM ezcontentobject_tree t INNER JOIN ezuser u ON u.contentobject_id = t.contentobject_id"
-                                              . " WHERE t.path_string LIKE '$like%'" ) as $row )
+            foreach ( self::rowsRead( $db->arrayQuery( "SELECT DISTINCT t.contentobject_id FROM ezcontentobject_tree t INNER JOIN ezuser u ON u.contentobject_id = t.contentobject_id"
+                                              . " WHERE t.path_string LIKE '$like%'" ) ) as $row )
                 $accounts[(int)$row['contentobject_id']] = (int)$row['contentobject_id'];
         }
         $enabled = array();
-        foreach ( (array)$db->arrayQuery( 'SELECT s.user_id FROM ezuser_setting s INNER JOIN ezcontentobject o ON o.id = s.user_id'
+        foreach ( self::rowsRead( $db->arrayQuery( 'SELECT s.user_id FROM ezuser_setting s INNER JOIN ezcontentobject o ON o.id = s.user_id'
                                           . ' WHERE s.is_enabled = 1 AND o.status = ' . (int)eZContentObject::STATUS_PUBLISHED . ' AND '
-                                          . $db->generateSQLINStatement( array_values( $accounts ), 's.user_id', false, true, 'int' ) ) as $row )
+                                          . $db->generateSQLINStatement( array_values( $accounts ), 's.user_id', false, true, 'int' ) ) ) as $row )
             $enabled[] = (int)$row['user_id'];
         sort( $enabled );
         return $enabled;
@@ -484,8 +515,8 @@ class expUserManager
     }
 
     /**
-     * Why an account may not be disabled or removed, '' when it may: protected (protectedReason()) or
-     * last_administrator.
+     * Why an account may not be disabled or removed, '' when it may: protected (protectedReason()),
+     * last_administrator or administrators_unread.
      *
      * @param int $userID
      * @param int $actorID
@@ -496,7 +527,15 @@ class expUserManager
         $reason = self::protectedReason( $userID, $actorID );
         if ( $reason !== '' )
             return $reason;
-        return self::isLastAdministrator( $userID, self::administratorIDs() ) ? 'last_administrator' : '';
+        try
+        {
+            return self::isLastAdministrator( $userID, self::readAdministratorIDs() ) ? 'last_administrator' : '';
+        }
+        catch ( RuntimeException $e )
+        {
+            eZDebug::writeError( $e->getMessage(), __METHOD__ );
+            return 'administrators_unread';
+        }
     }
 
     /**
@@ -512,6 +551,7 @@ class expUserManager
             'self' => 'the user who acts (--as) cannot do this to its own account',
             'creator' => 'the user of [UserSettings] UserCreatorID, which the kernel creates accounts as, is protected',
             'admin' => 'the administrator account (id 14 or the login admin) is protected',
+            'administrators_unread' => 'the database could not say whether this is the last account with every right; nothing was changed',
             'last_administrator' => 'this is the last enabled account with every right (a role with a policy on every module): enable or create another administrator first',
         );
         return isset( $texts[$reason] ) ? $texts[$reason] : $reason;

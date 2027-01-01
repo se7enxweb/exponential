@@ -432,6 +432,27 @@ class eZPersistentObject
     }
 
     /**
+     * Runs a read whose empty result leads to a removal ("nothing else uses this file"), and tells "nothing found"
+     * from "not read": the MongoDB driver answers both with an empty list and keeps the error apart, the other
+     * drivers give false. Who gets false here leaves things as they are.
+     *
+     * @param callable $read returns the rows
+     * @return array|false the rows, false when the database could not be read
+     */
+    public static function rowsOrFalse( $read )
+    {
+        $db = eZDB::instance();
+        $mongo = $db->databaseName() === 'mongo';
+        if ( $mongo )
+            $db->setError();
+        $rows = call_user_func( $read );
+        if ( is_array( $rows ) && ( !$mongo || (string)$db->errorMessage() === '' ) )
+            return $rows;
+        eZDebug::writeError( 'The database could not be read, nothing is removed: ' . $db->errorMessage(), __METHOD__ );
+        return false;
+    }
+
+    /**
      * Deletes the object from the table defined in $def with conditions $conditions
      * and extra conditions \a $extraConditions. The extra conditions will either be
      * appended to the existing conditions or overwrite existing fields.

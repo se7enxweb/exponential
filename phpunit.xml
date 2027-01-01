@@ -96,6 +96,7 @@
              tests write, so they run only in a throwaway installation named by EXP_CONTENTCHECK_SANDBOX and skip elsewhere -->
         <testsuite name="kernel-contentcheck">
             <directory suffix="Test.php">tests/tests/kernel/contentcheck</directory>
+            <file>tests/tests/kernel/classes/expUnreadIsNotUnusedTest.php</file>
         </testsuite>
 
         <!-- the log viewer (doc/eng-us/features/6.0/log-viewer.md): parser, tailing by offset, masking, path safety, the

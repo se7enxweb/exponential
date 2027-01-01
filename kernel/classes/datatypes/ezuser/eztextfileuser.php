@@ -172,6 +172,8 @@ class eZTextFileUser extends eZUser
                 $UserGroup = $textFileIni->variable( 'TextFileSettings', 'DefaultUserGroup' );
             }
 
+            // false: the group could not be read, the account stays where it is and a new one is not made
+            $groupObject = array();
             if ( $UserGroupType != null )
             {
                 if ( $UserGroupType == "name" )
@@ -244,6 +246,12 @@ class eZTextFileUser extends eZUser
                         if ( $existUser != null )
                         {
                             $createNewUser = false;
+                        }
+                        if ( $createNewUser && $groupObject === false )
+                        {
+                            eZDebug::writeError( 'The user group could not be read, no account is made.', __METHOD__ );
+                            fclose( $handle );
+                            return false;
                         }
                         if ( $createNewUser )
                         {
@@ -360,7 +368,7 @@ class eZTextFileUser extends eZUser
                                 $existUser->setAttribute('password_hash_type', self::PASSWORD_HASH_EMPTY );
                                 $existUser->store();
 
-                                if ( $defaultUserPlacement != $parentNodeID )
+                                if ( $groupObject !== false && $defaultUserPlacement != $parentNodeID )
                                 {
                                     $newVersion = $contentObject->createNewVersion();
                                     $newVersion->assignToNode( $defaultUserPlacement, 1 );
