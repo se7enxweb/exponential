@@ -30,7 +30,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-8f3fc808ac283071e49d6f52c8361cf5  .github/workflows/phpunit.yml
+87e4d37fc6388fc06f49df532d693d5c  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -5058,7 +5058,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-65960d5952f084e6ba00ac80243382dc  doc/changelogs/6.0/6.0.15.md
+0cad31614d0b8e04fd35bb4ecdf51a75  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30684,7 +30684,7 @@ f92ba0b8f7be2dda4c648449f2936a0b  kernel/classes/ezpackagedownload.php
 7555c972a57e8ab38bdb0ca244b73036  kernel/classes/ezpathelement.php
 b370f012b26ae8e608e05ae8e0f839a2  kernel/classes/ezpdfexport.php
 015565b91f69dfab73d367ae71575337  kernel/classes/ezpendingactions.php
-0ce3c5bbb0ace49012c939a1d3735ca8  kernel/classes/ezpersistentobject.php
+7e5fc33d100fd8b21ff8482d345ef479  kernel/classes/ezpersistentobject.php
 0e407a6467b0ec6babbdb0e03e0557b4  kernel/classes/ezpolicy.php
 d502702425abe0671b82b8345218b295  kernel/classes/ezpolicylimitation.php
 21846d376d4d9d74c8ce26999e03b67a  kernel/classes/ezpolicylimitationvalue.php
@@ -33505,7 +33505,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 074c97bf4070b82f4dd150ed04b1d8e9  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
-d100010071b5a33ff6d993b508e3bf67  phpunit.xml
+2f900be9aec5cdd16466efd8d30aa8ff  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -35787,7 +35787,8 @@ ab91bcc8882b02cc7ce10c6fb3a39d0c  tests/tests/kernel/classes/eZDynamicProperties
 f4867e9eb2810f98860eb40ae51f90c4  tests/tests/kernel/classes/eZExtensionWithOrderingTest.php
 68a0574a0c01e107a648d5053824bf22  tests/tests/kernel/classes/eZExtensionWithoutOrderingTest.php
 a5495b39bf5245c148ca805013a32b8d  tests/tests/kernel/classes/eZHTTPHeaderDepthTest.php
-050ff7b472731a9b3c514d4d0e2f0d8c  tests/tests/kernel/classes/eZKeywordVersionsTest.php
+7ad8602b9501e19f18eb97c43bf84027  tests/tests/kernel/classes/eZKeywordVersionsEngineChecks.php
+fdb59153836c48bec96f8323c9fb8b61  tests/tests/kernel/classes/eZKeywordVersionsTest.php
 3637d44d4101cfe6c50a4a1e373f14f1  tests/tests/kernel/classes/eZLocationRemovalCallersTest.php
 56cf7c9cf5cf3fa1aae453d61abd92c0  tests/tests/kernel/classes/eZLocationRemovalConcurrencyTest.php
 e821a18540e2fe1e48490380f04be4f6  tests/tests/kernel/classes/eZLocationRemovalIntegrityTest.php
@@ -37167,6 +37168,7 @@ d8a5f4d811128abbce36f92c294749a0  tests/tests/lib/ezdb/graph/live/expNeo4jLiveTe
 e8ffa49ce92a50b46517ffc2cb1c5773  tests/tests/lib/ezdb/libsql/expLibSQLTestKit.php
 f6301d24408669492b3f754433726934  tests/tests/lib/ezdb/libsql/live/expLibSQLLiveTest.php
 8155c9c33d90e1d770635bc824a66842  tests/tests/lib/ezdb/mongodb/eZKeywordPagesMongoDBTest.php
+8eaeaee5091fefe3e45b6697a98d0375  tests/tests/lib/ezdb/mongodb/eZKeywordVersionsMongoDBTest.php
 51c8e2388eb8461ac5bb8b41c575cb86  tests/tests/lib/ezdb/mongodb/eZSystemStateGroupMongoDBTest.php
 3b0c2db9a0b88c1612fa8304cdd817ff  tests/tests/lib/ezdb/mongodb/eZVatTypeRemovalMongoDBTest.php
 c798a933db9cd87ee9fd572505387311  tests/tests/lib/ezdb/mongodb/expMigrationCacheSearchAutoloadStepsMongoDBTest.php
@@ -37195,7 +37197,7 @@ ffb2e96684d7f3e0f4fb2a262d6ccb38  tests/tests/lib/ezdb/mongodb/expMongoDBEscapeS
 8483777e1358d8a3d1ff6629d9889569  tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php
 3001c4a1322421c10a7d112f59a4aa7c  tests/tests/lib/ezdb/mongodb/expMongoDBLongStatementLiveTest.php
 a1fce34c3959053290bc84725c9e825e  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
-2c996d1869ee4d1cf827e653b2fa07f7  tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php
+7240d36c24b96e95237aa1ed28c1e06c  tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php
 151dbda9a055bfc3c8f5d0e0c3c1bcf5  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php
 6b3a90e0b09ecf4eb8e15a9d4153626e  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionRulesTest.php
 09ce521967346d0e15fe255830c96519  tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php
