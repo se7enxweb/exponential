@@ -1954,14 +1954,20 @@ gelesen und als PHP gecacht wird. (Die Anzahl der Inhaltssprachen ist eine ander
 Inhalten sein; jede weitere ist eine Sprache für Übersetzungen. Die weiteren werden einmal eingeschaltet:
 `./console exp:language:extra`.
 
-**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP). **Exponential Platform, Nexus, Legacy
-und DXP, alle Linien:** heute höchstens 62 Inhaltssprachen.
+**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP).
+
+**Exponential Platform:** mehr als 62 Inhaltssprachen ab Core 6.0.0.9, 5.1.7 und 4.6.33.10. 62 davon können Hauptsprache
+von Inhalten sein; die weiteren sind für Übersetzungen. Auf Linie 5 gilt das nur für Exponential Platform Legacy 5.
+Ältere Versionen und alle anderen Linien: höchstens 62.
 
 | Produkt und Version | Inhaltssprachen insgesamt | Davon als Hauptsprache möglich | Einschalten |
 |---|---|---|---|
 | Exponential 6.0.15 (Hauptzweig main) | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal `./console exp:language:extra` |
 | Exponential 6.0.14 und älter | Höchstens 62 (30 unter 32-Bit-PHP) | Alle | Nichts zu tun |
-| Exponential Platform, Nexus, Legacy und DXP, alle Linien | Heute höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
+| Exponential Platform mit Core 6, ab 6.0.0.9 | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal, im Exponential auf derselben Datenbank ([Abschnitt 13](anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)) |
+| Exponential Platform mit Core 4.6, ab 4.6.33.10 | **Mehr als 62** | 62 | Ebenso |
+| Exponential Platform Legacy 5, Core ab 5.1.7 | **Mehr als 62** | 62 | Ebenso, in seinem eigenen Exponential |
+| Exponential Platform: ältere Versionen, Nexus 1.3 und alle anderen Linien | Höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
 
 **Die 62 Plätze.** 62 Sprachen haben auf 64-Bit-PHP ein Bit (30 auf 32-Bit-PHP;
 `eZContentLanguage::maxCount()` ist `8 * PHP_INT_SIZE - 2`). Setup > Sprachen zeigt, wie viele in Gebrauch sind und

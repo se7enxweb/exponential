@@ -40,8 +40,9 @@ Any language with a locale. The project counts 368 locale files, 43 of them righ
 ## How many content languages can one installation have?
 
 Exponential 6.0.15 (main branch) has no fixed maximum: 62 of them can be the main language of content, every further one is a
-language for translations and is switched on once. 6.0.14 and older: at most 62 (30 on 32-bit PHP). Exponential Platform, all
-lines: at most 62 today. See [The 62 language limit](../languages/the-62-language-limit.md).
+language for translations and is switched on once. 6.0.14 and older: at most 62 (30 on 32-bit PHP). Exponential Platform:
+more than 62 from core 6.0.0.9, 5.1.7 (only Platform Legacy 5) and 4.6.33.10 on; older versions and all other lines at most
+62. See [The 62 language limit](../languages/the-62-language-limit.md).
 
 ## Are right-to-left languages supported?
 

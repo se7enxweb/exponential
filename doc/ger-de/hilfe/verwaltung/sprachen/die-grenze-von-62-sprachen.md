@@ -29,14 +29,20 @@ zum Beispiel ein nationales Portal oder viele Websites, die sich eine Installati
 Inhalten sein; jede weitere ist eine Sprache für Übersetzungen. Die weiteren werden einmal eingeschaltet:
 `./console exp:language:extra`.
 
-**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP). **Exponential Platform, Nexus, Legacy
-und DXP, alle Linien:** heute höchstens 62 Inhaltssprachen.
+**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP).
+
+**Exponential Platform:** mehr als 62 Inhaltssprachen ab Core 6.0.0.9, 5.1.7 und 4.6.33.10. 62 davon können Hauptsprache
+von Inhalten sein; die weiteren sind für Übersetzungen. Auf Linie 5 gilt das nur für Exponential Platform Legacy 5.
+Ältere Versionen und alle anderen Linien: höchstens 62.
 
 | Produkt und Version | Inhaltssprachen insgesamt | Davon als Hauptsprache möglich | Einschalten |
 |---|---|---|---|
 | Exponential 6.0.15 (Hauptzweig main) | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal `./console exp:language:extra` |
 | Exponential 6.0.14 und älter | Höchstens 62 (30 unter 32-Bit-PHP) | Alle | Nichts zu tun |
-| Exponential Platform, Nexus, Legacy und DXP, alle Linien | Heute höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
+| Exponential Platform mit Core 6, ab 6.0.0.9 | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal, im Exponential auf derselben Datenbank ([Abschnitt 13](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)) |
+| Exponential Platform mit Core 4.6, ab 4.6.33.10 | **Mehr als 62** | 62 | Ebenso |
+| Exponential Platform Legacy 5, Core ab 5.1.7 | **Mehr als 62** | 62 | Ebenso, in seinem eigenen Exponential |
+| Exponential Platform: ältere Versionen, Nexus 1.3 und alle anderen Linien | Höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
 
 62 Sprachen haben einen Platz (30 unter 32-Bit-PHP; `eZContentLanguage::maxCount()`). Jede
 von ihnen ist ein Bit einer Ganzzahl, der Sprachmaske, die Objekte, Versionen und Klassen tragen; Bit 0 ist die
@@ -84,10 +90,10 @@ mindestens 6 Minuten, und Sie bestätigen dabei, dass keine andere Software auf 
 verlieren kann. Ein älteres Exponential würde sie verlieren: Schalten Sie nicht ein, solange eines die Datenbank
 benutzt.
 
-**Mit Exponential Platform auf derselben Datenbank.** Linie 6 liest diese Sprachen und verweigert das Speichern, damit
-keine Übersetzung verloren geht; das vollständige Speichern wird gerade fertiggestellt. Die Linien 5 und 4.6 verweigern
-das Speichern. Abschnitt 13 der Anleitung sagt, welche Versionen die Datenbank mitbenutzen dürfen; solange Ihre dort
-nicht steht, schalten Sie nicht ein.
+**Mit Exponential Platform auf derselben Datenbank.** Die Platform speichert in diesen Sprachen ab Core 6.0.0.9, 4.6.33.10
+und, in Platform Legacy 5, 5.1.7. Einige Versionen davor verweigern das Speichern, noch ältere verlieren die
+Übersetzungen. Abschnitt 13 der Anleitung nennt sie; schalten Sie nicht ein, solange eine Platform die Datenbank benutzt,
+die dort nicht steht.
 
 Jeder Schritt, die Kosten und was Sie nie tun dürfen: [Abschnitt 13 von
 Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen).
