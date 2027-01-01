@@ -30,7 +30,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-099138eb9ff3c8c00feaeede529daac0  .github/workflows/phpunit.yml
+2d38363fc580b669ff000425f7bb4d39  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -47,7 +47,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 9ff38cefffec40709d074123161661a6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
-a832312a7a7b466705694cd34c68dbca  autoload/ezp_kernel.php
+bb6552b544051db9578b38bc6cc1519d  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -387,6 +387,7 @@ d1f0787999715f52fdf7afed3fd121ae  cronjobs/imagealiasbacklog.php
 86499446238e16bcb674df1c6374c850  cronjobs/migrationpush.php
 06ea3da111775cca7b0c04ba9e48e51b  cronjobs/notification.php
 44e99074357a648b4502bfe64be177d7  cronjobs/old_drafts_cleanup.php
+0cb8688c7627a40d8d87cfaeac878727  cronjobs/platformchanges.php
 eabfc1b49ec0e28c3d86515127fa8d16  cronjobs/querycache_cleanup.php
 4b72d8123c860116751c1c9789fc0d69  cronjobs/rssimport.php
 5db91a633648276a5c798a7c84c0419c  cronjobs/searchalerts.php
@@ -5058,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-6b85b1a9da392cebe4b8c758f13edd38  doc/changelogs/6.0/6.0.15.md
+18147f93206c856f9abbdc64818eae8d  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9419,7 +9420,7 @@ f3821be18d7d1deb97ea9ddfec7b7065  doc/eng-us/guides/api-keys.md
 a68843766fba12d6bf9d1878a045e9eb  doc/eng-us/guides/approving-new-editor-accounts.md
 f4893a1dfcd3a50b955ac9253ba48722  doc/eng-us/guides/benchmarking.md
 9c41dd92bb18e4edbd028274c7279c5f  doc/eng-us/guides/bookmarks.md
-19f021765323dd43633949823ea288cd  doc/eng-us/guides/caches.md
+15a9ff874d776fc73d153c176d98caf9  doc/eng-us/guides/caches.md
 55bbb559d2cf3f3c9f7a84275b3dec11  doc/eng-us/guides/caching-time-dependent-content.md
 b448ed8a155b834a33e48205b69cbf82  doc/eng-us/guides/changing-owners.md
 3a8ab864a2b8f976a88b4a4db5df7851  doc/eng-us/guides/class-groups.md
@@ -16837,7 +16838,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-8576e04b8148375ea9a3313e0fe92591  doc/eng-us/translation-waves.md
+d31c2ae3be595ae17a7c77adb5958ca4  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -16983,7 +16984,7 @@ d8812c18820e2cd52bb9fdd4bc3da57c  doc/ger-de/anleitungen/bilder/object-states/gr
 e61ac02a2c33d3cf125d4ffdde64ac2b  doc/ger-de/anleitungen/bilder/workflows/status-and-overview.png
 2ec3572f9405e3a3b654a086a90870f0  doc/ger-de/anleitungen/caches-aus-dem-dfs-cluster-nach-valkey.md
 d9f88b7cb92763306aaf6698466b5796  doc/ger-de/anleitungen/caches-vorwaermen.md
-021efc231578fd646542bbdd6ead29b6  doc/ger-de/anleitungen/caches.md
+9afa9a91b384174dd78d5deb74d83a36  doc/ger-de/anleitungen/caches.md
 f689f5c0b205e9432f965dc948034732  doc/ger-de/anleitungen/cloudflare/README.md
 b39dbe70b2e2431d7b0e71e2a0cfadb4  doc/ger-de/anleitungen/cloudflare/betrieb-und-checkliste.md
 1bd54f4355aab0e3697e7a844be105b3  doc/ger-de/anleitungen/cloudflare/cluster-und-ausfallsicherheit.md
@@ -28505,7 +28506,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-99d59d1aada46f75a246945677b21bed  doc/ger-de/uebersetzungswellen.md
+8b229015783f13c1d84f821e0dd2d680  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30559,6 +30560,7 @@ cd07de98016ac71e85f6e339e07b208c  kernel/classes/exppageanchors.php
 92561c0e212c7a1d0f97283fd9ce9441  kernel/classes/exppasswordpolicy.php
 a1530a408c64c82d5b296757a75850bb  kernel/classes/expphar.php
 a42a631782f5d05a89d42e4df1c371db  kernel/classes/expphpsupport.php
+18da7e13b7a39a6db8db96d5e68f89f9  kernel/classes/expplatformchanges.php
 338cbc6b565f7a1d76dfb7c7c19f77e6  kernel/classes/exppolicyomitlist.php
 872c7953780869d7b1142ba21a5ac774  kernel/classes/exppreloadaddress.php
 dd5300d027422ab106abc5e497e7e143  kernel/classes/exppreloadhistory.php
@@ -31945,6 +31947,7 @@ c4c42321213f1c30e1f6539e5fb393a9  kernel/private/classes/cronjobs/mailbounces.ph
 61e4fffa90ab16fabe835eb1f076de9b  kernel/private/classes/cronjobs/migrationpush.php
 521c25bc85f7a511ebf32926ed0d8929  kernel/private/classes/cronjobs/notification.php
 0d6c3fedcd7df94bdaa8cd1f301ef0b7  kernel/private/classes/cronjobs/old_drafts_cleanup.php
+478b72090f4f9829a36ebfef99e083b9  kernel/private/classes/cronjobs/platformchanges.php
 2321ca4a4d7f991cdddf2bd16e4442b1  kernel/private/classes/cronjobs/querycache_cleanup.php
 5801f5c1d67e7ab24867b67a50e8d2b3  kernel/private/classes/cronjobs/rssimport.php
 ea1a6c073c26e1f373a5b090b28c1184  kernel/private/classes/cronjobs/searchalerts.php
@@ -31999,7 +32002,7 @@ e6144e472a2c4552d0be9718564e8b4c  kernel/private/classes/ezpkernel.php
 be8cdbb5b8fe8e504850e689e21def82  kernel/private/classes/ezpkernelredirect.php
 cae1daaf1de53266d1073fd3a76faa21  kernel/private/classes/ezpkernelresult.php
 cfb368b88c619b389425dee03f10b9c0  kernel/private/classes/ezpkerneltreemenu.php
-f9d1cf255d71079a13b7a4fa9be16165  kernel/private/classes/ezpkernelweb.php
+7c3ea888f28af2356af19377381b4d05  kernel/private/classes/ezpkernelweb.php
 43471b12b60761feb5aa6ea06b2aa5fc  kernel/private/classes/ezplanguageswitcher.php
 69d8850cc8d71b9a27d3ddc558d04268  kernel/private/classes/ezpmail.php
 8dcd128ae32ce6b90bb3bd055edaaeda  kernel/private/classes/ezpmobiledevicedetect.php
@@ -32466,7 +32469,7 @@ c58aefe780435101957a2325bf0e6fcb  kernel/private/rest/classes/exceptions/rest_pr
 aba96cb85ef476e486a058094e88e2bd  kernel/private/rest/classes/exceptions/route_method_not_allowed.php
 f46f42a82aa5996b9997a523827cccd9  kernel/private/rest/classes/exceptions/route_security_filter_not_found.php
 01ff0ef64069ca4032030d3b1da8c152  kernel/private/rest/classes/exceptions/user_not_found.php
-6d14ed59f7b6ed735e13d4b3150514ae  kernel/private/rest/classes/ezpkernelrest.php
+1bc5a3a7a02014e452a92ba47ed7f9bb  kernel/private/rest/classes/ezpkernelrest.php
 cea028c277e9ec402671ee9fd44e134a  kernel/private/rest/classes/http_response_codes.php
 f649aa253db156dae4ccbd633b800f2c  kernel/private/rest/classes/interfaces/content_renderer.php
 aef53eae0f39a051f74f870706142efe  kernel/private/rest/classes/interfaces/prerouting_filter.php
@@ -32872,7 +32875,7 @@ b0ec48eddd6650b3be7b84dd6ebd2e7b  lib/ezdb/classes/expxpanddb.php
 f43f382da35a63493ef1772e1f3fbe0e  lib/ezdb/classes/expyugabytedb.php
 ad0bd9e9de955c993aabf75137e5aa21  lib/ezdb/classes/ezdb.php
 e6452d27a1c1fccb9f1928a6395a962a  lib/ezdb/classes/ezdbinterface.php
-b049d743765da36d20bc366807a9ead2  lib/ezdb/classes/ezdbquerycache.php
+b0db3bc2ec2f23dc881cee55fd0db737  lib/ezdb/classes/ezdbquerycache.php
 99c3359017655e38dd2900a8a09c982b  lib/ezdb/classes/ezdbtool.php
 f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 76c58c1982ef97bac781ec6c19282b24  lib/ezdb/classes/ezmysqlidb.php
@@ -33505,7 +33508,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 074c97bf4070b82f4dd150ed04b1d8e9  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
-4af6edd7e3bff12ee3cd0d10a70a0486  phpunit.xml
+d7886d265ddbef1a683f16cb4fd348f2  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -33523,7 +33526,7 @@ f85a2c8f01ebd7d22aee319f14f59ac1  settings/content.ini
 1dbcfc8da1b2cb204ea10c28c2caec6b  settings/contentstructuremenu.ini
 93a7d156b36f22f7daa9640f36e8f569  settings/country.ini
 ee38fe027250131e8952f8dacf0f18c9  settings/countrygroups.ini
-6954629f5dd53b3b331244f3dd53c3a7  settings/cronjob.ini
+98e1e4f2fc0198f192498e5a82d42ce8  settings/cronjob.ini
 bd5b3823ca4e81603f9fc446e6ab4e66  settings/dashboard.ini
 5b91729f873c70f57d680a1d9afc4225  settings/datatable.ini
 d5020c505e699f2d0f7606e505c9a8d2  settings/datatype.ini
@@ -33571,7 +33574,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
 d3baeb5d1e66f3b37ee970b66409ffa4  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-2b7ec06c50db613ef052c9e2e2277c98  settings/site.ini
+241f8a0be5505da870e711aa6a2de038  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -35914,6 +35917,9 @@ db6adf853cd2bd4b62fa94a3f5524555  tests/tests/kernel/classes/expOwnRequestsSigne
 4d67d6439b779b06b5a8e21b1b6b3321  tests/tests/kernel/classes/expPDFExportTest.php
 478d73579e330d112a35b16c2fab9d30  tests/tests/kernel/classes/expPageAnchorsTest.php
 b9e1e556506fd3e211e72fb86158cf04  tests/tests/kernel/classes/expPhpSupportTest.php
+cc38909f3dcddfe21cef1e8d241e1fa9  tests/tests/kernel/classes/expPlatformChangesDatabaseTest.php
+40e7caa95364bc13c132eb92f592d136  tests/tests/kernel/classes/expPlatformChangesEngineChecks.php
+8e05902e831c9723ab8e85133367dab7  tests/tests/kernel/classes/expPlatformChangesSqliteTest.php
 83ce03c15c5b5c2d412855599388aeb4  tests/tests/kernel/classes/expPolicyOmitListTest.php
 7fca8794d5d0b2c32d1669e58a28f293  tests/tests/kernel/classes/expRemoveSubtreeMultiLocationTest.php
 c0b83a4f6e6aed79404e74c324e393e8  tests/tests/kernel/classes/expReverseRelationCheckTest.php
@@ -37206,6 +37212,7 @@ a1fce34c3959053290bc84725c9e825e  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFall
 6b3a90e0b09ecf4eb8e15a9d4153626e  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionRulesTest.php
 09ce521967346d0e15fe255830c96519  tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php
 f763a9d955dc6a62b3fe4a002bd63855  tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php
+4089a23d4eb6da4cdb354711b35e9e67  tests/tests/lib/ezdb/mongodb/expPlatformChangesMongoDBTest.php
 9a4e008fa2d99603d2f0fd1805c9bd0e  tests/tests/lib/ezdb/mongodb/expStaticStatusMongoDBTest.php
 0d48b69bf4351c0b28e0279ccd1afe0a  tests/tests/lib/ezdb/mongodb/expTextFileSignInMongoDBTest.php
 9f0de1d8ffad17d1c48d5f1a403cff83  tests/tests/lib/ezdb/mongodb/sevenxMongoDBAdapterTest.php
