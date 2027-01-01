@@ -147,11 +147,11 @@ class eZPostgreSQLDBChangeColumnLiveTest extends ezpDatabaseTestCase
         $this->assertNotSame( array(), expUpgradeCatalog::statements( $handler->generateAlterFieldSql( 'exp_change_column', 'number', array( 'type' => 'bigint', 'length' => 20, 'default' => null ), array() ) ) );
 
         $kind = eZDBSchemaInterface::ENGINE_KIND;
-        $indexes = $handler->fetchTableIndexes( 'exp_change_column', array( 'sort_indexes' => true ) );
+        $indexes = $handler->fetchTableIndexes( 'exp_change_column', array( 'sort_indexes' => true, 'engine_kind' => true ) );
         $this->assertSame( 'partial', $indexes['exp_change_column_part'][$kind] );
         $this->assertSame( 'expression', $indexes['exp_change_column_abs'][$kind] );
         $this->assertArrayNotHasKey( $kind, $indexes['PRIMARY'] );
-        $fields = $handler->fetchTableFields( 'exp_change_column', array( 'sort_columns' => true ) );
+        $fields = $handler->fetchTableFields( 'exp_change_column', array( 'sort_columns' => true, 'engine_kind' => true ) );
         $this->assertSame( 'computed', $fields['twice'][$kind] );
         $this->assertArrayNotHasKey( $kind, $fields['note'] );
     }

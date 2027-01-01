@@ -148,6 +148,7 @@ For some differences the SQL has a line of explanation instead of a statement:
 On PostgreSQL a changed column is changed in place (`ALTER COLUMN ... TYPE`), so its primary key and its indexes stay. A
 text that is too long for the shipped length ends the statement with an error, and nothing is cut. MySQL and MariaDB
 do the same in their strict mode, which is the default.
+The statements were tried on PostgreSQL itself, not on CockroachDB and the other databases that speak its protocol.
 While a type is changed the table is locked, and PostgreSQL may write it anew: plan that for large tables.
 
 **All statements** (folded) has the whole SQL as one block, as the page showed it before. The page never runs any of

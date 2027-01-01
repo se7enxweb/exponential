@@ -207,7 +207,7 @@ class expSchemaConsistencyReport
         {
             // compare in the engine's own format: the generated SQL is written in it
             $dbSchema->transformSchema( $original, true );
-            $current = $dbSchema->schema( array( 'format' => 'local', 'force_autoincrement_rebuild' => true ) );
+            $current = $dbSchema->schema( array( 'format' => 'local', 'force_autoincrement_rebuild' => true, 'engine_kind' => true ) );
             if ( is_array( $current ) && method_exists( $dbSchema, 'normalizeForComparison' ) )
             {
                 // The engine compares only what it can tell apart (SQLite: text = longtext); the SQL is still

@@ -483,7 +483,7 @@ class expDataTableSchema
             }
             try
             {
-                $all = $handler->schema( array( 'format' => 'generic' ) );
+                $all = $handler->schema( array( 'format' => 'generic', 'engine_kind' => true ) );
             }
             catch ( Throwable $e )
             {

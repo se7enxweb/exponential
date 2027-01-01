@@ -27,7 +27,10 @@ class eZMysqlSchema extends eZDBSchemaInterface
                                $params );
         $schema = array();
 
-        if ( $this->Schema === false )
+        // Read for the database check, with what the schema files cannot describe (ENGINE_KIND): such a schema is never
+        // kept, so nobody else gets it, and nothing of it is written to a schema file or taken to another database
+        $kinds = !empty( $params['engine_kind'] ) && is_object( $this->DBInstance );
+        if ( $this->Schema === false || $kinds )
         {
             $tableArray = $this->DBInstance->arrayQuery( "SHOW TABLES" );
 
@@ -47,7 +50,8 @@ class eZMysqlSchema extends eZDBSchemaInterface
             }
             $this->transformSchema( $schema, $params['format'] == 'local' );
             ksort( $schema );
-            $this->Schema = $schema;
+            if ( !$kinds )
+                $this->Schema = $schema;
         }
         else
         {
@@ -152,7 +156,7 @@ class eZMysqlSchema extends eZDBSchemaInterface
                 unset( $field['not_null'] );
 
             // DEFAULT_GENERATED is a default written as an expression, not a computed column
-            if ( preg_match( '/\\b(VIRTUAL|STORED|PERSISTENT) GENERATED\\b/i', $row['Extra'] ) )
+            if ( !empty( $params['engine_kind'] ) && preg_match( '/\\b(VIRTUAL|STORED|PERSISTENT) GENERATED\\b/i', $row['Extra'] ) )
                 $field[self::ENGINE_KIND] = 'computed';
 
             $fields[$row['Field']] = $field;
@@ -194,12 +198,13 @@ class eZMysqlSchema extends eZDBSchemaInterface
             }
 
             // full-text, spatial, vector and expression indexes: the schema files have no word for them
-            if ( isset( $row['Index_type'] ) && !in_array( strtoupper( $row['Index_type'] ), array( 'BTREE', 'HASH', 'RTREE' ), true ) )
+            $kinds = !empty( $params['engine_kind'] );
+            if ( $kinds && isset( $row['Index_type'] ) && !in_array( strtoupper( $row['Index_type'] ), array( 'BTREE', 'HASH', 'RTREE' ), true ) )
                 $indexes[$kn][self::ENGINE_KIND] = strtolower( $row['Index_type'] );
-            else if ( $row['Column_name'] === null )
+            else if ( $kinds && $row['Column_name'] === null )
                 $indexes[$kn][self::ENGINE_KIND] = 'expression';
 
-            $indexFieldDef = array( 'name' => $row['Column_name'] === null ? '(expression)' : $row['Column_name'] );
+            $indexFieldDef = array( 'name' => $kinds && $row['Column_name'] === null ? '(expression)' : $row['Column_name'] );
 
             // Include length if one is defined
             if ( $row['Sub_part'] )

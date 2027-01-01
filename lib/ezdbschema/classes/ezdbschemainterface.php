@@ -64,6 +64,7 @@ class eZDBSchemaInterface
     /**
      * The key a schema reader sets on a column or an index the schema files have no word for. Its value says what it
      * is: computed, fulltext, spatial, partial, expression, gin ... No statement removes or replaces such a one.
+     * Only schema( array( 'engine_kind' => true ) ) reports it, for a comparison; no other schema has the key.
      */
     const ENGINE_KIND = 'engine:kind';
 

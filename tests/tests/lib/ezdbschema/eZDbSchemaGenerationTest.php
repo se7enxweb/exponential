@@ -267,8 +267,41 @@ class eZDbSchemaGenerationTest extends PHPUnit\Framework\TestCase
         };
         $s = new eZMysqlSchema( array( 'instance' => $db ) );
         $kind = eZDBSchemaInterface::ENGINE_KIND;
-        $this->assertSame( array( 'words' => 'fulltext', 'lower' => 'expression' ), array_filter( array_map( function ( $i ) use ( $kind ) { return isset( $i[$kind] ) ? $i[$kind] : null; }, $s->fetchTableIndexes( 't', array( 'sort_indexes' => false ) ) ) ) );
-        $this->assertSame( array( 'b' => 'computed', 'c' => 'computed' ), array_filter( array_map( function ( $f ) use ( $kind ) { return isset( $f[$kind] ) ? $f[$kind] : null; }, $s->fetchTableFields( 't', array( 'sort_columns' => false ) ) ) ) );
+        $this->assertSame( array( 'words' => 'fulltext', 'lower' => 'expression' ), array_filter( array_map( function ( $i ) use ( $kind ) { return isset( $i[$kind] ) ? $i[$kind] : null; }, $s->fetchTableIndexes( 't', array( 'sort_indexes' => false, 'engine_kind' => true ) ) ) ) );
+        $this->assertSame( array( 'b' => 'computed', 'c' => 'computed' ), array_filter( array_map( function ( $f ) use ( $kind ) { return isset( $f[$kind] ) ? $f[$kind] : null; }, $s->fetchTableFields( 't', array( 'sort_columns' => false, 'engine_kind' => true ) ) ) ) );
+    }
+
+    /** Only who asks gets ENGINE_KIND: no schema file, no dump and no copy to another database has it, whatever was read before */
+    public function testEngineKindIsInNoSchemaFile()
+    {
+        $db = new class {
+            public function arrayQuery( $sql )
+            {
+                if ( $sql === 'SHOW TABLES' )
+                    return array( array( 't' ) );
+                if ( strpos( $sql, 'SHOW INDEX' ) === 0 )
+                    return array( array( 'Key_name' => 'words', 'Non_unique' => 1, 'Column_name' => 'a', 'Sub_part' => null, 'Seq_in_index' => 1, 'Index_type' => 'FULLTEXT' ) );
+                return array( array( 'Field' => 'a', 'Type' => 'int(11)', 'Null' => 'YES', 'Default' => null, 'Extra' => 'STORED GENERATED' ) );
+            }
+        };
+        $s = new eZMysqlSchema( array( 'instance' => $db ) );
+        $key = eZDBSchemaInterface::ENGINE_KIND;
+        $asked = $s->schema( array( 'engine_kind' => true ) );
+        $this->assertSame( array( 'computed', 'fulltext' ), array( $asked['t']['fields']['a'][$key], $asked['t']['indexes']['words'][$key] ) );
+
+        $plain = $s->schema();
+        $this->assertSame( array( 'length' => 11, 'type' => 'int', 'default' => null ), $plain['t']['fields']['a'] );
+        $this->assertSame( array( 'type' => 'non-unique', 'fields' => array( 'a' ) ), $plain['t']['indexes']['words'] );
+        $file = tempnam( sys_get_temp_dir(), 'dba' );
+        foreach ( array( 'writeArraySchemaFile', 'writeSerializedSchemaFile', 'writeSQLSchemaFile' ) as $write )
+        {
+            $this->assertNotFalse( $s->$write( $file, array( 'format' => 'generic' ) ) );
+            $text = file_get_contents( $file );
+            $this->assertStringContainsString( 'words', $text, $write );
+            $this->assertStringNotContainsString( $key, $text, $write );
+        }
+        unlink( $file );
+        $this->assertSame( 'computed', $s->schema( array( 'engine_kind' => true ) )['t']['fields']['a'][$key], 'asked again after a plain read' );
     }
 
     /** CHANGE COLUMN on MySQL names the column's own collation and comment, or they would be gone */

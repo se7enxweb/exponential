@@ -104,7 +104,10 @@ class eZPgsqlSchema extends eZDBSchemaInterface
                                $params );
         $schema = array();
 
-        if ( $this->Schema === false )
+        // Read for the database check, with what the schema files cannot describe (ENGINE_KIND): such a schema is never
+        // kept, so nobody else gets it, and nothing of it is written to a schema file or taken to another database
+        $kinds = !empty( $params['engine_kind'] ) && is_object( $this->DBInstance );
+        if ( $this->Schema === false || $kinds )
         {
             $resultArray = $this->tableListRows();
 
@@ -124,7 +127,8 @@ class eZPgsqlSchema extends eZDBSchemaInterface
             }
             $this->transformSchema( $schema, $params['format'] == 'local' );
             ksort( $schema );
-            $this->Schema = $schema;
+            if ( !$kinds )
+                $this->Schema = $schema;
         }
         else
         {
@@ -218,7 +222,7 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         $fields = array();
 
         $resultArray = $this->tableDefinitionRows( $table );
-        $computed = $this->computedColumns( $table );
+        $computed = empty( $params['engine_kind'] ) ? array() : $this->computedColumns( $table );
         foreach( $resultArray as $row )
         {
             if ( $this->isEngineOnlyType( $row['format_type'] ) )
@@ -349,7 +353,7 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         $oid = $row['oid'];
 
         $resultArray = $this->DBInstance->arrayQuery( str_replace( '<<oid>>', $oid, eZPgsqlSchema::FETCH_INDEX_DEF_QUERY ) );
-        $kinds = $profile ? array() : $this->indexKinds( $oid );
+        $kinds = $profile || empty( $params['engine_kind'] ) ? array() : $this->indexKinds( $oid );
 
         foreach( $resultArray as $row )
         {
@@ -413,7 +417,7 @@ class eZPgsqlSchema extends eZDBSchemaInterface
             }
             foreach ( $column_id_array as $rank => $id )
             {
-                $indexes[$kn]['fields'][$rank] = isset( $fields[$id] ) ? $fields[$id] : '(expression)';
+                $indexes[$kn]['fields'][$rank] = !isset( $fields[$id] ) && !empty( $params['engine_kind'] ) ? '(expression)' : $fields[$id];
             }
         }
         if ( $params['sort_indexes'] )
