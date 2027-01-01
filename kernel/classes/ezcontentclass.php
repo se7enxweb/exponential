@@ -1078,6 +1078,7 @@ You will need to change the class of the node by using the swap functionality.' 
 
         self::expireCache();
 
+        $undefinedColumns = array();
         $db = eZDB::instance();
         $db->begin();
         try
@@ -1095,6 +1096,10 @@ You will need to change the class of the node by using the swap functionality.' 
                     $attributes = $this->fetchAttributes();
                 }
 
+                // a new draft takes over what other systems stored with the defined class
+                if ( $this->ID && (int)$this->Version !== self::VERSION_STATUS_DEFINED )
+                    $undefinedColumns = $this->undefinedColumns( $attributes, array( $this->Version, self::VERSION_STATUS_DEFINED ), true );
+
                foreach( $attributes as $attribute )
                {
                    if ( is_object ( $attribute ) )
@@ -1110,6 +1115,7 @@ You will need to change the class of the node by using the swap functionality.' 
             $this->setAttribute( 'serialized_description_list', $this->DescriptionList->serializeNames() );
 
             parent::store( $fieldFilters );
+            $this->storeUndefinedClassColumns( $undefinedColumns, (int)$this->Version );
 
             $this->NameList->store( $this );
 
@@ -1222,6 +1228,9 @@ You will need to change the class of the node by using the swap functionality.' 
                 $attribute->content();
             }
 
+            // The rows are removed and inserted again: what other systems stored in them is kept
+            $undefinedColumns = $this->ID ? $this->undefinedColumns( $attributes, array( $previousVersion, $version ) ) : array();
+
             $this->removeAttributes( false, $version );
             $this->removeAttributes( false, $previousVersion );
             $this->remove( false );
@@ -1272,6 +1281,7 @@ You will need to change the class of the node by using the swap functionality.' 
             $this->setAttribute( 'serialized_name_list', $this->NameList->serializeNames() );
             $this->setAttribute( 'serialized_description_list', $this->DescriptionList->serializeNames() );
             parent::store();
+            $this->storeUndefinedClassColumns( $undefinedColumns, (int)$version );
             $this->NameList->store( $this );
 
         }
@@ -1285,6 +1295,75 @@ You will need to change the class of the node by using the swap functionality.' 
         $db->commit();
 
         eZContentCacheManager::clearAllContentCache();
+    }
+
+    /**
+     * The values in columns Exponential does not know (fetchUndefinedColumns()) of this class and of $attributes. Where
+     * two versions have a value, the version named first counts.
+     *
+     * @param array $attributes the attributes that are stored: one that was removed from the class gets nothing back
+     * @param array $versions
+     * @param bool $missingOnly leave out what the version named first has already
+     * @return array table => id => column => value
+     */
+    private function undefinedColumns( $attributes, $versions, $missingOnly = false )
+    {
+        $versions = array_values( array_unique( array_map( 'intval', $versions ) ) );
+        $attributeIDs = array();
+        foreach ( $attributes as $attribute )
+            if ( is_object( $attribute ) )
+                $attributeIDs[(int)$attribute->attribute( 'id' )] = true;
+
+        $kept = array();
+        foreach ( array( array( self::definition(), 'id', array( (int)$this->ID => true ) ),
+                         array( eZContentClassAttribute::definition(), 'contentclass_id', $attributeIDs ) ) as list( $def, $classColumn, $ids ) )
+        {
+            $found = self::fetchUndefinedColumns( $def, array( $classColumn => (int)$this->ID, 'version' => array( $versions ) ) );
+            $values = array();
+            foreach ( $found as $entry )
+                if ( isset( $ids[(int)$entry['row']['id']] ) )
+                    $values[(int)$entry['row']['id']][(int)$entry['row']['version']] = $entry['unknown'];
+            foreach ( $values as $id => $byVersion )
+            {
+                if ( $missingOnly && isset( $byVersion[$versions[0]] ) )
+                    continue;
+                $kept[$def['name']][$id] = array();
+                foreach ( $versions as $version )
+                    $kept[$def['name']][$id] += $byVersion[$version] ?? array();
+            }
+        }
+        return $kept;
+    }
+
+    /**
+     * Writes the values of undefinedColumns() to the rows of this class and its attributes in $version.
+     *
+     * @param array $kept
+     * @param int $version
+     */
+    private function storeUndefinedClassColumns( $kept, $version )
+    {
+        foreach ( array( self::definition(), eZContentClassAttribute::definition() ) as $def )
+            foreach ( $kept[$def['name']] ?? array() as $id => $values )
+                self::storeUndefinedColumns( $def, array( 'id' => $id, 'version' => $version ), $values );
+    }
+
+    /**
+     * Takes over the values in columns Exponential does not know from the class this one is a copy of.
+     *
+     * @param eZContentClass $original
+     * @param array $attributeIDs id of the original attribute => id of its copy
+     */
+    public function copyUndefinedColumns( $original, $attributeIDs )
+    {
+        $kept = $original->undefinedColumns( $original->fetchAttributes(), array( $original->attribute( 'version' ) ) );
+        $copied = array();
+        foreach ( array( array( self::definition(), array( (int)$original->attribute( 'id' ) => (int)$this->attribute( 'id' ) ) ),
+                         array( eZContentClassAttribute::definition(), $attributeIDs ) ) as list( $def, $ids ) )
+            foreach ( $kept[$def['name']] ?? array() as $id => $values )
+                if ( isset( $ids[$id] ) )
+                    $copied[$def['name']][$ids[$id]] = $values;
+        $this->storeUndefinedClassColumns( $copied, (int)$this->attribute( 'version' ) );
     }
 
     function setVersion( $version, $set_childs = false )

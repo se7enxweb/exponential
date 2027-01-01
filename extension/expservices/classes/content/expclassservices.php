@@ -556,6 +556,7 @@ class expClassServices extends expContentServiceBase
             throw new expServiceException( 'The class does not exist', 404 );
         $groups = eZContentClassClassGroup::fetchGroupList( $source->attribute( 'id' ), eZContentClass::VERSION_STATUS_DEFINED );
         $attributes = $source->fetchAttributes();
+        $copiedIDs = array();
         $copy = clone $source;
         $copy->initializeCopy( $source );
         $copy->setAttribute( 'version', eZContentClass::VERSION_STATUS_TEMPORARY );
@@ -572,7 +573,9 @@ class expClassServices extends expContentServiceBase
             $ac->setAttribute( 'contentclass_id', $copy->attribute( 'id' ) );
             $ac->setAttribute( 'version', eZContentClass::VERSION_STATUS_TEMPORARY );
             $ac->store();
+            $copiedIDs[(int)$a->attribute( 'id' )] = (int)$ac->attribute( 'id' );
         }
+        $copy->copyUndefinedColumns( $source, $copiedIDs );
         return self::ok( self::exportClass( self::draftOf( $copy->attribute( 'id' ) ), true ) );
     }
 
