@@ -16,6 +16,7 @@
  *        twice: the installer, CREATE TABLE, create_indexes.js and the upgrade step; a search still uses it
  *  SD-L9 on a database shared with a system that links keywords to single versions, a version keeps its own keywords
  *  SD-L10 the values of fields Exponential does not know in a content type's attribute are read and written back
+ *  SD-L11 a stored object has no unsaved change: sync() writes it no second time; a refused write leaves it unsaved
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). SD-L4 also needs the MongoDB shell:
  * EXP_TEST_MONGOSH, the command that starts it ("mongosh", "docker exec <container> mongosh"). Everything is written
@@ -44,6 +45,20 @@ class expMongoDBStoredDataAttribute
     public function attribute( $name )
     {
         return $name === 'object' ? $this : ( $name === 'id' ? $this->id : ( $name === 'version' ? $this->version : 2 ) );
+    }
+}
+
+/** A row whose key the caller must give */
+class expMongoDBStoredDataRow extends eZPersistentObject
+{
+    public $Code;
+    public $Note;
+
+    public static function definition()
+    {
+        return array( 'fields' => array( 'code' => array( 'name' => 'Code', 'datatype' => 'string', 'default' => null, 'required' => true ),
+                                         'note' => array( 'name' => 'Note', 'datatype' => 'string', 'default' => '', 'required' => false ) ),
+                      'keys' => array( 'code' ), 'class_name' => 'expMongoDBStoredDataRow', 'name' => 'exp_test_without_key' );
     }
 }
 
@@ -135,6 +150,39 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $this->collection( 'ezsearch_word' )->insertOne( array( 'id' => 1, 'word' => 'one' ) );
         $this->assertFalse( $this->db->query( 'DELETE FROM ezsearch_word WHERE' ) );
         $this->assertSame( 1, $this->collection( 'ezsearch_word' )->countDocuments() );
+    }
+
+    /** SD-L11 */
+    public function testAStoredObjectIsNotWrittenAgain()
+    {
+        $section = new eZSection( array( 'name' => 'First', 'navigation_part_identifier' => 'ezcontentnavigationpart' ) );
+        $section->setAttribute( 'name', 'Second' );
+        $this->assertTrue( $section->hasDirtyData() );
+        $section->store();
+        $this->assertFalse( $section->hasDirtyData(), 'after the insert' );
+        $id = (int)$section->attribute( 'id' );
+        $this->assertGreaterThan( 0, $id );
+
+        // what somebody else writes now stays: there is nothing to sync
+        $this->collection( 'ezsection' )->updateOne( array( 'id' => $id ), array( '$set' => array( 'name' => 'Third' ) ) );
+        $section->sync();
+        $this->assertSame( 'Third', $this->document( 'ezsection', array( 'id' => $id ) )['name'] );
+
+        $section->setAttribute( 'name', 'Fourth' );
+        $this->assertTrue( $section->hasDirtyData(), 'changed' );
+        $section->sync();
+        $this->assertSame( 'Fourth', $this->document( 'ezsection', array( 'id' => $id ) )['name'] );
+        $this->assertFalse( $section->hasDirtyData(), 'after the update' );
+    }
+
+    /** SD-L11 */
+    public function testARefusedWriteLeavesTheObjectUnsaved()
+    {
+        $link = new expMongoDBStoredDataRow( array() );
+        $link->setAttribute( 'note', 'x' );
+        $link->store();
+        $this->assertTrue( $link->hasDirtyData() );
+        $this->assertSame( 0, $this->collection( 'exp_test_without_key' )->countDocuments() );
     }
 
     /** SD-L1 */
