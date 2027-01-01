@@ -39,6 +39,14 @@ class expWorkflowStateSyncLogicTest extends TestCase
         expWorkflowStateSync::assertUsable( 'ez_section', true );
     }
 
+    public function testTheLockGroupIsRefusedUnderItsOtherName(): void
+    {
+        expWorkflowStateSync::assertUsable( 'ibexa_review', true );
+        $this->expectException( expWorkflowStateSyncException::class );
+        $this->expectExceptionMessage( 'ibexa_lock' );
+        expWorkflowStateSync::assertUsable( 'ibexa_lock', true );
+    }
+
     public function testOwnGroupIsNeverRefused(): void
     {
         $this->expectNotToPerformAssertions();
