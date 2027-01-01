@@ -155,8 +155,10 @@ SharedWithPlatform=enabled
 ```
 
 - **Both sides have to take part.** The Platform writes a mark into the table `ezsite_data` after every change, once it
-  is set to do so (line 6, `ibexa.shared_database.announce_changes: true`). Exponential only reads it. A Platform that
-  does not know this setting writes no mark, and nothing changes.
+  is set to do so (`ibexa.shared_database.announce_changes: true`). Exponential only reads it.
+- **Which Platforms have the setting.** Line 6, from the core version whose release notes name it. Lines 4.6 and 5 do
+  not have it. Do not set it in a Platform without it: that Platform then stops with an error about an unknown setting
+  (`Unrecognized option "announce_changes"`). Without the mark, `SharedWithPlatform` does no harm and has no effect.
 - **When.** At the start of a request, at most once in two seconds on each server. An edit shows after about two seconds
   on a page that Exponential answers itself.
 - **What.** Every cache that shows content expires: pages, template blocks, menus, classes, languages, states,

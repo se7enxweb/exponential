@@ -155,8 +155,12 @@ SharedWithPlatform=enabled
 ```
 
 - **Beide Seiten müssen mitmachen.** Die Platform schreibt nach jeder Änderung ein Zeichen in die Tabelle
-  `ezsite_data`, sobald sie so eingestellt ist (Linie 6, `ibexa.shared_database.announce_changes: true`). Exponential
-  liest es nur. Eine Platform, die diese Einstellung nicht kennt, schreibt kein Zeichen, und alles bleibt, wie es war.
+  `ezsite_data`, sobald sie so eingestellt ist (`ibexa.shared_database.announce_changes: true`). Exponential liest es
+  nur.
+- **Welche Platform die Einstellung hat.** Linie 6, ab der Version des Cores, deren Versionshinweise sie nennen. Die
+  Linien 4.6 und 5 haben sie nicht. Setzen Sie sie nicht in einer Platform, die sie nicht kennt: Diese Platform bleibt
+  dann mit einem Fehler über eine unbekannte Einstellung stehen (`Unrecognized option "announce_changes"`). Ohne das
+  Zeichen schadet `SharedWithPlatform` nicht und bewirkt nichts.
 - **Wann.** Am Anfang einer Anfrage, auf jedem Server höchstens einmal in zwei Sekunden. Auf einer Seite, die
   Exponential selbst beantwortet, ist eine Änderung nach etwa zwei Sekunden zu sehen.
 - **Was.** Alle Caches, die Inhalt zeigen, laufen ab: Seiten, Template-Blöcke, Menüs, Klassen, Sprachen, Status,
