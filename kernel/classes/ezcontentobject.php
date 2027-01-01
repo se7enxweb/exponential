@@ -8517,12 +8517,12 @@ class eZContentObject extends eZPersistentObject
         $sql = 'SELECT ezcobj_state.id
                 FROM   ezcobj_state, ezcobj_state_group
                 WHERE  ezcobj_state.group_id = ezcobj_state_group.id
-                    AND ezcobj_state_group.identifier NOT LIKE \'ez%\'';
+                    AND ' . eZContentObjectStateGroup::notSystemSQL( 'ezcobj_state_group.identifier' );
         if ( $access['accessWord'] == 'yes' )
         {
             if ( $db->databaseName() === 'mongo' ) {
                 $groupRows = $db->aggregate( 'ezcobj_state_group', [
-                    [ '$match' => [ 'identifier' => [ '$not' => new \MongoDB\BSON\Regex( '^ez' ) ] ] ],
+                    [ '$match' => [ 'identifier' => eZContentObjectStateGroup::notSystemMatch() ] ],
                     [ '$project' => [ 'id' => 1, '_id' => 0 ] ],
                 ] );
                 if ( empty( $groupRows ) ) {
@@ -8648,9 +8648,8 @@ class eZContentObject extends eZPersistentObject
         $allowedAssignList = array();
         foreach ( $groups as $group )
         {
-            // we do not return any internal state
-            // all internal states are prepended with the string : "ez_"
-            if( strpos( $group->attribute( 'identifier' ), 'ez' ) === 0 )
+            // the states of a system group are not assigned by hand
+            if ( eZContentObjectStateGroup::isSystemIdentifier( $group->attribute( 'identifier' ) ) )
                 continue;
 
             $states = array();

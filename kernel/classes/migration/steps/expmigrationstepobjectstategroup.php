@@ -112,6 +112,8 @@ class expMigrationStepObjectStateGroup extends expMigrationStepStructureBase imp
             return array( "$where: " . expMigrationStepSchema::show( $identifier ) . ' is not a state identifier (a-z, 0-9 and _)' );
         if ( strncmp( $identifier, 'ez', 2 ) === 0 )
             return array( "$where: identifiers starting with \"ez\" are the kernel's" );
+        if ( eZContentObjectStateGroup::isSystemIdentifier( $identifier ) )
+            return array( "$where: the identifier $identifier is the kernel's" );
         return array();
     }
 

@@ -479,7 +479,7 @@ class expGraphQLWriter
         foreach ( $states as $name )
         {
             $parts = explode( '/', (string)$name );
-            $group = count( $parts ) === 2 && strpos( $parts[0], 'ez' ) !== 0 ? eZContentObjectStateGroup::fetchByIdentifier( $parts[0] ) : null;
+            $group = count( $parts ) === 2 && !eZContentObjectStateGroup::isSystemIdentifier( $parts[0] ) ? eZContentObjectStateGroup::fetchByIdentifier( $parts[0] ) : null;
             $state = $group instanceof eZContentObjectStateGroup ? $group->stateByIdentifier( $parts[1] ) : null;
             if ( !$state instanceof eZContentObjectState )
                 throw new expGraphQLError( expGraphQLMessage::tr( 'There is no object state %state.', array( '%state' => (string)$name ) ), expGraphQLError::BAD_USER_INPUT );

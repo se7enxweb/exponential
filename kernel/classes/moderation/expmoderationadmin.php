@@ -174,7 +174,7 @@ class expModerationAdmin
     }
 
     /**
-     * The object states an action may assign: every state of the groups an editor sees (not the internal ez_lock),
+     * The object states an action may assign: every state of the groups an editor sees (not those of the system),
      * by group. The review hold has its own actions and is left out.
      *
      * @return array list of array( group (name), states => list of array( id, name ) )
@@ -185,7 +185,7 @@ class expModerationAdmin
         foreach ( (array)eZContentObjectStateGroup::fetchByOffset( false, false ) as $group )
         {
             $identifier = (string)$group->attribute( 'identifier' );
-            if ( strpos( $identifier, 'ez' ) === 0 || $identifier === ( class_exists( 'expReviewHold' ) ? expReviewHold::GROUP : 'review_hold' ) )
+            if ( eZContentObjectStateGroup::isSystemIdentifier( $identifier ) || $identifier === ( class_exists( 'expReviewHold' ) ? expReviewHold::GROUP : 'review_hold' ) )
                 continue;
             $states = array();
             foreach ( (array)$group->states() as $state )
