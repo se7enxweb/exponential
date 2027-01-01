@@ -94,6 +94,7 @@ Kapitel 12.4 des Produkts („From eZ Publish 4.x and Exponential 6“) beschrei
 9. **XmlText bleibt unter `1.0.0.x` XmlText** (`se7enxweb/ezplatform-xmltext-fieldtype v1.8.11` gehört zum Projekt).
    Wandeln Sie mit `ezxmltext:convert-to-richtext` (aus diesem Paket) nur dann in RichText um, wenn Sie es in der
    Symfony-Administration brauchen, spätestens aber vor dem Wechsel auf `1.1.0.x`.
+   Sichern Sie zuerst die Datenbank: Der Befehl ersetzt den ursprünglichen Text in jeder Version.
 10. **Passwörter**: Der Kernel 2.5 akzeptiert die Legacy-Hash-Typen; ab 3.0 funktionieren nur die Typen 6 und 7.
     Bitten Sie Benutzer mit älteren Typen um ein Zurücksetzen, bevor Sie auf `1.1.0.x` wechseln.
 11. **Bauen Sie** Caches, Assets und den Suchindex auf, prüfen Sie und proben Sie die Umstellung an einer frischen Kopie.

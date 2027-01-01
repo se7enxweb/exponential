@@ -47,6 +47,7 @@ noch die alten Passworttypen. Der Weg:
 1. **Kommen Sie auf der Generation 2.5 an**, mit dem Legacy-Kernel daneben:
    [Platform Legacy `v2.5.0.x`, Abschnitt 3](exponential-platform-legacy.md#3-von-exponential-6-zu-platform-legacy).
 2. **Wandeln Sie dort XmlText in RichText um** (`ezxmltext:convert-to-richtext`, [DXP-Seite, Schritt 2](exponential-platform-dxp.md#2-von-exponential-6-zu-dxp)).
+   Sichern Sie zuerst die Datenbank: Der Befehl ersetzt den ursprünglichen Text in jeder Version.
 3. **Sorgen Sie dafür, dass jeder aktive Benutzer den Hash-Typ 6 oder 7 hat** (Zurücksetzen oder eine Anmeldung am Legacy-Kernel, der den Hash dabei neu erzeugt).
 4. **Spielen Sie die Datei von 2.5 auf 3.0** dieses Produkts ein: `upgrade/db/<engine>/ezplatform-2.5.latest-to-3.0.0.sql` (MySQL
    und PostgreSQL, Branch `3.2`). Das Handbuch von Platform Legacy beschreibt, was sie tut: Sie entfernt die Zeilen

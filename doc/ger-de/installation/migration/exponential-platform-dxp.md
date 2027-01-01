@@ -59,6 +59,7 @@ Herstellers tut:
    (oder [Nexus `1.0.0.x`](exponential-platform-nexus.md)) neben den Legacy-Kernel. Die Inhalte sind dann für den Plattform-Kernel lesbar.
 2. **XmlText in RichText umwandeln**, solange die Generation 2.5 in Betrieb ist: `ezxmltext:convert-to-richtext` aus
    `se7enxweb/ezplatform-xmltext-fieldtype` (Branch `1.8`, `bundle/Command/ConvertXmlTextToRichTextCommand.php`).
+   Sichern Sie zuerst die Datenbank: Der Befehl ersetzt den ursprünglichen Text in jeder Version.
    Spätere Generationen haben keinen XmlText-Feldtyp. Testen Sie das Ergebnis an Ihren komplexesten Inhalten (Custom
    Tags, Einbettungen, Tabellen) und korrigieren Sie die Quelle dort, wo der Konverter Fehler meldet.
 3. **Benutzer**: Plattformgenerationen ab 3.0 akzeptieren nur die Passwort-Hash-Typen 6 und 7. Benutzer mit älteren

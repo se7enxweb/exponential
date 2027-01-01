@@ -58,6 +58,7 @@ shared content tables, one platform generation at a time, the way the vendor's o
    (or [Nexus `1.0.0.x`](exponential-platform-nexus.md)). The content is now readable by the platform kernel.
 2. **Convert XmlText to RichText** while the 2.5 generation is in place: `ezxmltext:convert-to-richtext` of
    `se7enxweb/ezplatform-xmltext-fieldtype` (branch `1.8`, `bundle/Command/ConvertXmlTextToRichTextCommand.php`).
+   Back up the database first: the command replaces the original text in every version.
    Later generations have no XmlText field type. Test the result on your most complex items (custom tags, embeds,
    tables) and fix the source where the converter reports errors.
 3. **Users**: platform generations from 3.0 on accept only password hash types 6 and 7. Users with older types must
