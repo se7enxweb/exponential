@@ -9,3 +9,5 @@
   `ibexa_` stay groups of the site. Nothing has to be run: a stored list of role limits is read without the group.
   A role that is already limited to states of the group keeps that limit, also when it is edited.
   Databases with `ez_lock` work as before.
+- Fixed: on Windows a template that is named by its full path (`file:D:/site/x.tpl`, or `D:/site/x.tpl` when a template
+  is checked or compiled) is found. The name was cut at the colon after the drive letter, and nothing was shown.
