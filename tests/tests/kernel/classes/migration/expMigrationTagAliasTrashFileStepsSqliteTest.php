@@ -9,6 +9,7 @@
  *  ST-2 TE-2 the trash: move, restore, purge, empty, a move rolled back
  *  ST-3 TE-3 files and images, with the focal point and crop rectangle
  *  ST-4 TE-4 tags with eztags (or the step failing cleanly without it)
+ *  ST-5 the files of a removed version go with it, those another version uses stay
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -64,6 +65,12 @@ class expMigrationTagAliasTrashFileStepsSqliteTest extends PHPUnit\Framework\Tes
     public function testFilesAndImages()
     {
         $this->checkFilesAndImages( $this->db );
+    }
+
+    /** ST-5 */
+    public function testFilesOfRemovedVersions()
+    {
+        $this->checkFilesOfRemovedVersions( $this->db );
     }
 
     /** ST-4 */

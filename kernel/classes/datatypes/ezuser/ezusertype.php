@@ -58,8 +58,12 @@ class eZUserType extends eZDataType
         $db = eZDB::instance();
         $userID = (int)$contentObjectAttribute->attribute( "contentobject_id" );
 
-        $res = $db->arrayQuery( "SELECT COUNT(*) AS version_count FROM ezcontentobject_version WHERE contentobject_id = $userID" );
-        $versionCount = isset( $res[0]['version_count'] ) ? (int)$res[0]['version_count'] : 0;
+        $res = eZPersistentObject::rowsOrFalse( function () use ( $db, $userID )
+        {
+            return $db->arrayQuery( "SELECT COUNT(*) AS version_count FROM ezcontentobject_version WHERE contentobject_id = $userID" );
+        } );
+        // not read: there may be other versions, the account stays
+        $versionCount = isset( $res[0]['version_count'] ) ? (int)$res[0]['version_count'] : PHP_INT_MAX;
 
         if ( ( $version == null || $versionCount <= 1 )
                 && eZUser::fetch( $userID ) !== null )

@@ -1358,8 +1358,23 @@ class eZObjectRelationListType extends eZDataType
         $row = eZPersistentObject::fetchObject( eZContentObject::definition(), array( 'id', 'status' ), array( 'id' => (int)$objectID ), false );
         return is_array( $row )
             && (int)$row['status'] === eZContentObject::STATUS_DRAFT
-            && (int)eZPersistentObject::count( eZContentObjectTreeNode::definition(), $condition ) === 0
-            && (int)eZPersistentObject::count( eZContentObjectTrashNode::definition(), $condition ) === 0;
+            && self::hasNoRow( eZContentObjectTreeNode::definition(), $condition )
+            && self::hasNoRow( eZContentObjectTrashNode::definition(), $condition );
+    }
+
+    /**
+     * Whether the database says that no row fits: false also when it could not be read.
+     *
+     * @param array $definition of a table with node_id
+     * @param array $condition
+     * @return bool
+     */
+    private static function hasNoRow( array $definition, array $condition )
+    {
+        return array() === eZPersistentObject::rowsOrFalse( function () use ( $definition, $condition )
+        {
+            return eZPersistentObject::fetchObjectList( $definition, array( 'node_id' ), $condition, null, array( 'offset' => 0, 'length' => 1 ), false );
+        } );
     }
 
     /*!
@@ -1387,17 +1402,15 @@ class eZObjectRelationListType extends eZDataType
         // Do not try removing the object if present in trash
         // Only objects being really orphaned (not even being in trash) should be removed by this method.
         // See issue #019457
-        if (
-            (int)eZPersistentObject::count(
-                eZContentObjectTrashNode::definition(),
-                array( "contentobject_id" => $hostObjectID )
-            ) > 0
-        )
+        if ( !self::hasNoRow( eZContentObjectTrashNode::definition(), array( "contentobject_id" => $hostObjectID ) ) )
         {
             return;
         }
 
-        $hostObjectVersions = $hostObject->versions();
+        $hostObjectVersions = eZPersistentObject::rowsOrFalse( function () use ( $hostObject ) { return $hostObject->versions(); } );
+        // not read: another version may have the item
+        if ( $hostObjectVersions === false )
+            return;
         $isDeletionAllowed = true;
 
         // check if the relation item to be deleted is unique in the domain of all host-object versions
@@ -1406,11 +1419,16 @@ class eZObjectRelationListType extends eZDataType
             if ( $isDeletionAllowed and
                  $version->attribute( 'version' ) != $contentObjectAttribute->attribute( 'version' ) )
             {
-                $relationAttribute = eZPersistentObject::fetchObjectList( eZContentObjectAttribute::definition(),
-                                                                           null,
-                                                                           array( 'version' => $version->attribute( 'version' ),
-                                                                                  'contentobject_id' => $hostObjectID,
-                                                                                  'contentclassattribute_id' => $contentObjectAttribute->attribute( 'contentclassattribute_id' ) ) );
+                $relationAttribute = eZPersistentObject::rowsOrFalse( function () use ( $version, $hostObjectID, $contentObjectAttribute )
+                {
+                    return eZPersistentObject::fetchObjectList( eZContentObjectAttribute::definition(),
+                                                                null,
+                                                                array( 'version' => $version->attribute( 'version' ),
+                                                                       'contentobject_id' => $hostObjectID,
+                                                                       'contentclassattribute_id' => $contentObjectAttribute->attribute( 'contentclassattribute_id' ) ) );
+                } );
+                if ( $relationAttribute === false )
+                    return;
 
                 if ( count( $relationAttribute ) > 0 )
                 {

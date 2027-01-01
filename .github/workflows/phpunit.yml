@@ -534,6 +534,14 @@ jobs:
             --testdox --display-skipped --fail-on-skipped \
             tests/tests/kernel/datatypes/ezobjectrelationlist/expRelationListRemovalDatabaseTest.php
 
+      # The files of removed versions on the job's own server, in the group "database" as well. A skipped test fails the step.
+      - name: Run the removed version database test
+        if: matrix.db != 'mongodb'
+        run: |
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
+            --testdox --display-skipped --fail-on-skipped --filter testFilesOfRemovedVersions \
+            tests/tests/kernel/classes/migration/expMigrationTagAliasTrashFileStepsDatabaseTest.php
+
       # The driver's md5() against the job's own server, also without the extension pgcrypto. In the group "database" too.
       - name: Run the PostgreSQL driver's md5 tests
         if: matrix.db == 'postgresql'

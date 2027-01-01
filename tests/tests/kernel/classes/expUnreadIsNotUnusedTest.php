@@ -11,6 +11,8 @@
  *  UU-04 the branches of other sections, the VAT types in use and the last administrator: refused, not "none"
  *  UU-05 an image file counts as used when only the objects behind its rows cannot be read
  *  UU-06 the user group of LDAP and text file accounts: found without a join, unread is not "no such group"
+ *  UU-08 removing a version: an account, a keyword, an address and an unfinished draft stay when it is not known
+ *        whether something else uses them
  *  UU-07 a storage scan that is not complete is told apart from a complete one
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -199,5 +201,52 @@ class expUnreadIsNotUnusedTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( $name::scanIncomplete( array( 'storage' => array( 'index' => 'ok' ) ) ) );
         $this->assertTrue( $name::scanIncomplete( array( 'storage' => array( 'index' => 'incomplete' ) ) ) );
         $this->assertTrue( $name::scanIncomplete( array( 'storage' => array( 'index' => 'missing' ) ) ) );
+    }
+
+    /** UU-08 */
+    public function testRemovingAVersionKeepsWhatMayBeInUse()
+    {
+        // an address: the links cannot be read, and there are none
+        foreach ( array( 'mongo', 'mysql' ) as $name )
+        {
+            $db = self::database( $name, true );
+            $this->assertTrue( eZURLObjectLink::hasObjectLinkList( 5 ), $name );
+            eZURL::removeUnlinked( array( 5 ) );
+            $this->assertSame( array(), $db->deleted, $name );
+            $db->fails = false;
+            $this->assertFalse( eZURLObjectLink::hasObjectLinkList( 5 ), $name );
+        }
+
+        // a keyword: its own links are read, whether others have it is not
+        $db = self::database( 'mysql', false );
+        $link = array( array( 'id' => 3, 'keyword_id' => 3, 'keyword' => 'a', 'version' => 2, 'language_id' => 2, 'objectattribute_id' => 7 ) );
+        $db->answers = array( 'ezkeyword' => $link, 'ezkeyword_attribute_link' => false );
+        eZKeyword::removeVersion( 7, 2 );
+        $this->assertSame( array(), preg_grep( '/DELETE FROM ezkeyword /', $db->deleted ) );
+
+        // an account: how many versions it has is not known
+        $attribute = new eZContentObjectAttribute( array( 'id' => 7, 'contentobject_id' => 14, 'version' => 2 ) );
+        foreach ( array( 'mongo', 'mysql' ) as $name )
+        {
+            $db = self::database( $name, true );
+            ( new eZUserType() )->deleteStoredObjectAttribute( $attribute, 2 );
+            $this->assertSame( array(), $db->deleted, $name );
+        }
+
+        // a draft made in a relation list: whether it has a location is not known
+        $db = self::database( 'mysql', false );
+        $draft = array( array( 'id' => 9, 'status' => eZContentObject::STATUS_DRAFT ) );
+        $db->answers = array( 'ezcontentobject' => $draft );
+        $this->assertTrue( eZObjectRelationListType::isUnfinishedDraft( 9 ) );
+        foreach ( array( 'ezcontentobject_tree', 'ezcontentobject_trash' ) as $table )
+        {
+            $db->answers = array( 'ezcontentobject' => $draft, $table => false );
+            $this->assertFalse( eZObjectRelationListType::isUnfinishedDraft( 9 ), $table );
+        }
+
+        // the version itself: its fields cannot be read, so nothing of it is removed
+        $db = self::database( 'mongo', true );
+        ( new eZContentObjectVersion( array( 'id' => 20, 'contentobject_id' => 14, 'version' => 2 ) ) )->removeThis();
+        $this->assertSame( array(), $db->deleted );
     }
 }

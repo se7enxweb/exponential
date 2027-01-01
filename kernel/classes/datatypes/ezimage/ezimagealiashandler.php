@@ -1102,7 +1102,8 @@ class eZImageAliasHandler
             return;
         }
 
-        $this->copyFileForOtherVersions( $aliasFile );
+        if ( !$this->copyFileForOtherVersions( $aliasFile ) )
+            return;
 
         eZImageFile::removeObject(
             eZImageFile::definition(),
@@ -1617,6 +1618,7 @@ class eZImageAliasHandler
      * the one existing file with the picture that version names (pictureIdentity()), it gets a copy of its own.
      *
      * @param string $filepath
+     * @return bool false when the other versions could not be read: the file must stay
      */
     private function copyFileForOtherVersions( $filepath )
     {
@@ -1625,13 +1627,18 @@ class eZImageAliasHandler
         $identity = self::pictureIdentity( $own );
         if ( !$doc || $identity === '' || $doc->documentElement->getAttribute( 'url' ) !== $filepath ||
              !eZClusterFileHandler::instance( $filepath )->exists() )
-            return;
+            return true;
         $attributeID = (int)$this->ContentObjectAttributeData['id'];
-        $rows = eZPersistentObject::fetchObjectList(
-            eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
-            array( 'id' => $attributeID, 'version' => array( '!=', (int)$this->ContentObjectAttributeData['version'] ) ), null, null, false );
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $attributeID )
+        {
+            return eZPersistentObject::fetchObjectList(
+                eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
+                array( 'id' => $attributeID, 'version' => array( '!=', (int)$this->ContentObjectAttributeData['version'] ) ), null, null, false );
+        } );
+        if ( $rows === false )
+            return false;
         $missing = array();
-        foreach ( (array)$rows as $row )
+        foreach ( $rows as $row )
         {
             $other = self::pictureIdentity( $row['data_text'] ) === $identity ? self::parseStoredXML( $row['data_text'] ) : false;
             $url = $other ? $other->documentElement->getAttribute( 'url' ) : '';
@@ -1639,7 +1646,7 @@ class eZImageAliasHandler
                 continue;
             // a second file with this picture: which of them the version had is not known, and one stays
             if ( eZClusterFileHandler::instance( $url )->exists() )
-                return;
+                return true;
             $missing[$url] = true;
         }
         foreach ( array_keys( $missing ) as $url )
@@ -1649,6 +1656,7 @@ class eZImageAliasHandler
             eZClusterFileHandler::instance()->fileCopy( $filepath, $url );
             eZImageFile::appendFilepath( $attributeID, $url, true );
         }
+        return true;
     }
 
     /**

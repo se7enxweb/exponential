@@ -1072,8 +1072,25 @@ class eZContentObjectVersion extends eZPersistentObject
 
                 if ( $db->databaseName() === 'mongo' )
                 {
+                    // Each attribute through its datatype, as below: its files, keywords and addresses go with it
+                    // where nothing else uses them
+                    $attributes = eZPersistentObject::rowsOrFalse( function () use ( $contentobjectID, $versionNum )
+                    {
+                        return eZPersistentObject::fetchObjectList( eZContentObjectAttribute::definition(), null,
+                                                                    array( 'contentobject_id' => (int)$contentobjectID, 'version' => (int)$versionNum ),
+                                                                    array( 'language_code' => 'asc', 'id' => 'asc' ) );
+                    } );
+                    if ( $attributes === false )
+                    {
+                        // without them the files would stay behind: the version stays and can be removed later
+                        eZDebug::writeError( "The attributes of version $versionNum of object $contentobjectID could not be read, the version is not removed", __METHOD__ );
+                        $db->commit();
+                        return;
+                    }
+                    foreach ( $attributes as $attribute )
+                        $attribute->removeThis( $attribute->attribute( 'id' ), $versionNum );
                     expContentTranslation::removeVersion( $contentobjectID, $versionNum );
-                    // Delete attributes for this version
+                    // Delete what is left of this version: attributes whose datatype is not installed any more
                     $db->deleteWhere( 'ezcontentobject_attribute', [
                         'contentobject_id' => (int)$contentobjectID,
                         'version'          => (int)$versionNum,
