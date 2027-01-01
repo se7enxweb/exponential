@@ -143,6 +143,38 @@ clear.
 
 **Measure sizes says "≥".** The three-second budget ran out before every file was counted.
 
+## An Exponential Platform on the same database
+
+An Exponential Platform and a separate Exponential can use one database. Each has stored pages of its own, so after an
+edit made in the Platform, Exponential goes on showing the page it has stored. With this setting it notices the edit:
+
+```ini
+# settings/override/site.ini.append.php
+[ContentSettings]
+SharedWithPlatform=enabled
+```
+
+- **Both sides have to take part.** The Platform writes a mark into the table `ezsite_data` after every change, once it
+  is set to do so (`ibexa.shared_database.announce_changes: true`). Exponential only reads it.
+- **Which Platforms have the setting.** Line 6, from the core version whose release notes name it. Lines 4.6 and 5 do
+  not have it. Do not set it in a Platform without it: that Platform then stops with an error about an unknown setting
+  (`Unrecognized option "announce_changes"`). Without the mark, `SharedWithPlatform` does no harm and has no effect.
+- **When.** At the start of a request, at most once in two seconds on each server. An edit shows after about two seconds
+  on a page that Exponential answers itself.
+- **What.** Every cache that shows content expires: pages, template blocks, menus, classes, languages, states,
+  addresses, permissions and, where they are on, the SQL query cache, the HTTP cache and the GraphQL answers. Pages
+  are made again on their next visit, so a site with many edits in the Platform makes its pages more often.
+- **What answers in front of Exponential** is cleared by a cronjob part: static pages, Velocity's response cache and
+  the proxies. It is in the group `frequent`; to clear them sooner, run it alone every minute, for each site with a var
+  directory of its own: `php runcronjobs.php -s <siteaccess> platformchanges`. Static pages are removed and the
+  site answers them itself until they are made again.
+- **Read replicas.** With `[DatabaseSettings] UseSlaveServer` a page can be made from a replica that is still behind and
+  is then stored with the old content. Do not combine the two where edits have to show at once.
+- **After switching it on or off**, clear the INI cache and restart Velocity.
+
+Switched off, as shipped, Exponential runs no query for this and opens no file. A Platform with Exponential built in
+(Exponential Platform Legacy) clears Exponential's caches itself and does not need the setting.
+
 ## In front of the caches: the request shield
 
 The request shield (`exp_request_shield`) decides every request before the kernel and before the HTTP cache's early

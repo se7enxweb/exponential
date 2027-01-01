@@ -464,6 +464,9 @@ jobs:
             # addresses and object states in several languages, which have code of their own for MongoDB
             EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/language_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --fail-on-skipped tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
+            # changes another system made in the same database; a skipped test fails the step
+            EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
+              --testsuite mongodb-live --group mongodb-live --fail-on-skipped --filter '^expPlatformChangesMongoDBTest'
             # keywords that another system links to single versions; a skipped test fails the step
             EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --testsuite mongodb-live --group mongodb-live --fail-on-skipped --filter '^eZKeywordVersionsMongoDBTest'

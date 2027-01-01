@@ -217,6 +217,10 @@ class ezpKernelRest implements ezpKernelHandler
             return new ezpKernelResult( '', array( 'cors_preflight' => true ) );
         }
 
+        // Changes an Exponential Platform has made in the same database, as in the web kernel
+        if ( class_exists( 'expPlatformChanges' ) )
+            expPlatformChanges::check();
+
         $mvcConfig = new ezpMvcConfiguration( $this->responseWriterClass );
         $frontController = new ezpMvcConfigurableDispatcher( $mvcConfig );
         $result = $frontController->run();
