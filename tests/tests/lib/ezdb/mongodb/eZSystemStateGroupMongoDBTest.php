@@ -1,6 +1,6 @@
 <?php
 /**
- * The state groups of the system on MongoDB: the checks SG-1 to SG-6 of eZSystemStateGroupEngineChecks.
+ * The state groups of the system on MongoDB: the checks SG-1 to SG-8 of eZSystemStateGroupEngineChecks.
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). Everything is written to a database of its
  * own, which is dropped afterwards.
@@ -89,6 +89,16 @@ class eZSystemStateGroupMongoDBTest extends PHPUnit\Framework\TestCase
         if ( !$this->db )
             $this->markTestSkipped( self::$skip );
         $this->runnerBegin( $this->db );
+    }
+
+    /** The condition for the database says the same as isSystemIdentifier() */
+    public function testTheConditionNamesTheSameGroups()
+    {
+        $match = eZContentObjectStateGroup::mongoMatch( array( eZContentObjectStateGroup::notSystemSQL() ) );
+        $this->assertSame( array( 'identifier' ), array_keys( $match ) );
+        $pattern = '/' . $match['identifier']['$not']->getPattern() . '/';
+        foreach ( array( 'ez_lock', 'ezanything', 'ibexa_lock', 'ibexa_locks', 'ibexa_review', 'my_ibexa_lock', 'lock' ) as $identifier )
+            $this->assertSame( eZContentObjectStateGroup::isSystemIdentifier( $identifier ), (bool)preg_match( $pattern, $identifier ), $identifier );
     }
 
     protected function tearDown(): void

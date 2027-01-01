@@ -7,4 +7,5 @@
   and in the status badge, the group is not edited or removed, its states are not assigned by hand, and roles,
   workflows, the moderation, the GraphQL API and migrations do not use it. Other groups whose identifier starts with
   `ibexa_` stay groups of the site. Nothing has to be run: a stored list of role limits is read without the group.
+  A role that is already limited to states of the group keeps that limit, also when it is edited.
   Databases with `ez_lock` work as before.

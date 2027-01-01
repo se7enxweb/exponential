@@ -915,14 +915,8 @@ class eZContentObjectStateGroup extends eZPersistentObject
 
                 foreach ( $groups as $group )
                 {
-                    $name = 'StateGroup_' . $group->attribute( 'identifier' );
-                    $limitations[$name] = array(
-                        'name'   => $name,
-                        'values' => array(),
-                        'class' => __CLASS__,
-                        'function' => 'limitationValues',
-                        'parameter' => array( $group->attribute( 'id' ) )
-                    );
+                    $limitation = self::limitationOf( $group );
+                    $limitations[$limitation['name']] = $limitation;
                 }
 
                 $phpCache->addVariable( 'state_limitations', $limitations );
@@ -960,6 +954,53 @@ class eZContentObjectStateGroup extends eZPersistentObject
         }
 
         return $limitationValues;
+    }
+
+    /**
+     * @param eZContentObjectStateGroup $group
+     * @return array the limitation of a policy to states of the group, as in the function list of a module
+     */
+    private static function limitationOf( eZContentObjectStateGroup $group )
+    {
+        return array( 'name' => 'StateGroup_' . $group->attribute( 'identifier' ),
+                      'values' => array(),
+                      'class' => __CLASS__,
+                      'function' => 'limitationValues',
+                      'parameter' => array( $group->attribute( 'id' ) ) );
+    }
+
+    /**
+     * The limitation to the lock group under its name "ibexa_lock". It is not offered for a policy, but earlier releases
+     * did offer it: a policy that has it keeps it, and the role pages show it with the names of its states.
+     *
+     * @param string $name
+     * @return array|null null: another limitation, or no such group
+     */
+    public static function storedLimitation( $name )
+    {
+        $group = $name === 'StateGroup_ibexa_lock' ? self::fetchByIdentifier( 'ibexa_lock' ) : false;
+        return $group ? self::limitationOf( $group ) : null;
+    }
+
+    /**
+     * The limitations of a function for the page that edits a policy: the offered ones, and what the policy has of
+     * storedLimitation(). The page stores the limitations it shows only, so without it the policy would lose the
+     * limitation, and allow more, when it is saved.
+     *
+     * @param array $limitations the limitations of the function, by name
+     * @param int $policyID
+     * @return array
+     */
+    public static function withStoredLimitation( array $limitations, $policyID )
+    {
+        foreach ( (array)eZPolicyLimitation::fetchByPolicyID( $policyID ) as $stored )
+        {
+            $name = (string)$stored->attribute( 'identifier' );
+            $limitation = isset( $limitations[$name] ) ? null : self::storedLimitation( $name );
+            if ( $limitation )
+                $limitations[$name] = $limitation;
+        }
+        return $limitations;
     }
 
     private $LanguageObject;

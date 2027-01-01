@@ -48,15 +48,4 @@ class eZSystemStateGroupNamesTest extends PHPUnit\Framework\TestCase
         $this->assertNull( eZContentObjectStateGroup::isLockedByStates( array( 'review/locked', 'ibexa_locks/locked' ) ) );
         $this->assertNull( eZContentObjectStateGroup::isLockedByStates( array() ) );
     }
-
-    public function testTheConditionForMongoDB()
-    {
-        if ( !class_exists( 'MongoDB\\BSON\\Regex' ) )
-            $this->markTestSkipped( 'The MongoDB extension is not loaded' );
-        $match = eZContentObjectStateGroup::mongoMatch( array( eZContentObjectStateGroup::notSystemSQL() ) );
-        $this->assertSame( array( 'identifier' ), array_keys( $match ) );
-        $pattern = '/' . $match['identifier']['$not']->getPattern() . '/';
-        foreach ( self::identifiers() as $row )
-            $this->assertSame( $row[1] ? 1 : 0, preg_match( $pattern, $row[0] ), $row[0] );
-    }
 }

@@ -272,7 +272,8 @@ class eZPolicyLimitation extends eZPersistentObject
 
     /**
      * Returns the definition of the limitation $identifier of $function in the function list $functions: the entry
-     * under that key, or else the one whose 'name' it is; null when there is none.
+     * under that key, or else the one whose 'name' it is; null when there is none. A limitation to the lock group that is
+     * not offered any more is found as well (eZContentObjectStateGroup::storedLimitation()).
      *
      * @param array $functions
      * @param string $function
@@ -296,7 +297,7 @@ class eZPolicyLimitation extends eZPersistentObject
                 return $definition;
             }
         }
-        return null;
+        return eZContentObjectStateGroup::storedLimitation( $identifier );
     }
 
     /**

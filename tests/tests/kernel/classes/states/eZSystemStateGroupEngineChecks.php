@@ -11,6 +11,9 @@
  *  SG-4 nobody assigns its states: with all rights, and with a policy that has a limit
  *  SG-5 the column "Locked" and the status badge say that an object is locked
  *  SG-6 the moderation does not offer its states
+ *  SG-7 a policy that is already limited to its states gives the same access under both names: reading, editing, lists
+ *  SG-8 the page that edits such a policy shows the limit "ibexa_lock" with its states, and saving keeps it; it goes
+ *       when "Any" is chosen, and a policy without it is not offered it
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -177,6 +180,102 @@ trait eZSystemStateGroupEngineChecks
         $groups = array_column( expModerationAdmin::stateChoices(), 'group' );
         sort( $groups );
         $this->assertSame( array( 'Group 9001', 'Group 9002' ), $groups );
+    }
+
+    /** Gives object 1, the content root, one state of the lock group: 1 not locked, 2 locked */
+    private function setLockState( $state )
+    {
+        $this->assertNotFalse( eZDB::instance()->query( 'DELETE FROM ezcobj_state_link WHERE contentobject_id = 1' ) );
+        $this->assertNotFalse( eZDB::instance()->query( "INSERT INTO ezcobj_state_link ( contentobject_id, contentobject_state_id ) VALUES ( 1, $state )" ) );
+        eZContentObject::clearCache();
+    }
+
+    /** SG-7 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testALimitedPolicyGivesTheSameAccess( $name )
+    {
+        $this->nameLock( $name );
+        $before = eZUser::currentUser();
+        $policies = array( 'p' => array( "StateGroup_$name" => array( '1' ) ) );
+        $user = new eZSystemStateGroupTestUser( array( 'accessWord' => 'limited', 'policies' => $policies ) );
+        try
+        {
+            foreach ( array( 1 => 1, 2 => 0 ) as $state => $allowed )
+            {
+                $this->setLockState( $state );
+                eZUser::setCurrentlyLoggedInUser( $user, 14, eZUser::NO_SESSION_REGENERATE );
+                foreach ( array( 'read', 'edit' ) as $function )
+                    $this->assertSame( $allowed, (int)eZContentObject::fetch( 1 )->checkAccess( $function ), "$function, state $state" );
+                $parameters = array( 'Limitation' => $policies, 'Depth' => 1, 'DepthOperator' => 'eq', 'AttributeFilter' => array( array( 'node_id', '=', 2 ) ) );
+                $this->assertSame( $allowed, (int)eZContentObjectTreeNode::subTreeCountByNodeID( $parameters, 1 ), "list, state $state" );
+            }
+        }
+        finally
+        {
+            eZUser::setCurrentlyLoggedInUser( $before, $before->attribute( 'contentobject_id' ), eZUser::NO_SESSION_REGENERATE );
+        }
+    }
+
+    /** The view role/policyedit with these fields sent; the result of the view */
+    private function policyEdit( $policyID, array $post = array() )
+    {
+        $http = eZHTTPTool::instance();
+        $saved = $_POST;
+        foreach ( $post as $name => $value )
+            $http->setPostVariable( $name, $value );
+        try
+        {
+            return eZModule::exists( 'role' )->run( 'policyedit', array( $policyID ) );
+        }
+        finally
+        {
+            $_POST = $saved;
+        }
+    }
+
+    /** The limits of the only policy of a role */
+    private function limits( $roleID )
+    {
+        $limits = array();
+        $policies = eZPersistentObject::fetchObjectList( eZPolicy::definition(), null, array( 'role_id' => $roleID, 'original_id' => 0 ) );
+        $this->assertCount( 1, $policies );
+        foreach ( eZPolicyLimitation::fetchByPolicyID( $policies[0]->attribute( 'id' ) ) as $limitation )
+            $limits[$limitation->attribute( 'identifier' )] = self::ids( $limitation->allValues() );
+        ksort( $limits );
+        return array( (int)$policies[0]->attribute( 'id' ), $limits );
+    }
+
+    /** SG-8 */
+    public function testEditingAPolicyKeepsTheLimit()
+    {
+        $this->nameLock( 'ibexa_lock' );
+        $role = eZRole::create( 'State groups' );
+        $role->store();
+        $id = (int)$role->attribute( 'id' );
+        $role->appendPolicy( 'content', 'read', array( 'StateGroup_ibexa_lock' => array( 1 ), 'Section' => array( 1 ) ) );
+        list( $policyID, $limits ) = $this->limits( $id );
+        $expected = array( 'Section' => array( 1 ), 'StateGroup_ibexa_lock' => array( 1 ) );
+        $this->assertSame( $expected, $limits );
+
+        $stored = eZPolicyLimitation::fetchByIdentifier( $policyID, 'StateGroup_ibexa_lock' );
+        $this->assertSame( array( 'Not locked' ), array_column( $stored->allValuesAsArrayWithNames(), 'Name' ) );
+
+        $page = $this->policyEdit( $policyID );
+        $this->assertMatchesRegularExpression( '#name="StateGroup_ibexa_lock\[\]".*?<option value="1"[^>]*selected="selected"[^>]*>\s*Not locked#s', $page['content'] );
+
+        // what the browser sends for the page as it is
+        $this->policyEdit( $policyID, array( 'UpdatePolicy' => '1', 'Section' => array( '1' ), 'StateGroup_ibexa_lock' => array( '1' ) ) );
+        list( $policyID, $limits ) = $this->limits( $id );
+        $this->assertSame( $expected, $limits, 'saved as it was' );
+
+        $this->policyEdit( $policyID, array( 'UpdatePolicy' => '1', 'Section' => array( '1' ), 'StateGroup_ibexa_lock' => array( '-1' ) ) );
+        list( $policyID, $limits ) = $this->limits( $id );
+        $this->assertSame( array( 'Section' => array( 1 ) ), $limits, '"Any" takes it away' );
+
+        $page = $this->policyEdit( $policyID );
+        $this->assertStringContainsString( 'name="Section[]"', $page['content'] );
+        $this->assertStringNotContainsString( 'StateGroup_ibexa_lock', $page['content'] );
+        $this->assertStringContainsString( 'StateGroup_ibexa_review', $page['content'] );
     }
 }
 

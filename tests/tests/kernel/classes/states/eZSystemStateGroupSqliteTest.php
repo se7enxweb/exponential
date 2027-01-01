@@ -2,7 +2,7 @@
 /**
  * The state groups of the system on SQLite in process: a SQLite file under var/tmp with the kernel schema of
  * kernel/sql/sqlite/schema.sql and the clean data, removed afterwards. No server and no installation's database.
- * The checks SG-1 to SG-6 of eZSystemStateGroupEngineChecks.
+ * The checks SG-1 to SG-8 of eZSystemStateGroupEngineChecks.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)

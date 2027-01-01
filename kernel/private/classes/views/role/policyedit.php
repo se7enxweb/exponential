@@ -121,7 +121,7 @@ class Policyedit extends \Exponential\Runnable\ModuleView
         $currentFunctionLimitations = array();
         if ( isset( $functions[$currentFunction] ) && $functions[$currentFunction] )
         {
-            foreach ( $functions[$currentFunction] as $key => $limitation )
+            foreach ( \eZContentObjectStateGroup::withStoredLimitation( $functions[$currentFunction], $policyID ) as $key => $limitation )
             {
                 if ( ( count( $limitation['values'] ) == 0 ) && array_key_exists( 'class', $limitation ) )
                 {
