@@ -15,6 +15,7 @@
  *  RO-07 - A wildcard counts as one word of the title
  *  RO-08 - A search leaves no temporary table behind, and one for a single order makes none for the rank
  *  RO-09 - Name patterns and sort arrays (no database)
+ *  RO-10 - A filter that leaves out most of the objects does not change the order of the others, page by page
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
  *
@@ -186,6 +187,17 @@ class eZSearchEngineResultOrderEveryEngineTest extends PHPUnit\Framework\TestCas
             $this->assertSame( 23, $count );
         }
         $this->assertSame( $all, $pages );
+    }
+
+    /** RO-10 */
+    public function testAFilterThatLeavesMostOfThemOut()
+    {
+        ezpINIHelper::setINISetting( 'site.ini', 'SearchSettings', 'StopWordThresholdValue', '1000' );
+        for ( $i = 1; $i <= 120; ++$i )
+            $this->page( 100 + $i, 9000 + $i, array( 11 => $i % 2 ? 'Page' : 'Blue sea', 12 => 'blue sea' ), $i % 2 ? 'Page' : 'Blue sea' );
+        $nodes = array( 201, 202, 203, 204, 320 );
+        $this->assertSame( array( 220, 104, 102, 103, 101 ), $this->search( 'blue sea', array( 'SearchSubTreeArray' => $nodes ) ) );
+        $this->assertSame( array( 102, 103 ), $this->search( 'blue sea', array( 'SearchSubTreeArray' => $nodes, 'SearchOffset' => 2, 'SearchLimit' => 2 ) ) );
     }
 
     /** RO-04 */

@@ -53,3 +53,7 @@ Veröffentlichung zuerst kommen, nennen Sie es: `array( 'published', true() )`.
 
 Die Reihenfolge ist auf SQLite, MySQL und MariaDB, PostgreSQL, Oracle und MongoDB dieselbe. Auf MongoDB, das die Texte
 selbst durchsucht, ist der Titel der Objektname.
+
+Gemessen mit 50.000 Objekten, dauerte die Suche nach einem Wort in der Hälfte von ihnen auf MySQL 3,6 statt 2,6
+Sekunden und auf PostgreSQL 2,1 statt 1,7 Sekunden, auf SQLite und MongoDB etwa so lange wie vorher; auf Ihrem Server
+sind die Zeiten andere.

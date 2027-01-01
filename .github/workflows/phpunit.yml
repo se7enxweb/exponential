@@ -466,7 +466,7 @@ jobs:
               --fail-on-skipped tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
             # the order of the search results; the tests left out are of words and tables MongoDB's search does not have
             EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/order_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
-              --fail-on-skipped --filter '::test(Title|TheTitle|Pages|ThePhrase|TheOrder|NamePatterns)' \
+              --fail-on-skipped --filter '::test(Title|TheTitle|Pages|AFilter|ThePhrase|TheOrder|NamePatterns)' \
               tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test \

@@ -822,12 +822,7 @@ class eZSearchEngine implements ezpSearchEngine
                 $sortArray = isset( $params['SortArray'] ) ? $params['SortArray'] : array();
                 if ( self::sortsByRelevance( $sortArray ) || ( !$sortArray && $searchTerm !== '' && self::defaultSortOrder() === 'relevance' ) )
                 {
-                    $nodeRows = $db->aggregate( 'ezcontentobject_tree', [
-                        [ '$match'  => $treeMatch ],
-                        [ '$project' => [ 'node_id' => 1, 'contentobject_id' => 1, '_id' => 0 ] ],
-                    ] );
-                    $nodeRows = $this->bestFirstOnMongoDB( $nodeRows, $idList, isset( $titleIDs ) ? $titleIDs : array(), isset( $words ) ? $searchTerm : '' );
-                    $nodeRows = array_slice( $nodeRows, $searchOffset, $searchLimit );
+                    $nodeRows = $this->bestFirstOnMongoDB( $treeMatch, $objectIDs, isset( $titleIDs ) ? $titleIDs : array(), $searchTerm, (int)$searchOffset, (int)$searchLimit );
                 }
                 else
                 {
@@ -1487,43 +1482,77 @@ class eZSearchEngine implements ezpSearchEngine
 
     /**
      * The order of createRankTable() on MongoDB: all words in the name, then the search text word after word, then the
-     * rest; the newest change first within each.
+     * rest; the newest change first within each. The database sorts, and only what the page asked for needs is read:
+     * the phrase is not looked for when the names alone fill it.
      *
-     * @param array $nodeRows node_id and contentobject_id of each object found
-     * @param int[] $objectIDs the objects found
+     * @param array $treeMatch the nodes searched for, with the filters of the search
+     * @param array $objectIDs object id => true for the objects found
      * @param array $titleIDs object id => true for those with every word in the name
      * @param string $searchText the normalized search text, '' for a search without words
-     * @return array $nodeRows in their order
+     * @param int $offset
+     * @param int $limit
+     * @return array the rows of the page, each with its node_id
      */
-    protected function bestFirstOnMongoDB( $nodeRows, array $objectIDs, array $titleIDs, $searchText )
+    protected function bestFirstOnMongoDB( array $treeMatch, array $objectIDs, array $titleIDs, $searchText, $offset, $limit )
     {
         $db = eZDB::instance();
-        $words = $this->splitString( $searchText );
-        $phraseIDs = array();
-        if ( count( $words ) > 1 )
+        $rows = array();
+        $needed = $offset + $limit;
+        foreach ( array( 'title', 'phrase', 'rest' ) as $group )
         {
-            $regex = '(?<![\p{L}\p{N}])' . implode( '[^\p{L}\p{N}]+', array_map( function( $word ) { return preg_quote( $word, '/' ); }, $words ) ) . '(?![\p{L}\p{N}])';
-            foreach ( $db->aggregate( 'ezcontentobject_attribute', [
-                [ '$match' => [ 'contentobject_id' => [ '$in' => $objectIDs ], 'data_text' => [ '$regex' => $regex, '$options' => 'i' ] ] ],
-                [ '$group' => [ '_id' => '$contentobject_id' ] ],
-            ] ) as $row )
-                $phraseIDs[(int)$row['_id']] = true;
-        }
-        $modified = array();
-        foreach ( $db->aggregate( 'ezcontentobject', [
-            [ '$match'   => [ 'id' => [ '$in' => $objectIDs ] ] ],
-            [ '$project' => [ '_id' => 0, 'id' => 1, 'modified' => 1 ] ],
-        ] ) as $row )
-            $modified[(int)$row['id']] = (int)$row['modified'];
+            if ( count( $rows ) >= $needed )
+                break;
+            if ( $group === 'title' )
+                $ids = array_keys( array_intersect_key( $objectIDs, $titleIDs ) );
+            else if ( $group === 'phrase' )
+                $ids = $this->phraseObjectIDsOnMongoDB( array_keys( $objectIDs ), $searchText );
+            else
+                $ids = array_keys( $objectIDs );
+            $objectIDs = array_diff_key( $objectIDs, array_flip( $ids ) );
 
-        $keys = array();
-        foreach ( $nodeRows as $row )
-        {
-            $id = (int)$row['contentobject_id'];
-            $keys[] = array( isset( $titleIDs[$id] ) ? 2 : ( isset( $phraseIDs[$id] ) ? 1 : 0 ), isset( $modified[$id] ) ? $modified[$id] : 0, $id, (int)$row['node_id'] );
+            // a filter may leave out some of them: on to the next ones then
+            $size = max( 100, $needed );
+            for ( $skip = 0; $skip < count( $ids ) && count( $rows ) < $needed; $skip += $size, $size *= 2 )
+            {
+                $sortedIDs = array_map( 'intval', array_column( $db->aggregate( 'ezcontentobject', [
+                    [ '$match'   => [ 'id' => [ '$in' => $ids ] ] ],
+                    [ '$sort'    => [ 'modified' => -1, 'id' => -1 ] ],
+                    [ '$skip'    => $skip ],
+                    [ '$limit'   => $size ],
+                    [ '$project' => [ '_id' => 0, 'id' => 1 ] ],
+                ] ), 'id' ) );
+                $treeMatch['contentobject_id'] = [ '$in' => $sortedIDs ];
+                $nodeIDs = array_column( $db->aggregate( 'ezcontentobject_tree', [
+                    [ '$match'   => $treeMatch ],
+                    [ '$project' => [ '_id' => 0, 'node_id' => 1, 'contentobject_id' => 1 ] ],
+                ] ), 'node_id', 'contentobject_id' );
+                foreach ( $sortedIDs as $id )
+                {
+                    if ( isset( $nodeIDs[$id] ) )
+                        $rows[] = array( 'node_id' => $nodeIDs[$id] );
+                }
+            }
         }
-        rsort( $keys );
-        return array_map( function( $key ) { return array( 'node_id' => $key[3] ); }, $keys );
+        return array_slice( $rows, $offset, $limit );
+    }
+
+    /**
+     * The objects with the search text word after word in one of their texts, on MongoDB.
+     *
+     * @param int[] $objectIDs the objects to look at
+     * @param string $searchText the normalized search text
+     * @return int[] none for a text of fewer than two words
+     */
+    private function phraseObjectIDsOnMongoDB( array $objectIDs, $searchText )
+    {
+        $words = $this->splitString( $searchText );
+        if ( count( $words ) < 2 || !$objectIDs )
+            return array();
+        $regex = '(?<![\p{L}\p{N}])' . implode( '[^\p{L}\p{N}]+', array_map( function( $word ) { return preg_quote( $word, '/' ); }, $words ) ) . '(?![\p{L}\p{N}])';
+        return array_map( 'intval', array_column( eZDB::instance()->aggregate( 'ezcontentobject_attribute', [
+            [ '$match' => [ 'contentobject_id' => [ '$in' => $objectIDs ], 'data_text' => [ '$regex' => $regex, '$options' => 'i' ] ] ],
+            [ '$group' => [ '_id' => '$contentobject_id' ] ],
+        ] ), '_id' ) );
     }
 
     /** @return string site.ini [SearchSettings] DefaultSortOrder: relevance, or date for the order before 6.0.15 */

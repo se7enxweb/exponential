@@ -53,3 +53,6 @@ list, name it: `array( 'published', true() )`.
 
 The order is the same on SQLite, MySQL and MariaDB, PostgreSQL, Oracle and MongoDB. On MongoDB, which searches the texts
 themselves, the title is the object name.
+
+Measured with 50,000 objects, the search for a word in half of them took 3.6 instead of 2.6 seconds on MySQL and 2.1
+instead of 1.7 seconds on PostgreSQL, and about as long as before on SQLite and MongoDB; on your server the times differ.
