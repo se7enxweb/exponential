@@ -172,6 +172,33 @@ class expHelpIssueReportTest extends PHPUnit\Framework\TestCase
         $this->assertArrayNotHasKey( 'evil', $r->trackers() );
     }
 
+    /** The install root is taken out only where it is a whole path, for short and for usual roots */
+    #[\PHPUnit\Framework\Attributes\DataProvider('rootTexts')]
+    public function testInstallRootIsAWholePath( $root, $text, $expected )
+    {
+        $this->assertSame( $expected, expHelpIssueReport::withoutRoot( $text, $root ) );
+    }
+
+    public static function rootTexts()
+    {
+        return array(
+            'short, whole path'          => array( '/w', '/w/design/admin4 and /w', './design/admin4 and .' ),
+            'short, inside a name'       => array( '/w', '/var/www/other/x', '/var/www/other/x' ),
+            'short, begins a name'       => array( '/w', 'at /workflow/view/3 and /w-old/x', 'at /workflow/view/3 and /w-old/x' ),
+            'short, a later directory'   => array( '/w', '/srv/w/x', '/srv/w/x' ),
+            'usual, whole path'          => array( '/srv/site', '"/srv/site/var/log" in /srv/site.', '"./var/log" in ..' ),
+            'usual, in a list'           => array( '/srv/site', 'path=.:/srv/site/lib:/srv/site', 'path=.:./lib:.' ),
+            'usual, a file address'      => array( '/srv/site', 'file:///srv/site/index.php', 'file://./index.php' ),
+            'usual, a neighbour'         => array( '/srv/site', '/srv/site-old/x /srv/site2 /srv/site.bak/y', '[path] [path] [path]' ),
+            'usual, below another path'  => array( '/srv/site', 'in /chroot/srv/site/x (here)', 'in [path] (here)' ),
+            'usual, other path'          => array( '/srv/site', '/content/edit/12', '/content/edit/12' ),
+            'pattern characters in root' => array( '/srv/a+b#(1)', '/srv/a+b#(1)/x /srv/aab', './x /srv/aab' ),
+            'root with a slash at the end' => array( '/srv/site/', '/srv/site/x', './x' ),
+            'no root'                    => array( '', '/srv/site/x', '/srv/site/x' ),
+            'the file system itself'     => array( '/', '/srv/site/x', '/srv/site/x' ),
+        );
+    }
+
     /** HI-04 */
     public function testSecurityContact()
     {
