@@ -85,7 +85,7 @@ AccessMode=auto
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `Library` | empty | the C library, an absolute path or a name the loader finds; empty: `DUCKDB_LIBRARY` of the environment, else `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`). Use one version of DuckDB in a PHP process: PHP 8.5 crashes when a second one is loaded. Data connections read this setting too, so one value is enough |
+| `Library` | empty | the C library, an absolute path or a name the loader finds; empty: `DUCKDB_LIBRARY` of the environment, else `libduckdb.so` (`libduckdb.dylib`, `duckdb.dll`). Use one library in a PHP process, see below. Data connections read this setting too, so one value is enough |
 | `AccessMode` | `auto` | `auto`: open the file read-only, and to write only for the first write or transaction of the request; `read_write`: always to write; `read_only`: never write (a published copy of a site) |
 | `LockWait` | empty | seconds an open waits while another process holds the file; empty: `LockWaitWeb` in a web request, `LockWaitCommandLine` on the command line |
 | `LockWaitWeb` | `10` | |
@@ -97,6 +97,17 @@ AccessMode=auto
 | `Config[<name>]` | | more DuckDB settings for the open (`Config[preserve_insertion_order]=false`) |
 
 In code: `new expDuckDBDB( array( 'database' => '/path/site.duckdb', 'duckdb' => array( 'AccessMode' => 'read_only' ) ) )`.
+
+**One DuckDB library in a PHP process.** PHP 8.5 and later crash on Linux when a process loads a second, different
+`libduckdb.so`; Apache's PHP module is not affected. The driver looks at the loaded libraries before it loads one:
+
+- The same file, a link to it or an identical copy: the loaded library is used.
+- Another library: the connection fails with a message that names both. Name one library in `[DuckDBSettings] Library`, in
+  the data connections and in `DUCKDB_LIBRARY`. After an update of the library, restart PHP.
+- A name without a directory, such as `libduckdb.so`: the driver does not know which file the system finds, and checks
+  nothing. PHP can still crash if it is another version than the loaded one. Give the absolute path.
+- If PHP may not read `/proc/self/maps` (`open_basedir`, hardened hosts), the driver only knows the libraries of the
+  current request. If it may not read the library files either, it checks nothing.
 
 ## Concurrency: one writer at a time
 

@@ -73,7 +73,7 @@ class ErrorCasePageTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'logo-light.png', $html );
         $this->assertStringContainsString( 'alt="Exponential"', $html );
         $this->assertStringContainsString( '<footer>Powered by <strong>Exponential</strong>', $html );
-        $this->assertStringContainsString( '1998-' . date( 'Y' ), $html );
+        $this->assertStringContainsString( 'Exponential Copyright &copy; 1998-2026 Exponential Foundation and <a href="https://se7enx.com">7x</a></footer>', $html );
         $this->assertStringNotContainsString( '{repair}', $html );
         $this->assertStringNotContainsString( '{steps}', $html );
         $this->assertTrue( strpos( $html, 'id="exp-repair"' ) !== false || strpos( $html, 'exprepair.php --create-key' ) !== false,

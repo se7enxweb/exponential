@@ -2955,7 +2955,12 @@
       "tests/tests/bin/ConsoleExtensionAliasTest.php"
     ],
     "kernel/search/plugins/ezsearchengine/ezsearchengine.php": [
+      "tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php",
       "tests/tests/kernel/classes/expLegacyForkFixesTest.php"
+    ],
+    "kernel/classes/expcontentsearchfilters.php": [
+      "tests/tests/kernel/classes/expContentSearchFiltersTest.php",
+      "tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php"
     ],
     "kernel/classes/ezurlaliasml.php": [
       "tests/tests/kernel/classes/expLegacyForkFixesTest.php",

@@ -44,8 +44,9 @@ Quelle: [Such-Backends](../../../hosting/grundlagen/such-backends.md#suche-in-ei
 
 1. **Fünf Fragen** (5 Minuten). Schreiben Sie sie an die Tafel:
    1. Müssen Besucher Ergebnisse filtern (nach Typ, Tag, Datum), also Facetten? Nur Solr hat sie.
-   2. Muss der beste Treffer zuerst kommen, mit Gewichtung von Titeln oder bestimmten Klassen? Solr sortiert nach
-      Relevanz; die eingebaute Suchmaschine nicht.
+   2. Muss der beste Treffer zuerst kommen? Die eingebaute Suchmaschine zeigt zuerst Treffer im Titel, dann den genauen
+      Wortlaut, dann den Rest nach Datum. Solr bewertet jeden Treffer und kann einzelne Felder oder Klassen stärker
+      gewichten.
    3. Wie viele Objekte, und wie schnell wächst die Website? Die eingebaute Suchmaschine wird bei sehr großen Mengen
       langsamer.
    4. Wer wird den Solr-Server betreiben, überwachen und seinen Index nach einem Ausfall neu aufbauen?

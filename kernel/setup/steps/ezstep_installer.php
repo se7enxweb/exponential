@@ -539,6 +539,16 @@ class eZStepInstaller
             return $result;
         }
 
+        // If the connection is not valid, there is no point in checking anything else;
+        // report the connection failure immediately. This can happen when the user
+        // provides a database name that does not exist or that they have no access to,
+        // or when PHP does not have the extension of the database.
+        if ( $result['connected'] === false )
+        {
+            $result['error_code'] = self::DB_ERROR_CONNECTION_FAILED;
+            return $result;
+        }
+
         // Check if the version of the database fits the minimum required
         $dbVersion = $db->databaseServerVersion();
         $result['db_version'] = $dbVersion['string'];
@@ -589,15 +599,6 @@ class eZStepInstaller
                 $result['error_code'] = self::DB_ERROR_NO_DIGEST_PROC;
                 return $result;
             }
-        }
-
-        // If the connection is not valid, there is no point in checking charset;
-        // report the connection failure immediately. This can happen when the user
-        // provides a database name that does not exist or that they have no access to.
-        if ( $result['connected'] === false )
-        {
-            $result['error_code'] = self::DB_ERROR_CONNECTION_FAILED;
-            return $result;
         }
 
         $result['use_unicode'] = false;

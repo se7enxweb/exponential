@@ -464,6 +464,10 @@ jobs:
             # addresses and object states in several languages, which have code of their own for MongoDB
             EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/language_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --fail-on-skipped tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
+            # the order of the search results; the tests left out are of words and tables MongoDB's search does not have
+            EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/order_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
+              --fail-on-skipped --filter '::test(Title|TheTitle|Pages|AFilter|ThePhrase|TheOrder|NamePatterns)' \
+              tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test \
               --log-events-text "$RUNNER_TEMP/events.txt"
@@ -473,6 +477,17 @@ jobs:
       - name: Count the skipped tests
         if: ${{ !cancelled() && steps.tests.outcome != 'skipped' && matrix.db != 'mongodb' }}
         run: php .github/scripts/skipped_tests.php .github/skipped-tests/phpunit-database.txt "$RUNNER_TEMP/events.txt"
+
+      # The order of the search results, which SQLite shows in the PHPUnit job: here on the job's own server
+      - name: Run the search result order tests
+        if: matrix.db == 'mysql' || matrix.db == 'postgresql'
+        run: |
+          case "${{ matrix.db }}" in
+            mysql) mysql -h 127.0.0.1 -uroot -e "CREATE DATABASE order_test;"; dsn=mysql://root@127.0.0.1:3306/order_test ;;
+            postgresql) psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -c "CREATE DATABASE order_test;"; dsn=postgresql://postgres@127.0.0.1:5432/order_test ;;
+          esac
+          EXP_LANGUAGE_TEST_DSN="$dsn" php -d date.timezone=America/Los_Angeles vendor/bin/phpunit --colors=always --fail-on-skipped \
+            tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
 
       # The skeleton of Exponential Platform Legacy 2.5 makes its tables from share/db_schema.dba without the index
       # lengths of settings/dbschema.ini; the same is done here on the servers such a site has
@@ -779,6 +794,13 @@ jobs:
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSOracleBackendIntegrationTest.php
           php vendor/bin/phpunit --colors=always \
             tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSFileHandlerOracleBackendTest.php
+
+      # The search on Oracle, in a schema of its own: the test empties the tables of the user it signs in as
+      - name: Run the search result order tests
+        run: |
+          docker exec ${{ job.services.oracle.id }} createAppUser order_test ci-ordertest FREEPDB1
+          EXP_LANGUAGE_TEST_DSN=oracle://order_test:ci-ordertest@127.0.0.1:1521/FREEPDB1 php vendor/bin/phpunit --colors=always \
+            --fail-on-skipped tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
 
       - name: Clean CI Composer overlay
         if: always()
@@ -1720,8 +1742,14 @@ jobs:
 
       - name: Run the DuckDB tests
         run: |
-          php vendor/bin/phpunit --colors=always --testsuite duckdb
-          php vendor/bin/phpunit --colors=always --display-skipped --testsuite duckdb-live
+          # A suite that does not start, or runs fewer tests than it has, is an error
+          suite() {
+            php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/junit.xml" "${@:3}" --testsuite "$1"
+            tests=$(php -r 'echo (int)simplexml_load_file( $argv[1] )->testsuite["tests"];' "$RUNNER_TEMP/junit.xml")
+            [ "$tests" -ge "$2" ] || { echo "::error::$1 ran $tests tests, at least $2 are expected"; exit 1; }
+          }
+          suite duckdb 31
+          suite duckdb-live 17
 
       # DuckDB 1.5 needs the driver to repair a file after a killed process, 2.0 does not: only this step proves it
       - name: Run the live tests on DuckDB 1.5.6
@@ -1734,7 +1762,25 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           # Both names: the data connection reads the second one, and two versions in one process crash PHP 8.5
           export EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
-          php vendor/bin/phpunit --colors=always --display-skipped --fail-on-skipped --testsuite duckdb-live
+          # A suite that does not start, or runs fewer tests than it has, is an error
+          suite() {
+            php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/junit.xml" "${@:3}" --testsuite "$1"
+            tests=$(php -r 'echo (int)simplexml_load_file( $argv[1] )->testsuite["tests"];' "$RUNNER_TEMP/junit.xml")
+            [ "$tests" -ge "$2" ] || { echo "::error::$1 ran $tests tests, at least $2 are expected"; exit 1; }
+          }
+          suite duckdb-live 17 --fail-on-skipped
+
+      # PHP 8.5 crashes with two different libraries in one process: the driver has to prevent it
+      - name: Two DuckDB libraries in one process
+        if: matrix.duckdb != '1.5.6'
+        run: |
+          new="$RUNNER_TEMP/duckdb/libduckdb.so" old="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
+          mkdir -p "$RUNNER_TEMP/duckdb-copy" && cp "$new" "$RUNNER_TEMP/duckdb-copy/"
+          ln -s "$new" "$RUNNER_TEMP/libduckdb-link.so"
+          php .github/scripts/duckdb_two_libraries.php "$new" "$old" refused
+          php .github/scripts/duckdb_two_libraries.php "$old" "$new" refused
+          php .github/scripts/duckdb_two_libraries.php "$new" "$RUNNER_TEMP/duckdb-copy/libduckdb.so" used
+          php .github/scripts/duckdb_two_libraries.php "$new" "$RUNNER_TEMP/libduckdb-link.so" used
 
       # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
       # login through PHP's built-in server

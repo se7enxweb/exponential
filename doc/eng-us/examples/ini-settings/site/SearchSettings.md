@@ -3,13 +3,13 @@ title: site.ini [SearchSettings]
 audience: developer, admin
 category: examples
 summary: "The settings of [SearchSettings] in site.ini: SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard ..."
-keywords: site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, ExcludedSubtreeNodeIDs, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
+keywords: site.ini, SearchSettings, INI, setting, SearchEngine, SearchViewHandling, LogSearchStats, MaximumSearchLimit, MaximumSearchTextWords, MaximumSearchTextLength, AllowEmptySearch, EnableWildcard, MinCharacterWildcard, StopWordThresholdValue, StopWordThresholdPercent, DefaultSortOrder, ExcludedSubtreeNodeIDs, DelayedIndexing, DelayedIndexingClassList, ExtensionDirectories
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [SearchSettings]
 
-The block `[SearchSettings]` of `settings/site.ini`, with 15 setting(s).
+The block `[SearchSettings]` of `settings/site.ini`, with 16 setting(s).
 
 > Settings for the search engine framework in Exponential  
 
@@ -182,6 +182,25 @@ Default: `60`.
 # settings/override/site.ini.append.php
 [SearchSettings]
 StopWordThresholdPercent=60
+*/ ?>
+```
+
+## DefaultSortOrder
+
+> The order of the results of the built-in search engine when a search asks for none. (eZ Find has a ranking of its own.)  
+> relevance - first the objects with all search words in their title (the attributes their class makes the object  
+>             name of), then those with the search text exactly as typed, then the rest; within each the newest change first  
+> date      - as before 6.0.15: the newest change first on the search page, the oldest publication first for  
+>             fetch( 'content', 'search' ), eZSearch::search() and the APIs  
+> A visitor can still choose another order on the search page, and a search that names one always gets it.  
+
+Default: `relevance`.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[SearchSettings]
+DefaultSortOrder=relevance
 */ ?>
 ```
 

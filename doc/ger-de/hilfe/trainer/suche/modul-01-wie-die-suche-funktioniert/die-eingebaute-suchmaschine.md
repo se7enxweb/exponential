@@ -54,7 +54,11 @@ Quelle: `settings/site.ini [SearchSettings]`, [Website-Suche](../../../ersteller
 3. **Wörter und Phrasen** (3 Minuten). Mehrere Wörter finden Elemente, die alle davon enthalten. Wörter in doppelten
    Anführungszeichen, `"healthy breakfast"`, sind eine Phrase: Die Wörter müssen in dieser Reihenfolge nebeneinander
    stehen. Typografische Anführungszeichen zählen wie gerade.
-4. **Grenzen** (5 Minuten). Zeigen Sie die mitgelieferten Werte mit `exp:ini get` (Übung). Erklären Sie jeden:
+4. **Reihenfolge der Ergebnisse** (2 Minuten). Zuerst die Objekte mit allen Suchwörtern im Titel, dann die mit dem
+   Suchtext genau so, wie er eingegeben wurde, dann der Rest; innerhalb jeder Gruppe die neueste Änderung zuerst. Der
+   Titel ist das, woraus die Klasse den Objektnamen bildet. `DefaultSortOrder=date` stellt die Reihenfolge allein nach
+   Datum wieder her.
+5. **Grenzen** (5 Minuten). Zeigen Sie die mitgelieferten Werte mit `exp:ini get` (Übung). Erklären Sie jeden:
    `MaximumSearchLimit=30` (die meisten Ergebnisse pro Anfrage), `MaximumSearchTextWords=16` und
    `MaximumSearchTextLength=1024` (längere Texte werden abgeschnitten), `AllowEmptySearch=disabled`,
    `EnableWildcard=false` mit `MinCharacterWildcard=3` und die Stoppwortregel `StopWordThresholdValue=100` mit
@@ -80,8 +84,8 @@ Cronjobs aus, um den Index aufzubauen ([Such-Backends](../../../hosting/grundlag
 
 - **Die INI-Datei direkt lesen.** Die Teilnehmenden öffnen `settings/site.ini` und halten ihre Werte für die
   Wahrheit. Overrides können sie ändern. Vermitteln Sie `exp:ini where`, das jede Datei und den wirksamen Wert zeigt.
-- **Eine Relevanzsortierung erwarten.** Die eingebaute Suchmaschine hat kein Relevanzmodell wie Solr. Versprechen Sie
-  keine bessere Sortierung, als sie liefert.
+- **Eine Punktzahl erwarten.** Die eingebaute Suchmaschine kennt drei Stufen: Titel, genauer Wortlaut, der Rest nach
+  Datum. Sie zählt nicht, wie oft ein Wort vorkommt, und gewichtet nicht; das ergänzt Solr.
 
 ## Praktische Übung
 

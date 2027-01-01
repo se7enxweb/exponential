@@ -17,6 +17,8 @@
  *  DB-13 - release() at the end of a request lets the file go; a later statement opens it again, close() does not
  *  DB-14 - What the kernel asks the driver instead of its name: isUniqueViolation(), tableExistsInSchema(),
  *          supportsUpdateFrom(); kernel core no longer names DuckDB in the three places that did
+ *  DB-15 - A second DuckDB library: the loaded files in /proc/self/maps, a copy of one is replaced by it, another library
+ *          is refused with both names, a file that cannot be read is left to the system's loader
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -358,5 +360,44 @@ class expDuckDBDBTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'kernel/classes/expuserloginintegrity.php', 'kernel/classes/ezcontentclassattribute.php',
                          'kernel/classes/mailpreferences/expmailpreferencesservice.php' ) as $file )
             $this->assertDoesNotMatchRegularExpression( "/'duckdb'/i", file_get_contents( $root . '/' . $file ), $file );
+    }
+
+    /** DB-15 */
+    public function testASecondLibrary()
+    {
+        $maps = "7f1000000000-7f1000001000 r--p 00000000 08:01 11 /opt/duck db/libduckdb.so\n"
+              . "7f1000001000-7f1000002000 r-xp 00001000 08:01 11 /opt/duck db/libduckdb.so\n"
+              . "7f2000000000-7f2000001000 r-xp 00000000 08:01 12 /usr/lib/libduckdb-1.5.6.so (deleted)\n"
+              . "7f3000000000-7f3000001000 r-xp 00000000 08:01 13 /usr/lib/php/duckdb.so\n"
+              . "7f4000000000-7f4000001000 rw-p 00000000 00:00 0 \n"
+              . "7f5000000000-7f5000001000 r--s 00000000 08:01 14 /var/libduckdb.so/site.duckdb\n";
+        $loadedFiles = new ReflectionMethod( 'expDuckDBFFI', 'loadedFiles' );
+        $this->assertSame( array( '/opt/duck db/libduckdb.so', '/usr/lib/libduckdb-1.5.6.so (deleted)' ), $loadedFiles->invoke( null, $maps ) );
+        $this->assertSame( array(), $loadedFiles->invoke( null, '' ) );
+
+        $files = array();
+        foreach ( array( 'loaded' => 'version one', 'copy' => 'version one', 'same size' => 'version two', 'other' => 'version three' ) as $name => $content )
+        {
+            $files[$name] = expDuckDBTestKit::tempFile( $name );
+            file_put_contents( $files[$name], $content );
+        }
+        $copyOf = new ReflectionMethod( 'expDuckDBFFI', 'copyOf' );
+        $loaded = array( '/usr/lib/libduckdb-1.5.6.so (deleted)', $files['loaded'] );
+        $this->assertSame( $files['loaded'], $copyOf->invoke( null, $files['copy'], $loaded ) );
+        $this->assertSame( '/nothing/libduckdb.so', $copyOf->invoke( null, '/nothing/libduckdb.so', $loaded ) );
+        foreach ( array( 'same size', 'other' ) as $name )
+        {
+            try
+            {
+                $copyOf->invoke( null, $files[$name], $loaded );
+                $this->fail( "$name is loaded" );
+            }
+            catch ( RuntimeException $e )
+            {
+                $this->assertStringContainsString( $files[$name], $e->getMessage() );
+                $this->assertStringContainsString( $files['loaded'], $e->getMessage() );
+                $this->assertStringContainsString( '[DuckDBSettings] Library', $e->getMessage() );
+            }
+        }
     }
 }

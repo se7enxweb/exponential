@@ -89,7 +89,8 @@ Above the results:
 - the header **Results for “words” (count)**;
 - every active filter as a chip: click it to search again without that filter;
 - **Sort by**: relevance, name A–Z or Z–A, modified or published, newest or oldest first. The pages keep the sort
-  order and all filters;
+  order and all filters. **Relevance** is the order you start with: with the built-in search, first the items with all
+  your words in the title, then those with the words exactly as you typed them, then the rest, the newest change first;
 - **Did you mean** with a spelling suggestion, when the search engine offers one.
 
 Each result shows its type, its name with its place in the tree and the words found, when it was modified, its
@@ -99,7 +100,7 @@ search for documents is installed.
 
 What the filters can do depends on the search engine. With exp_find all of them are there, with counts next to the
 content types, sections and languages. With the built-in search there is no **Any word**, no **Modified**, no
-**Owner**, no **Language**, no counts and no sorting by relevance, and a search needs words.
+**Owner**, no **Language** and no counts, and a search needs words.
 
 ## Open an item by its number or address
 
