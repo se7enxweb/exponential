@@ -151,6 +151,10 @@ class eZMysqlSchema extends eZDBSchemaInterface
             if ( !$field['not_null'] )
                 unset( $field['not_null'] );
 
+            // DEFAULT_GENERATED is a default written as an expression, not a computed column
+            if ( preg_match( '/\\b(VIRTUAL|STORED|PERSISTENT) GENERATED\\b/i', $row['Extra'] ) )
+                $field[self::ENGINE_KIND] = 'computed';
+
             $fields[$row['Field']] = $field;
         }
         if ( $params['sort_columns'] )
@@ -189,7 +193,13 @@ class eZMysqlSchema extends eZDBSchemaInterface
                 $indexes[$kn]['type'] = $row['Non_unique'] ? 'non-unique' : 'unique';
             }
 
-            $indexFieldDef = array( 'name' => $row['Column_name'] );
+            // full-text, spatial, vector and expression indexes: the schema files have no word for them
+            if ( isset( $row['Index_type'] ) && !in_array( strtoupper( $row['Index_type'] ), array( 'BTREE', 'HASH', 'RTREE' ), true ) )
+                $indexes[$kn][self::ENGINE_KIND] = strtolower( $row['Index_type'] );
+            else if ( $row['Column_name'] === null )
+                $indexes[$kn][self::ENGINE_KIND] = 'expression';
+
+            $indexFieldDef = array( 'name' => $row['Column_name'] === null ? '(expression)' : $row['Column_name'] );
 
             // Include length if one is defined
             if ( $row['Sub_part'] )
@@ -413,15 +423,67 @@ class eZMysqlSchema extends eZDBSchemaInterface
         return $sql . ";\n";
     }
 
+    /**
+     * One ALTER TABLE for both, so MySQL does both or nothing.
+     *
+     * @param string $table
+     * @param string $index
+     * @param array $def
+     * @param array $params
+     * @return string
+     * @since 6.0.15
+     */
+    protected function generateReplaceIndexSql( $table, $index, $def, $params )
+    {
+        $add = $this->generateAddIndexSql( $table, $index, $def, $params );
+        return rtrim( $this->generateDropIndexSql( $table, $index, $def, $params ), ";\n" ) . ', ' . substr( $add, strlen( "ALTER TABLE $table " ) );
+    }
+
     /*!
      * \private
      */
     function generateAlterFieldSql( $table_name, $field_name, $def, $params )
     {
         $sql = "ALTER TABLE $table_name CHANGE COLUMN $field_name ";
-        $sql .= eZMysqlSchema::generateFieldDef ( $field_name, $def, $dummy );
+        $fieldDef = eZMysqlSchema::generateFieldDef ( $field_name, $def, $dummy );
 
-        return $sql . ";\n";
+        // CHANGE COLUMN writes the whole column anew: what it does not name is gone
+        $own = $this->ownColumnAttributes( $table_name, $field_name );
+        if ( $own['collation'] !== '' && in_array( $def['type'], array( 'char', 'varchar', 'tinytext', 'text', 'mediumtext', 'longtext' ), true ) )
+            $fieldDef = preg_replace( '/^\\S+ \\S+/', "$0 CHARACTER SET {$own['charset']} COLLATE {$own['collation']}", $fieldDef, 1 );
+        if ( $own['comment'] !== '' )
+            $fieldDef .= " COMMENT '" . $this->DBInstance->escapeString( $own['comment'] ) . "'";
+
+        return $sql . $fieldDef . ";\n";
+    }
+
+    /**
+     * What a column has of its own and the schema files do not know: a collation other than its table's, a comment.
+     * Empty texts for what it does not have, and without a connection.
+     *
+     * @param string $table
+     * @param string $field
+     * @return array charset, collation, comment
+     * @since 6.0.15
+     */
+    protected function ownColumnAttributes( $table, $field )
+    {
+        $own = array( 'charset' => '', 'collation' => '', 'comment' => '' );
+        if ( !is_object( $this->DBInstance ) )
+            return $own;
+        $rows = $this->DBInstance->arrayQuery( "SELECT c.CHARACTER_SET_NAME AS charset_name, c.COLLATION_NAME AS collation_name, c.COLUMN_COMMENT AS comment_text, t.TABLE_COLLATION AS table_collation"
+                                             . " FROM information_schema.COLUMNS c JOIN information_schema.TABLES t ON t.TABLE_SCHEMA = c.TABLE_SCHEMA AND t.TABLE_NAME = c.TABLE_NAME"
+                                             . " WHERE c.TABLE_SCHEMA = DATABASE() AND c.TABLE_NAME = '" . $this->DBInstance->escapeString( $table ) . "'"
+                                             . " AND c.COLUMN_NAME = '" . $this->DBInstance->escapeString( $field ) . "'" );
+        if ( empty( $rows[0] ) || !isset( $rows[0]['comment_text'] ) )
+            return $own;
+        $own['comment'] = (string)$rows[0]['comment_text'];
+        if ( (string)$rows[0]['collation_name'] !== '' && $rows[0]['collation_name'] !== $rows[0]['table_collation'] )
+        {
+            $own['charset'] = (string)$rows[0]['charset_name'];
+            $own['collation'] = (string)$rows[0]['collation_name'];
+        }
+        return $own;
     }
 
     /*!

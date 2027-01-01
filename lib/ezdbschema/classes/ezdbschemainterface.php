@@ -62,6 +62,12 @@
 class eZDBSchemaInterface
 {
     /**
+     * The key a schema reader sets on a column or an index the schema files have no word for. Its value says what it
+     * is: computed, fulltext, spatial, partial, expression, gin ... No statement removes or replaces such a one.
+     */
+    const ENGINE_KIND = 'engine:kind';
+
+    /**
      * Constructor
      *
      * @param array $params
@@ -624,6 +630,37 @@ class eZDBSchemaInterface
         return $sql;
     }
 
+    /**
+     * The SQL that puts an index in the place of another of the same name. An engine that can do it in one step
+     * overrides this, so that the old index stays when the new one cannot be made (two equal values, a unique index).
+     *
+     * @param string $table
+     * @param string $index
+     * @param array $def The new index
+     * @param array $params
+     * @return string
+     * @since 6.0.15
+     */
+    protected function generateReplaceIndexSql( $table, $index, $def, $params )
+    {
+        return $this->generateDropIndexSql( $table, $index, $def, $params ) . $this->generateAddIndexSql( $table, $index, $def, $params );
+    }
+
+    /**
+     * The line written instead of a statement for a column or an index of the database the schema files cannot
+     * describe (a computed column, a full-text index): that it is missing there does not say it should go.
+     *
+     * @param string $name table.name
+     * @param string $what 'column' or 'index'
+     * @param string $kind What the schema reader found (ENGINE_KIND)
+     * @return string
+     * @since 6.0.15
+     */
+    protected function keepSql( $name, $what, $kind )
+    {
+        return "-- $name: no statement. The schema files cannot describe this $what ($kind); leave it, unless you know that nothing uses it.\n";
+    }
+
     /*!
      * \private
      */
@@ -655,6 +692,11 @@ class eZDBSchemaInterface
                     foreach ( $table_diff['changed_fields'] as $field_name => $changed_field )
                     {
                         $changed_field_def = $changed_field['field-def'];
+                        if ( isset( $changed_field[self::ENGINE_KIND] ) )
+                        {
+                            $sql .= $this->keepSql( "$table.$field_name", 'column', $changed_field[self::ENGINE_KIND] );
+                            continue;
+                        }
                         $diffPrams = array_merge( $params, array( 'different-options' => $changed_field['different-options'] ) );
                         $this->appendSQLComments( $changed_field_def, $sql );
                         $sql .= $this->generateAlterFieldSql( $table, $field_name, $changed_field_def, $diffPrams );
@@ -665,6 +707,11 @@ class eZDBSchemaInterface
                 {
                     foreach ( $table_diff['removed_fields'] as $field_name => $removed_field)
                     {
+                        if ( is_array( $removed_field ) && isset( $removed_field[self::ENGINE_KIND] ) )
+                        {
+                            $sql .= $this->keepSql( "$table.$field_name", 'column', $removed_field[self::ENGINE_KIND] );
+                            continue;
+                        }
                         $this->appendSQLComments( $removed_field, $sql );
                         $sql .= $this->generateDropFieldSql( $table, $field_name, $params );
                     }
@@ -674,6 +721,11 @@ class eZDBSchemaInterface
                 {
                     foreach ( $table_diff['removed_indexes'] as $index_name => $removed_index)
                     {
+                        if ( isset( $removed_index[self::ENGINE_KIND] ) )
+                        {
+                            $sql .= $this->keepSql( "$table.$index_name", 'index', $removed_index[self::ENGINE_KIND] );
+                            continue;
+                        }
                         $this->appendSQLComments( $removed_index, $sql );
                         $sql .= $this->generateDropIndexSql( $table, $index_name, $removed_index, $params );
                     }
@@ -692,9 +744,13 @@ class eZDBSchemaInterface
                     foreach ( $table_diff['changed_indexes'] as $index_name => $changed_index )
                     {
                         //eZDebug::writeDebug( $changed_index, "changed index $index_name" );
+                        if ( isset( $changed_index[self::ENGINE_KIND] ) )
+                        {
+                            $sql .= $this->keepSql( "$table.$index_name", 'index', $changed_index[self::ENGINE_KIND] );
+                            continue;
+                        }
                         $this->appendSQLComments( $changed_index, $sql );
-                        $sql .= $this->generateDropIndexSql( $table, $index_name, $changed_index, $params );
-                        $sql .= $this->generateAddIndexSql( $table, $index_name, $changed_index, $params );
+                        $sql .= $this->generateReplaceIndexSql( $table, $index_name, $changed_index, $params );
                         //eZDebug::writeDebug( 'qqq' );
                     }
                 }

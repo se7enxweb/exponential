@@ -260,6 +260,7 @@ class expSchemaConsistencyReport
     {
         $result = $this->result;
         $out = '-- ' . $title . "\n-- Engine: " . $result['engine'] . "\n-- Result: " . $result['status'] . "\n";
+        $out .= "-- Make a backup of the database first.\n";
         $out .= "-- Review every statement before running it. Statements marked DESTRUCTIVE remove tables, columns or\n";
         $out .= "-- indexes that the shipped schema does not have; they may hold data of your own.\n";
         foreach ( $result['tables'] as $table )
@@ -459,8 +460,11 @@ class expSchemaConsistencyReport
                             $destructive = true;
                     }
                 }
-                $tables[] = $this->table( $name, self::TABLE_CHANGED, $sources, $items,
-                                          $this->sql( $generator, array( 'table_changes' => array( $name => $diff ) ) ), $destructive );
+                $sql = $this->sql( $generator, array( 'table_changes' => array( $name => $diff ) ) );
+                // only comment lines: the schema handler says why it writes no statement, so nothing is removed
+                if ( $generator !== null && preg_match( '/^\s*(?!--)\S/m', $sql ) !== 1 )
+                    $destructive = false;
+                $tables[] = $this->table( $name, self::TABLE_CHANGED, $sources, $items, $sql, $destructive );
                 $counts[self::TABLE_CHANGED]++;
             }
         }

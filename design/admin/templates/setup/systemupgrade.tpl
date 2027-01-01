@@ -448,7 +448,7 @@
 {if $schema.sql|ne( '' )}
 <details class="a4-fold">
     <summary><h3>{'All statements'|i18n( 'design/admin/setup/systemupgrade' )}</h3><span class="a4-meta">{'To synchronize your database with the distribution setup, run the following SQL commands'|i18n( 'design/admin/setup' )}</span></summary>
-    <div class="a4-fold-body a4-stack"><pre class="a4-pre" tabindex="0">{$schema.sql|wash}</pre></div>
+    <div class="a4-fold-body a4-stack"><p>{'Remember to make a backup of the Exponential directory and the database before you upgrade.'|i18n( 'design/admin/setup' )}</p><pre class="a4-pre" tabindex="0">{$schema.sql|wash}</pre></div>
 </details>
 {/if}
 
