@@ -110,6 +110,7 @@ if ( !function_exists( 'expModuleViewShopVatTypeFindDependencies' ) ) {
  * Determine dependent VAT rules and products for the given VAT types.
  *
  * \private
+ * @throws RuntimeException when the database could not be read
  */
 function expModuleViewShopVatTypeFindDependencies( $vatTypeIDList, &$deps, &$haveDeps, &$canRemove )
 {
@@ -190,13 +191,28 @@ class Vattype extends \Exponential\Runnable\ModuleView
             $deps = array();
             $haveDeps = false;
             $canRemove = true;
-            expModuleViewShopVatTypeFindDependencies( $vatIDsToRemove, $deps, $haveDeps, $canRemove );
-
             $errors = false;
+            try
+            {
+                expModuleViewShopVatTypeFindDependencies( $vatIDsToRemove, $deps, $haveDeps, $canRemove );
+                $unread = false;
+            }
+            catch ( \RuntimeException $e )
+            {
+                // not read is not "nothing uses it": the list is shown again with this message
+                \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
+                $errors = array( \ezpI18n::tr( 'kernel/shop/vattype', 'The VAT types were not removed: which products use them could not be read from the database.' ) );
+                $unread = true;
+            }
+
             $showDeps = true;
             // If there are dependendant rules and/or products
             // then show confifmation dialog.
-            if ( $haveDeps )
+            if ( $unread )
+            {
+                // nothing is removed
+            }
+            elseif ( $haveDeps )
             {
                 // Let the user choose another VAT to set
 
@@ -268,9 +284,14 @@ class Vattype extends \Exponential\Runnable\ModuleView
                 // nothing of a transaction that failed half way is committed by a later commit()
                 if ( $db->transactionCounter() > 0 )
                     $db->rollback();
-                throw $e;
+                if ( !$e instanceof \RuntimeException )
+                    throw $e;
+                \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
+                $errors = is_array( $errors ) ? $errors : array();
+                $errors[] = \ezpI18n::tr( 'kernel/shop/vattype', 'The VAT types were not removed: which products use them could not be read from the database.' );
             }
-            $db->commit();
+            if ( $db->transactionCounter() > 0 )
+                $db->commit();
         }
 
         $vatTypeArray = \eZVatType::fetchList( true, true );

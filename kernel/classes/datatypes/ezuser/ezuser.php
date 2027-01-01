@@ -1558,6 +1558,42 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /**
+     * The locations of the first object that $condition names and that has one: the user group a login handler places
+     * an account in. The object is read first and its locations then, without a join, so that a MongoDB installation
+     * of any size answers.
+     *
+     * @param string $condition on the columns of ezcontentobject, escaped
+     * @param int|false $classID only objects of this class
+     * @return array|false rows with node_id, empty when there is none; false when the database could not be read
+     */
+    protected static function groupLocations( $condition, $classID = false )
+    {
+        $db = eZDB::instance();
+        if ( $classID !== false )
+            $condition .= ' AND contentclass_id=' . (int) $classID;
+        $objects = eZPersistentObject::rowsOrFalse( function () use ( $db, $condition )
+        {
+            return $db->arrayQuery( "SELECT id FROM ezcontentobject WHERE $condition ORDER BY id" );
+        } );
+        if ( $objects === false )
+            return false;
+        foreach ( array_chunk( array_map( 'intval', array_column( $objects, 'id' ) ), 500 ) as $ids )
+        {
+            $rows = eZPersistentObject::rowsOrFalse( function () use ( $db, $ids )
+            {
+                return $db->arrayQuery( 'SELECT node_id, contentobject_id FROM ezcontentobject_tree WHERE '
+                                        . $db->generateSQLINStatement( $ids, 'contentobject_id', false, true, 'int' )
+                                        . ' ORDER BY contentobject_id, node_id' );
+            } );
+            if ( $rows === false )
+                return false;
+            if ( $rows )
+                return $rows;
+        }
+        return array();
+    }
+
+    /**
      * Whether an account may be signed in by a login handler that verifies the password elsewhere (a directory,
      * a text file): the same conditions the standard handler applies. The content object is published, the
      * settings row exists and is enabled, and the account is not locked by failed sign-ins.

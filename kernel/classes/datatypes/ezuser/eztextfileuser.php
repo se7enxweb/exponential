@@ -178,12 +178,8 @@ class eZTextFileUser extends eZUser
             {
                 if ( $UserGroupType == "name" )
                 {
-                    $groupName = $UserGroup;
-                    $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                       FROM ezcontentobject, ezcontentobject_tree
-                                       WHERE ezcontentobject.name='$groupName'
-                                       AND ezcontentobject.id=ezcontentobject_tree.contentobject_id";
-                    $groupObject = $db->arrayQuery( $groupQuery );
+                    $groupName = $db->escapeString( $UserGroup );
+                    $groupObject = self::groupLocations( "name='$groupName'" );
 
                     if ( $groupObject  )
                     {
@@ -193,11 +189,7 @@ class eZTextFileUser extends eZUser
                 else if ( $UserGroupType == "id" )
                 {
                     $groupID = $UserGroup;
-                    $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                           FROM ezcontentobject, ezcontentobject_tree
-                                           WHERE ezcontentobject.id='$groupID'
-                                           AND ezcontentobject.id=ezcontentobject_tree.contentobject_id";
-                    $groupObject = $db->arrayQuery( $groupQuery );
+                    $groupObject = self::groupLocations( 'id=' . (int) $groupID );
 
                     if ( $groupObject  )
                     {

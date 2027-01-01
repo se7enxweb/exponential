@@ -23,13 +23,19 @@
 {"You do not have permission to assign the section < %1 > to any object."|i18n( 'design/admin/section/assign_notification', '', hash( '%1', $section_name ) )}
 <h3/>
 {/case}
+{case match=4}
+<h3>
+{"The section < %1 > was not assigned: the objects below could not be read from the database."|i18n( 'design/admin/section/assign_notification', '', hash( '%1', $section_name ) )|wash}
+</h3><p>
+{'Nothing was changed. Try again, or assign the section to the item alone or to everything below it.'|i18n( 'design/admin/section/assign_notification' )}</p>
+{/case}
 {/switch}
 </h3>
 </div>
 
 </div>
 
-<form action={"/section/list"|ezurl} method="post">
+<form action={cond( is_set( $back_uri ), $back_uri, '/section/list' )|ezurl} method="post">
 <div class="buttonblock">
     <input class="button" type="submit" value="{'OK'|i18n( 'design/admin/section/assign_notification' )}" />
 </div>

@@ -525,7 +525,16 @@ class Edit extends \Exponential\Runnable\ModuleView
 
         if ( $http->hasPostVariable( 'ChangeSectionOnly' ) )
         {
-            $Module->redirectTo( $this->changeSectionOnly( $http, $obj, $Module ) );
+            try
+            {
+                $Module->redirectTo( $this->changeSectionOnly( $http, $obj, $Module ) );
+            }
+            catch ( \RuntimeException $e )
+            {
+                \eZDebug::writeError( $e->getMessage(), 'content/edit' );
+                $section = \eZSection::fetch( (int)$http->postVariable( 'SelectedSectionId' ) );
+                return $this->viewResult( \eZSection::notAssignedResult( $section, '/content/view/full/' . (int)$obj->attribute( 'main_node_id' ) ), null );
+            }
             return $this->viewResult( isset( $Result ) ? $Result : null,  \eZModule::HOOK_STATUS_CANCEL_RUN );
         }
 
@@ -727,6 +736,7 @@ class Edit extends \Exponential\Runnable\ModuleView
      * @param \eZContentObject $obj
      * @param \eZModule $Module
      * @return string
+     * @throws \RuntimeException when the database could not be read (eZSection::applyTo())
      */
     protected function changeSectionOnly( &$http, &$obj, &$Module )
     {

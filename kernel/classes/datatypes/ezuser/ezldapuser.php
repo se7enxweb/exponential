@@ -23,20 +23,36 @@ class eZLDAPUser extends eZUser
     private static $groupsUnread = false;
 
     /**
-     * The rows of a user group query. When the database could not be read it notes that in $groupsUnread: the
-     * account then keeps its groups, and a new account is not made.
+     * The locations of a user group (eZUser::groupLocations()). When the database could not be read it notes that
+     * in $groupsUnread: the account then keeps its groups, and a new account is not made.
      *
-     * @param string $query
+     * @param string $condition
+     * @param int $classID
      * @return array
      */
-    private static function groupRows( $query )
+    private static function groupRows( $condition, $classID )
     {
-        $rows = eZDB::instance()->arrayQuery( $query );
+        $rows = self::groupLocations( $condition, $classID );
         if ( is_array( $rows ) )
             return $rows;
         self::$groupsUnread = true;
         eZDebug::writeError( 'A user group could not be read from the database; the groups of the account stay as they are', __METHOD__ );
         return array();
+    }
+
+    /**
+     * The condition for groupRows() that finds a user group by its name, in any case where the database compares so.
+     * On MongoDB LIKE alone keeps the case apart.
+     *
+     * @param string $name as in ldap.ini or in the directory; % and _ are wildcards
+     * @return string
+     */
+    private static function groupNameCondition( $name )
+    {
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            return "LOWER( name ) LIKE '" . $db->escapeString( mb_strtolower( $name, 'UTF-8' ) ) . "'";
+        return "name like '" . $db->escapeString( $name ) . "'";
     }
 
     /*!
@@ -336,13 +352,7 @@ class eZLDAPUser extends eZUser
                         {
                             foreach ( array_keys( $LDAPUserGroup ) as $key )
                             {
-                                $groupName = $db->escapeString( $LDAPUserGroup[$key] );
-                                $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                                 FROM ezcontentobject, ezcontentobject_tree
-                                                WHERE ezcontentobject.name like '$groupName'
-                                                  AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
-                                                  AND ezcontentobject.contentclass_id=$userGroupClassID";
-                                $groupObject = self::groupRows( $groupQuery );
+                                $groupObject = self::groupRows( self::groupNameCondition( $LDAPUserGroup[$key] ), $userGroupClassID );
                                 if ( $groupObject and $key == 0 )
                                 {
                                     $defaultUserPlacement = $groupObject[0]['node_id'];
@@ -355,13 +365,7 @@ class eZLDAPUser extends eZUser
                         }
                         else
                         {
-                            $groupName = $db->escapeString( $LDAPUserGroup );
-                            $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                             FROM ezcontentobject, ezcontentobject_tree
-                                            WHERE ezcontentobject.name like '$groupName'
-                                              AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
-                                              AND ezcontentobject.contentclass_id=$userGroupClassID";
-                            $groupObject = self::groupRows( $groupQuery );
+                            $groupObject = self::groupRows( self::groupNameCondition( $LDAPUserGroup ), $userGroupClassID );
 
                             if ( $groupObject  )
                             {
@@ -376,12 +380,7 @@ class eZLDAPUser extends eZUser
                             foreach ( array_keys( $LDAPUserGroup ) as $key )
                             {
                                 $groupID = $LDAPUserGroup[$key];
-                                $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                                 FROM ezcontentobject, ezcontentobject_tree
-                                                WHERE ezcontentobject.id='$groupID'
-                                                  AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
-                                                  AND ezcontentobject.contentclass_id=$userGroupClassID";
-                                $groupObject = self::groupRows( $groupQuery );
+                                $groupObject = self::groupRows( 'id=' . (int) $groupID, $userGroupClassID );
                                 if ( $groupObject and $key == 0 )
                                 {
                                     $defaultUserPlacement = $groupObject[0]['node_id'];
@@ -395,12 +394,7 @@ class eZLDAPUser extends eZUser
                         else
                         {
                             $groupID = $LDAPUserGroup;
-                            $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                             FROM ezcontentobject, ezcontentobject_tree
-                                            WHERE ezcontentobject.id='$groupID'
-                                              AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
-                                              AND ezcontentobject.contentclass_id=$userGroupClassID";
-                            $groupObject = self::groupRows( $groupQuery );
+                            $groupObject = self::groupRows( 'id=' . (int) $groupID, $userGroupClassID );
 
                             if ( $groupObject  )
                             {
@@ -502,13 +496,7 @@ class eZLDAPUser extends eZUser
                                     // remap group name and check that group exists
                                     if ( array_key_exists( $ldapGroupName, $LDAPUserGroupMap ) )
                                     {
-                                        $remmapedGroupName = $db->escapeString( $LDAPUserGroupMap[ $ldapGroupName ] );
-                                        $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                                         FROM ezcontentobject, ezcontentobject_tree
-                                                        WHERE ezcontentobject.name like '$remmapedGroupName'
-                                                          AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
-                                                          AND ezcontentobject.contentclass_id=$userGroupClassID";
-                                        $groupRow = self::groupRows( $groupQuery );
+                                        $groupRow = self::groupRows( self::groupNameCondition( $LDAPUserGroupMap[ $ldapGroupName ] ), $userGroupClassID );
 
                                         if ( count( $groupRow ) > 0 )
                                         {
@@ -1434,13 +1422,7 @@ class eZLDAPUser extends eZUser
         $ini = eZINI::instance();
         $userGroupClassID = $ini->variable( "UserSettings", "UserGroupClassID" );
 
-        $groupNameEscaped = $db->escapeString( $groupName );
-        $groupQuery = "SELECT ezcontentobject_tree.node_id
-                       FROM ezcontentobject, ezcontentobject_tree
-                       WHERE ezcontentobject.name like '$groupNameEscaped'
-                       AND ezcontentobject.id = ezcontentobject_tree.contentobject_id
-                       AND ezcontentobject.contentclass_id = $userGroupClassID";
-        $groupRows = self::groupRows( $groupQuery );
+        $groupRows = self::groupRows( self::groupNameCondition( $groupName ), $userGroupClassID );
         // not read is not "missing": no second group of this name is made
         if ( self::$groupsUnread )
             return;

@@ -9,6 +9,9 @@
  *  UU-02 an image, a file and a media file count as used when the database does not answer
  *  UU-03 the basket collector removes nothing when the sessions cannot be read
  *  UU-04 the branches of other sections, the VAT types in use and the last administrator: refused, not "none"
+ *  UU-05 an image file counts as used when only the objects behind its rows cannot be read
+ *  UU-06 the user group of LDAP and text file accounts: found without a join, unread is not "no such group"
+ *  UU-07 a storage scan that is not complete is told apart from a complete one
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -40,7 +43,7 @@ class expUnreadIsNotUnusedTest extends PHPUnit\Framework\TestCase
     {
         $db = new class( $name, $fails, $rows ) extends eZDBInterface
         {
-            public $name, $fails, $rows, $failTable = '', $deleted = array();
+            public $name, $fails, $rows, $failTable = '', $answers = array(), $asked = array(), $deleted = array();
             public function __construct( $name, $fails, $rows ) { $this->name = $name; $this->fails = $fails; $this->rows = $rows; $this->ErrorMessage = ''; }
             function beginQuery() { return true; }
             function commitQuery() { return true; }
@@ -62,7 +65,17 @@ class expUnreadIsNotUnusedTest extends PHPUnit\Framework\TestCase
                 }
                 return isset( $this->rows[$table] ) ? $this->rows[$table] : array();
             }
-            function arrayQuery( $sql, $params = array(), $server = false ) { return $this->fails ? false : array(); }
+            // $answers: table => rows, or false for a failed read, of a statement on that table alone
+            function arrayQuery( $sql, $params = array(), $server = false )
+            {
+                $this->asked[] = $sql;
+                if ( $this->fails )
+                    return false;
+                foreach ( $this->answers as $table => $rows )
+                    if ( preg_match( '/FROM\s+' . $table . '\b(?!\s*,)/', $sql ) )
+                        return $rows;
+                return array();
+            }
             function deleteWhere( $table, $filter )
             {
                 $this->deleted[] = $table;
@@ -136,5 +149,55 @@ class expUnreadIsNotUnusedTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), expUserManager::administratorIDs() );
         $this->assertSame( 'administrators_unread', expUserManager::refusal( 4711, 4712 ) );
         $this->assertNotSame( 'administrators_unread', expUserManager::refusalText( 'administrators_unread' ) );
+    }
+
+    /** UU-05 */
+    public function testAnImageFileWhoseObjectsCannotBeReadCountsAsUsed()
+    {
+        $db = self::database( 'mysql', false );
+        $file = array( array( 'id' => 1, 'contentobject_attribute_id' => 7, 'filepath' => 'var/storage/images/a.jpg' ) );
+        $db->answers = array( 'ezimagefile' => $file, 'ezcontentobject_attribute' => false );
+        $this->assertNull( eZImageFile::contentObjectIDOfAttribute( 7 ) );
+        $this->assertTrue( eZImageFile::isNamedByOtherObject( 'var/storage/images/a.jpg', 1 ) );
+        $this->assertFalse( eZImageFile::isNamedByObject( 'var/storage/images/a.jpg', 7 ), 'not taken over either' );
+        // a row whose attribute is gone names no object
+        $db->answers['ezcontentobject_attribute'] = array();
+        $this->assertFalse( eZImageFile::contentObjectIDOfAttribute( 7 ) );
+        $this->assertFalse( eZImageFile::isNamedByOtherObject( 'var/storage/images/a.jpg', 1 ) );
+    }
+
+    /** UU-06 */
+    public function testTheGroupOfAnAccount()
+    {
+        $find = new ReflectionMethod( 'eZUser', 'groupLocations' );
+        if ( PHP_VERSION_ID < 80100 )
+            $find->setAccessible( true );
+        $db = self::database( 'mysql', false );
+        $db->answers = array( 'ezcontentobject' => array( array( 'id' => '13' ) ), 'ezcontentobject_tree' => array( array( 'node_id' => '15', 'contentobject_id' => '13' ) ) );
+        $rows = $find->invoke( null, "name like 'Editors'", 3 );
+        $this->assertSame( '15', $rows[0]['node_id'] );
+        $this->assertCount( 2, $db->asked );
+        foreach ( $db->asked as $sql )
+            $this->assertDoesNotMatchRegularExpression( '/FROM\s+\w+\s*,/', $sql, 'no join' );
+        $this->assertStringContainsString( 'contentclass_id=3', $db->asked[0] );
+        foreach ( array( 'ezcontentobject', 'ezcontentobject_tree' ) as $table )
+        {
+            $before = $db->answers[$table];
+            $db->answers[$table] = false;
+            $this->assertFalse( $find->invoke( null, 'id=13' ), $table );
+            $db->answers[$table] = array();
+            $this->assertSame( array(), $find->invoke( null, 'id=13' ), $table );
+            $db->answers[$table] = $before;
+        }
+    }
+
+    /** UU-07 */
+    public function testAnIncompleteScan()
+    {
+        $name = 'Exponential\\Command\\Kernel\\Contentcheck';
+        $this->assertFalse( $name::scanIncomplete( array() ) );
+        $this->assertFalse( $name::scanIncomplete( array( 'storage' => array( 'index' => 'ok' ) ) ) );
+        $this->assertTrue( $name::scanIncomplete( array( 'storage' => array( 'index' => 'incomplete' ) ) ) );
+        $this->assertTrue( $name::scanIncomplete( array( 'storage' => array( 'index' => 'missing' ) ) ) );
     }
 }

@@ -9149,6 +9149,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
      * @param string $scope
      * @param int|false $oldSectionID
      * @return int[]|null the object IDs, null when there is none or $scope is not known
+     * @throws RuntimeException SCOPE_INHERITED only: when the database could not be read
      */
     static function sectionAssignmentObjectIDs( $node, $scope = eZSection::SCOPE_SUBTREE, $oldSectionID = false )
     {
@@ -9165,11 +9166,14 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 $nodePath = $db->escapeString( $node->attribute( 'path_string' ) );
                 $boundaries = eZContentObjectTreeNode::sectionBoundaryPaths( $node, $oldSectionID );
                 $objectIDArray = array();
-                foreach ( $db->arrayQuery( "SELECT ezcontentobject_tree.path_string, ezcontentobject.id
+                $rows = $db->arrayQuery( "SELECT ezcontentobject_tree.path_string, ezcontentobject.id
                                             FROM ezcontentobject_tree, ezcontentobject
                                             WHERE ezcontentobject_tree.path_string LIKE '$nodePath%' AND
                                                   ezcontentobject_tree.contentobject_id=ezcontentobject.id AND
-                                                  ezcontentobject_tree.main_node_id=ezcontentobject_tree.node_id" ) as $row )
+                                                  ezcontentobject_tree.main_node_id=ezcontentobject_tree.node_id" );
+                if ( !is_array( $rows ) )
+                    throw new RuntimeException( 'Could not read which objects are below node ' . (int)$node->attribute( 'node_id' ) );
+                foreach ( $rows as $row )
                 {
                     if ( !eZContentObjectTreeNode::pathIsInAny( $row['path_string'], $boundaries ) )
                         $objectIDArray[] = (int)$row['id'];

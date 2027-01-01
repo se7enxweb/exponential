@@ -264,10 +264,13 @@ class eZVatType extends eZPersistentObject
      * \param $vatID id of VAT type to remove.
      * \public
      * \static
+     * @throws RuntimeException when the products that use it could not be read: nothing is removed then
      */
     function removeThis()
     {
         $vatID = $this->ID;
+        // throws when the products cannot be read, before the rules are gone: not every database takes that back
+        eZVatType::fetchDependentProductsCount( $vatID );
         $db = eZDB::instance();
         $db->begin();
         try

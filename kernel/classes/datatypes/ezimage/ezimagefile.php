@@ -232,19 +232,25 @@ class eZImageFile extends eZPersistentObject
     }
 
     /**
-     * The content object id of the attribute $contentObjectAttributeID (any version), or false.
+     * The content object id of the attribute $contentObjectAttributeID (any version), or false when there is no
+     * such attribute.
      *
      * @param int $contentObjectAttributeID
-     * @return int|false
+     * @return int|false|null null: the database could not be read
      */
     static function contentObjectIDOfAttribute( $contentObjectAttributeID )
     {
-        $rows = eZPersistentObject::fetchObjectList( eZContentObjectAttribute::definition(),
-                                                     array( 'contentobject_id' ),
-                                                     array( 'id' => (int) $contentObjectAttributeID ),
-                                                     null,
-                                                     array( 'offset' => 0, 'length' => 1 ),
-                                                     false );
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $contentObjectAttributeID )
+        {
+            return eZPersistentObject::fetchObjectList( eZContentObjectAttribute::definition(),
+                                                        array( 'contentobject_id' ),
+                                                        array( 'id' => (int) $contentObjectAttributeID ),
+                                                        null,
+                                                        array( 'offset' => 0, 'length' => 1 ),
+                                                        false );
+        } );
+        if ( $rows === false )
+            return null;
         return $rows ? (int) $rows[0]['contentobject_id'] : false;
     }
 
@@ -291,6 +297,8 @@ class eZImageFile extends eZPersistentObject
         foreach ( $rows as $row )
         {
             $objectID = eZImageFile::contentObjectIDOfAttribute( $row['contentobject_attribute_id'] );
+            if ( $objectID === null )
+                return false;
             if ( $objectID !== false )
                 $objectIDs[$objectID] = true;
         }
