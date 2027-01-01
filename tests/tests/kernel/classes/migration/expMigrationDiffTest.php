@@ -68,6 +68,19 @@ class expMigrationDiffTest extends PHPUnit\Framework\TestCase
                            expMigrationDiff::compare( $saved, $now ) );
     }
 
+    /** DM-03 */
+    public function testTheLockGroupIsTheSameUnderBothNames()
+    {
+        $side = function ( array $states ) { return array( 'kinds' => array( 'states' => $states ) ); };
+        $none = array( 'states' => array( 'added' => array(), 'changed' => array(), 'removed' => array() ) );
+        foreach ( array( array( 'ez_lock', 'ibexa_lock' ), array( 'ibexa_lock', 'ez_lock' ) ) as $names )
+        {
+            $this->assertEquals( $none, array_filter( expMigrationDiff::compare( $side( array( $names[0] => 'a', 'review' => 'r' ) ), $side( array( $names[1] => 'b', 'review' => 'r' ) ) ) ) + $none );
+            $this->assertSame( array( $names[0] ), expMigrationDiff::compare( $side( array( $names[0] => 'a' ) ), $side( array( $names[0] => 'b' ) ) )['states']['changed'], 'the same name on both sides' );
+        }
+        $this->assertSame( array( 'ibexa_review' ), expMigrationDiff::compare( $side( array( 'ez_lock' => 'a' ) ), $side( array( 'ibexa_lock' => 'a', 'ibexa_review' => 'x' ) ) )['states']['added'] );
+    }
+
     /** DM-04 */
     public function testOrder()
     {

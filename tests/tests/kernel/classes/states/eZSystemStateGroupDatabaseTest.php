@@ -1,7 +1,7 @@
 <?php
 /**
  * The state groups of the system on a real database server: MySQL/MariaDB and PostgreSQL in the database job (tests/runtests.php
- * --dsn ... --db-per-test), or a throwaway MySQL database of ezpThrowawayDatabase. The checks SG-1 to SG-8 of
+ * --dsn ... --db-per-test), or a throwaway MySQL database of ezpThrowawayDatabase. The checks SG-1 to SG-10 of
  * eZSystemStateGroupEngineChecks.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.

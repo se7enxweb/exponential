@@ -123,8 +123,27 @@ class ezpRequestConditionSection extends ezpRequestFactCondition implements ezpR
     }
 }
 
-/** state: an object state of the node shown, group/state identifiers: Conditions[state]=ez_lock/locked */
-class ezpRequestConditionState extends ezpRequestFactCondition implements ezpRequestRuleStableCondition { protected $fact = 'state_identifiers'; protected $patterns = true; }
+/**
+ * state: an object state of the node shown, group/state identifiers: Conditions[state]=ez_lock/locked. The lock group is
+ * called ibexa_lock in some databases: a value that names it by either name means it.
+ */
+class ezpRequestConditionState extends ezpRequestFactCondition implements ezpRequestRuleStableCondition
+{
+    protected $fact = 'state_identifiers';
+    protected $patterns = true;
+
+    public function matches( ezpRequestContext $context, array $values, $argument )
+    {
+        foreach ( $values as $value )
+        {
+            $parts = explode( '/', (string)$value, 2 );
+            $other = eZContentObjectStateGroup::otherLockIdentifier( strtolower( $parts[0] ) );
+            if ( $other !== null && isset( $parts[1] ) )
+                $values[] = $other . '/' . $parts[1];
+        }
+        return parent::matches( $context, $values, $argument );
+    }
+}
 
 /** user: anonymous or logged_in */
 class ezpRequestConditionUser implements ezpRequestRuleCondition, ezpRequestRuleStableCondition

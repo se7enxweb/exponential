@@ -70,6 +70,32 @@ class eZContentObjectStateGroup extends eZPersistentObject
     }
 
     /**
+     * The other name of the lock group.
+     *
+     * @param string $identifier
+     * @return string|null null: the identifier is not one of the lock group
+     */
+    public static function otherLockIdentifier( $identifier )
+    {
+        $at = array_search( $identifier, self::LOCK_IDENTIFIERS, true );
+        return $at === false ? null : self::LOCK_IDENTIFIERS[1 - $at];
+    }
+
+    /**
+     * The group with an identifier that was written for another installation: the lock group is found under the name it
+     * has here. Every other identifier is looked up as it is.
+     *
+     * @param string $identifier
+     * @return eZContentObjectStateGroup|boolean
+     */
+    public static function fetchByIdentifierOrLock( $identifier )
+    {
+        $group = self::fetchByIdentifier( $identifier );
+        $other = self::otherLockIdentifier( $identifier );
+        return $group || $other === null ? $group : self::fetchByIdentifier( $other );
+    }
+
+    /**
      * Whether an object with these states is locked.
      *
      * @param string[] $stateIdentifiers as eZContentObject::stateIdentifierArray() gives them, "<group>/<state>"

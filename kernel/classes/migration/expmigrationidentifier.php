@@ -300,7 +300,7 @@ class expMigrationIdentifier
                 else
                 {
                     list( $groupName, $stateName ) = explode( '/', $value, 2 );
-                    $group = eZContentObjectStateGroup::fetchByIdentifier( $groupName );
+                    $group = eZContentObjectStateGroup::fetchByIdentifierOrLock( $groupName );
                     $found = $group instanceof eZContentObjectStateGroup ? eZContentObjectState::fetchByIdentifier( $stateName, $group->attribute( 'id' ) ) : null;
                 }
                 return $found instanceof eZContentObjectState ? (int)$found->attribute( 'id' ) : null;
@@ -308,7 +308,7 @@ class expMigrationIdentifier
                 $found = $form === 'id' ? eZContentClassGroup::fetch( $value ) : eZContentClassGroup::fetchByName( $value );
                 return $found instanceof eZContentClassGroup ? (int)$found->attribute( 'id' ) : null;
             case 'state_group':
-                $found = $form === 'id' ? eZContentObjectStateGroup::fetchById( $value ) : eZContentObjectStateGroup::fetchByIdentifier( $value );
+                $found = $form === 'id' ? eZContentObjectStateGroup::fetchById( $value ) : eZContentObjectStateGroup::fetchByIdentifierOrLock( $value );
                 return $found instanceof eZContentObjectStateGroup ? (int)$found->attribute( 'id' ) : null;
             case 'tag':
                 if ( $form === 'id' )
