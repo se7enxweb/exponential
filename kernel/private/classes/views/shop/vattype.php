@@ -164,9 +164,8 @@ class Vattype extends \Exponential\Runnable\ModuleView
         $http = \eZHTTPTool::instance();
         $tpl = \eZTemplate::factory();
         $errors = false;
-
-
-
+        // true: the VAT types stay, because it is not known what uses them
+        $notRemoved = false;
 
         // Add new VAT type.
         if ( $module->isCurrentAction( 'Add' ) )
@@ -201,8 +200,7 @@ class Vattype extends \Exponential\Runnable\ModuleView
             {
                 // not read is not "nothing uses it": the list is shown again with this message
                 \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
-                $errors = array( \ezpI18n::tr( 'design/admin/content/reverserelations', 'Nothing was removed.' ) . ' ' .
-                           \ezpI18n::tr( 'design/admin/content/reverserelations', 'The references could not be checked.' ) );
+                $notRemoved = true;
                 $unread = true;
             }
 
@@ -288,9 +286,7 @@ class Vattype extends \Exponential\Runnable\ModuleView
                 if ( !$e instanceof \RuntimeException )
                     throw $e;
                 \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
-                $errors = is_array( $errors ) ? $errors : array();
-                $errors[] = \ezpI18n::tr( 'design/admin/content/reverserelations', 'Nothing was removed.' ) . ' ' .
-                           \ezpI18n::tr( 'design/admin/content/reverserelations', 'The references could not be checked.' );
+                $notRemoved = true;
             }
             if ( $db->transactionCounter() > 0 )
                 $db->commit();
@@ -310,6 +306,7 @@ class Vattype extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( "vattype_array", $vatTypeArray );
         $tpl->setVariable( "module", $module );
         $tpl->setVariable( 'errors', $errors );
+        $tpl->setVariable( 'not_removed', $notRemoved );
         $tpl->setVariable( 'vattype_count', $pageCount );
         $tpl->setVariable( 'limit', $pageLimit );
         $tpl->setVariable( 'view_parameters', array( 'offset' => $pageOffset ) );

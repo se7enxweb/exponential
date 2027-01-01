@@ -1,3 +1,9 @@
+{if $not_removed}
+    <div class="message-warning" role="alert">
+        <h2>{'Nothing was removed.'|i18n( 'design/admin/content/reverserelations' )}</h2>
+        <p>{'The references could not be checked.'|i18n( 'design/admin/content/reverserelations' )}</p>
+    </div>
+{/if}
 {if $errors}
     <div class="message-warning" role="alert">
         <h2>{'Input did not validate'|i18n( 'design/admin/shop/vattype' )}</h2>
