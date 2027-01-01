@@ -595,6 +595,13 @@ class expMigrationStepRole extends expMigrationStepStructureBase implements expM
                         $list[] = $value;
                 }
             }
+            // the limitation is named after the group: the lock group by the name it has here
+            if ( strpos( (string)$identifier, 'StateGroup_' ) === 0 && eZContentObjectStateGroup::otherLockIdentifier( substr( $identifier, 11 ) ) !== null )
+            {
+                $group = eZContentObjectStateGroup::fetchByIdentifierOrLock( substr( $identifier, 11 ) );
+                if ( $group )
+                    $identifier = 'StateGroup_' . $group->attribute( 'identifier' );
+            }
             $resolved[$identifier] = $list;
         }
         return $resolved;

@@ -430,7 +430,8 @@ class expMigrationDiff
     // ------------------------------------------------------------------ compare
 
     /**
-     * What differs between two snapshots, per kind both can tell. Pure.
+     * What differs between two snapshots, per kind both can tell. The lock group of the kernel is the same group when
+     * it has its other name on one side: no migration makes or removes it. Pure.
      *
      * @param array $saved snapshot()
      * @param array $now snapshot()
@@ -438,6 +439,13 @@ class expMigrationDiff
      */
     public static function compare( array $saved, array $now )
     {
+        foreach ( eZContentObjectStateGroup::LOCK_IDENTIFIERS as $name )
+        {
+            $other = eZContentObjectStateGroup::otherLockIdentifier( $name );
+            if ( isset( $saved['kinds']['states'][$name], $now['kinds']['states'][$other] )
+                 && !isset( $saved['kinds']['states'][$other] ) && !isset( $now['kinds']['states'][$name] ) )
+                unset( $saved['kinds']['states'][$name], $now['kinds']['states'][$other] );
+        }
         $out = array();
         foreach ( self::KINDS as $kind )
         {

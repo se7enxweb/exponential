@@ -385,6 +385,19 @@ class ezpRequestRuleEngineTest extends PHPUnit\Framework\TestCase
             $this->assertSame( $case[2], $engine->evaluate( $context ) !== null, "{$case[0]} = {$case[1]}" );
         }
 
+        // the lock group by either of its names, whichever the database has; no other group gets a second name
+        foreach ( array( 'ez_lock', 'ibexa_lock' ) as $name )
+        {
+            $locked = self::request( array( 'state_identifiers' => array( "$name/locked", 'ibexa_review/draft' ) ) );
+            foreach ( array( 'ez_lock/locked' => true, 'ibexa_lock/locked' => true, 'ez_lock/*' => true, 'IBEXA_LOCK/locked' => true, 'ez_lock/not_locked' => false,
+                             'ibexa_lock/not_locked' => false, 'ez_review/draft' => false, 'ibexa_review/draft' => true,
+                             '!ez_lock/locked' => false, '!ibexa_lock/locked' => false, '!ez_lock/not_locked' => true, '!ibexa_lock/not_locked' => true ) as $value => $expected )
+            {
+                $engine = self::engine( array( 'r' => array( 'Conditions' => array( 'state' => $value ), 'Action' => 'forbidden' ) ) );
+                $this->assertSame( $expected, $engine->evaluate( $locked ) !== null, "state = $value, the group is $name" );
+            }
+        }
+
         $noNode = self::request( array( 'node_id' => null, 'class_identifier' => null, 'section_id' => null, 'path_ids' => null ) );
         foreach ( array( 'class' => 'article', 'section' => '6', 'subtree' => '2', 'node' => '123' ) as $key => $value )
         {

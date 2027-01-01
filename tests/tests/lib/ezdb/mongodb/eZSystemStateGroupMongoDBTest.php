@@ -1,6 +1,6 @@
 <?php
 /**
- * The state groups of the system on MongoDB: the checks SG-1 to SG-8 of eZSystemStateGroupEngineChecks.
+ * The state groups of the system on MongoDB: the checks SG-1 to SG-10 of eZSystemStateGroupEngineChecks.
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). Everything is written to a database of its
  * own, which is dropped afterwards.

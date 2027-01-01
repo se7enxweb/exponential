@@ -14,6 +14,9 @@
  *  SG-7 a policy that is already limited to its states gives the same access under both names: reading, editing, lists
  *  SG-8 the page that edits such a policy shows the limit "ibexa_lock" with its states, and saving keeps it; it goes
  *       when "Any" is chosen, and a policy without it is not offered it
+ *  SG-9 the same for its states in the limit "NewState"
+ *  SG-10 a migration finds the lock group and its states by either name, limits a role by the name the group has here,
+ *        and makes no second lock group
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -337,6 +340,43 @@ trait eZSystemStateGroupEngineChecks
         preg_match_all( '#<option value="(\d+)"([^>]*)>#', $select[0], $options, PREG_SET_ORDER );
         $chosen = array_filter( $options, function ( $option ) { return strpos( $option[2], 'selected' ) !== false; } );
         return array( self::ids( array_column( $options, 1 ) ), self::ids( array_column( $chosen, 1 ) ) );
+    }
+
+    /** SG-10 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'lockNames' )]
+    public function testAMigrationFindsItByEitherName( $name )
+    {
+        $this->nameLock( $name );
+        foreach ( array( 'ez_lock', 'ibexa_lock' ) as $written )
+        {
+            $this->assertSame( 2, expMigrationIdentifier::find( 'state_group', $written ) );
+            $this->assertSame( 1, expMigrationIdentifier::find( 'state', "$written/not_locked" ) );
+            $this->assertSame( 2, expMigrationIdentifier::find( 'state', "$written/locked" ) );
+            $this->assertSame( array( "StateGroup_$name" => array( 1 ) ), expMigrationStepRole::limitationValues( array( "StateGroup_$written" => 'not_locked' ) ) );
+        }
+        $this->assertSame( 9002, expMigrationIdentifier::find( 'state_group', 'ibexa_review' ) );
+        $this->assertNull( expMigrationIdentifier::find( 'state_group', 'ez_review' ), 'only the lock group has two names' );
+        $this->assertSame( array( 'StateGroup_ibexa_review' => array( 9002 ) ), expMigrationStepRole::limitationValues( array( 'StateGroup_ibexa_review' => 'draft' ) ) );
+
+        $number = count( eZContentObjectStateGroup::fetchByOffset( false, false ) );
+        $other = eZContentObjectStateGroup::otherLockIdentifier( $name );
+        $step = new expMigrationStepObjectStateGroup();
+        foreach ( array( 'create', 'ensure' ) as $mode )
+        {
+            $file = array( 'mode' => $mode, 'identifier' => $other, 'name' => 'Lock', 'states' => array( array( 'identifier' => 'locked', 'name' => 'Locked' ) ) );
+            $this->assertNotEmpty( $step->validate( $file ) );
+            // the identifier of a step can come from a step before it, which only the run knows
+            try
+            {
+                $step->apply( $file, null );
+                $this->fail( "$mode made a second lock group" );
+            }
+            catch ( RuntimeException $e )
+            {
+                $this->assertStringContainsString( 'reserved', $e->getMessage() );
+            }
+        }
+        $this->assertCount( $number, eZContentObjectStateGroup::fetchByOffset( false, false ) );
     }
 }
 
