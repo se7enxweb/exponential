@@ -30,7 +30,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-ce705109004351023463bf1f00b96220  .github/workflows/phpunit.yml
+907a9d45eebcf5284d79f72b394554b7  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -5058,7 +5058,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-a156dd45e551e84226fc4fadca8d0e9c  doc/changelogs/6.0/6.0.15.md
+7627abe34b8f805a1251bdd25260581c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -32543,7 +32543,7 @@ f6b0b3a92d4461cfbdb88ec0ff299479  kernel/rss/feed.php
 08e974e38952a0c2571f8e84f81647fd  kernel/search/ezsearchfunctioncollection.php
 1d1b7fc2c6863cbcc37c17217a284a77  kernel/search/function_definition.php
 b3bebe83f954d8841549ef8745ab93c4  kernel/search/module.php
-9bcc8bc682cd182b04632d4d84bbd1ee  kernel/search/plugins/ezsearchengine/ezsearchengine.php
+935331743ac3a1ddf974c30c080e7ec2  kernel/search/plugins/ezsearchengine/ezsearchengine.php
 9d8799d99f3b86402bc36e765bdb384a  kernel/search/stats.php
 378d8d232f4f1895fc29a23516caffa0  kernel/secrets/list.php
 229541228f465baa2a2e487d47ea1671  kernel/secrets/module.php
@@ -32835,7 +32835,7 @@ c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
 9dd757e69f13e13c3ae45e2d352009ab  lib/ezdb/classes/expmonetdbdb.php
 8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
-6232bd32b08ade0f46bce28519f13e63  lib/ezdb/classes/expmongodb.php
+2735f34ce0c3ce8636aff4491332fce8  lib/ezdb/classes/expmongodb.php
 cada4fafbab2bda0ae4aff34646470c5  lib/ezdb/classes/expmongodbtransaction.php
 f89e2bfa3b02fde8591c4e920bf687dc  lib/ezdb/classes/expmongodbtransactioncollection.php
 8c5246860e977e95a860fed4fb822304  lib/ezdb/classes/expmongodbtransactionexception.php
@@ -33505,7 +33505,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 074c97bf4070b82f4dd150ed04b1d8e9  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
-8d8968058baa4b33e29b1291db90c0cb  phpunit.xml
+bdc1ef4df2c7960af049cbb00107d34d  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -37085,6 +37085,7 @@ f0ced184cb37ebf6c27b4f00fab076b6  tests/tests/kernel/private/webdav/wrappers.php
 5fa2c4b583fb8c02e11711ae6e6d9b13  tests/tests/kernel/requestlog/expRequestLogTest.php
 1760203b64bf4314e722110bfa2f66a2  tests/tests/kernel/requestlog/fixtures/request_ending_in_clean_exit.php
 bbcba8d65fd636850e535169640e1920  tests/tests/kernel/search/eZSearchEngineIdsTest.php
+c6621cc076ecca1953b464d28d543e1b  tests/tests/kernel/search/eZSearchEngineInsertChunksTest.php
 030bc6f7a9db6b95a1a3d2d745799216  tests/tests/kernel/search/eZSearchEngineIntegerClampTest.php
 c4a3e009dd77157eec0f96cb9ff24400  tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
 35e5e2ee0b86524fae0d3b65226fd058  tests/tests/kernel/search/ezsearchengine_regression.php
@@ -37176,6 +37177,7 @@ ffb2e96684d7f3e0f4fb2a262d6ccb38  tests/tests/lib/ezdb/mongodb/expMongoDBEscapeS
 491a67a79b4b7ab619549f850d13bce6  tests/tests/lib/ezdb/mongodb/expMongoDBImportFromMySQLLiveTest.php
 5653ca7f0fab780a9b6a48dd07b1d3f7  tests/tests/lib/ezdb/mongodb/expMongoDBIntegrationTest.php
 8483777e1358d8a3d1ff6629d9889569  tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php
+f13aca1e020628578f808d5d0d34eb9d  tests/tests/lib/ezdb/mongodb/expMongoDBLongStatementLiveTest.php
 86eb9282c663309131f1f788f6e47066  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
 2c996d1869ee4d1cf827e653b2fa07f7  tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php
 151dbda9a055bfc3c8f5d0e0c3c1bcf5  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php
@@ -37960,7 +37962,7 @@ a7596c624e4e8865798c921b8318fd31  doc/eng-us/help/businesses/newsletters/queue-d
 ad4436f437758276c5274c2bc55c3e41  doc/eng-us/help/businesses/newsletters/layout-editions.md
 22c2a9ee888f0983f24be4ac910a4fed  doc/ger-de/hilfe/unternehmen/newsletters/ausgaben-aus-bloecken.md
 3786a344ebdec0d14d401aa07e1b1df0  tests/tests/kernel/classes/mailpreferences/MailPreferencesTableExistsTest.php
-474ccfa8e862a550d3a1f02bc5baf39f  tests/tests/lib/ezdb/mongodb/expMongoDBQualifiedColumnAndSubqueryTest.php
+d0a09d35d06ed66245c62bc53807165c  tests/tests/lib/ezdb/mongodb/expMongoDBQualifiedColumnAndSubqueryTest.php
 3b0d6995f6f1d7b33462b3eaf60acfcf  tests/tests/lib/ezdb/mongodb/expMongoDBQueryTranslationLiveTest.php
 6b0834b1eebcb4ad8a8aaed20a884419  tests/tests/design/AdminComponentClassClashTest.php
 ca0c01b1346e4d4ac1a2b75ce9a290fe  share/icons/bootstrap-icons/svg/arrow-left.svg
