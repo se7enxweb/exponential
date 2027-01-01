@@ -904,6 +904,7 @@ class eZContentFunctionCollection
 
         $db = eZDB::instance();
 
+        $neededRows = eZKeyword::neededRows( $alphabet, $classIDArray );
         $alphabet = $db->escapeString( $alphabet );
 
         $sqlOwnerString = is_numeric( $owner ) ? "AND ezcontentobject.owner_id = '$owner'" : '';
@@ -958,11 +959,11 @@ class eZContentFunctionCollection
                   AND ezcontentobject.status = " . eZContentObject::STATUS_PUBLISHED . "
                   AND ezcontentobject_tree.main_node_id = ezcontentobject_tree.node_id";
 
-        $keyWords = $db->arrayQuery( $query );
+        $keyWords = $db->arrayQuery( $query, array( 'rows' => $neededRows ) );
         // cleanup temp tables
         $db->dropTempTableList( $sqlPermissionChecking['temp_tables'] );
 
-        return array( 'result' => $keyWords[0]['count'] );
+        return array( 'result' => $keyWords ? $keyWords[0]['count'] : 0 );
     }
 
     //
@@ -1020,6 +1021,7 @@ class eZContentFunctionCollection
             $sqlKeyword = $db->subString('ezkeyword.keyword', 1, strlen( $alphabet ) ) . ' AS keyword ';
         }
 
+        $beginning = $alphabet;
         $alphabet = $db->escapeString( $alphabet );
 
         $sortingInfo = array();
@@ -1132,11 +1134,13 @@ class eZContentFunctionCollection
                   AND ezcontentobject_tree.main_node_id = ezcontentobject_tree.node_id
                   ORDER BY {$sortingInfo['sortingFields']}";
 
+        $db_params['rows'] = eZKeyword::neededRows( $beginning, $classIDArray, $sortingInfo['attributeFromSQL'] );
         $keyWords = $db->arrayQuery( $query, $db_params );
 
         $trans = eZCharTransform::instance();
 
-        foreach ( $keyWords as $keywordArray )
+        // false: could not be read, the database said why
+        foreach ( is_array( $keyWords ) ? $keyWords : array() as $keywordArray )
         {
             $keyword = $keywordArray['keyword'];
             $nodeID = $keywordArray['node_id'];
@@ -1175,6 +1179,7 @@ class eZContentFunctionCollection
         }
         $db = eZDB::instance();
         $contentclassattributeID =(int) $contentclassattributeID;
+        $matched = $value;
         $value = $db->escapeString( $value );
         if ( $datatype != "text" )
             settype( $value, $datatype );
@@ -1187,9 +1192,14 @@ class eZContentFunctionCollection
                                              AND ezcontentobject_attribute.version=ezcontentobject.current_version
                                              AND ezcontentobject_tree.contentobject_version=ezcontentobject.current_version
                                              AND ezcontentobject_tree.contentobject_id=ezcontentobject.id
-                                        ORDER BY ezcontentobject.name");
+                                        ORDER BY ezcontentobject.name",
+            array( 'rows' => array(
+                array( 'table' => 'ezcontentobject_attribute', 'match' => array( 'contentclassattribute_id' => $contentclassattributeID, $type => $matched ) ),
+                array( 'table' => 'ezcontentobject', 'in' => array( 'id', 'ezcontentobject_attribute', 'contentobject_id' ) ),
+                array( 'table' => 'ezcontentobject_tree', 'in' => array( 'contentobject_id', 'ezcontentobject', 'id' ) ) ) ) );
 
-        foreach ( $nodeList as $nodeObject )
+        // false: could not be read, the database said why
+        foreach ( is_array( $nodeList ) ? $nodeList : array() as $nodeObject )
         {
             $nodeID = $nodeObject['node_id'];
             $node = eZContentObjectTreeNode::fetch( $nodeID );

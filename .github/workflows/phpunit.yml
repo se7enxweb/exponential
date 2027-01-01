@@ -460,7 +460,7 @@ jobs:
             # the shell of the service container, for the test of bin/mongodb/create_indexes.js
             EXP_TEST_MONGOSH="docker exec ${{ job.services.mongodb.id }} mongosh" \
               EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
-              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(QueryTranslation|StoredData|LongStatement|Login)LiveTest|expTextFileSignInMongoDBTest|eZVatTypeRemovalMongoDBTest)'
+              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(QueryTranslation|StoredData|LongStatement|Login)LiveTest|expTextFileSignInMongoDBTest|eZVatTypeRemovalMongoDBTest|eZKeywordPagesMongoDBTest)'
             # addresses and object states in several languages, which have code of their own for MongoDB
             EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/language_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --fail-on-skipped tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
@@ -549,6 +549,14 @@ jobs:
           php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
             --testdox --display-skipped --fail-on-skipped \
             tests/tests/kernel/classes/shopprices/eZVatTypeRemovalDatabaseTest.php
+
+      # The pages with keywords on the job's own server, in the group "database" as well. A skipped test fails the step.
+      - name: Run the keyword page database tests
+        if: matrix.db != 'mongodb'
+        run: |
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
+            --testdox --display-skipped --fail-on-skipped \
+            tests/tests/kernel/datatypes/ezkeyword/eZKeywordPagesDatabaseTest.php
 
       # The driver's md5() against the job's own server, also without the extension pgcrypto. In the group "database" too.
       - name: Run the PostgreSQL driver's md5 tests

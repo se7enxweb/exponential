@@ -383,6 +383,33 @@ class expHelpIssueReport
     }
 
     /**
+     * The install root in a text as ".", only where it is a whole path: "/w" stays out of "/var/www". A path that
+     * only begins with the root or has it further inside ("/srv/site-old" for "/srv/site") becomes "[path]". With a
+     * root of one directory such a path is left to the other rules of scrub(), because "/w" also begins "/workflow".
+     *
+     * @param string $value
+     * @param string $root the install root without a slash at the end
+     * @return string
+     */
+    public static function withoutRoot( $value, $root )
+    {
+        $root = rtrim( (string)$root, '/' );
+        if ( $root === '' )
+            return $value;
+        $quoted = preg_quote( $root, '#' );
+        $patterns = array( '#(?<![\w\x80-\xff.~+@-])' . $quoted . '(?![\w\x80-\xff~+@-]|\.[\w\x80-\xff])#' => '.' );
+        if ( substr_count( $root, '/' ) > 1 )
+            $patterns['#[^\s"\'<>|,;:=()]*' . $quoted . '[^\s"\'<>|,;)]*#'] = '[path]';
+        foreach ( $patterns as $pattern => $replacement )
+        {
+            $result = preg_replace( $pattern, $replacement, $value );
+            // a text that could not be read through must not keep the root
+            $value = is_string( $result ) ? $result : str_replace( $root, '.', $value );
+        }
+        return $value;
+    }
+
+    /**
      * Removes what must never leave the installation: absolute paths (the install root becomes "."), e-mail
      * addresses, IP addresses, user:password@ in URLs, key=value secrets and long tokens; then cuts to $max.
      *
@@ -397,8 +424,7 @@ class expHelpIssueReport
         if ( $value === '' )
             return '';
         $root = class_exists( 'expHelp' ) ? expHelp::installRoot() : '';
-        if ( $root !== '' && $root !== '/' )
-            $value = str_replace( $root, '.', $value );
+        $value = self::withoutRoot( $value, $root );
 
         $patterns = array(
             // credentials in an address: scheme://user:password@host
