@@ -966,6 +966,8 @@ class eZPersistentObject
                 }
                 $db->upsert( $table, $filter, $doc );
             }
+            // as after the SQL statement below: a sync() without a further change writes nothing
+            $obj->setHasDirtyData( false );
             return;
         }
 

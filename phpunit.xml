@@ -432,6 +432,7 @@
             <file>tests/tests/lib/ezdb/mongodb/eZKeywordPagesMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expTextFileSignInMongoDBTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/eZKeywordVersionsMongoDBTest.php</file>
         </testsuite>
 
         <!--
