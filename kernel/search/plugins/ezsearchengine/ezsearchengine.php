@@ -213,6 +213,31 @@ class eZSearchEngine implements ezpSearchEngine
         return "INSERT INTO $table ( $columns ) " . implode( ' UNION ALL ', $selects );
     }
 
+    /**
+     * Whether the words of an object are looked up, counted and written with a few statements instead of one a word.
+     *
+     * @param string $dbName what databaseName() of the driver says
+     * @return bool
+     */
+    static function writesInBlocks( $dbName )
+    {
+        return in_array( $dbName, array( 'mysql', 'mongo', 'sqlite', 'postgresql', 'oracle', expSQLServerDB::NAME ), true );
+    }
+
+    /**
+     * The rows of ezsearch_object_word_link in portions for one INSERT each.
+     *
+     * @param string $dbName
+     * @param string[] $rows
+     * @return array
+     */
+    static function insertChunks( $dbName, array $rows )
+    {
+        $sizes = array( 'oracle' => 250,      // its SELECT ... UNION ALL form grows with every row
+                        expSQLServerDB::NAME => 160 ); // twelve values a row, and the driver binds up to 2,000 of them
+        return array_chunk( $rows, $sizes[$dbName] ?? max( 1, count( $rows ) ) );
+    }
+
     function buildWordIDArray( $indexArrayOnlyWords )
     {
         $db = eZDB::instance();
@@ -235,7 +260,7 @@ class eZSearchEngine implements ezpSearchEngine
         // SQL. The MongoDB driver handles all three as well. Every engine
         // that can run these statements should, because the per-word path is
         // slow everywhere and merely unusable on MongoDB.
-        if ( in_array( $dbName, array( 'mysql', 'mongo', 'sqlite', 'postgresql', 'oracle' ), true ) )
+        if ( self::writesInBlocks( $dbName ) )
         {
             $db->begin();
             try
@@ -408,11 +433,9 @@ class eZSearchEngine implements ezpSearchEngine
         // which is what made indexing on MongoDB too slow to use and is
         // wasteful on the SQL engines too. Every engine here accepts a
         // multi-row INSERT; the MongoDB driver turns it into one insertMany.
-        if ( in_array( $dbName, array( 'mysql', 'mongo', 'sqlite', 'postgresql', 'oracle' ), true ) )
+        if ( self::writesInBlocks( $dbName ) )
         {
-            // Oracle: one statement per 250 rows (its SELECT ... UNION ALL form grows with every row)
-            $chunkSize = $dbName === 'oracle' ? 250 : max( 1, count( $valuesStringList ) );
-            foreach ( array_chunk( $valuesStringList, $chunkSize ) as $chunk )
+            foreach ( self::insertChunks( $dbName, $valuesStringList ) as $chunk )
             {
                 $db->query( self::multiRowInsertSQL( $db, 'ezsearch_object_word_link',
                     'word_id, contentobject_id, frequency, placement, next_word_id, prev_word_id, contentclass_id, '
