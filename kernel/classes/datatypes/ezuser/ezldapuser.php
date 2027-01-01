@@ -322,11 +322,11 @@ class eZLDAPUser extends eZUser
                                                   AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
                                                   AND ezcontentobject.contentclass_id=$userGroupClassID";
                                 $groupObject = $db->arrayQuery( $groupQuery );
-                                if ( count( $groupObject ) > 0 and $key == 0 )
+                                if ( $groupObject and $key == 0 )
                                 {
                                     $defaultUserPlacement = $groupObject[0]['node_id'];
                                 }
-                                else if ( count( $groupObject ) > 0 )
+                                else if ( $groupObject )
                                 {
                                     $extraNodeAssignments[] = $groupObject[0]['node_id'];
                                 }
@@ -342,7 +342,7 @@ class eZLDAPUser extends eZUser
                                               AND ezcontentobject.contentclass_id=$userGroupClassID";
                             $groupObject = $db->arrayQuery( $groupQuery );
 
-                            if ( count( $groupObject ) > 0  )
+                            if ( $groupObject  )
                             {
                                 $defaultUserPlacement = $groupObject[0]['node_id'];
                             }
@@ -361,11 +361,11 @@ class eZLDAPUser extends eZUser
                                                   AND ezcontentobject.id=ezcontentobject_tree.contentobject_id
                                                   AND ezcontentobject.contentclass_id=$userGroupClassID";
                                 $groupObject = $db->arrayQuery( $groupQuery );
-                                if ( count( $groupObject ) > 0 and $key == 0 )
+                                if ( $groupObject and $key == 0 )
                                 {
                                     $defaultUserPlacement = $groupObject[0]['node_id'];
                                 }
-                                else if ( count( $groupObject ) > 0 )
+                                else if ( $groupObject )
                                 {
                                     $extraNodeAssignments[] = $groupObject[0]['node_id'];
                                 }
@@ -381,7 +381,7 @@ class eZLDAPUser extends eZUser
                                               AND ezcontentobject.contentclass_id=$userGroupClassID";
                             $groupObject = $db->arrayQuery( $groupQuery );
 
-                            if ( count( $groupObject ) > 0  )
+                            if ( $groupObject  )
                             {
                                 $defaultUserPlacement = $groupObject[0]['node_id'];
                             }

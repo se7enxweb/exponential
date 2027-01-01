@@ -151,7 +151,7 @@ ORDER BY p.created, p.ezcontentobject_version_id ASC
 SQL;
         $db = eZDB::instance();
         $rows = $db->arrayQuery( $sql, array( 'offset' => 0, 'limit' => 1 ) );
-        if ( count( $rows ) == 0 )
+        if ( !$rows )
             return false;
 
         /** @var ezpContentPublishingProcess[] $persistentObjects */

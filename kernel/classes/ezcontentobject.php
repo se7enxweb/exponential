@@ -2474,7 +2474,7 @@ class eZContentObject extends eZPersistentObject
                                           link.from_contentobject_version=attr.version AND
                                           link.contentclassattribute_id=attr.contentclassattribute_id AND
                                           link.to_contentobject_id=$objectID" );
-        if ( count( $result ) > 0 )
+        if ( $result )
         {
             $objectIDList = array();
             foreach( $result as $row )

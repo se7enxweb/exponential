@@ -192,7 +192,17 @@ class expContentCheckQuarantine
             if ( $action === 'quarantine' && $index === null )
                 $used = false;
             else
-                $used = expContentCheckStorage::usedAmong( $paths, $index );
+            {
+                try
+                {
+                    $used = expContentCheckStorage::usedAmong( $paths, $index );
+                }
+                catch ( RuntimeException $e )
+                {
+                    eZDebug::writeError( 'Content checks: ' . $e->getMessage(), __METHOD__ );
+                    $used = false;
+                }
+            }
         }
         foreach ( $list as $item )
         {
@@ -201,7 +211,7 @@ class expContentCheckQuarantine
             else if ( $action === 'quarantine' )
                 $entry = self::planQuarantine( $item, $storage, $used, $now );
             else if ( $action === 'permissions' )
-                $entry = self::planPermissions( $item, $storage, (array)$used );
+                $entry = self::planPermissions( $item, $storage, $used ? $used : array() );
             else
                 $entry = self::planQuarantined( $action, $item, $storage );
             if ( $entry['allowed'] )
@@ -231,7 +241,7 @@ class expContentCheckQuarantine
     /**
      * @param string $relative
      * @param string $storage
-     * @param array|false $used false: no reference index
+     * @param array|false $used false: no reference index, or the database could not be read
      * @param int $now
      * @return array
      */

@@ -277,6 +277,24 @@ class expContentCheck
         return $ids ? implode( ', ', $ids ) : '0';
     }
 
+    /**
+     * The rows of a SELECT that decides what is used. The checks offer files and objects for removal, so a statement
+     * the database did not answer must never pass for "no rows".
+     *
+     * @param string $sql
+     * @param array $params arrayQuery() parameters
+     * @return array
+     * @throws RuntimeException when the statement could not be read
+     */
+    public static function read( $sql, array $params = array() )
+    {
+        $db = eZDB::instance();
+        $rows = $db->arrayQuery( $sql, $params );
+        if ( !is_array( $rows ) )
+            throw new RuntimeException( 'The database could not read what is used. ' . $db->errorMessage() );
+        return $rows;
+    }
+
     // ------------------------------------------------------------------ tokens
 
     /**

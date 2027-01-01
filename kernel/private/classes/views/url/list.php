@@ -294,6 +294,8 @@ class ListView extends \Exponential\Runnable\ModuleView
                                      AND ezcontentobject_version.status           = " . \eZContentObjectVersion::STATUS_PUBLISHED . "
                                      AND ezcontentobject.id                       = ezcontentobject_attribute.contentobject_id
                                 ORDER BY ezcontentobject.name, ezcontentobject.id" );
+        if ( !is_array( $rows ) )
+            return array();
         $objectIDs = array();
         foreach ( $rows as $row )
             $objectIDs[(int)$row['object_id']] = (int)$row['object_id'];

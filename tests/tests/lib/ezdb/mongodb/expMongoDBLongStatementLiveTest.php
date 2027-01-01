@@ -184,7 +184,7 @@ class expMongoDBLongStatementLiveTest extends PHPUnit\Framework\TestCase
             $this->assertSame( 2, (int)$rows[0]['count'] );
 
             // what only the SQL fallback can read is refused for this table, and the caller can see it
-            $this->assertEmpty( $this->db->arrayQuery( "SELECT version FROM $table GROUP BY version" ) );
+            $this->assertFalse( $this->db->arrayQuery( "SELECT version FROM $table GROUP BY version" ) );
             $this->assertStringContainsString( 'MongoSQLFallbackMaxRows', $this->db->errorMessage() );
         }
         finally

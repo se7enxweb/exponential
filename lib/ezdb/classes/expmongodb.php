@@ -2566,7 +2566,7 @@ class expMongoDB extends eZDBInterface
 
         // Multi-table SQL (JOIN, GROUP BY, UNION, sub-selects ...): answered by the SQL fallback when it is on.
         $rows = $this->sqlFallback( $sql, $params, $handled );
-        if ( $handled )
+        if ( $handled || $rows === false )
             return $rows;
 
         // Cannot translate arbitrary multi-table SQL to MongoDB. Log caller info.
@@ -2684,12 +2684,13 @@ class expMongoDB extends eZDBInterface
      * reading the empty result as "nothing there" went wrong quietly). The cost is reading every document of
      * the collections involved, so the copy is kept for further statements until the next write through
      * this adapter or for MongoSQLFallbackLifetime seconds; a collection larger than MongoSQLFallbackMaxRows
-     * is not copied and the statement is refused as before.
+     * is not copied and the statement is refused: false, never an empty list, and errorMessage() says why.
      *
      * @param string $sql
      * @param array $params arrayQuery() parameters (limit, offset, column)
      * @param bool $handled set to true when the fallback answered (the result may be empty)
-     * @return array|false
+     * @return array|false false when the statement could not be read; an empty array with $handled false when the
+     *                     fallback is switched off
      */
     function sqlFallback( $sql, $params, &$handled )
     {
@@ -2709,8 +2710,7 @@ class expMongoDB extends eZDBInterface
             }
             catch ( Exception $e )
             {
-                $this->logError( 'expMongoDB::sqlFallback could not open SQLite: ' . $e->getMessage() );
-                return array();
+                return $this->refused( 'expMongoDB::sqlFallback could not open SQLite: ' . $e->getMessage() );
             }
             $this->FallbackTables = array();
             $this->FallbackStamp = $now;
@@ -2726,7 +2726,7 @@ class expMongoDB extends eZDBInterface
             if ( !isset( $collections[$table] ) && !self::declaredColumns( $table ) )
                 continue;   // an alias, a derived table's name, or a table neither stored nor declared
             if ( !$this->copyCollectionToFallback( $table, isset( $collections[$table] ), $maxRows ) )
-                return array();
+                return false;
             $this->FallbackTables[$table] = true;
         }
 
@@ -2747,7 +2747,8 @@ class expMongoDB extends eZDBInterface
         {
             $this->refused( 'expMongoDB::sqlFallback SQLite refused the statement (' . $e->getMessage()
                 . '): ' . substr( $sql, 0, 300 ) );
-            return array();
+            // MongoDB makes a collection at its first row: a table that is not there has no rows yet
+            return strpos( $e->getMessage(), 'no such table' ) !== false ? array() : false;
         }
         $rows = array();
         $column = isset( $params['column'] ) ? $params['column'] : false;

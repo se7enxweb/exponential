@@ -4576,7 +4576,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
             return $db->arrayQuery( $query );
         } );
         }
-        if ( count( $nodeListArray ) == 1 )
+        if ( is_array( $nodeListArray ) && count( $nodeListArray ) == 1 )
         {
             if ( $asObject )
             {
@@ -5019,7 +5019,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                         eZContentLanguage::languagesSQLFilter( 'ezcontentobject' );
 
         $nodeListArray = $db->arrayQuery( $query );
-        if ( count( $nodeListArray ) == 1 )
+        if ( is_array( $nodeListArray ) && count( $nodeListArray ) == 1 )
         {
             $retNodeArray = eZContentObjectTreeNode::makeObjectsArray( $nodeListArray, false );
             $returnValue = $retNodeArray[0];
@@ -9125,7 +9125,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                                           ezcontentobject_tree.contentobject_id=ezcontentobject.id AND
                                           ezcontentobject_tree.main_node_id=ezcontentobject_tree.node_id" );
 
-        if ( count( $objectIDArray ) == 0 )
+        if ( !$objectIDArray )
             return null;
 
         $objectSimpleIDArray = array();
