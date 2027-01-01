@@ -1102,7 +1102,8 @@ class eZImageAliasHandler
             return;
         }
 
-        $this->copyFileForOtherVersions( $aliasFile );
+        if ( !$this->copyFileForOtherVersions( $aliasFile ) )
+            return;
 
         eZImageFile::removeObject(
             eZImageFile::definition(),
@@ -1590,13 +1591,20 @@ class eZImageAliasHandler
      */
     private function isNamedByOtherTranslation( $filepath )
     {
-        $rows = eZPersistentObject::fetchObjectList(
-            eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
-            array( 'contentobject_id' => (int)$this->ContentObjectAttributeData['contentobject_id'],
-                   'data_type_string' => 'ezimage',
-                   'id' => array( '!=', (int)$this->ContentObjectAttributeData['id'] ) ), null, null, false );
+        $data = $this->ContentObjectAttributeData;
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $data )
+        {
+            return eZPersistentObject::fetchObjectList(
+                eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
+                array( 'contentobject_id' => (int)$data['contentobject_id'],
+                       'data_type_string' => 'ezimage',
+                       'id' => array( '!=', (int)$data['id'] ) ), null, null, false );
+        } );
+        // not read is not "not named"
+        if ( $rows === false )
+            return true;
         $url = 'url="' . htmlspecialchars( $filepath, ENT_XML1 | ENT_COMPAT ) . '"';
-        foreach ( (array)$rows as $row )
+        foreach ( $rows as $row )
         {
             if ( strpos( (string)$row['data_text'], $url ) !== false )
                 return true;
@@ -1610,6 +1618,7 @@ class eZImageAliasHandler
      * the one existing file with the picture that version names (pictureIdentity()), it gets a copy of its own.
      *
      * @param string $filepath
+     * @return bool false when the other versions could not be read: the file must stay
      */
     private function copyFileForOtherVersions( $filepath )
     {
@@ -1618,13 +1627,18 @@ class eZImageAliasHandler
         $identity = self::pictureIdentity( $own );
         if ( !$doc || $identity === '' || $doc->documentElement->getAttribute( 'url' ) !== $filepath ||
              !eZClusterFileHandler::instance( $filepath )->exists() )
-            return;
+            return true;
         $attributeID = (int)$this->ContentObjectAttributeData['id'];
-        $rows = eZPersistentObject::fetchObjectList(
-            eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
-            array( 'id' => $attributeID, 'version' => array( '!=', (int)$this->ContentObjectAttributeData['version'] ) ), null, null, false );
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $attributeID )
+        {
+            return eZPersistentObject::fetchObjectList(
+                eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
+                array( 'id' => $attributeID, 'version' => array( '!=', (int)$this->ContentObjectAttributeData['version'] ) ), null, null, false );
+        } );
+        if ( $rows === false )
+            return false;
         $missing = array();
-        foreach ( (array)$rows as $row )
+        foreach ( $rows as $row )
         {
             $other = self::pictureIdentity( $row['data_text'] ) === $identity ? self::parseStoredXML( $row['data_text'] ) : false;
             $url = $other ? $other->documentElement->getAttribute( 'url' ) : '';
@@ -1632,7 +1646,7 @@ class eZImageAliasHandler
                 continue;
             // a second file with this picture: which of them the version had is not known, and one stays
             if ( eZClusterFileHandler::instance( $url )->exists() )
-                return;
+                return true;
             $missing[$url] = true;
         }
         foreach ( array_keys( $missing ) as $url )
@@ -1642,6 +1656,7 @@ class eZImageAliasHandler
             eZClusterFileHandler::instance()->fileCopy( $filepath, $url );
             eZImageFile::appendFilepath( $attributeID, $url, true );
         }
+        return true;
     }
 
     /**

@@ -2474,7 +2474,7 @@ class eZContentObject extends eZPersistentObject
                                           link.from_contentobject_version=attr.version AND
                                           link.contentclassattribute_id=attr.contentclassattribute_id AND
                                           link.to_contentobject_id=$objectID" );
-        if ( count( $result ) > 0 )
+        if ( $result )
         {
             $objectIDList = array();
             foreach( $result as $row )
@@ -2579,7 +2579,7 @@ class eZContentObject extends eZPersistentObject
                          ezproductcollection_item.productcollection_id=ezwishlist.productcollection_id ) AND
                        ezproductcollection_item.contentobject_id=' . $delID;
                 $rows = $db->arrayQuery( $sql );
-                if ( count( $rows ) > 0 )
+                if ( $rows )
                 {
                     $countElements = 50;
                     $deletedArray = array();

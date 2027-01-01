@@ -78,7 +78,13 @@ class eZURLObjectLink extends eZPersistentObject
     */
     static function hasObjectLinkList( $urlID )
     {
-        return ( eZURLObjectLink::fetchObjectVersionCount( $urlID ) > 0 );
+        $rows = eZPersistentObject::rowsOrFalse( function () use ( $urlID )
+        {
+            return eZPersistentObject::fetchObjectList( eZURLObjectLink::definition(), array( 'url_id' ), array( 'url_id' => (int)$urlID ),
+                                                        null, array( 'offset' => 0, 'length' => 1 ), false );
+        } );
+        // false: not read, the address may be in use
+        return $rows !== array();
     }
 
     /*!

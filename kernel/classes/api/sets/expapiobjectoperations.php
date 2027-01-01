@@ -433,7 +433,15 @@ class expApiObjectOperations implements expApiOperationProvider
                 throw new expApiProblem( 409, 'The subtree has more objects than [ContentJobSettings] NowLimit: start a content job of the type section (bulk.contentJobs.start).',
                                          'use_content_job' );
         }
-        expContentObjectActions::assignSectionToSubtrees( $allowed, $sectionId, $scope );
+        try
+        {
+            expContentObjectActions::assignSectionToSubtrees( $allowed, $sectionId, $scope );
+        }
+        catch ( RuntimeException $e )
+        {
+            eZDebug::writeError( $e->getMessage(), __METHOD__ );
+            throw new expApiProblem( 503, 'The section was not assigned: the objects below this one could not be read from the database.', 'unavailable' );
+        }
         return array( 'sectionId' => $sectionId, 'nodeId' => (int)$node->attribute( 'node_id' ),
                       'objectId' => (int)$node->attribute( 'contentobject_id' ), 'scope' => $scope );
     }

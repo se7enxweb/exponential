@@ -225,10 +225,16 @@ class eZKeyword
             foreach ( $allKwRows as $kw )
             {
                 $kwID = (int)$kw['id'];
-                $linkCount = $db->aggregate( 'ezkeyword_attribute_link', [
-                    [ '$match' => [ 'keyword_id' => $kwID ] ],
-                    [ '$count' => 'n' ],
-                ] );
+                $linkCount = eZPersistentObject::rowsOrFalse( function () use ( $db, $kwID )
+                {
+                    return $db->aggregate( 'ezkeyword_attribute_link', [
+                        [ '$match' => [ 'keyword_id' => $kwID ] ],
+                        [ '$count' => 'n' ],
+                    ] );
+                } );
+                // not read is not "no links"
+                if ( $linkCount === false )
+                    break;
                 if ( empty( $linkCount ) || $linkCount[0]['n'] == 0 )
                     $db->deleteWhere( 'ezkeyword', [ 'id' => $kwID ] );
             }
@@ -573,12 +579,18 @@ class eZKeyword
             $db->query( 'DELETE FROM ezkeyword_attribute_link WHERE objectattribute_id=' . (int)$attributeID . ' AND version=' . (int)$version );
         foreach ( $ids as $id )
         {
-            if ( $db->databaseName() === 'mongo' )
+            $links = eZPersistentObject::rowsOrFalse( function () use ( $db, $id )
             {
-                if ( !$db->aggregate( 'ezkeyword_attribute_link', [ [ '$match' => [ 'keyword_id' => $id ] ], [ '$limit' => 1 ] ] ) )
-                    $db->deleteWhere( 'ezkeyword', [ 'id' => $id ] );
-            }
-            else if ( !$db->arrayQuery( "SELECT keyword_id FROM ezkeyword_attribute_link WHERE keyword_id=$id", array( 'limit' => 1 ) ) )
+                return $db->databaseName() === 'mongo'
+                     ? $db->aggregate( 'ezkeyword_attribute_link', [ [ '$match' => [ 'keyword_id' => $id ] ], [ '$limit' => 1 ] ] )
+                     : $db->arrayQuery( "SELECT keyword_id FROM ezkeyword_attribute_link WHERE keyword_id=$id", array( 'limit' => 1 ) );
+            } );
+            // false: not read, it may be in use
+            if ( $links !== array() )
+                continue;
+            if ( $db->databaseName() === 'mongo' )
+                $db->deleteWhere( 'ezkeyword', [ 'id' => $id ] );
+            else
                 $db->query( "DELETE FROM ezkeyword WHERE id=$id" );
         }
     }

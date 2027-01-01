@@ -8,6 +8,7 @@
  *  SG-2 TE-2 the trash: move, restore, purge, empty, a move rolled back
  *  SG-3 TE-3 files and images, with the focal point and crop rectangle
  *  SG-4 TE-4 tags with eztags (or the step failing cleanly without it)
+ *  SG-5 the files of a removed version go with it, those another version uses stay
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string), and symfony/yaml; skipped without.
  * Run: php vendor/bin/phpunit --testsuite mongodb-live
@@ -116,6 +117,12 @@ class expMigrationTagAliasTrashFileStepsMongoDBTest extends PHPUnit\Framework\Te
     public function testFilesAndImages()
     {
         $this->checkFilesAndImages( $this->db );
+    }
+
+    /** SG-5 */
+    public function testFilesOfRemovedVersions()
+    {
+        $this->checkFilesOfRemovedVersions( $this->db );
     }
 
     /** SG-4 */

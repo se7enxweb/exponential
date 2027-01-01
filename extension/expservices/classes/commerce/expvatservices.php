@@ -152,6 +152,7 @@ class expVatServices extends expServiceBase
         if ( $t->isDynamic() )
             throw new expServiceException( 'The dynamic VAT type cannot be removed', 409 );
         $id = (int)$t->attribute( 'id' );
+        eZVatType::fetchDependentProductsCount( $id ); // throws when the products cannot be read, before the rules go
         foreach ( eZVatRule::fetchByVatType( $id ) as $rule )
             self::deleteRule( $rule );
         $t->removeThis();

@@ -92,12 +92,12 @@ class eZMediaType extends eZDataType
                 continue;
 
             // Check if there are any other records in ezmedia that point to that fileName.
-            $mediaObjectsWithSameFileName = eZMedia::fetchByFileName( $fileName );
+            $rowsWithSameFileName = eZMedia::countByFileName( $fileName );
 
             $filePath = $orig_dir . "/" . $fileName;
             $file = eZClusterFileHandler::instance( $filePath );
 
-            if ( $file->exists() and count( (array)$mediaObjectsWithSameFileName ) <= 1 )
+            if ( $file->exists() and $rowsWithSameFileName <= 1 )
             {
                 // create dest filename in the same manner as eZHTTPFile::store()
                 // grab file's suffix
@@ -161,7 +161,7 @@ class eZMediaType extends eZDataType
             $checked[$filePath] = true;
 
             // Another row (another version, a copy, any object) still names the file
-            if ( count( (array)eZMedia::fetchByFileName( $fileName ) ) > 0 )
+            if ( eZMedia::countByFileName( $fileName ) > 0 )
                 continue;
 
             $file = eZClusterFileHandler::instance( $filePath );

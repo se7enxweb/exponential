@@ -177,7 +177,15 @@ class expContentCheckReferences
             }
             $builder->index['counts'][$source] = $builder->total() - $before;
         }
-        $builder->resolvePaths();
+        try
+        {
+            $builder->resolvePaths();
+        }
+        catch ( Throwable $e )
+        {
+            eZDebug::writeError( 'Content checks: the objects of the named files could not be read: ' . $e->getMessage(), __METHOD__ );
+            $builder->index['failed'][] = 'files';
+        }
         $builder->index['built'] = time();
         $builder->index['seconds'] = round( microtime( true ) - $start, 2 );
         return $builder->index;
@@ -301,7 +309,7 @@ class expContentCheckReferences
             $in = array();
             foreach ( $chunk as $path )
                 $in[] = "'" . $db->escapeString( $path ) . "'";
-            foreach ( (array)$db->arrayQuery( 'SELECT DISTINCT ezimagefile.filepath AS filepath, ezcontentobject_attribute.contentobject_id AS object_id' .
+            foreach ( expContentCheck::read( 'SELECT DISTINCT ezimagefile.filepath AS filepath, ezcontentobject_attribute.contentobject_id AS object_id' .
                                               ' FROM ezimagefile, ezcontentobject_attribute' .
                                               ' WHERE ezimagefile.filepath IN ( ' . implode( ', ', $in ) . ' )' .
                                               ' AND ezcontentobject_attribute.id = ezimagefile.contentobject_attribute_id' ) as $row )
@@ -317,7 +325,7 @@ class expContentCheckReferences
                 $in = array();
                 foreach ( $chunk as $name )
                     $in[] = "'" . $db->escapeString( $name ) . "'";
-                foreach ( (array)$db->arrayQuery( 'SELECT DISTINCT ' . $table . '.filename AS filename, ezcontentobject_attribute.contentobject_id AS object_id' .
+                foreach ( expContentCheck::read( 'SELECT DISTINCT ' . $table . '.filename AS filename, ezcontentobject_attribute.contentobject_id AS object_id' .
                                                   ' FROM ' . $table . ', ezcontentobject_attribute' .
                                                   ' WHERE ' . $table . '.filename IN ( ' . implode( ', ', $in ) . ' )' .
                                                   ' AND ezcontentobject_attribute.id = ' . $table . '.contentobject_attribute_id' ) as $row )
@@ -802,7 +810,7 @@ class expContentCheckReferences
         $after = 0;
         while ( true )
         {
-            $rows = $db->arrayQuery( 'SELECT ezcontentobject_attribute.id AS id, ezcontentobject_attribute.contentobject_id AS object_id,' .
+            $rows = expContentCheck::read( 'SELECT ezcontentobject_attribute.id AS id, ezcontentobject_attribute.contentobject_id AS object_id,' .
                                      ' ezcontentobject_attribute.data_type_string AS datatype, ezcontentobject_attribute.data_int AS data_int,' .
                                      ' ezcontentobject_attribute.data_text AS data_text, ezcontentobject_attribute.version AS version' .
                                      ' FROM ezcontentobject_attribute, ezcontentobject, ezcontentobject_version' .
@@ -837,7 +845,7 @@ class expContentCheckReferences
         $after = 0;
         while ( true )
         {
-            $rows = $db->arrayQuery( 'SELECT id, url FROM ezurl WHERE id > ' . (int)$after . ' ORDER BY id ASC', array( 'offset' => 0, 'limit' => 5000 ) );
+            $rows = expContentCheck::read( 'SELECT id, url FROM ezurl WHERE id > ' . (int)$after . ' ORDER BY id ASC', array( 'offset' => 0, 'limit' => 5000 ) );
             if ( !is_array( $rows ) || !$rows )
                 break;
             foreach ( $rows as $row )
@@ -848,12 +856,12 @@ class expContentCheckReferences
             if ( count( $rows ) < 5000 )
                 break;
         }
-        $aliases = (array)$db->arrayQuery( "SELECT action, text FROM ezurlalias_ml WHERE is_alias = 1 AND action LIKE 'eznode:%'" );
+        $aliases = expContentCheck::read( "SELECT action, text FROM ezurlalias_ml WHERE is_alias = 1 AND action LIKE 'eznode:%'" );
         foreach ( array_merge( $aliases, expExtraLanguageURLAlias::find( array( 'is_alias' => 1, 'action_type' => 'eznode' ) ) ) as $row )
             $this->add( 'node', (int)substr( (string)$row['action'], 7 ), 0, 'custom URL alias "' . $row['text'] . '"' );
         if ( self::tableExists( 'ezurlwildcard' ) )
         {
-            foreach ( (array)$db->arrayQuery( 'SELECT source_url, destination_url FROM ezurlwildcard' ) as $row )
+            foreach ( expContentCheck::read( 'SELECT source_url, destination_url FROM ezurlwildcard' ) as $row )
             {
                 $this->addAll( self::textReferences( 'href="/' . ltrim( (string)$row['destination_url'], '/' ) . '"' ), 0, 'URL wildcard ' . $row['source_url'] );
                 $this->add( 'path', (string)$row['destination_url'], 0, 'URL wildcard ' . $row['source_url'] );
@@ -872,7 +880,7 @@ class expContentCheckReferences
         $db = eZDB::instance();
         if ( self::tableExists( 'explayouts_collection_item' ) )
         {
-            foreach ( (array)$db->arrayQuery( 'SELECT ezi.id AS id, ezi.value_id AS value_id, ezi.value_type AS value_type, c.block_id AS block_id' .
+            foreach ( expContentCheck::read( 'SELECT ezi.id AS id, ezi.value_id AS value_id, ezi.value_type AS value_type, c.block_id AS block_id' .
                                               ' FROM explayouts_collection_item ezi LEFT JOIN explayouts_collection c ON c.id = ezi.collection_id' ) as $row )
             {
                 $label = 'layout block ' . (int)$row['block_id'] . ', collection item ' . (int)$row['id'];
@@ -897,12 +905,12 @@ class expContentCheckReferences
         }
         // where each layout is used: its rules' targets and class conditions, and whether it is shared
         $blockLayouts = array();
-        foreach ( (array)$db->arrayQuery( 'SELECT id, layout_id FROM explayouts_block' ) as $row )
+        foreach ( expContentCheck::read( 'SELECT id, layout_id FROM explayouts_block' ) as $row )
             $blockLayouts[(int)$row['id']] = (int)$row['layout_id'];
         $sharedLayouts = array();
         if ( self::tableExists( 'explayouts_layout' ) )
         {
-            foreach ( (array)$db->arrayQuery( 'SELECT id, shared FROM explayouts_layout' ) as $row )
+            foreach ( expContentCheck::read( 'SELECT id, shared FROM explayouts_layout' ) as $row )
             {
                 if ( (int)$row['shared'] === 1 )
                     $sharedLayouts[(int)$row['id']] = true;
@@ -912,11 +920,11 @@ class expContentCheckReferences
         if ( self::tableExists( 'explayouts_rule' ) )
         {
             $rules = array();
-            foreach ( (array)$db->arrayQuery( 'SELECT id, layout_id FROM explayouts_rule' ) as $row )
+            foreach ( expContentCheck::read( 'SELECT id, layout_id FROM explayouts_rule' ) as $row )
                 $rules[(int)$row['id']] = array( 'layout' => (int)$row['layout_id'], 'targets' => array(), 'classes' => array() );
             if ( self::tableExists( 'explayouts_rule_target' ) )
             {
-                foreach ( (array)$db->arrayQuery( 'SELECT rule_id, target_type, target_value FROM explayouts_rule_target' ) as $row )
+                foreach ( expContentCheck::read( 'SELECT rule_id, target_type, target_value FROM explayouts_rule_target' ) as $row )
                 {
                     if ( isset( $rules[(int)$row['rule_id']] ) )
                         $rules[(int)$row['rule_id']]['targets'][] = array( (string)$row['target_type'], (string)$row['target_value'] );
@@ -924,7 +932,7 @@ class expContentCheckReferences
             }
             if ( self::tableExists( 'explayouts_rule_condition' ) )
             {
-                foreach ( (array)$db->arrayQuery( "SELECT rule_id, condition_value FROM explayouts_rule_condition WHERE condition_type = 'class'" ) as $row )
+                foreach ( expContentCheck::read( "SELECT rule_id, condition_value FROM explayouts_rule_condition WHERE condition_type = 'class'" ) as $row )
                 {
                     $classes = json_decode( (string)$row['condition_value'], true );
                     if ( isset( $rules[(int)$row['rule_id']] ) && is_array( $classes ) )
@@ -936,7 +944,7 @@ class expContentCheckReferences
         }
         if ( self::tableExists( 'explayouts_collection_query' ) )
         {
-            foreach ( (array)$db->arrayQuery( 'SELECT q.id AS id, q.parameters AS parameters, c.block_id AS block_id' .
+            foreach ( expContentCheck::read( 'SELECT q.id AS id, q.parameters AS parameters, c.block_id AS block_id' .
                                               ' FROM explayouts_collection_query q LEFT JOIN explayouts_collection c ON c.id = q.collection_id' ) as $row )
             {
                 $label = 'layout block ' . (int)$row['block_id'] . ', dynamic collection ' . (int)$row['id'];
@@ -963,7 +971,7 @@ class expContentCheckReferences
             $after = 0;
             while ( true )
             {
-                $rows = $db->arrayQuery( 'SELECT id, block_id, name, value FROM explayouts_block_parameter WHERE id > ' . (int)$after .
+                $rows = expContentCheck::read( 'SELECT id, block_id, name, value FROM explayouts_block_parameter WHERE id > ' . (int)$after .
                                          " AND value IS NOT NULL AND value <> '' ORDER BY id ASC", array( 'offset' => 0, 'limit' => 5000 ) );
                 if ( !is_array( $rows ) || !$rows )
                     break;
@@ -979,7 +987,7 @@ class expContentCheckReferences
         }
         if ( self::tableExists( 'explayouts_rule_target' ) )
         {
-            foreach ( (array)$db->arrayQuery( 'SELECT id, rule_id, target_type, target_value FROM explayouts_rule_target' ) as $row )
+            foreach ( expContentCheck::read( 'SELECT id, rule_id, target_type, target_value FROM explayouts_rule_target' ) as $row )
                 $this->addAll( self::ruleTargetReferences( (string)$row['target_type'], (string)$row['target_value'] ), 0,
                                'layout rule ' . (int)$row['rule_id'] . ', target ' . $row['target_type'] );
         }
@@ -1046,7 +1054,7 @@ class expContentCheckReferences
     protected function fromRoles()
     {
         $db = eZDB::instance();
-        foreach ( (array)$db->arrayQuery( "SELECT role_id, limit_identifier, limit_value FROM ezuser_role WHERE limit_value IS NOT NULL AND limit_value <> ''" ) as $row )
+        foreach ( expContentCheck::read( "SELECT role_id, limit_identifier, limit_value FROM ezuser_role WHERE limit_value IS NOT NULL AND limit_value <> ''" ) as $row )
         {
             if ( stripos( (string)$row['limit_identifier'], 'subtree' ) === false )
                 continue;
@@ -1054,7 +1062,7 @@ class expContentCheckReferences
             if ( $ids )
                 $this->add( 'node', end( $ids ), 0, 'role ' . (int)$row['role_id'] . ' assigned with a subtree limitation' );
         }
-        foreach ( (array)$db->arrayQuery( 'SELECT ezpolicy_limitation.identifier AS identifier, ezpolicy_limitation_value.value AS value, ezpolicy_limitation.policy_id AS policy_id' .
+        foreach ( expContentCheck::read( 'SELECT ezpolicy_limitation.identifier AS identifier, ezpolicy_limitation_value.value AS value, ezpolicy_limitation.policy_id AS policy_id' .
                                           ' FROM ezpolicy_limitation, ezpolicy_limitation_value' .
                                           ' WHERE ezpolicy_limitation_value.limitation_id = ezpolicy_limitation.id' ) as $row )
         {
@@ -1109,7 +1117,7 @@ class expContentCheckReferences
     {
         if ( !self::tableExists( 'cjwnl_article_pool' ) )
             return;
-        foreach ( (array)eZDB::instance()->arrayQuery( 'SELECT id, parent_node_id_array_string, class_identifier_array_string FROM cjwnl_article_pool' ) as $row )
+        foreach ( expContentCheck::read( 'SELECT id, parent_node_id_array_string, class_identifier_array_string FROM cjwnl_article_pool' ) as $row )
         {
             $nodes = self::idsOf( $row['parent_node_id_array_string'] );
             if ( !$nodes )

@@ -620,7 +620,8 @@ Missing files and their resolutions; only `--fix` changes anything, and `--dry-r
 not be done.
 
 The lists are those of the user given by `--login` (default `admin`). Exit code 0 when nothing is found, 1 when
-something is, 2 on an error. On a very large installation set `BuildOnRequest=false` and run the cronjob part
+something is, 2 on an error and when a storage scan could not read every reference (it says that it is incomplete).
+On a very large installation set `BuildOnRequest=false` and run the cronjob part
 `contentcheck` (`php runcronjobs.php contentcheck`) more often than `IndexTTL`.
 
 ## Performance

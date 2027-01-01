@@ -42,7 +42,7 @@ class Contentcheck extends \Exponential\Runnable\Command
                                  "only from the one other version with the same picture (file name, type and size in pixels) and\n" .
                                  "lists the rest as no_exact_source; name such a field version with --items to restore it anyway.\n" .
                                  "The lists are those of the user given by --login (default admin): what that user may read.\n" .
-                                 "Exit code: 0 nothing found, 1 something found, 2 error.",
+                                 "Exit code: 0 nothing found, 1 something found, 2 error or a storage scan that could not read everything.",
                 'use-session'    => false,
                 'use-modules'    => true,
                 'use-extensions' => true
@@ -176,7 +176,7 @@ class Contentcheck extends \Exponential\Runnable\Command
         if ( !empty( $options['json'] ) )
         {
             $cli->output( json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
-            $this->shutdown( isset( $report['fix'] ) && $report['fix']['failed'] ? 2 : ( $found ? 1 : 0 ) );
+            $this->shutdown( isset( $report['fix'] ) && $report['fix']['failed'] || self::scanIncomplete( $report ) ? 2 : ( $found ? 1 : 0 ) );
             return;
         }
         if ( isset( $report['index'] ) )
@@ -238,7 +238,18 @@ class Contentcheck extends \Exponential\Runnable\Command
         }
         if ( $writes && $dryRun )
             $cli->output( 'PASS: the plan above (dry run, nothing changed; --apply writes)' );
-        $this->shutdown( isset( $report['fix'] ) && $report['fix']['failed'] ? 2 : ( $found ? 1 : 0 ) );
+        $this->shutdown( isset( $report['fix'] ) && $report['fix']['failed'] || self::scanIncomplete( $report ) ? 2 : ( $found ? 1 : 0 ) );
+    }
+
+    /**
+     * Whether the storage scan of the report could not read every reference: what it lists is not the whole answer.
+     *
+     * @param array $report
+     * @return bool
+     */
+    public static function scanIncomplete( array $report )
+    {
+        return isset( $report['storage'] ) && $report['storage']['index'] !== 'ok';
     }
 
     /**

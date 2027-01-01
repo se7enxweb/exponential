@@ -412,6 +412,7 @@ class expContentCheckStorage
      * @param string[] $paths paths from the installation (var/<site>/storage/...)
      * @param array|null $index the reference index (expContentCheckReferences::index()); null: not consulted
      * @return array path => array( 'object_id' => int, 'how' => imagefile|imagexml|binaryfile|media|index )
+     * @throws RuntimeException when the database could not be read: then no file may be called unused
      */
     public static function usedAmong( array $paths, $index = null )
     {
@@ -425,7 +426,7 @@ class expContentCheckStorage
             $in = array();
             foreach ( $chunk as $path )
                 $in[] = "'" . $db->escapeString( $path ) . "'";
-            foreach ( (array)$db->arrayQuery( 'SELECT ezimagefile.filepath AS filepath, MIN( ezcontentobject_attribute.contentobject_id ) AS object_id' .
+            foreach ( expContentCheck::read( 'SELECT ezimagefile.filepath AS filepath, MIN( ezcontentobject_attribute.contentobject_id ) AS object_id' .
                                               ' FROM ezimagefile LEFT JOIN ezcontentobject_attribute' .
                                               ' ON ezcontentobject_attribute.id = ezimagefile.contentobject_attribute_id' .
                                               ' WHERE ezimagefile.filepath IN ( ' . implode( ', ', $in ) . ' )' .
@@ -447,7 +448,7 @@ class expContentCheckStorage
         }
         foreach ( array_chunk( array_keys( $byAttribute ), 200 ) as $chunk )
         {
-            foreach ( (array)$db->arrayQuery( 'SELECT id, contentobject_id, data_text FROM ezcontentobject_attribute' .
+            foreach ( expContentCheck::read( 'SELECT id, contentobject_id, data_text FROM ezcontentobject_attribute' .
                                               ' WHERE id IN ( ' . expContentCheck::inList( $chunk ) . ' )' ) as $row )
             {
                 foreach ( $byAttribute[(int)$row['id']] as $path )
@@ -474,7 +475,7 @@ class expContentCheckStorage
                 $in = array();
                 foreach ( $chunk as $name )
                     $in[] = "'" . $db->escapeString( (string)$name ) . "'";
-                foreach ( (array)$db->arrayQuery( 'SELECT ' . $table . '.filename AS filename, MIN( ezcontentobject_attribute.contentobject_id ) AS object_id' .
+                foreach ( expContentCheck::read( 'SELECT ' . $table . '.filename AS filename, MIN( ezcontentobject_attribute.contentobject_id ) AS object_id' .
                                                   ' FROM ' . $table . ' LEFT JOIN ezcontentobject_attribute' .
                                                   ' ON ezcontentobject_attribute.id = ' . $table . '.contentobject_attribute_id' .
                                                   ' AND ezcontentobject_attribute.version = ' . $table . '.version' .
@@ -636,12 +637,26 @@ class expContentCheckStorage
         $index = $state['index'] === 'none' || $state['index'] === 'missing' ? null : expContentCheckReferences::index();
         do
         {
-            if ( $state['phase'] === 'files' )
-                $state = $state['cluster'] !== '' ? self::stepCluster( $state, $index ) : self::stepFiles( $state, $index );
-            else if ( $state['phase'] === 'images' )
-                $state = self::stepImages( $state );
-            else if ( $state['phase'] === 'binaries' )
-                $state = self::stepBinaries( $state );
+            try
+            {
+                if ( $state['phase'] === 'files' )
+                    $state = $state['cluster'] !== '' ? self::stepCluster( $state, $index ) : self::stepFiles( $state, $index );
+                else if ( $state['phase'] === 'images' )
+                    $state = self::stepImages( $state );
+                else if ( $state['phase'] === 'binaries' )
+                    $state = self::stepBinaries( $state );
+            }
+            catch ( RuntimeException $e )
+            {
+                // nobody can say which files are used: the scan ends and lists no file as an orphan
+                eZDebug::writeError( 'Content checks: the storage scan stopped: ' . $e->getMessage(), __METHOD__ );
+                $state['errors'][] = 'database';
+                $state['index'] = 'incomplete';
+                $state['orphans'] = array();
+                $state['counts']['orphans'] = 0;
+                $state['counts']['orphan_bytes'] = 0;
+                $state['phase'] = 'done';
+            }
             if ( $state['phase'] === 'done' )
                 break;
         }
@@ -757,7 +772,7 @@ class expContentCheckStorage
             $state['phase'] = 'images';
             return $state;
         }
-        $rows = (array)$db->arrayQuery( 'SELECT name, size, mtime FROM ' . $table .
+        $rows = expContentCheck::read( 'SELECT name, size, mtime FROM ' . $table .
                                         " WHERE name LIKE '" . $db->escapeString( $storage ) . "/%'" .
                                         " AND name > '" . $db->escapeString( (string)$state['cursor'] ) . "' AND expired = 0 ORDER BY name",
                                         array( 'limit' => self::batchSize() ) );
@@ -867,7 +882,7 @@ class expContentCheckStorage
     {
         $db = eZDB::instance();
         $ids = array();
-        foreach ( (array)$db->arrayQuery( "SELECT id FROM ezcontentobject_attribute WHERE data_type_string = 'ezimage' AND id > " . (int)$state['after'] .
+        foreach ( expContentCheck::read( "SELECT id FROM ezcontentobject_attribute WHERE data_type_string = 'ezimage' AND id > " . (int)$state['after'] .
                                           ' GROUP BY id ORDER BY id', array( 'limit' => 200 ) ) as $row )
             $ids[] = (int)$row['id'];
         if ( !$ids )
@@ -879,7 +894,7 @@ class expContentCheckStorage
         }
         $state['after'] = max( $ids );
         $storage = (string)$state['storage'];
-        foreach ( (array)$db->arrayQuery( 'SELECT a.id, a.contentobject_id, a.data_text FROM ezcontentobject_attribute a, ezcontentobject_version v' .
+        foreach ( expContentCheck::read( 'SELECT a.id, a.contentobject_id, a.data_text FROM ezcontentobject_attribute a, ezcontentobject_version v' .
                                           ' WHERE a.id IN ( ' . expContentCheck::inList( $ids ) . ' )' .
                                           ' AND v.contentobject_id = a.contentobject_id AND v.version = a.version' .
                                           ' AND v.status IN ( ' . implode( ', ', expContentCheck::REFERENCE_VERSION_STATUSES ) . ' )' ) as $row )
@@ -908,7 +923,7 @@ class expContentCheckStorage
         $storage = (string)$state['storage'];
         $table = isset( $state['table'] ) && $state['table'] === 'ezmedia' ? 'ezmedia' : 'ezbinaryfile';
         $ids = array();
-        foreach ( (array)$db->arrayQuery( 'SELECT contentobject_attribute_id AS id FROM ' . $table . ' WHERE contentobject_attribute_id > ' . (int)$state['after'] .
+        foreach ( expContentCheck::read( 'SELECT contentobject_attribute_id AS id FROM ' . $table . ' WHERE contentobject_attribute_id > ' . (int)$state['after'] .
                                           ' GROUP BY contentobject_attribute_id ORDER BY contentobject_attribute_id', array( 'limit' => 200 ) ) as $row )
             $ids[] = (int)$row['id'];
         if ( !$ids )
@@ -925,7 +940,7 @@ class expContentCheckStorage
         $state['after'] = max( $ids );
         $types = null;
         $seen = array();
-        foreach ( (array)$db->arrayQuery( 'SELECT t.filename, t.mime_type, a.contentobject_id FROM ' . $table . ' t' .
+        foreach ( expContentCheck::read( 'SELECT t.filename, t.mime_type, a.contentobject_id FROM ' . $table . ' t' .
                                           ' LEFT JOIN ezcontentobject_attribute a ON a.id = t.contentobject_attribute_id AND a.version = t.version' .
                                           ' WHERE t.contentobject_attribute_id IN ( ' . expContentCheck::inList( $ids ) . ' )' ) as $row )
         {

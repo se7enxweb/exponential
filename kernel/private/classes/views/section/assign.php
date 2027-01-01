@@ -104,7 +104,15 @@ class Assign extends \Exponential\Runnable\ModuleView
                             }
 
                             // as the content job: objects below an item the user may not assign the section to keep theirs
-                            \expContentObjectActions::assignSectionToSubtrees( $allowedNodeIDList, $SectionID, $sectionScope );
+                            try
+                            {
+                                \expContentObjectActions::assignSectionToSubtrees( $allowedNodeIDList, $SectionID, $sectionScope );
+                            }
+                            catch ( \RuntimeException $e )
+                            {
+                                \eZDebug::writeError( $e->getMessage(), 'section/assign' );
+                                return $this->viewResult( \eZSection::notAssignedResult( $section ), null );
+                            }
                             if ( count( $deniedNodeIDList ) > 0 )
                             {
                                 $tpl = \eZTemplate::factory();

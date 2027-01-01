@@ -135,12 +135,12 @@ class eZBinaryFileType extends eZDataType
                 continue;
 
             // Check if there are any other records in ezbinaryfile that point to that fileName.
-            $binaryObjectsWithSameFileName = eZBinaryFile::fetchByFileName( $fileName );
+            $rowsWithSameFileName = eZBinaryFile::countByFileName( $fileName );
 
             $filePath = $orig_dir . "/" . $fileName;
             $file = eZClusterFileHandler::instance( $filePath );
 
-            if ( $file->exists() and count( (array)$binaryObjectsWithSameFileName ) <= 1 )
+            if ( $file->exists() and $rowsWithSameFileName <= 1 )
             {
                 // create dest filename in the same manner as eZHTTPFile::store()
                 // grab file's suffix
@@ -187,12 +187,12 @@ class eZBinaryFileType extends eZDataType
                     continue;
 
                 // Check if there are any other records in ezbinaryfile that point to that fileName.
-                $binaryObjectsWithSameFileName = eZBinaryFile::fetchByFileName( $fileName );
+                $rowsWithSameFileName = eZBinaryFile::countByFileName( $fileName );
 
                 $filePath = $orig_dir . "/" . $fileName;
                 $file = eZClusterFileHandler::instance( $filePath );
 
-                if ( $file->exists() and count( (array)$binaryObjectsWithSameFileName ) < 1 )
+                if ( $file->exists() and $rowsWithSameFileName < 1 )
                     $file->delete();
             }
         }
@@ -213,12 +213,12 @@ class eZBinaryFileType extends eZDataType
                 if ( eZBinaryFile::isSafeFileName( $fileName ) )
                 {
                     // Check if there are any other records in ezbinaryfile that point to that fileName.
-                    $binaryObjectsWithSameFileName = eZBinaryFile::fetchByFileName( $fileName );
+                    $rowsWithSameFileName = eZBinaryFile::countByFileName( $fileName );
 
                     $filePath = $orig_dir . "/" . $fileName;
                     $file = eZClusterFileHandler::instance( $filePath );
 
-                    if ( $file->exists() and count( (array)$binaryObjectsWithSameFileName ) < 1 )
+                    if ( $file->exists() and $rowsWithSameFileName < 1 )
                         $file->delete();
                 }
             }

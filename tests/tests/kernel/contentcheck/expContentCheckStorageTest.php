@@ -29,6 +29,8 @@
  *  CS-15  the scope buttons (Whole tree, Websites, Media) and the second row of sites and sections: visible children
  *         only, in order, the first N and "More", the current one and the one the start location lies in; the picker
  *         at another level; the links keep plain filters only; one template in both designs
+ *  CS-16  a database that does not answer: no file is called unused, a scan lists no orphans and says that it is
+ *         incomplete, the quarantine refuses every file
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -342,6 +344,66 @@ class expContentCheckStorageTest extends PHPUnit\Framework\TestCase
         $this->assertFileDoesNotExist( $root . '/2026-10-16/images/a/two.jpg' );
         $this->assertFileExists( $this->dir . '/outside.txt', 'a link is never followed' );
         $this->assertFileExists( $storage . '/images/a/two.jpg', 'the storage is never touched by a delete' );
+    }
+
+    /** CS-16 */
+    public function testNothingIsUnusedWhenTheDatabaseDoesNotAnswer()
+    {
+        $this->dir = sys_get_temp_dir() . '/cs16-' . bin2hex( random_bytes( 6 ) );
+        $storage = $this->dir . '/site/storage';
+        mkdir( $storage . '/original/application', 0777, true );
+        $file = 'original/application/0123456789abcdef.pdf';
+        file_put_contents( $storage . '/' . $file, 'in use' );
+        touch( $storage . '/' . $file, time() - 400 * 86400 );
+        expContentCheckStorage::setTestStorage( $storage );
+        expContentCheckStorage::setTestState( false );
+        $index = array( 'built' => time(), 'failed' => array(), 'storage' => array() );
+        expContentCheckReferences::setTestIndex( $index );
+        expContentCheckQuarantine::setTestIndex( $index );
+        $before = isset( $GLOBALS['eZDBGlobalInstance'] ) ? $GLOBALS['eZDBGlobalInstance'] : null;
+        $db = new class( array() ) extends eZNullDB
+        {
+            public $answer = array();
+
+            public function __construct( $parameters )
+            {
+            }
+
+            function arrayQuery( $sql, $params = array(), $server = false )
+            {
+                return $this->answer;
+            }
+
+            function escapeString( $str )
+            {
+                return $str;
+            }
+
+            function errorMessage()
+            {
+                return 'too large';
+            }
+        };
+        eZDB::setInstance( $db );
+        try
+        {
+            $this->assertSame( array( $file ), expContentCheckQuarantine::plan( 'quarantine', array( $file ) )['allowed'], 'nothing uses it' );
+            $state = expContentCheckStorage::scanAll();
+            $this->assertSame( array( 1, 'ok' ), array( $state['counts']['orphans'], $state['index'] ) );
+
+            $db->answer = false;
+            $plan = expContentCheckQuarantine::plan( 'quarantine', array( $file ) );
+            $this->assertSame( array( array(), 'no_index' ), array( $plan['allowed'], $plan['items'][0]['reason'] ) );
+            $state = expContentCheckStorage::scanAll();
+            $this->assertSame( array( 0, array(), 'incomplete', array( 'database' ) ),
+                               array( $state['counts']['orphans'], $state['orphans'], $state['index'], $state['errors'] ) );
+        }
+        finally
+        {
+            eZDB::setInstance( $before );
+            expContentCheckReferences::setTestIndex( null );
+            expContentCheckQuarantine::setTestIndex( null );
+        }
     }
 
     /** CS-11 */

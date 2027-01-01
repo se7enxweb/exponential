@@ -10,6 +10,8 @@
  *         address or of a folder can be taken; a new name of the page does not touch them
  *  UE-04  an address in a language the site does not have is not found; one that is always available is
  *  UE-05  an object state and its group come back once, in the first language of the site they have
+ *  UE-06  the address of a page below one whose address is always available while its name, or the object itself, is not
+ *         (the start page in a database the platform's installer made), on a site without the language of that page
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
  *
@@ -203,5 +205,35 @@ class eZURLAliasMLEveryEngineTest extends PHPUnit\Framework\TestCase
             $this->assertSame( array( $states[1] ), $names( eZContentObjectState::fetchByGroup( 5, 1, 1 ) ), "$codes: the second of them" );
             $this->assertSame( $states[0], $names( array( eZContentObjectState::fetchByIdentifier( 'open', 5 ) ) )[0], $codes );
         }
+    }
+
+    /** UE-06 */
+    public function testAPageBelowOneThatHasNoNameForTheSite()
+    {
+        $this->named( 'News', 60, 'eng-US', 0, true );
+        $this->named( 'Team', 61, 'eng-US', $this->elementID( 60 ), true );
+        $this->assertSame( array( array( 'News' => '3' ), array( 'Team' => '3' ) ), array( $this->rows( 60 ), $this->rows( 61 ) ) );
+        // object and name of the upper page: as they should be, the name not always available, neither of them
+        foreach ( array( array( 3, 3 ), array( 3, 2 ), array( 2, 2 ) ) as $i => list( $mask, $name ) )
+        {
+            $this->db->query( 'DELETE FROM ezcontentobject_tree' );
+            foreach ( array( array( 60, $mask, $name ), array( 61, 3, 3 ) ) as list( $node, $objectMask, $nameLanguage ) )
+            {
+                $id = $node + 100 * ( $i + 1 );
+                $this->db->query( "INSERT INTO ezcontentobject ( id, contentclass_id, current_version, status, name, remote_id, language_mask, initial_language_id ) VALUES ( $id, 1, 1, 1, 'n', 'ue$id', $objectMask, 2 )" );
+                $this->db->query( "INSERT INTO ezcontentobject_name ( contentobject_id, content_version, content_translation, real_translation, language_id, name ) VALUES ( $id, 1, 'eng-US', 'eng-US', $nameLanguage, 'n' )" );
+                $this->db->query( "INSERT INTO ezcontentobject_tree ( node_id, contentobject_id, contentobject_version, path_string ) VALUES ( $node, $id, 1, '/$node/' )" );
+            }
+            foreach ( array( 'eng-US', 'fre-FR' ) as $code )
+            {
+                eZContentLanguage::setPrioritizedLanguages( array( $code ) );
+                eZURLAliasML::$PathByActionListCache = array();
+                $this->assertSame( 'News/Team', eZURLAliasML::fetchPathByActionList( 'eznode', array( 60, 61 ) ), "$code, object $mask, name $name" );
+            }
+        }
+        // without the "always available" bit of the address there is no path for the site
+        $this->db->query( "UPDATE ezurlalias_ml SET lang_mask = 2 WHERE action = 'eznode:61'" );
+        eZURLAliasML::$PathByActionListCache = array();
+        $this->assertNull( eZURLAliasML::fetchPathByActionList( 'eznode', array( 60, 61 ) ) );
     }
 }

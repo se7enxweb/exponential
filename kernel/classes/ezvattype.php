@@ -145,6 +145,8 @@ class eZVatType extends eZPersistentObject
 
         $db = eZDB::instance();
         $rslt = $db->arrayQuery( $query );
+        if ( !isset( $rslt[0]['count'] ) )
+            throw new RuntimeException( "Could not read which products use the VAT type $vatID" );
         $nProducts = $rslt[0]['count'];
         return $nProducts;
     }
@@ -167,6 +169,8 @@ class eZVatType extends eZPersistentObject
 
         $db = eZDB::instance();
         $rslt = $db->arrayQuery( $query );
+        if ( !isset( $rslt[0]['count'] ) )
+            throw new RuntimeException( "Could not read which classes use the VAT type $vatID" );
         $nClasses = $rslt[0]['count'];
         return $nClasses;
     }
@@ -181,7 +185,7 @@ class eZVatType extends eZPersistentObject
     }
 
     /**
-     * Change VAT type in all products from $oldVAT to the default VAT of a product class.
+     * Change VAT type in all products, in each version that has it, from $oldVAT to the default VAT of a product class.
      *
      * \private
      * \static
@@ -195,30 +199,39 @@ class eZVatType extends eZPersistentObject
         try
         {
 
+            // Every version with the type in its own price field, also an older one or a draft, and the default of the
+            // stored class (version 0), not of a draft of it
             $selectProductsQuery =
-                "SELECT coa.id, data_text, cca.data_float1 AS default_vat " .
-                "FROM ezcontentclass cc, ezcontentclass_attribute cca, ezcontentobject_attribute coa, ezcontentobject co " .
+                "SELECT coa.id, coa.version, coa.data_text, cca.data_float1 AS default_vat " .
+                "FROM ezcontentclass_attribute cca, ezcontentobject_attribute coa " .
                 "WHERE " .
-                "cc.id=cca.contentclass_id AND " .
                 "cca.id=coa.contentclassattribute_id AND " .
-                "coa.contentobject_id=co.id AND  " .
-                "coa.version=co.current_version AND " .
-                "cca.data_type_string IN ('ezprice', 'ezmultiprice') " .
-                "AND data_text LIKE '$oldVAT,%'";
+                "cca.version=0 AND " .
+                "cca.data_type_string IN ('ezprice', 'ezmultiprice') AND " .
+                "coa.data_text LIKE '$oldVAT,%'";
 
-            // Fetch the attributes by small portions to avoid memory overflow.
-            for ( $offset = 0; true; $offset += 50 )
+            // Fetch the attributes by small portions to avoid memory overflow. Each portion starts after the last row: a
+            // changed row no longer fits the query, so counting rows would leave out as many as were changed.
+            $lastID = 0;
+            $lastVersion = 0;
+            while ( true )
             {
-                $rows = $db->arrayQuery( $selectProductsQuery, array( 'offset' => $offset, 'limit' => 50 ) );
+                $rows = $db->arrayQuery( $selectProductsQuery .
+                                         " AND ( coa.id > $lastID OR ( coa.id = $lastID AND coa.version > $lastVersion ) ) ORDER BY coa.id, coa.version",
+                                         array( 'offset' => 0, 'limit' => 50 ) );
+                if ( !is_array( $rows ) )
+                    throw new RuntimeException( "Could not read which products use the VAT type $oldVAT" );
                 if ( !$rows )
                     break;
 
                 foreach ( $rows as $row )
                 {
+                    $lastID = (int)$row['id'];
+                    $lastVersion = (int)$row['version'];
                     list( $oldVatType, $vatExInc ) = explode( ',', $row['data_text'], 2 );
                     $updateQuery = "UPDATE ezcontentobject_attribute " .
-                                   "SET data_text = '" . $row['default_vat'] . ",$vatExInc' " .
-                                   "WHERE id=" . $row['id'];
+                                   "SET data_text = '" . (int)$row['default_vat'] . "," . $db->escapeString( $vatExInc ) . "' " .
+                                   "WHERE id=$lastID AND version=$lastVersion";
                     $db->query( $updateQuery );
                 }
 
@@ -258,10 +271,13 @@ class eZVatType extends eZPersistentObject
      * \param $vatID id of VAT type to remove.
      * \public
      * \static
+     * @throws RuntimeException when the products that use it could not be read: nothing is removed then
      */
     function removeThis()
     {
         $vatID = $this->ID;
+        // throws when the products cannot be read, before the rules are gone: not every database takes that back
+        eZVatType::fetchDependentProductsCount( $vatID );
         $db = eZDB::instance();
         $db->begin();
         try

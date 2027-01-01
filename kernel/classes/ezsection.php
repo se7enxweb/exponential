@@ -270,6 +270,25 @@ class eZSection extends eZPersistentObject
     }
 
     /**
+     * The page that says that $section was not assigned because the database could not be read (the RuntimeException
+     * of applyTo()): $Result of a view.
+     *
+     * @param eZSection $section
+     * @param string $backURI where its button goes
+     * @return array
+     */
+    public static function notAssignedResult( eZSection $section, $backURI = '/section/list' )
+    {
+        $tpl = eZTemplate::factory();
+        $tpl->setVariable( 'section_name', $section->attribute( 'name' ) );
+        $tpl->setVariable( 'error_number', 4 );
+        $tpl->setVariable( 'back_uri', $backURI );
+        return array( 'content' => $tpl->fetch( 'design:section/assign_notification.tpl' ),
+                      'path' => array( array( 'url' => false, 'text' => ezpI18n::tr( 'kernel/section', 'Sections' ) ),
+                                       array( 'url' => false, 'text' => ezpI18n::tr( 'kernel/section', 'Assign section' ) ) ) );
+    }
+
+    /**
      * applyTo(), except for a subtree too large to change in the request: when $object has one location and the
      * subtree below it has more nodes than content.ini [ContentJobSettings] NowLimit, the content job 'section' does
      * the work in the background, in batches, and this returns the job (the caller redirects to /content/job/<id>).
@@ -279,6 +298,7 @@ class eZSection extends eZPersistentObject
      * @param eZContentObject $object
      * @param string $scope SCOPE_*
      * @return expContentJob|false|null the job that was started, else what applyTo() returned
+     * @throws RuntimeException as applyTo()
      */
     public function applyToOrStartJob( eZContentObject $object, $scope = self::SCOPE_SUBTREE )
     {
@@ -316,6 +336,8 @@ class eZSection extends eZPersistentObject
      * @param eZContentObject $object
      * @param string $scope
      * @return false|null false when the user may not assign the section or $scope is not known
+     * @throws RuntimeException SCOPE_INHERITED only: when the database could not be read, before anything changed; a
+     *                          view shows notAssignedResult() then
      */
     public function applyTo( eZContentObject $object, $scope = self::SCOPE_SUBTREE )
     {
@@ -357,45 +379,55 @@ class eZSection extends eZPersistentObject
 
         $db = eZDB::instance();
         $db->begin();
-        if ( !empty( $assignedNodes ) )
+        try
         {
-            if ( eZOperationHandler::operationIsAvailable( "content_updatesection" ) )
+            if ( !empty( $assignedNodes ) )
             {
-                foreach ( $assignedNodes as $node )
+                if ( eZOperationHandler::operationIsAvailable( "content_updatesection" ) )
                 {
-                    eZOperationHandler::execute(
-                        "content",
-                        "updatesection",
-                        array(
-                            "node_id" => $node->attribute( "node_id" ),
-                            "selected_section_id" => $sectionID,
-                            "update_search_indexes" => false,
-                            "scope" => $scope,
-                            "old_section_id" => $oldSectionID,
-                            "check_access" => true
-                        ),
-                        null,
-                        true
-                    );
+                    foreach ( $assignedNodes as $node )
+                    {
+                        eZOperationHandler::execute(
+                            "content",
+                            "updatesection",
+                            array(
+                                "node_id" => $node->attribute( "node_id" ),
+                                "selected_section_id" => $sectionID,
+                                "update_search_indexes" => false,
+                                "scope" => $scope,
+                                "old_section_id" => $oldSectionID,
+                                "check_access" => true
+                            ),
+                            null,
+                            true
+                        );
+                    }
+                }
+                else
+                {
+                    foreach ( $assignedNodes as $node )
+                    {
+                        eZContentOperationCollection::updateSection( $node->attribute( "node_id" ), $sectionID, false, $scope, $oldSectionID, true );
+                    }
                 }
             }
             else
             {
-                foreach ( $assignedNodes as $node )
-                {
-                    eZContentOperationCollection::updateSection( $node->attribute( "node_id" ), $sectionID, false, $scope, $oldSectionID, true );
-                }
+                // If there are no assigned nodes we should update db for the current object.
+                $objectID = $object->attribute( "id" );
+                $db->query( "UPDATE ezcontentobject SET section_id='$sectionID' WHERE id = '$objectID'" );
+                $db->query( "UPDATE ezsearch_object_word_link SET section_id='$sectionID' WHERE  contentobject_id = '$objectID'" );
             }
+            eZContentCacheManager::clearContentCacheIfNeeded( $object->attribute( "id" ) );
+            $object->expireAllViewCache();
         }
-        else
+        catch ( Throwable $e )
         {
-            // If there are no assigned nodes we should update db for the current object.
-            $objectID = $object->attribute( "id" );
-            $db->query( "UPDATE ezcontentobject SET section_id='$sectionID' WHERE id = '$objectID'" );
-            $db->query( "UPDATE ezsearch_object_word_link SET section_id='$sectionID' WHERE  contentobject_id = '$objectID'" );
+            // nothing of a transaction that failed half way is committed by a later commit()
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
         }
-        eZContentCacheManager::clearContentCacheIfNeeded( $object->attribute( "id" ) );
-        $object->expireAllViewCache();
         $commitResult = $db->commit();
 
         // Update search indexes AFTER transaction is completed, so changes are actually available for Search Engine.

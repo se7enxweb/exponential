@@ -10,6 +10,7 @@
  *  LS-04 a SELECT, an UPDATE and a DELETE with a long list of ids find their rows
  *  LS-06 a SELECT of any length is read from MongoDB itself, also where a table is too large for the SQL fallback; one
  *        that could not be read gives false and an error message, never an empty list
+ *  LS-07 the user group of an account of LDAP or a text file is found where the tables are too large for the fallback
  *  LS-05 a statement the server or the driver refuses gives false and an error message
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). Everything is written to a database of
@@ -184,7 +185,7 @@ class expMongoDBLongStatementLiveTest extends PHPUnit\Framework\TestCase
             $this->assertSame( 2, (int)$rows[0]['count'] );
 
             // what only the SQL fallback can read is refused for this table, and the caller can see it
-            $this->assertEmpty( $this->db->arrayQuery( "SELECT version FROM $table GROUP BY version" ) );
+            $this->assertFalse( $this->db->arrayQuery( "SELECT version FROM $table GROUP BY version" ) );
             $this->assertStringContainsString( 'MongoSQLFallbackMaxRows', $this->db->errorMessage() );
         }
         finally
@@ -214,5 +215,61 @@ class expMongoDBLongStatementLiveTest extends PHPUnit\Framework\TestCase
         }
         $this->assertTrue( $this->db->query( $this->insertSQL( array( 1 => 'a' ) ) ) );
         $this->assertSame( '', (string)$this->db->errorMessage(), 'the next statement starts without it' );
+    }
+
+    /** LS-07 */
+    public function testTheUserGroupOfAnAccountInLargeTables()
+    {
+        foreach ( array( array( 12, 'Administrator users', 3 ), array( 13, 'Editors', 3 ), array( 14, 'Editors', 1 ), array( 15, "It's a group", 3 ), array( 16, 'In no place', 3 ) ) as $o )
+            $this->assertTrue( $this->db->query( "INSERT INTO ezcontentobject ( id, name, contentclass_id ) VALUES ( $o[0], '" . $this->db->escapeString( $o[1] ) . "', $o[2] )" ) );
+        foreach ( array( 12 => 13, 13 => 25, 14 => 20, 15 => 16 ) as $object => $node )
+            $this->assertTrue( $this->db->query( "INSERT INTO ezcontentobject_tree ( node_id, contentobject_id ) VALUES ( $node, $object )" ) );
+
+        $find = new ReflectionMethod( 'eZUser', 'groupLocations' );
+        $name = new ReflectionMethod( 'eZLDAPUser', 'groupNameCondition' );
+        $settings = new ReflectionProperty( 'expMongoDB', 'FallbackSettings' );
+        if ( PHP_VERSION_ID < 80100 )
+        {
+            $find->setAccessible( true );
+            $name->setAccessible( true );
+            $settings->setAccessible( true );
+        }
+        $saved = $settings->getValue();
+        $before = isset( $GLOBALS['eZDBGlobalInstance'] ) ? $GLOBALS['eZDBGlobalInstance'] : null;
+        eZDB::setInstance( $this->db );
+        try
+        {
+            foreach ( array( 200000, 2 ) as $maxRows ) // the joined statement as the measure, then tables too large for it
+            {
+                $settings->setValue( null, array( true, $maxRows, 2.0 ) );
+                // a write: the fallback makes its copy of the tables anew
+                $this->assertTrue( $this->db->query( "INSERT INTO ezcontentobject ( id, name, contentclass_id ) VALUES ( 9$maxRows, 'Other', 1 )" ) );
+                foreach ( array( array( 'Editors', 3, array( 25 ) ), array( 'editors', 3, array( 25 ) ), array( "name='Editors'", false, array( 25, 20 ) ),
+                                 array( 'id=12', 3, array( 13 ) ), array( 'id=14', 3, array() ), array( "It's a group", 3, array( 16 ) ), array( 'Edit%', 3, array( 25 ) ),
+                                 array( 'In no place', 3, array() ), array( 'Nobody', 3, array() ) ) as $case )
+                {
+                    list( $condition, $class, $expected ) = $case;
+                    // a name as eZLDAPUser looks for it; before, it was the LIKE of the joined statement
+                    $like = strpos( $condition, '=' ) === false ? "name LIKE '" . $this->db->escapeString( $condition ) . "'" : $condition;
+                    $rows = $find->invoke( null, $like === $condition ? $condition : $name->invoke( null, $condition ), $class );
+                    $this->assertSame( $expected, is_array( $rows ) ? array_map( 'intval', array_column( $rows, 'node_id' ) ) : $rows, "$condition, $maxRows rows" );
+                    $joined = $this->db->arrayQuery( 'SELECT ezcontentobject_tree.node_id FROM ezcontentobject, ezcontentobject_tree WHERE ezcontentobject.' . $like
+                                                     . ' AND ezcontentobject.id=ezcontentobject_tree.contentobject_id' . ( $class ? " AND ezcontentobject.contentclass_id=$class" : '' )
+                                                     . ' ORDER BY ezcontentobject.id' );
+                    if ( $maxRows === 2 )
+                        $this->assertFalse( $joined );
+                    else
+                        $this->assertSame( $expected, array_map( 'intval', array_column( $joined, 'node_id' ) ), $condition );
+                }
+            }
+        }
+        finally
+        {
+            $settings->setValue( null, $saved );
+            if ( $before === null )
+                unset( $GLOBALS['eZDBGlobalInstance'] );
+            else
+                $GLOBALS['eZDBGlobalInstance'] = $before;
+        }
     }
 }

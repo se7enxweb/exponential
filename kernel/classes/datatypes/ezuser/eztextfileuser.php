@@ -74,30 +74,16 @@ class eZTextFileUser extends eZUser
         if ( $authenticationMatch === false )
             $authenticationMatch = eZUser::authenticationMatch();
 
-        $loginEscaped = $db->escapeString( $login );
-
-        $loginArray = array();
-        if ( $authenticationMatch & eZUser::AUTHENTICATE_LOGIN )
-            $loginArray[] = "login='$loginEscaped'";
-        if ( $authenticationMatch & eZUser::AUTHENTICATE_EMAIL )
-            $loginArray[] = "email='$loginEscaped'";
-        if ( count( $loginArray ) == 0 )
-            $loginArray[] = "login='$loginEscaped'";
-        $loginText = implode( ' OR ', $loginArray );
-
-        $contentObjectStatus = eZContentObject::STATUS_PUBLISHED;
-
         $ini = eZINI::instance();
         $textFileIni = eZINI::instance( 'textfile.ini' );
-        $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                  FROM ezuser, ezcontentobject
-                  WHERE ( $loginText ) AND
-                        ezcontentobject.status='$contentObjectStatus' AND
-                        ezcontentobject.id=contentobject_id";
-
-        $users = $db->arrayQuery( $query );
+        $users = self::localAccounts( $login, $authenticationMatch );
+        if ( $users === false )
+        {
+            eZDebug::writeError( 'The accounts could not be read from the database, nobody is signed in.', __METHOD__ );
+            return false;
+        }
         $exists = false;
-        if ( is_array( $users ) and count( $users ) >= 1 )
+        if ( $users )
         {
             foreach ( $users as $userRow )
             {
@@ -132,7 +118,7 @@ class eZTextFileUser extends eZUser
                          strtolower( $ini->variable( 'UserSettings', 'UpdateHash' ) ) == 'true' )
                     {
                         $hashType = eZUser::hashType();
-                        $hash = eZUser::createHash( $login, $password, eZUser::site(),
+                        $hash = eZUser::createHash( $userRow['login'], $password, eZUser::site(),
                                                     $hashType );
                         $db->query( "UPDATE ezuser SET password_hash='$hash', password_hash_type='$hashType' WHERE contentobject_id='$userID'" );
                     }
@@ -172,18 +158,16 @@ class eZTextFileUser extends eZUser
                 $UserGroup = $textFileIni->variable( 'TextFileSettings', 'DefaultUserGroup' );
             }
 
+            // false: the group could not be read, the account stays where it is and a new one is not made
+            $groupObject = array();
             if ( $UserGroupType != null )
             {
                 if ( $UserGroupType == "name" )
                 {
-                    $groupName = $UserGroup;
-                    $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                       FROM ezcontentobject, ezcontentobject_tree
-                                       WHERE ezcontentobject.name='$groupName'
-                                       AND ezcontentobject.id=ezcontentobject_tree.contentobject_id";
-                    $groupObject = $db->arrayQuery( $groupQuery );
+                    $groupName = $db->escapeString( $UserGroup );
+                    $groupObject = self::groupLocations( "name='$groupName'" );
 
-                    if ( count( $groupObject ) > 0  )
+                    if ( $groupObject  )
                     {
                         $defaultUserPlacement = $groupObject[0]['node_id'];
                     }
@@ -191,13 +175,9 @@ class eZTextFileUser extends eZUser
                 else if ( $UserGroupType == "id" )
                 {
                     $groupID = $UserGroup;
-                    $groupQuery = "SELECT ezcontentobject_tree.node_id
-                                           FROM ezcontentobject, ezcontentobject_tree
-                                           WHERE ezcontentobject.id='$groupID'
-                                           AND ezcontentobject.id=ezcontentobject_tree.contentobject_id";
-                    $groupObject = $db->arrayQuery( $groupQuery );
+                    $groupObject = self::groupLocations( 'id=' . (int) $groupID );
 
-                    if ( count( $groupObject ) > 0  )
+                    if ( $groupObject  )
                     {
                         $defaultUserPlacement = $groupObject[0]['node_id'];
                     }
@@ -244,6 +224,12 @@ class eZTextFileUser extends eZUser
                         if ( $existUser != null )
                         {
                             $createNewUser = false;
+                        }
+                        if ( $createNewUser && $groupObject === false )
+                        {
+                            eZDebug::writeError( 'The user group could not be read, no account is made.', __METHOD__ );
+                            fclose( $handle );
+                            return false;
                         }
                         if ( $createNewUser )
                         {
@@ -360,7 +346,7 @@ class eZTextFileUser extends eZUser
                                 $existUser->setAttribute('password_hash_type', self::PASSWORD_HASH_EMPTY );
                                 $existUser->store();
 
-                                if ( $defaultUserPlacement != $parentNodeID )
+                                if ( $groupObject !== false && $defaultUserPlacement != $parentNodeID )
                                 {
                                     $newVersion = $contentObject->createNewVersion();
                                     $newVersion->assignToNode( $defaultUserPlacement, 1 );

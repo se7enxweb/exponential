@@ -233,6 +233,8 @@ class Overview extends \Exponential\Runnable\ModuleView
                                          ORDER BY ' . $orderBy,
                                          array( 'limit'  => (int)$limit,
                                                 'offset' => (int)$offset ) );
+            if ( !is_array( $objects ) )
+                $objects = array();
 
             $infoCollectorObjectsQuery = $db->arrayQuery( 'SELECT COUNT( DISTINCT ezinfocollection.contentobject_id ) as count
                                                            FROM ezinfocollection,

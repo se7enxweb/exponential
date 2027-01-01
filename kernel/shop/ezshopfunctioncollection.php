@@ -118,7 +118,7 @@ class eZShopFunctionCollection
 
         if ( $extended )
         {
-            foreach ( array_keys ( $topList ) as $key )
+            foreach ( array_keys( $topList ? $topList : array() ) as $key )
             {
                 $contentObject = eZContentObject::fetch( $topList[ $key ][ 'contentobject_id' ] );
                 if ( $contentObject === null )
@@ -131,7 +131,7 @@ class eZShopFunctionCollection
         else
         {
             $contentObjectList = array();
-            foreach ( array_keys ( $topList ) as $key )
+            foreach ( array_keys( $topList ? $topList : array() ) as $key )
             {
                 $objectID = $topList[$key]['contentobject_id'];
                 $contentObject = eZContentObject::fetch( $objectID );

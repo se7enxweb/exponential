@@ -110,6 +110,7 @@ if ( !function_exists( 'expModuleViewShopVatTypeFindDependencies' ) ) {
  * Determine dependent VAT rules and products for the given VAT types.
  *
  * \private
+ * @throws RuntimeException when the database could not be read
  */
 function expModuleViewShopVatTypeFindDependencies( $vatTypeIDList, &$deps, &$haveDeps, &$canRemove )
 {
@@ -163,9 +164,8 @@ class Vattype extends \Exponential\Runnable\ModuleView
         $http = \eZHTTPTool::instance();
         $tpl = \eZTemplate::factory();
         $errors = false;
-
-
-
+        // true: the VAT types stay, because it is not known what uses them
+        $notRemoved = false;
 
         // Add new VAT type.
         if ( $module->isCurrentAction( 'Add' ) )
@@ -190,13 +190,28 @@ class Vattype extends \Exponential\Runnable\ModuleView
             $deps = array();
             $haveDeps = false;
             $canRemove = true;
-            expModuleViewShopVatTypeFindDependencies( $vatIDsToRemove, $deps, $haveDeps, $canRemove );
-
             $errors = false;
+            try
+            {
+                expModuleViewShopVatTypeFindDependencies( $vatIDsToRemove, $deps, $haveDeps, $canRemove );
+                $unread = false;
+            }
+            catch ( \RuntimeException $e )
+            {
+                // not read is not "nothing uses it": the list is shown again with this message
+                \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
+                $notRemoved = true;
+                $unread = true;
+            }
+
             $showDeps = true;
             // If there are dependendant rules and/or products
             // then show confifmation dialog.
-            if ( $haveDeps )
+            if ( $unread )
+            {
+                // nothing is removed
+            }
+            elseif ( $haveDeps )
             {
                 // Let the user choose another VAT to set
 
@@ -268,9 +283,13 @@ class Vattype extends \Exponential\Runnable\ModuleView
                 // nothing of a transaction that failed half way is committed by a later commit()
                 if ( $db->transactionCounter() > 0 )
                     $db->rollback();
-                throw $e;
+                if ( !$e instanceof \RuntimeException )
+                    throw $e;
+                \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
+                $notRemoved = true;
             }
-            $db->commit();
+            if ( $db->transactionCounter() > 0 )
+                $db->commit();
         }
 
         $vatTypeArray = \eZVatType::fetchList( true, true );
@@ -287,6 +306,7 @@ class Vattype extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( "vattype_array", $vatTypeArray );
         $tpl->setVariable( "module", $module );
         $tpl->setVariable( 'errors', $errors );
+        $tpl->setVariable( 'not_removed', $notRemoved );
         $tpl->setVariable( 'vattype_count', $pageCount );
         $tpl->setVariable( 'limit', $pageLimit );
         $tpl->setVariable( 'view_parameters', array( 'offset' => $pageOffset ) );

@@ -8,6 +8,7 @@
  *  SD-2 TE-2 the trash: move, restore, purge, empty, a move rolled back
  *  SD-3 TE-3 files and images, with the focal point and crop rectangle
  *  SD-4 TE-4 tags with eztags (or the step failing cleanly without it)
+ *  SD-5 the files of a removed version go with it, those another version uses stay
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -55,6 +56,12 @@ class expMigrationTagAliasTrashFileStepsDatabaseTest extends ezpDatabaseTestCase
     public function testFilesAndImages()
     {
         $this->checkFilesAndImages( eZDB::instance() );
+    }
+
+    /** SD-5 */
+    public function testFilesOfRemovedVersions()
+    {
+        $this->checkFilesOfRemovedVersions( eZDB::instance() );
     }
 
     /** SD-4 */

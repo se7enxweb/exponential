@@ -110,12 +110,18 @@ class eZURL extends eZPersistentObject
 
         foreach ( array_chunk( array_values( $ids ), 500 ) as $chunk )
         {
-            $rows = eZPersistentObject::fetchObjectList( eZURLObjectLink::definition(),
-                                                         array( 'url_id' ),
-                                                         array( 'url_id' => array( $chunk ) ),
-                                                         null, null, false );
+            $rows = eZPersistentObject::rowsOrFalse( function () use ( $chunk )
+            {
+                return eZPersistentObject::fetchObjectList( eZURLObjectLink::definition(),
+                                                            array( 'url_id' ),
+                                                            array( 'url_id' => array( $chunk ) ),
+                                                            null, null, false );
+            } );
+            // not read: any of them may be in use
+            if ( $rows === false )
+                continue;
             $linked = array();
-            foreach ( (array)$rows as $row )
+            foreach ( $rows as $row )
             {
                 $linked[(int)$row['url_id']] = true;
             }

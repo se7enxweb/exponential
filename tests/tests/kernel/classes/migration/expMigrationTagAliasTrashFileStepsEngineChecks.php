@@ -360,6 +360,87 @@ YAML
     }
 
     /**
+     * Versions with files of their own, removed one by one: what only the version had goes with it, what another
+     * version uses stays.
+     *
+     * @param eZDBInterface $db
+     */
+    protected function checkFilesOfRemovedVersions( $db )
+    {
+        if ( !function_exists( 'imagecreatetruecolor' ) )
+            $this->markTestSkipped( 'GD is not loaded: no image to attach' );
+        $this->wp10cClean( $db, array( 'wp10c-report', 'wp10c-photo' ) );
+        // images are only removed below a relative storage directory, as an installation has it
+        $workingDirectory = getcwd();
+        chdir( self::runnerRoot() );
+        eZINI::instance()->setVariable( 'FileSettings', 'VarDir', substr( $this->runnerDir(), strlen( self::runnerRoot() ) + 1 ) . '/var' );
+        $dir = $this->runnerDir() . '/versions';
+        mkdir( "$dir/media", 0775, true );
+        foreach ( array( 1, 2 ) as $i )
+        {
+            file_put_contents( "$dir/media/report$i.pdf", "%PDF-1.4\n% $i\n%%EOF\n" );
+            $image = imagecreatetruecolor( 40, 30 );
+            imagefilledrectangle( $image, 0, 0, 39, 29, imagecolorallocate( $image, 100 * $i, 80, 20 ) );
+            imagepng( $image, "$dir/media/photo$i.png" );
+        }
+        $steps = '';
+        foreach ( array( 1, 2 ) as $i )
+            $steps .= "    - { type: file, object: 'remote:wp10c-report', field: file, file: media/report$i.pdf }\n"
+                    . "    - { type: image, object: 'remote:wp10c-photo', field: image, file: media/photo$i.png, alt: Square $i }\n";
+        $this->wp10cRun( $db, $this->contentMigrations( 'versions', array( '20261104130000_wp10c_versions.yml' =>
+            "# description: Two files and two pictures, each in a version of its own\nsteps:\n"
+            . "    - { type: content, mode: create, class: file, parent: 2, remote_id: wp10c-report, fields: { name: WP10c Report } }\n"
+            . "    - { type: content, mode: create, class: image, parent: 2, remote_id: wp10c-photo, fields: { name: WP10c Photo } }\n" . $steps ) ) );
+
+        $field = array( 'wp10c-report' => 'file', 'wp10c-photo' => 'image' );
+        $path = function ( $remoteId, $version ) use ( $field ) {
+            $map = self::contentObject( $remoteId )->version( $version )->dataMap();
+            $content = $map[$field[$remoteId]]->content();
+            if ( $remoteId === 'wp10c-report' )
+                return $content->filePath();
+            $original = $content->attribute( 'original' );
+            return $original['url'];
+        };
+        $rows = function ( $remoteId, $file ) use ( $db ) {
+            if ( $remoteId === 'wp10c-report' )
+                return eZBinaryFile::countByFileName( basename( $file ) );
+            return count( eZImageFile::fetchListByFilePath( $file ) );
+        };
+        foreach ( array_keys( $field ) as $remoteId )
+        {
+            $object = self::contentObject( $remoteId );
+            $this->assertSame( 3, (int)$object->attribute( 'current_version' ), $remoteId );
+            $old = $path( $remoteId, 2 );
+            $current = $path( $remoteId, 3 );
+            $this->assertNotSame( $old, $current );
+            clearstatcache();
+            $this->assertFileExists( $old );
+            $this->assertFileExists( $current );
+
+            // a draft has the file of the version it was made from: removing it leaves the file there
+            $draft = $object->createNewVersion();
+            $this->assertSame( 4, (int)$draft->attribute( 'version' ) );
+            $draft->removeThis();
+            clearstatcache();
+            $this->assertFileExists( $current, "$remoteId: the file the published version uses" );
+            $this->assertSame( $current, $path( $remoteId, 3 ) );
+
+            // the version before: its file, its rows and its attributes go
+            self::contentObject( $remoteId )->version( 2 )->removeThis();
+            clearstatcache();
+            $this->assertFileDoesNotExist( $old, "$remoteId: the file only the removed version had" );
+            $this->assertSame( 0, $rows( $remoteId, $old ) );
+            $this->assertSame( 0, (int)eZPersistentObject::count( eZContentObjectAttribute::definition(), array( 'contentobject_id' => (int)$object->attribute( 'id' ), 'version' => 2 ) ) );
+            $this->assertFileExists( $current );
+            $this->assertSame( 1, $rows( $remoteId, $current ) );
+            $this->assertFalse( (bool)eZContentObjectVersion::fetchVersion( 2, (int)$object->attribute( 'id' ) ) );
+            $this->assertSame( 3, (int)self::contentObject( $remoteId )->attribute( 'current_version' ) );
+        }
+        $this->wp10cClean( $db, array( 'wp10c-report', 'wp10c-photo' ) );
+        chdir( $workingDirectory );
+    }
+
+    /**
      * Makes the classes of eztags loadable and its tables, when the extension can be found: the installation's, the
      * folder of EXP_TEST_EZTAGS_PATH, or extension/eztags of the checkout.
      *

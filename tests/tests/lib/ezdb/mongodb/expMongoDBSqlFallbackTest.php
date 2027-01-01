@@ -9,7 +9,7 @@
  *  SF-03 - UNION and DISTINCT
  *  SF-04 - the limit, offset and column parameters of arrayQuery()
  *  SF-05 - a write through the adapter drops the copy, so the next SELECT sees the new row
- *  SF-06 - a collection over MongoSQLFallbackMaxRows is refused as before (empty result, error logged)
+ *  SF-06 - a collection over MongoSQLFallbackMaxRows is refused: false and an error, never an empty result
  *  SF-07 - turned off with MongoSQLFallback=disabled: the empty result of before
  *  SF-08 - the MySQL spellings the kernel builds are rewritten for SQLite (substring FROM FOR, IF, CAST SIGNED)
  *  SF-09 - the table names of a statement: FROM, JOIN and comma lists, not aliases or keywords
@@ -252,7 +252,7 @@ class expMongoDBSqlFallbackTest extends PHPUnit\Framework\TestCase
         $this->setStatic( 'FallbackSettings', array( true, 3, 2.0 ) );
         $db = $this->driver();
         $rows = $db->arrayQuery( 'SELECT o.id FROM ezcontentobject o JOIN ezcontentobject_tree t ON t.contentobject_id = o.id' );
-        $this->assertSame( array(), $rows );
+        $this->assertFalse( $rows, 'an empty list would say that there are no such rows' );
         $this->assertStringContainsString( 'MongoSQLFallbackMaxRows', implode( "\n", $db->errors ) );
     }
 

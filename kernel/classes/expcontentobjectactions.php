@@ -76,11 +76,20 @@ class expContentObjectActions
      * @param int[] $nodeIDs items the user may give the section (partitionSectionNodes())
      * @param int $sectionID
      * @param string $scope eZSection::SCOPE_*
+     * @throws RuntimeException SCOPE_INHERITED only: when the database could not be read, before anything changed
      */
     public static function assignSectionToSubtrees( array $nodeIDs, $sectionID, $scope )
     {
         if ( !$nodeIDs )
             return;
+        // read for every item before the first one changes: not every database takes a change back
+        if ( $scope === eZSection::SCOPE_INHERITED )
+            foreach ( $nodeIDs as $nodeID )
+            {
+                $node = eZContentObjectTreeNode::fetch( $nodeID );
+                if ( $node instanceof eZContentObjectTreeNode )
+                    eZContentObjectTreeNode::sectionAssignmentObjectIDs( $node, $scope );
+            }
         $db = eZDB::instance();
         $db->begin();
         try

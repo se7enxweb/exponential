@@ -58,8 +58,12 @@ class eZUserType extends eZDataType
         $db = eZDB::instance();
         $userID = (int)$contentObjectAttribute->attribute( "contentobject_id" );
 
-        $res = $db->arrayQuery( "SELECT COUNT(*) AS version_count FROM ezcontentobject_version WHERE contentobject_id = $userID" );
-        $versionCount = isset( $res[0]['version_count'] ) ? (int)$res[0]['version_count'] : 0;
+        $res = eZPersistentObject::rowsOrFalse( function () use ( $db, $userID )
+        {
+            return $db->arrayQuery( "SELECT COUNT(*) AS version_count FROM ezcontentobject_version WHERE contentobject_id = $userID" );
+        } );
+        // not read: there may be other versions, the account stays
+        $versionCount = isset( $res[0]['version_count'] ) ? (int)$res[0]['version_count'] : PHP_INT_MAX;
 
         if ( ( $version == null || $versionCount <= 1 )
                 && eZUser::fetch( $userID ) !== null )
@@ -657,7 +661,8 @@ class eZUserType extends eZDataType
 
         $sql = "SELECT id FROM ezcontentobject WHERE id = $anonID AND contentclass_id = $classID";
         $rows = $db->arrayQuery( $sql );
-        if ( count( $rows ) > 0 )
+        // not read: the class stays
+        if ( !is_array( $rows ) || count( $rows ) > 0 )
         {
             $result['list'][] = array( 'text' => ezpI18n::tr( 'kernel/classes/datatypes',
                                                          "The account is currently used by the anonymous user." ) );
@@ -670,7 +675,8 @@ class eZUserType extends eZDataType
        ezuser.login = 'admin' AND
        ezco.id = ezuser.contentobject_id ";
         $rows = $db->arrayQuery( $sql );
-        if ( count( $rows ) > 0 )
+        // not read: the class stays
+        if ( !is_array( $rows ) || count( $rows ) > 0 )
         {
             $result['list'][] = array( 'text' => ezpI18n::tr( 'kernel/classes/datatypes',
                                                          "The account is currently used the administrator user." ) );

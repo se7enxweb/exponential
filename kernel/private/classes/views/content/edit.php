@@ -524,10 +524,7 @@ class Edit extends \Exponential\Runnable\ModuleView
             return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
 
         if ( $http->hasPostVariable( 'ChangeSectionOnly' ) )
-        {
-            $Module->redirectTo( $this->changeSectionOnly( $http, $obj, $Module ) );
-            return $this->viewResult( isset( $Result ) ? $Result : null,  \eZModule::HOOK_STATUS_CANCEL_RUN );
-        }
+            return $this->changeSectionOnlyResult( $http, $obj, $Module, isset( $Result ) ? $Result : null );
 
         // If the object has status Archived (trash) we redirect to content/restore
         // which can handle this status properly.
@@ -727,6 +724,7 @@ class Edit extends \Exponential\Runnable\ModuleView
      * @param \eZContentObject $obj
      * @param \eZModule $Module
      * @return string
+     * @throws \RuntimeException when the database could not be read (eZSection::applyTo())
      */
     protected function changeSectionOnly( &$http, &$obj, &$Module )
     {
@@ -742,6 +740,30 @@ class Edit extends \Exponential\Runnable\ModuleView
             }
         }
         return $Module->hasActionParameter( 'RedirectRelativeURI' ) ? $Module->actionParameter( 'RedirectRelativeURI' ) : '/';
+    }
+
+    /**
+     * Assigns only the section and goes back, or says that it was not assigned.
+     *
+     * @param \eZHTTPTool $http
+     * @param \eZContentObject $obj
+     * @param \eZModule $Module
+     * @param array|null $Result
+     * @return mixed the result of the view
+     */
+    private function changeSectionOnlyResult( $http, $obj, $Module, $Result )
+    {
+        try
+        {
+            $Module->redirectTo( $this->changeSectionOnly( $http, $obj, $Module ) );
+        }
+        catch ( \RuntimeException $e )
+        {
+            \eZDebug::writeError( $e->getMessage(), 'content/edit' );
+            $section = \eZSection::fetch( (int)$http->postVariable( 'SelectedSectionId' ) );
+            return $this->viewResult( \eZSection::notAssignedResult( $section, '/content/view/full/' . (int)$obj->attribute( 'main_node_id' ) ), null );
+        }
+        return $this->viewResult( $Result, \eZModule::HOOK_STATUS_CANCEL_RUN );
     }
 
     protected function cancelDraft( &$http, &$obj, &$Result, &$Module )

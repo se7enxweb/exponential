@@ -1,5 +1,6 @@
 {* What section/assign says when it could not assign the section: to some of the chosen items (1), to any object
-   at all (2), or because the user may not assign this section (3).
+   at all (2), because the user may not assign this section (3), or because the database could not be read (4;
+   $back_uri is then where the button goes).
 
    The same file is in design/admin and design/admin4. Guide: doc/eng-us/guides/sections.md *}
 
@@ -30,15 +31,19 @@
     <p><strong>{"You do not have permission to assign the section < %1 > to any object."|i18n( 'design/admin/section/assign_notification', '', hash( '%1', $section_name ) )|wash}</strong></p>
     <p>{'Assigning a section needs a section/assign policy whose NewSection limitation includes it, or one without that limitation.'|i18n( 'design/admin/section/assign_notification' )}</p>
 {/case}
+{case match=4}
+    <p><strong>{'The section was not assigned.'|i18n( 'kernel/moderation' )}</strong></p>
+    <p>{'It could not be done. The debug output says why.'|i18n( 'kernel/contentcheck' )}</p>
+{/case}
 {/switch}
 </div>
 
-<form action={"/section/list"|ezurl} method="post">
+<form action={cond( is_set( $back_uri ), $back_uri, '/section/list' )|ezurl} method="post">
 <div class="a4-toolbar is-bottom">
     <div class="a4-actions">
         <button class="a4-btn a4-btn-primary" type="submit"><span class="a4-icon a4-bi-check-lg" aria-hidden="true"></span>{'OK'|i18n( 'design/admin/section/assign_notification' )}</button>
     </div>
-    <p class="a4-meta">{'Back to the section list.'|i18n( 'design/admin/section/assign_notification' )}</p>
+    {if or( is_set( $back_uri )|not, eq( $back_uri, '/section/list' ) )}<p class="a4-meta">{'Back to the section list.'|i18n( 'design/admin/section/assign_notification' )}</p>{/if}
 </div>
 </form>
 
