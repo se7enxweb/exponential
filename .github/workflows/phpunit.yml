@@ -471,6 +471,9 @@ jobs:
             EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/order_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --fail-on-skipped --filter '::test(Title|TheTitle|Pages|AFilter|ThePhrase|TheOrder|NamePatterns)' \
               tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
+            # the language of each word in the search index; a skipped test fails the step
+            EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
+              --testsuite mongodb-live --group mongodb-live --fail-on-skipped --filter '^eZSearchEngineLanguageMongoDBTest'
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test \
               --log-events-text "$RUNNER_TEMP/events.txt"
