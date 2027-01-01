@@ -30,7 +30,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-632d8cc439258ee543ce22d3c63d81af  .github/workflows/phpunit.yml
+8f3fc808ac283071e49d6f52c8361cf5  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -4808,7 +4808,7 @@ d065193982811f283c9e6d621c77084f  design/standard/templates/state/edit.tpl
 1f4018f9e590277b61776f215871ec0c  design/standard/templates/state/groups.tpl
 b6bc507e4b9b3dd6df8736a3d0e69579  design/standard/templates/state/view.tpl
 7db466b3756faa14ed4f2b8c02572d3c  design/standard/templates/staticpublish/notice_mail.tpl
-dafaa032d875609aaf3d9be66c08bc3e  design/standard/templates/subitems/columns/statusbadge.tpl
+69018e4fd43de3b21d0231dd09aa4e9a  design/standard/templates/subitems/columns/statusbadge.tpl
 5c190fbf9c37b550e301d5aee276abf9  design/standard/templates/subitems/columns/teaser.tpl
 3849ea310de06119c266711eada7b7f4  design/standard/templates/test/helloworld.tpl
 8fb7a0759d4b2f2a51f07efd716f3352  design/standard/templates/toolbar/full/basket.tpl
@@ -5058,7 +5058,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-708f5f924e6eab2d6de3b86a30212d34  doc/changelogs/6.0/6.0.15.md
+65960d5952f084e6ba00ac80243382dc  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -28952,7 +28952,7 @@ c7a31baf77c435d78b7163af3e616c70  extension/expworkflow/classes/expworkflowdefin
 5597c9a53057991211a5e4f928f30b95  extension/expworkflow/classes/expworkflowdriftlistener.php
 27877b4a92d0a8e467874d34ba87c310  extension/expworkflow/classes/expworkfloweditlock.php
 353b9a612b6a5a9eef55957faaabd3fc  extension/expworkflow/classes/expworkfloweditlockrule.php
-32c97ce02232fa011e8deeda25193a8b  extension/expworkflow/classes/expworkfloweditorconfig.php
+bc7ee63cbcfd91ec5ba0dce041d5d420  extension/expworkflow/classes/expworkfloweditorconfig.php
 bac8a2939d8ff8faa3e67e467312c3b5  extension/expworkflow/classes/expworkflowengine.php
 a80cf78fe6d93dd12322b24e4258d754  extension/expworkflow/classes/expworkflowenvironment.php
 485ba01f976b308346bf59957d15caa9  extension/expworkflow/classes/expworkflowexpai.php
@@ -29037,7 +29037,7 @@ c683ba7d164d3c5a5b8ee0a22393944e  extension/expworkflow/classes/expworkflowschem
 9b6cf4acb80c9ec3aa5257876f906512  extension/expworkflow/classes/expworkflowstageeffects.php
 27bad40f10b92c732f06eb3e3253747b  extension/expworkflow/classes/expworkflowstagelimitation.php
 51b2e86276fc05b13e0e7a4fec106511  extension/expworkflow/classes/expworkflowstagepublisher.php
-335d149485ee78f1543b1fcdb614fe33  extension/expworkflow/classes/expworkflowstatesync.php
+8809d79010005ec67c8055426df76526  extension/expworkflow/classes/expworkflowstatesync.php
 9fe69a9791a9cef24d1c4b68d8b1f40e  extension/expworkflow/classes/expworkflowstatesyncexception.php
 62a62bafb1711d6d5041568cb4de2aa2  extension/expworkflow/classes/expworkflowstatetriggerlistener.php
 7f1a091a47fe7c3f8495079248be4a83  extension/expworkflow/classes/expworkflowsweep.php
@@ -29259,7 +29259,7 @@ ac5fc730a1e3e9b418b074172410e901  extension/expworkflow/tests/phpunit/unit/expWo
 ca2dc8053ba04c589e2edd78b74d7160  extension/expworkflow/tests/phpunit/unit/expWorkflowDriftListenerLogicTest.php
 2caa8f1d05b5b485f3f8fc8081943e01  extension/expworkflow/tests/phpunit/unit/expWorkflowEditLockRuleTest.php
 951e77fe891a1cfa5b2eb681fa90b42d  extension/expworkflow/tests/phpunit/unit/expWorkflowEditLockTest.php
-3390e8df75d28630ebd52d251ff26ba4  extension/expworkflow/tests/phpunit/unit/expWorkflowEditorConfigBuildTest.php
+f50b9ac8f39f1871cc0ee1b9d282fbf0  extension/expworkflow/tests/phpunit/unit/expWorkflowEditorConfigBuildTest.php
 8e1b29a17254e3190255908496c77cd5  extension/expworkflow/tests/phpunit/unit/expWorkflowEditorEntityTableTest.php
 39c7a599ba418078e91bc9dd9c55e98e  extension/expworkflow/tests/phpunit/unit/expWorkflowEngineCallbackTest.php
 819578db6e10efa60e3bc3a05cc28057  extension/expworkflow/tests/phpunit/unit/expWorkflowEngineMailLinkTest.php
@@ -29324,7 +29324,7 @@ cdc4d266f82e343d0727841b0a5804f4  extension/expworkflow/tests/phpunit/unit/expWo
 53f5e7c4ba964f7a37ca64d3fd9ca2a9  extension/expworkflow/tests/phpunit/unit/expWorkflowShippedSchemaTest.php
 c3df572fe8794fd2cf5e2308b141c69e  extension/expworkflow/tests/phpunit/unit/expWorkflowSiteEventsTest.php
 293384aaf16f37f50609fc99a4dfbe61  extension/expworkflow/tests/phpunit/unit/expWorkflowStageLimitationTest.php
-9989633376823ebe445bd01a5f2bef41  extension/expworkflow/tests/phpunit/unit/expWorkflowStateSyncLogicTest.php
+575452df4fa74db484f8072dc511e9f9  extension/expworkflow/tests/phpunit/unit/expWorkflowStateSyncLogicTest.php
 675145d0addea5fee8811fdf58c4591e  extension/expworkflow/tests/phpunit/unit/expWorkflowStateTriggerListenerLogicTest.php
 7d1f508be6065ef5097c896d41369467  extension/expworkflow/tests/phpunit/unit/expWorkflowSweepChecksTest.php
 40bf61be064c1822388b4020705abd21  extension/expworkflow/tests/phpunit/unit/expWorkflowSweepGiveUpTest.php
@@ -30635,7 +30635,7 @@ faa32c5012edc5d2ba3ae4f76b9c2a7f  kernel/classes/ezcontentclassgroup.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 56854d35a81645a65a0895c40a54197d  kernel/classes/ezcontentlanguage.php
-16e7977f3e45cab982007bcad87ad8c2  kernel/classes/ezcontentobject.php
+94ab33f1fb0599dd70e26d03cec83a5a  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 c284a88314d3d368feadef66d2262bcc  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
@@ -30686,7 +30686,7 @@ b370f012b26ae8e608e05ae8e0f839a2  kernel/classes/ezpdfexport.php
 015565b91f69dfab73d367ae71575337  kernel/classes/ezpendingactions.php
 0ce3c5bbb0ace49012c939a1d3735ca8  kernel/classes/ezpersistentobject.php
 0e407a6467b0ec6babbdb0e03e0557b4  kernel/classes/ezpolicy.php
-a5b02290b53590871c796939418351c6  kernel/classes/ezpolicylimitation.php
+d502702425abe0671b82b8345218b295  kernel/classes/ezpolicylimitation.php
 21846d376d4d9d74c8ce26999e03b67a  kernel/classes/ezpolicylimitationvalue.php
 81f28d26d9f25e21ea82da30a3e1405d  kernel/classes/ezpreferences.php
 374fdcfc2f1a352b1c6ca5c34e446746  kernel/classes/ezproductcategory.php
@@ -30778,7 +30778,7 @@ b67fc8e6a30a8e1a8c08a38e0be4769c  kernel/classes/graphql/expgraphqlsubscriptions
 7344db13a79f3d0c52c88f20c3039895  kernel/classes/graphql/expgraphqluploadcheck.php
 158d768824dc3abaa42e6b651c71faa0  kernel/classes/graphql/expgraphqlwebhookendpoint.php
 f92f94a4d3441adb689f5f678f58f4a2  kernel/classes/graphql/expgraphqlwebhooks.php
-f07ddd81183471b7b2115d564407df4f  kernel/classes/graphql/expgraphqlwriter.php
+5e3ebd2b008c920e955f4ab600f62af0  kernel/classes/graphql/expgraphqlwriter.php
 66079e36bb241e3a09d5b4d516783417  kernel/classes/graphql/extensions/expgraphqllayoutsextension.php
 e73efee12a825a5c9d02200afeef324b  kernel/classes/graphql/extensions/expgraphqllayoutssource.php
 2a322661cc58ed371882103a16f190ef  kernel/classes/graphql/extensions/expgraphqltagsextension.php
@@ -31036,7 +31036,7 @@ b89706449e1af316a1b0077cc841ad18  kernel/classes/migration/steps/expmigrationste
 a3116af052644e3122ec4b7d376c7e33  kernel/classes/migration/steps/expmigrationsteplayoutrule.php
 4d60dfc3d4794963894f96a837bb5837  kernel/classes/migration/steps/expmigrationsteplocation.php
 3cc9f683d74064779071434561e2e2b1  kernel/classes/migration/steps/expmigrationstepmail.php
-df74d963d8666aeea8f3f988233d14f7  kernel/classes/migration/steps/expmigrationstepobjectstategroup.php
+58bcb9b0cd3b6945fa38523b26377ed8  kernel/classes/migration/steps/expmigrationstepobjectstategroup.php
 eb765edf2ee77f1448fb9a5a9f0b0154  kernel/classes/migration/steps/expmigrationstepreference.php
 09abd86a0b6411d4e8cb0ec42ebfee38  kernel/classes/migration/steps/expmigrationsteprole.php
 75d21d980782e841f7b1bcc0536b8adc  kernel/classes/migration/steps/expmigrationstepschemachange.php
@@ -31051,7 +31051,7 @@ a7b39c213162d8df00dbe2eac9d6689c  kernel/classes/migration/steps/expmigrationste
 4f6a13f982fab91409b66ab208f53092  kernel/classes/migration/steps/expmigrationstepuser.php
 256db0a5d96dc295ead9caa8439b4fbd  kernel/classes/migration/steps/expmigrationstepusergroup.php
 393f60f989776b9aed843bdb38dc9715  kernel/classes/moderation/expmoderationaction.php
-eff462292e500a93458972e5df55fc28  kernel/classes/moderation/expmoderationadmin.php
+7a1050b0b4e52ab8aee1900ec73ca856  kernel/classes/moderation/expmoderationadmin.php
 224c233caa6954da72672c5aece28940  kernel/classes/moderation/expmoderationlist.php
 6fd653685d98b0093ffae6373f1492ff  kernel/classes/msaccess/expaccessimport.php
 a917f1bad771633b1b74c1179d16af24  kernel/classes/msaccess/expaccessmdbtoolsreader.php
@@ -31173,7 +31173,7 @@ e04d55f194e3ad21dc8588d28148e7e3  kernel/classes/subitems/columns/expsubitemscol
 f17ecbb63ca2d8562418557d6040352b  kernel/classes/subitems/columns/expsubitemsfieldcolumn.php
 c809b64a4b852998872ab9c8b85bc85e  kernel/classes/subitems/columns/expsubitemsmediacolumn.php
 99e98849b040e7397fce3c46eebc1c70  kernel/classes/subitems/columns/expsubitemsnodecolumn.php
-95d4d95cf6faa2710f67836e8c1984bc  kernel/classes/subitems/columns/expsubitemsobjectcolumn.php
+d4c5a136bcc6441cb521a46b806c496f  kernel/classes/subitems/columns/expsubitemsobjectcolumn.php
 9c60c71b9e04577ddd222104b5a86154  kernel/classes/subitems/columns/expsubitemspermissioncolumn.php
 e995dd7abae7a86565ca482a89929d8a  kernel/classes/subitems/columns/expsubitemsreadingtimecolumn.php
 ce69c3184277e5b512dc7d1400235706  kernel/classes/subitems/columns/expsubitemsrelationcolumn.php
@@ -31981,8 +31981,8 @@ fa761a40fe7d41e91ba862bc49165f1b  kernel/private/classes/expcontentsecuritypolic
 99a7be417851b08224e1c53742d69089  kernel/private/classes/expfileconsistencyreport.php
 67612bbc46d1919f3e46ee71c78b349b  kernel/private/classes/expschemaconsistencyreport.php
 8193b6b93699a60b0aa853393bbd9ec6  kernel/private/classes/ezautoloadgenerator.php
-c5bb8ad10b3859284e49b401aa931e6d  kernel/private/classes/ezcontentobjectstate.php
-8f0622a318ea89acea198c56438d0e16  kernel/private/classes/ezcontentobjectstategroup.php
+d69b09c0ea95da2b2808b2fd709216e9  kernel/private/classes/ezcontentobjectstate.php
+dfc9688f9f6c4875c2e05566d81991f1  kernel/private/classes/ezcontentobjectstategroup.php
 50935fc2c64f81773c0c96aff36bc07f  kernel/private/classes/ezcontentobjectstategrouplanguage.php
 ccc84975f4e6d518ce40785da1f20065  kernel/private/classes/ezcontentobjectstatelanguage.php
 8391458d1d35238f3abff1f00253a8fc  kernel/private/classes/ezpactiveextensions.php
@@ -32216,7 +32216,7 @@ b6533204a55e5a5cf070f665bbebf9d2  kernel/private/classes/views/role/assign.php
 3db304c4d84cf59197db27fb14ef98dc  kernel/private/classes/views/role/copy.php
 859ba36a830c68992b769eccce10f0e5  kernel/private/classes/views/role/edit.php
 95eb8b267f38233da9ca936458b39c24  kernel/private/classes/views/role/list.php
-c6b6a4eb3ecc7c6b952f02a3bde1959e  kernel/private/classes/views/role/policyedit.php
+700d9cfcc0d2a8a5806d7d55c1608e1d  kernel/private/classes/views/role/policyedit.php
 262a998a98c6111bb330d7aacb07e172  kernel/private/classes/views/role/view.php
 b527e7e4257c9e92f6475b62ab904663  kernel/private/classes/views/rss/edit_export.php
 8e506755f8473ada559a5b167e8e0833  kernel/private/classes/views/rss/edit_import.php
@@ -32317,7 +32317,7 @@ d53caa74c987b686ae5b029fb0b92c86  kernel/private/classes/views/shop/vattype.php
 5c5183b1eaa2e01d58c7c1360fbaa94d  kernel/private/classes/views/state/edit.php
 927aa4e75ca7d4d9da325f7e1ede0d58  kernel/private/classes/views/state/group.php
 51a9732d707c0b7e184b6466fc3d3f01  kernel/private/classes/views/state/group_edit.php
-4dd61a206f1aea3a9e1ee6f2db024706  kernel/private/classes/views/state/groups.php
+d0bf5de3a30317e973c187d08b8ee87f  kernel/private/classes/views/state/groups.php
 39d36cf2399c4bbd57239df8e308989e  kernel/private/classes/views/state/view.php
 3fb7d9a9863b75c516fd51e6b2a9e503  kernel/private/classes/views/staticpublish/build.php
 96d5b0f0867195d933d8370bbcbc66b7  kernel/private/classes/views/staticpublish/dashboard.php
@@ -32998,7 +32998,7 @@ cb662a42fd5af75408a959289674629e  lib/ezsoap/classes/ezsoapparameter.php
 04a4cbba9b4f5ef4b598b3417f1f5a17  lib/ezsoap/classes/ezsoapresponse.php
 863e77894a2c4be4dcf270a557064177  lib/ezsoap/classes/ezsoapserver.php
 06b6a1f61d3bacb81ce7b3000e30ac25  lib/eztemplate/classes/exceptions/failedexecutingcompiledtemplate.php
-966403b0b9e5b990d6ef77da4ca58570  lib/eztemplate/classes/eztemplate.php
+2ccea211a56d728ce565fd31ff8af039  lib/eztemplate/classes/eztemplate.php
 756794e5dc2f3eea0c09816a85844717  lib/eztemplate/classes/eztemplatearithmeticoperator.php
 22220133b94db0cc5b34f6f574439dc3  lib/eztemplate/classes/eztemplatearrayoperator.php
 7bc76c069e32c75bfb28cf253797b413  lib/eztemplate/classes/eztemplateattributeoperator.php
@@ -33505,7 +33505,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 074c97bf4070b82f4dd150ed04b1d8e9  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
-cfdccf5e61aca33f81d0ecccdaea4f63  phpunit.xml
+d100010071b5a33ff6d993b508e3bf67  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -36469,6 +36469,10 @@ e24725cb0c20355539e40e79692bacfd  tests/tests/kernel/classes/shopprices/eZVatTyp
 ef97e113fb13139c47bf1d9c8619d183  tests/tests/kernel/classes/shopprices/eZVatTypeRemovalSqliteTest.php
 219cbd0353c894f916e581422e36652b  tests/tests/kernel/classes/siteaccessmatch/eZSiteAccessMatchTest.php
 19d20c13f9245b2719ee46b3774b8896  tests/tests/kernel/classes/sslzones/eZSSLZoneTest.php
+df465c412ab5d5a68b985dbd3bc28109  tests/tests/kernel/classes/states/eZSystemStateGroupDatabaseTest.php
+5f63a92f68014a80165ae72c0c8a5f93  tests/tests/kernel/classes/states/eZSystemStateGroupEngineChecks.php
+944e5a093648ca477cdbb12fb7e26352  tests/tests/kernel/classes/states/eZSystemStateGroupNamesTest.php
+15c953cf4f6a330ade7088373cc03cc2  tests/tests/kernel/classes/states/eZSystemStateGroupSqliteTest.php
 995d153f4dce18746c452267d24dfab0  tests/tests/kernel/classes/staticpublish/expStaticAdminTest.php
 d5f83bba4055677cf777bf58a82f49d0  tests/tests/kernel/classes/staticpublish/expStaticBuildMultiSiteSqliteTest.php
 a59936ac5aaf6b1c22876f28bee53d29  tests/tests/kernel/classes/staticpublish/expStaticBuildSignatureTest.php
@@ -37163,6 +37167,7 @@ d8a5f4d811128abbce36f92c294749a0  tests/tests/lib/ezdb/graph/live/expNeo4jLiveTe
 e8ffa49ce92a50b46517ffc2cb1c5773  tests/tests/lib/ezdb/libsql/expLibSQLTestKit.php
 f6301d24408669492b3f754433726934  tests/tests/lib/ezdb/libsql/live/expLibSQLLiveTest.php
 8155c9c33d90e1d770635bc824a66842  tests/tests/lib/ezdb/mongodb/eZKeywordPagesMongoDBTest.php
+51c8e2388eb8461ac5bb8b41c575cb86  tests/tests/lib/ezdb/mongodb/eZSystemStateGroupMongoDBTest.php
 3b0c2db9a0b88c1612fa8304cdd817ff  tests/tests/lib/ezdb/mongodb/eZVatTypeRemovalMongoDBTest.php
 c798a933db9cd87ee9fd572505387311  tests/tests/lib/ezdb/mongodb/expMigrationCacheSearchAutoloadStepsMongoDBTest.php
 1ca013ad6752b265f279362c838ffe7d  tests/tests/lib/ezdb/mongodb/expMigrationCaptionMongoDBTest.php
@@ -37329,6 +37334,7 @@ acbba80099ea8adb96c42f5853fdf3ea  tests/tests/lib/eztemplate/eZTemplateFunctions
 db967b1d48ac8b86a34978e7db094c24  tests/tests/lib/eztemplate/eZTemplateOperatorDefaultWarningTest.php
 d3b1536c14da392ed14456af5927ea63  tests/tests/lib/eztemplate/eZTemplateOperatorMatrixTest.php
 dd61b3f79865052b02d4237860b3e9aa  tests/tests/lib/eztemplate/eZTemplatePHP8RegressionTest.php
+721b4316de0479ce6787dca8c0670b6f  tests/tests/lib/eztemplate/eZTemplateResourceForTest.php
 bfae537b9f5e1eb235a760ceeee32066  tests/tests/lib/eztemplate/eZTemplateRoleOperatorRegistrationTest.php
 6e9995a85611b57efb92f84abb463e5d  tests/tests/lib/eztemplate/eZTemplateStringsOperatorTest.php
 51105a94e67190be4c994648adb3d178  tests/tests/lib/eztemplate/eZTemplateToolbarUnconfiguredTest.php
@@ -37529,7 +37535,7 @@ fccf8b2cb8b58e57ad99254e2f4f346f  tests/xdebug.ini
 f92d890ddfcc48de1aa5de017166aac2  update/common/scripts/4.0/updatebinaryfile.php
 c5864cb68549315172bbf46baed55efc  update/common/scripts/4.0/updatetipafriendpolicy.php
 57534538970ef7815b73b88fcbe6c4e1  update/common/scripts/4.0/updatevatcountries.php
-17ad763102ad19b35abecafe98ce1a46  update/common/scripts/4.1/addlockstategroup.php
+4c3edd5dd32c5234b61128cd542c6193  update/common/scripts/4.1/addlockstategroup.php
 1cbf4a7ff7e1b85cce4af1a2abe90297  update/common/scripts/4.1/correctxmlalign.php
 309b103e33af71ea93180ac66b425a68  update/common/scripts/4.1/fixclassremoteid.php
 677b682d4708c1e8847c4802e7469e86  update/common/scripts/4.1/fixezurlobjectlinks.php
@@ -38016,7 +38022,7 @@ acf2fbf48dd470eb36ebc89fafae9bae  doc/eng-us/examples/ini-settings/expqueue/JobT
 cb2c6e6ea4172861a625928039a850e5  doc/ger-de/beispiele/ini-einstellungen/expqueue/JobType_graphql.webhook.md
 5c2a78c1587333ec1620efc5aaab58de  kernel/classes/graphql/expgraphqlwebhookqueuehandler.php
 b527e674fd6e3bdbcd4dfb5df972d302  doc/ger-de/.examples/descriptions/52-graphql-webhook-delivery-option-2026-12-03.json
-ee144d50282dae52e46effbc1efe2150  tests/tests/kernel/classes/graphql/expGraphQLWriterSectionsStatesSqliteTest.php
+80d42338268123faecd7e4aabb6dd2d2  tests/tests/kernel/classes/graphql/expGraphQLWriterSectionsStatesSqliteTest.php
 11bb6c7b4b027fdcdc7cdf0f8513057e  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/.openspec.yaml
 a33b59a726d98da03b382850621d6e78  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/design.md
 3f5fe98fc5dea4a298e0910c4977b5bc  openspec/changes/archive/2026-12-03-add-graphql-mutations-sections-states-trash/plan.md
