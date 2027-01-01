@@ -5058,7 +5058,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-0cad31614d0b8e04fd35bb4ecdf51a75  doc/changelogs/6.0/6.0.15.md
+c2c352f1e28b8ef93cfb22892bdc0e2c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30954,14 +30954,14 @@ d13fc9f2f6e557cf9785215d30bee270  kernel/classes/migration/expmigrationcontext.p
 ffd69eefaac6ecbd2b254c6c152797ea  kernel/classes/migration/expmigrationdefinition.php
 6b9f08d72be1c2f9eace3ab375287ca6  kernel/classes/migration/expmigrationdeploynotifier.php
 1edc49caa74d62889b65c0bf09c5aa88  kernel/classes/migration/expmigrationdeployrecord.php
-941743920c718dee2e62e6babd433b75  kernel/classes/migration/expmigrationdiff.php
+07af106307dc9f1adaa345b03892a686  kernel/classes/migration/expmigrationdiff.php
 8304cd6c0268e039bc0351fa3758ec6b  kernel/classes/migration/expmigrationeditor.php
 3a03a898c5615ccdbde71aeebf4af19f  kernel/classes/migration/expmigrationfiles.php
 63ff27926605b8383e711014915ce899  kernel/classes/migration/expmigrationgenerator.php
 2975c6e176d21ca391e0aba48d1da32f  kernel/classes/migration/expmigrationgraph.php
 c5025eab9fe00f1ae4c9d210413006fa  kernel/classes/migration/expmigrationgraphqlextension.php
 8685699fe8521d82926d1528fa363d2d  kernel/classes/migration/expmigrationheal.php
-8f5f0a454c8be32795116f300b951eef  kernel/classes/migration/expmigrationidentifier.php
+57d846c663a56a18f62b685f43e3f0e0  kernel/classes/migration/expmigrationidentifier.php
 d376bf6e157d6fcfed490d72b31fca67  kernel/classes/migration/expmigrationidmap.php
 4ba302e5d7a4daedc131d6a7c106ca4b  kernel/classes/migration/expmigrationini.php
 07d890c3bb3e5e64a73a2e35f6bdca5f  kernel/classes/migration/expmigrationinstall.php
@@ -31038,7 +31038,7 @@ a3116af052644e3122ec4b7d376c7e33  kernel/classes/migration/steps/expmigrationste
 3cc9f683d74064779071434561e2e2b1  kernel/classes/migration/steps/expmigrationstepmail.php
 58bcb9b0cd3b6945fa38523b26377ed8  kernel/classes/migration/steps/expmigrationstepobjectstategroup.php
 eb765edf2ee77f1448fb9a5a9f0b0154  kernel/classes/migration/steps/expmigrationstepreference.php
-09abd86a0b6411d4e8cb0ec42ebfee38  kernel/classes/migration/steps/expmigrationsteprole.php
+9e264b64a1b45002e2c06cdc26deac04  kernel/classes/migration/steps/expmigrationsteprole.php
 75d21d980782e841f7b1bcc0536b8adc  kernel/classes/migration/steps/expmigrationstepschemachange.php
 12f794e60db67fcee5b9091408d342c5  kernel/classes/migration/steps/expmigrationstepsearch.php
 d6b8ec3b8621624e0e08141c7d27270a  kernel/classes/migration/steps/expmigrationstepsection.php
@@ -31982,7 +31982,7 @@ fa761a40fe7d41e91ba862bc49165f1b  kernel/private/classes/expcontentsecuritypolic
 67612bbc46d1919f3e46ee71c78b349b  kernel/private/classes/expschemaconsistencyreport.php
 8193b6b93699a60b0aa853393bbd9ec6  kernel/private/classes/ezautoloadgenerator.php
 d69b09c0ea95da2b2808b2fd709216e9  kernel/private/classes/ezcontentobjectstate.php
-dfc9688f9f6c4875c2e05566d81991f1  kernel/private/classes/ezcontentobjectstategroup.php
+28ac488ea02f6af81a8b81ae8f2cfb4f  kernel/private/classes/ezcontentobjectstategroup.php
 50935fc2c64f81773c0c96aff36bc07f  kernel/private/classes/ezcontentobjectstategrouplanguage.php
 ccc84975f4e6d518ce40785da1f20065  kernel/private/classes/ezcontentobjectstatelanguage.php
 8391458d1d35238f3abff1f00253a8fc  kernel/private/classes/ezpactiveextensions.php
@@ -32025,7 +32025,7 @@ fd4a2dbdf56f759504388d14823bd41f  kernel/private/classes/httpcache/ezphttpcachew
 3d8d94db15749c646d6ce41b9a5333e7  kernel/private/classes/requestrules/ezprequestcontext.php
 82656be600befd671158bc8567268934  kernel/private/classes/requestrules/ezprequestrule.php
 6dc8f50ec592bf3434d63e67954d868d  kernel/private/classes/requestrules/ezprequestruleactions.php
-be8a3bbdadaa4e6aa63344861c87f987  kernel/private/classes/requestrules/ezprequestruleconditions.php
+dd940efd4c91219d935cdb48892efdb9  kernel/private/classes/requestrules/ezprequestruleconditions.php
 17a6926a1dca9e7af264ac5195074cfc  kernel/private/classes/requestrules/ezprequestruleengine.php
 68e6c9921acb489d7d10f469097475ae  kernel/private/classes/requestrules/ezprequestruleinterfaces.php
 47d9217973014ad710a452446818c8d8  kernel/private/classes/requestrules/ezprequestrulekernel.php
@@ -36195,7 +36195,7 @@ af026cd2694c55b5c23baaf2e652a63d  tests/tests/kernel/classes/migration/expMigrat
 bb17e38fd7efadebf074c84e34ab22b9  tests/tests/kernel/classes/migration/expMigrationDiffDatabaseTest.php
 e99beadbf5cd5395003eae7209cc4c35  tests/tests/kernel/classes/migration/expMigrationDiffEngineChecks.php
 2d9afcf81478a84f215045005fc176d5  tests/tests/kernel/classes/migration/expMigrationDiffSqliteTest.php
-676f0e5d7fc217da3a48a538c2596db3  tests/tests/kernel/classes/migration/expMigrationDiffTest.php
+b5c866f3078aab0821591601034c5d89  tests/tests/kernel/classes/migration/expMigrationDiffTest.php
 e25b7815e047eca34020d6e1a868f361  tests/tests/kernel/classes/migration/expMigrationEditorTest.php
 8ddd6f14b7435a224dbc8be96627e460  tests/tests/kernel/classes/migration/expMigrationFileStepsTest.php
 f11726c8369b23b2cbd297ea47c49d0b  tests/tests/kernel/classes/migration/expMigrationGeneratorTest.php
@@ -36382,7 +36382,7 @@ c4a51a8bca4060ef783044428234190e  tests/tests/kernel/classes/radwizards/expRadWi
 4b1b6e098d1d4112b14a4d9a76d60a7a  tests/tests/kernel/classes/reauth/expReauthFactorsTest.php
 c5f358c48f16bb43238b8fc3b6fa2d5f  tests/tests/kernel/classes/reauth/expReauthGroupsTest.php
 a3210b162e8071d03680cd65abc6c37e  tests/tests/kernel/classes/reauth/expReauthRulesTest.php
-ccd0753d8e69762d2e2624ab73bb7c52  tests/tests/kernel/classes/requestrules/ezpRequestRuleEngineTest.php
+c67881ad38d801a462adcdd7b1782696  tests/tests/kernel/classes/requestrules/ezpRequestRuleEngineTest.php
 0d3c61743cee955893a140020abe4d77  tests/tests/kernel/classes/rest/ezpOauthUtilityTokenTest.php
 e76b85f29d05341b09148259fedd9fa0  tests/tests/kernel/classes/rest/ezpRestHttpRequestParserTest.php
 0aba474b235293560bf5f613646484b9  tests/tests/kernel/classes/rest/ezpRestNoAuthStyleTest.php
@@ -36470,10 +36470,10 @@ e24725cb0c20355539e40e79692bacfd  tests/tests/kernel/classes/shopprices/eZVatTyp
 ef97e113fb13139c47bf1d9c8619d183  tests/tests/kernel/classes/shopprices/eZVatTypeRemovalSqliteTest.php
 219cbd0353c894f916e581422e36652b  tests/tests/kernel/classes/siteaccessmatch/eZSiteAccessMatchTest.php
 19d20c13f9245b2719ee46b3774b8896  tests/tests/kernel/classes/sslzones/eZSSLZoneTest.php
-df465c412ab5d5a68b985dbd3bc28109  tests/tests/kernel/classes/states/eZSystemStateGroupDatabaseTest.php
-5f63a92f68014a80165ae72c0c8a5f93  tests/tests/kernel/classes/states/eZSystemStateGroupEngineChecks.php
+796e01f9095fd94872d0cdb7e06c6b2b  tests/tests/kernel/classes/states/eZSystemStateGroupDatabaseTest.php
+b6f18555082cdea00a53b2124294273f  tests/tests/kernel/classes/states/eZSystemStateGroupEngineChecks.php
 944e5a093648ca477cdbb12fb7e26352  tests/tests/kernel/classes/states/eZSystemStateGroupNamesTest.php
-15c953cf4f6a330ade7088373cc03cc2  tests/tests/kernel/classes/states/eZSystemStateGroupSqliteTest.php
+c4da607d615d014ba08bced76df2e7c2  tests/tests/kernel/classes/states/eZSystemStateGroupSqliteTest.php
 995d153f4dce18746c452267d24dfab0  tests/tests/kernel/classes/staticpublish/expStaticAdminTest.php
 d5f83bba4055677cf777bf58a82f49d0  tests/tests/kernel/classes/staticpublish/expStaticBuildMultiSiteSqliteTest.php
 a59936ac5aaf6b1c22876f28bee53d29  tests/tests/kernel/classes/staticpublish/expStaticBuildSignatureTest.php
@@ -37169,7 +37169,7 @@ e8ffa49ce92a50b46517ffc2cb1c5773  tests/tests/lib/ezdb/libsql/expLibSQLTestKit.p
 f6301d24408669492b3f754433726934  tests/tests/lib/ezdb/libsql/live/expLibSQLLiveTest.php
 8155c9c33d90e1d770635bc824a66842  tests/tests/lib/ezdb/mongodb/eZKeywordPagesMongoDBTest.php
 8eaeaee5091fefe3e45b6697a98d0375  tests/tests/lib/ezdb/mongodb/eZKeywordVersionsMongoDBTest.php
-51c8e2388eb8461ac5bb8b41c575cb86  tests/tests/lib/ezdb/mongodb/eZSystemStateGroupMongoDBTest.php
+5b7034869d0b044d6a78c6b1241f29b2  tests/tests/lib/ezdb/mongodb/eZSystemStateGroupMongoDBTest.php
 3b0c2db9a0b88c1612fa8304cdd817ff  tests/tests/lib/ezdb/mongodb/eZVatTypeRemovalMongoDBTest.php
 c798a933db9cd87ee9fd572505387311  tests/tests/lib/ezdb/mongodb/expMigrationCacheSearchAutoloadStepsMongoDBTest.php
 1ca013ad6752b265f279362c838ffe7d  tests/tests/lib/ezdb/mongodb/expMigrationCaptionMongoDBTest.php
