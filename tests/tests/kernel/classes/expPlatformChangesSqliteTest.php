@@ -141,12 +141,16 @@ class expPlatformChangesSqliteTest extends PHPUnit\Framework\TestCase
         file_put_contents( $file, preg_replace( '/^\d{11}/', (string)sprintf( '%011d', time() + 3600 ), file_get_contents( $file ) ) );
         $this->assertTrue( expPlatformChanges::check(), 'the clock was set back' );
 
-        // of another user: replaced, as the directory can be written
-        chmod( $file, 0444 );
-        $this->platformChanges();
-        $this->timePassesReadOnly( $file );
-        $this->assertTrue( expPlatformChanges::check() );
-        $this->assertEqualsWithDelta( 2, $this->nextLook(), 1 );
+        // of another user: replaced, as the directory can be written. Not on Windows, where chmod() sets the read-only
+        // attribute instead, and a file with it cannot be replaced
+        if ( DIRECTORY_SEPARATOR === '/' )
+        {
+            chmod( $file, 0444 );
+            $this->platformChanges();
+            $this->timePassesReadOnly( $file );
+            $this->assertTrue( expPlatformChanges::check() );
+            $this->assertEqualsWithDelta( 2, $this->nextLook(), 1 );
+        }
 
         unlink( $file );
         mkdir( $file );
