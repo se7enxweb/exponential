@@ -469,7 +469,7 @@ CREATE TABLE ezcontentclass_attribute (
   data_int2 INT CONSTRAINT [DF_ezcontentclass_attribute_data_int2] DEFAULT NULL NULL,
   data_int3 INT CONSTRAINT [DF_ezcontentclass_attribute_data_int3] DEFAULT NULL NULL,
   data_int4 INT CONSTRAINT [DF_ezcontentclass_attribute_data_int4] DEFAULT NULL NULL,
-  data_text1 NVARCHAR(50) CONSTRAINT [DF_ezcontentclass_attribute_data_text1] DEFAULT NULL NULL,
+  data_text1 NVARCHAR(255) CONSTRAINT [DF_ezcontentclass_attribute_data_text1] DEFAULT NULL NULL,
   data_text2 NVARCHAR(50) CONSTRAINT [DF_ezcontentclass_attribute_data_text2] DEFAULT NULL NULL,
   data_text3 NVARCHAR(50) CONSTRAINT [DF_ezcontentclass_attribute_data_text3] DEFAULT NULL NULL,
   data_text4 NVARCHAR(255) CONSTRAINT [DF_ezcontentclass_attribute_data_text4] DEFAULT NULL NULL,

@@ -7,10 +7,11 @@
  *  SR-02 - What is not auto_increment stays as it was: integer NOT NULL PRIMARY KEY without AUTOINCREMENT,
  *          a composite key, text and longtext as declared
  *  SR-03 - The comparison takes out what SQLite cannot tell apart (text = longtext, int(11) of an auto_increment,
- *          no default written as false or left out), so a table as the hand-written SQLite files create it
+ *          no default written as false or left out, the length of a varchar), so a table as the hand-written SQLite files create it
  *          matches its schema file
- *  SR-04 - Real differences still show: a missing field, another type, another varchar length, NOT NULL, another
- *          default, DEFAULT NULL against DEFAULT 0, an index
+ *  SR-04 - Real differences still show: a missing field, another type, NOT NULL, another default, DEFAULT NULL
+ *          against DEFAULT 0, an index. The length of a varchar alone is none: SQLite stores a longer text in full and
+ *          cannot change the type of a column. With another length, a wrong type, NOT NULL and default still show
  *  SR-05 - The SQL of a difference is written from the shipped definition, not from the normalized one
  *  SR-06 - A fresh SQLite installation creates ezuser from share/db_schema.dba as the installer does
  *          (generateSchemaFile()): the index ezuser_login is UNIQUE, reads back as unique, refuses a second
@@ -160,7 +161,10 @@ class expSQLiteSchemaReaderTest extends PHPUnit\Framework\TestCase
         $cases = array(
             'missing field' => function ( &$t ) { $t['fields']['extra'] = array( 'type' => 'int', 'not_null' => '1', 'default' => 0 ); },
             'another type' => function ( &$t ) { $t['fields']['priority']['type'] = 'varchar'; },
-            'another varchar length' => function ( &$t ) { $t['fields']['identifier']['length'] = 255; },
+            'a number against a varchar' => function ( &$t ) { $t['fields']['identifier'] = array( 'length' => 11, 'type' => 'int', 'not_null' => '1', 'default' => '' ); },
+            'a char against a varchar' => function ( &$t ) { $t['fields']['identifier']['type'] = 'char'; },
+            'NOT NULL with another length' => function ( &$t ) { $t['fields']['identifier']['length'] = 255; unset( $t['fields']['identifier']['not_null'] ); },
+            'another default with another length' => function ( &$t ) { $t['fields']['identifier']['length'] = 255; $t['fields']['identifier']['default'] = 'x'; },
             'NOT NULL' => function ( &$t ) { unset( $t['fields']['identifier']['not_null'] ); },
             'another default' => function ( &$t ) { $t['fields']['priority']['default'] = 5; },
             'DEFAULT NULL against 0' => function ( &$t ) { unset( $t['fields']['priority']['not_null'] ); $t['fields']['priority']['default'] = null; },
@@ -175,6 +179,33 @@ class expSQLiteSchemaReaderTest extends PHPUnit\Framework\TestCase
             $this->assertNotEmpty( $diff, $what . ' is a difference' );
             $this->assertArrayHasKey( 'expmail_category', $diff['table_changes'], $what );
         }
+    }
+
+    /** SR-04 */
+    public function testLengthOfAVarcharAloneIsNoDifference()
+    {
+        $shipped = $this->shippedCategory();
+        $shipped['fields']['identifier']['length'] = 255;
+        $this->assertSame( array(), $this->diff( $shipped ) );
+
+        // the reason: a text longer than the declared 100 characters is stored in full
+        $this->db->db->exec( "INSERT INTO expmail_category ( description, identifier, priority ) VALUES ( '', '" . str_repeat( 'x', 255 ) . "', 0 )" );
+        $this->assertSame( 255, $this->db->db->querySingle( 'SELECT max( length( identifier ) ) FROM expmail_category' ) );
+    }
+
+    /** SR-04: a column of a wrong type is reported, as what it is */
+    public function testWrongTypeInTheDatabaseIsReported()
+    {
+        $this->db->db->exec( 'CREATE TABLE ezwrong ( a int, b text, c varchar(50) )' );
+        $shipped = array( 'ezwrong' => array( 'name' => 'ezwrong', 'indexes' => array(), 'fields' => array_fill_keys(
+            array( 'a', 'b', 'c' ), array( 'length' => 255, 'type' => 'varchar', 'default' => null ) ) ) );
+        $current = $this->read();
+        $diff = eZDbSchemaChecker::diff( eZSQLiteSchema::normalizeForComparison( array( 'ezwrong' => $current['ezwrong'] ) ),
+                                         eZSQLiteSchema::normalizeForComparison( $shipped ) );
+        $changed = $diff['table_changes']['ezwrong']['changed_fields'];
+        $this->assertSame( array( 'a', 'b' ), array_keys( $changed ) );
+        $this->assertSame( array( 'type' ), $changed['a']['different-options'] );
+        $this->assertSame( array( 'type' ), $changed['b']['different-options'] );
     }
 
     /** SR-05 */

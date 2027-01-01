@@ -469,11 +469,11 @@ CREATE TABLE ezcontentclass_attribute (
   data_int2 INTEGER DEFAULT NULL,
   data_int3 INTEGER DEFAULT NULL,
   data_int4 INTEGER DEFAULT NULL,
-  data_text1 VARCHAR(200) DEFAULT NULL,
+  data_text1 LVARCHAR(1020) DEFAULT NULL,
   data_text2 VARCHAR(200) DEFAULT NULL,
   data_text3 VARCHAR(200) DEFAULT NULL,
   data_text4 LVARCHAR(1020) DEFAULT NULL,
-  data_text5 LVARCHAR(7413),
+  data_text5 LVARCHAR(7208),
   data_type_string VARCHAR(200) DEFAULT '' NOT NULL,
   id SERIAL NOT NULL,
   identifier VARCHAR(200) DEFAULT '' NOT NULL,
@@ -481,9 +481,9 @@ CREATE TABLE ezcontentclass_attribute (
   is_required INTEGER DEFAULT 0 NOT NULL,
   is_searchable INTEGER DEFAULT 0 NOT NULL,
   placement INTEGER DEFAULT 0 NOT NULL,
-  serialized_data_text LVARCHAR(7413),
-  serialized_description_list LVARCHAR(7413),
-  serialized_name_list LVARCHAR(7413) NOT NULL,
+  serialized_data_text LVARCHAR(7208),
+  serialized_description_list LVARCHAR(7208),
+  serialized_name_list LVARCHAR(7208) NOT NULL,
   version INTEGER DEFAULT 0 NOT NULL
 );
 ALTER TABLE ezcontentclass_attribute ADD CONSTRAINT PRIMARY KEY (id, version) CONSTRAINT pk_ezcontentclass_attribute;

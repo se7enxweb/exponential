@@ -2919,7 +2919,7 @@ $schema = array (
       ),
       'data_text1' => 
       array (
-        'length' => 50,
+        'length' => 255,
         'type' => 'varchar',
         'default' => NULL,
       ),

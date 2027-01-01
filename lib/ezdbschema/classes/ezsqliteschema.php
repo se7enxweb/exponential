@@ -236,10 +236,12 @@ class eZSQLiteSchema extends eZDBSchemaInterface
      * - text, tinytext, mediumtext and longtext are all "text" (the hand-written SQLite schema files declare
      *   longtext as text); their length and default go (the reader never reports a text default);
      * - an auto_increment key has no length (the display width int(11) means nothing here);
+     * - a varchar or char has no length: SQLite does not enforce it (a longer text is stored in full), and it cannot
+     *   change the type of an existing column, so the difference would stay listed without a cure;
      * - "no default" is written two ways (no key, and false): one way. A null default stays, so DEFAULT NULL
      *   against DEFAULT 0 is still a difference.
-     * Real differences (a missing or extra field or index, another type such as varchar against int, another
-     * length of a varchar, NOT NULL against NULL, another default value) stay.
+     * Real differences (a missing or extra field or index, another type such as varchar against int or text,
+     * NOT NULL against NULL, another default value) stay.
      *
      * The schema the reader returns (schema()) is not changed by this: dumps keep the declared types.
      *
@@ -262,7 +264,7 @@ class eZSQLiteSchema extends eZDBSchemaInterface
                     $field['type'] = 'text';
                     unset( $field['length'], $field['default'] );
                 }
-                else if ( $field['type'] === 'auto_increment' )
+                else if ( in_array( $field['type'], array( 'auto_increment', 'varchar', 'char' ), true ) )
                 {
                     unset( $field['length'] );
                 }

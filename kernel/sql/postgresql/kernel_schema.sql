@@ -1677,7 +1677,7 @@ CREATE TABLE ezcontentclass_attribute (
     data_int2 integer,
     data_int3 integer,
     data_int4 integer,
-    data_text1 character varying(50),
+    data_text1 character varying(255),
     data_text2 character varying(50),
     data_text3 character varying(50),
     data_text4 character varying(255),
