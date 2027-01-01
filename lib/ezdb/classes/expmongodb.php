@@ -162,6 +162,21 @@ class expMongoDB extends eZDBInterface
         eZDebug::writeError( $message, 'expMongoDB' );
     }
 
+    /**
+     * A statement this driver cannot carry out: nothing was written. It goes to the log, and errorMessage() says so to
+     * a caller that asks; errorNumber() stays 0, as the server never saw the statement.
+     *
+     * @param string $message
+     * @return bool false, the result of the statement
+     */
+    private function refused( $message )
+    {
+        $this->logError( $message );
+        if ( $this->RecordError )
+            $this->ErrorMessage = $message;
+        return false;
+    }
+
     public function __construct( $parameters = array() )
     {
         parent::__construct( $parameters );
@@ -1786,11 +1801,11 @@ class expMongoDB extends eZDBInterface
             $this->fallbackInvalidate();
 
         // --- UPDATE table SET col=val [, col=val ...] WHERE conditions ---
-        if ( preg_match( '/^\s*UPDATE\s+([\w]+)\s+SET\s+(.+?)\s+WHERE\s+(.+)$/is', $sql, $m ) )
+        if ( preg_match( '/^\s*UPDATE\s+([\w]+)\s+SET\s+/i', $sql, $m )
+             && ( $clauses = self::splitSetAndWhere( $sql, strlen( $m[0] ) ) ) !== false )
         {
-            $table    = trim( $m[1] );
-            $setClause = trim( $m[2] );
-            $whereSql  = trim( $m[3] );
+            $table = trim( $m[1] );
+            list( $setClause, $whereSql ) = $clauses;
 
             // SET values computed by SQL functions (CONCAT, SUBSTRING, REPLACE ...) are worked out by the SQL
             // fallback, row by row
@@ -1921,10 +1936,9 @@ class expMongoDB extends eZDBInterface
                     // row silently and only fails much later, somewhere else.
                     elseif ( preg_match( '/[()&|~^*\/]|\b[a-z_]+\s*\(/i', $val ) )
                     {
-                        $this->logError( 'expMongoDB::query cannot translate the SET expression '
+                        return $this->refused( 'expMongoDB::query cannot translate the SET expression '
                             . var_export( $val, true ) . ' for column ' . $col
                             . '; refusing to store it as text. SQL: ' . substr( $sql, 0, 200 ) );
-                        return false;
                     }
                     else
                     {
@@ -1939,15 +1953,13 @@ class expMongoDB extends eZDBInterface
             $filter = $this->parseWhereClause( $whereSql, $table );
             if ( $filter === false )
             {
-                $this->logError( 'expMongoDB::query UPDATE refused, its WHERE could not be translated: '
+                return $this->refused( 'expMongoDB::query UPDATE refused, its WHERE could not be translated: '
                     . substr( $sql, 0, 200 ) );
-                return false;
             }
             if ( empty( $filter ) )
             {
-                $this->logError( 'expMongoDB::query UPDATE refused, its WHERE matched nothing to scope it: '
+                return $this->refused( 'expMongoDB::query UPDATE refused, its WHERE matched nothing to scope it: '
                     . substr( $sql, 0, 200 ) );
-                return false;
             }
 
             $collection = $this->collection( $table );
@@ -1995,9 +2007,8 @@ class expMongoDB extends eZDBInterface
                                 $evaluated = self::evaluateIntExpression( $fieldVal['__expr__'], $doc );
                                 if ( $evaluated === false )
                                 {
-                                    $this->logError( 'expMongoDB::query could not evaluate '
+                                    return $this->refused( 'expMongoDB::query could not evaluate '
                                         . var_export( $fieldVal['__expr__'], true ) . ' for column ' . $col );
-                                    return false;
                                 }
                                 $docUpdate[$col] = $evaluated;
                             }
@@ -2057,16 +2068,17 @@ class expMongoDB extends eZDBInterface
         // INSERT branch at all, so every one of them was logged as unhandled
         // and silently dropped, which is why objects failed to reach the
         // search index and no state links were ever written.
-        if ( preg_match( '/^\s*INSERT\s+(?:IGNORE\s+)?INTO\s+([\w]+)\s*\(([^)]*)\)\s*VALUES\s*(.+?)\s*;?\s*$/is', $sql, $m ) )
+        // The pattern ends before the values: one that runs over them stops at pcre.backtrack_limit, which an INSERT of
+        // about 220 kB reached, and nothing was written.
+        if ( preg_match( '/^\s*INSERT\s+(?:IGNORE\s+)?INTO\s+([\w]+)\s*\(([^)]*)\)\s*VALUES\s*(?=\S)/i', $sql, $m ) )
         {
             $table = trim( $m[1] );
             $columns = array_map( 'trim', explode( ',', $m[2] ) );
-            $tuples = self::splitSqlTuples( $m[3] );
+            $tuples = self::splitSqlTuples( substr( $sql, strlen( $m[0] ) ) );
 
             if ( !$tuples )
             {
-                $this->logError( 'expMongoDB::query INSERT with no parsable values: ' . substr( $sql, 0, 200 ) );
-                return false;
+                return $this->refused( 'expMongoDB::query INSERT with no parsable values: ' . substr( $sql, 0, 200 ) );
             }
 
             $documents = array();
@@ -2075,9 +2087,8 @@ class expMongoDB extends eZDBInterface
                 $values = self::splitSqlList( $tuple );
                 if ( count( $values ) !== count( $columns ) )
                 {
-                    $this->logError( 'expMongoDB::query INSERT column/value count mismatch ('
+                    return $this->refused( 'expMongoDB::query INSERT column/value count mismatch ('
                         . count( $columns ) . ' vs ' . count( $values ) . '): ' . substr( $sql, 0, 200 ) );
-                    return false;
                 }
                 $document = array();
                 foreach ( $columns as $index => $column )
@@ -2114,8 +2125,7 @@ class expMongoDB extends eZDBInterface
             $plan = self::insertSelectPlan( array_map( 'trim', explode( ',', $m[2] ) ), self::splitSqlList( $m[3] ) );
             if ( $plan === false )
             {
-                $this->logError( 'expMongoDB::query INSERT ... SELECT with a select list it cannot copy: ' . substr( $sql, 0, 200 ) );
-                return false;
+                return $this->refused( 'expMongoDB::query INSERT ... SELECT with a select list it cannot copy: ' . substr( $sql, 0, 200 ) );
             }
             $table = trim( $m[1] );
             $project = array( '_id' => 0 );
@@ -2165,9 +2175,8 @@ class expMongoDB extends eZDBInterface
             $filter = $all ? array() : $this->parseWhereClause( trim( $m[2] ), $table );
             if ( $filter === false || ( !$all && empty( $filter ) ) )
             {
-                $this->logError( 'expMongoDB::query DELETE refused, its WHERE could not be translated: '
+                return $this->refused( 'expMongoDB::query DELETE refused, its WHERE could not be translated: '
                     . substr( $sql, 0, 200 ) );
-                return false;
             }
             try
             {
@@ -2188,8 +2197,8 @@ class expMongoDB extends eZDBInterface
         // collect the joining values from the second collection, then update
         // the first where its own column is one of them.
         if ( preg_match( '/^\s*UPDATE\s+(\w+)\s+(\w+)\s+INNER\s+JOIN\s+(\w+)\s+(\w+)'
-            . '\s+ON\s+(\w+)\.(\w+)\s*=\s*(\w+)\.(\w+)\s+SET\s+(.+?)\s+WHERE\s+(.+)$/is',
-            $sql, $m ) )
+            . '\s+ON\s+(\w+)\.(\w+)\s*=\s*(\w+)\.(\w+)\s+SET\s+/i',
+            $sql, $m ) && ( $clauses = self::splitSetAndWhere( $sql, strlen( $m[0] ) ) ) !== false )
         {
             $left = trim( $m[1] );
             $leftAlias = trim( $m[2] );
@@ -2197,8 +2206,7 @@ class expMongoDB extends eZDBInterface
             $rightAlias = trim( $m[4] );
             $onLeft = array( trim( $m[5] ) => trim( $m[6] ) );
             $onRight = array( trim( $m[7] ) => trim( $m[8] ) );
-            $setClause = trim( $m[9] );
-            $whereSql = trim( $m[10] );
+            list( $setClause, $whereSql ) = $clauses;
 
             // The ON sides may be written either way round.
             $aliases = array( $leftAlias => $left, $rightAlias => $right );
@@ -2206,9 +2214,8 @@ class expMongoDB extends eZDBInterface
             if ( count( $joinColumns ) !== 2
                 || !isset( $joinColumns[$leftAlias] ) || !isset( $joinColumns[$rightAlias] ) )
             {
-                $this->logError( 'expMongoDB::query JOIN UPDATE refused, its ON clause does not '
+                return $this->refused( 'expMongoDB::query JOIN UPDATE refused, its ON clause does not '
                     . 'name both aliases: ' . substr( $sql, 0, 300 ) );
-                return false;
             }
 
             // Everything in SET must belong to the updated collection, and
@@ -2220,9 +2227,8 @@ class expMongoDB extends eZDBInterface
                 if ( !preg_match( '/^\s*(\w+)\.(\w+)\s*=\s*(.+?)\s*$/s', $assignment, $am )
                     || $am[1] !== $leftAlias )
                 {
-                    $this->logError( 'expMongoDB::query JOIN UPDATE refused, SET assigns outside '
+                    return $this->refused( 'expMongoDB::query JOIN UPDATE refused, SET assigns outside '
                         . 'the updated table: ' . substr( $sql, 0, 300 ) );
-                    return false;
                 }
                 $setFields[$am[2]] = self::castSqlLiteralForColumn( trim( $am[3] ), $left, $am[2] );
             }
@@ -2230,9 +2236,8 @@ class expMongoDB extends eZDBInterface
             $joinedWhere = $this->parseWhereClause( self::withoutAlias( $whereSql, $rightAlias ), $right );
             if ( $joinedWhere === false || empty( $joinedWhere ) )
             {
-                $this->logError( 'expMongoDB::query JOIN UPDATE refused, its WHERE could not be '
+                return $this->refused( 'expMongoDB::query JOIN UPDATE refused, its WHERE could not be '
                     . 'translated: ' . substr( $sql, 0, 300 ) );
-                return false;
             }
 
             try
@@ -2355,8 +2360,7 @@ class expMongoDB extends eZDBInterface
             return true;
         }
 
-        $this->logError( 'expMongoDB::query unhandled SQL: ' . substr( $sql, 0, 300 ) );
-        return false;
+        return $this->refused( 'expMongoDB::query unhandled SQL: ' . substr( $sql, 0, 300 ) );
     }
 
     function arrayQuery( $sql, $params = array(), $server = false )
@@ -2772,7 +2776,7 @@ class expMongoDB extends eZDBInterface
     protected function fallbackUpdate( $table, $setClause, $whereSql, &$handled )
     {
         $handled = false;
-        if ( !preg_match( '/\b(concat|concat_ws|substring|substr|replace|lower|upper|lcase|ucase|trim|ltrim|rtrim|coalesce|ifnull|if|cast|length|char_length|md5|left|right)\s*\(/i', $setClause )
+        if ( !preg_match( '/\b(concat|concat_ws|substring|substr|replace|lower|upper|lcase|ucase|trim|ltrim|rtrim|coalesce|ifnull|if|cast|length|char_length|md5|left|right)\s*\(/i', eZSQLite3DB::blankLiterals( $setClause ) )
              || !self::sqlFallbackAvailable() )
             return false;
 
@@ -3084,7 +3088,7 @@ class expMongoDB extends eZDBInterface
         // escapeString() and the kernel write (\\ and \') become a plain backslash and a doubled quote
         if ( strpos( $sql, '\\' ) !== false )
         {
-            $sql = preg_replace_callback( "/'(?:[^'\\\\]|''|\\\\.)*'/s", function ( $m )
+            $sql = preg_replace_callback( "/'[^'\\\\]*+(?:(?:''|\\\\.)[^'\\\\]*+)*+'/s", function ( $m )
             {
                 $inner = substr( $m[0], 1, -1 );
                 $inner = preg_replace_callback( '/\\\\(.)/s', function ( $e ) { return $e[1] === "'" ? "''" : $e[1]; }, $inner );
@@ -4795,6 +4799,40 @@ class expMongoDB extends eZDBInterface
                 $fields[] = $field;
         }
         return $fields;
+    }
+
+    /**
+     * The assignments and the condition of an UPDATE: the text from $offset on up to the first WHERE outside a quoted
+     * value, and the text after it. Read step by step, so that neither the length of a value nor the word WHERE in it
+     * matters.
+     *
+     * @param string $sql
+     * @param int $offset the position after SET
+     * @return string[]|false array( assignments, condition ), false without a WHERE
+     */
+    static function splitSetAndWhere( $sql, $offset )
+    {
+        $length = strlen( $sql );
+        for ( $i = $offset; $i < $length; )
+        {
+            $plain = substr( $sql, $i, strcspn( $sql, "'", $i ) );
+            if ( preg_match( '/\sWHERE\s/i', $plain, $m, PREG_OFFSET_CAPTURE ) )
+            {
+                $clauses = array( trim( substr( $sql, $offset, $i + $m[0][1] - $offset ) ), trim( substr( $sql, $i + $m[0][1] + 7 ) ) );
+                return $clauses[0] !== '' && $clauses[1] !== '' ? $clauses : false;
+            }
+            // over the quoted value: a backslash carries the next character with it, '' is one quote
+            for ( $i += strlen( $plain ) + 1; $i < $length; $i += 2 )
+            {
+                $i += strcspn( $sql, "'\\", $i );
+                if ( $i < $length && $sql[$i] === "'" && ( $i + 1 >= $length || $sql[$i + 1] !== "'" ) )
+                {
+                    ++$i;
+                    break;
+                }
+            }
+        }
+        return false;
     }
 
     /**
