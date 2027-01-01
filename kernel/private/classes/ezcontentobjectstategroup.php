@@ -28,6 +28,69 @@ class eZContentObjectStateGroup extends eZPersistentObject
     static $allowInternalCUD = false;
 
     /**
+     * The identifiers of the built-in lock group: the one of Exponential, and the one that a database made by the
+     * installer of Exponential Platform has.
+     */
+    const LOCK_IDENTIFIERS = array( 'ez_lock', 'ibexa_lock' );
+
+    /**
+     * Whether a state group belongs to the system: nobody edits or removes it, assigns its states or limits a role by
+     * it. These are the groups whose identifier starts with "ez", and the lock group under each of its names. Another
+     * identifier that starts with "ibexa_" is a group of the site.
+     *
+     * notSystemSQL() and notSystemMatch() say the same to the database.
+     *
+     * @param string $identifier
+     * @return bool
+     */
+    public static function isSystemIdentifier( $identifier )
+    {
+        return strncmp( (string)$identifier, 'ez', 2 ) === 0 || in_array( (string)$identifier, self::LOCK_IDENTIFIERS, true );
+    }
+
+    /**
+     * The SQL condition for the groups that are not the system's.
+     *
+     * @param string $column the identifier column
+     * @return string
+     */
+    public static function notSystemSQL( $column = 'identifier' )
+    {
+        return "$column NOT LIKE 'ez%' AND $column <> 'ibexa_lock'";
+    }
+
+    /**
+     * The condition on the identifier for the groups that are not the system's, for MongoDB.
+     *
+     * @return array
+     */
+    public static function notSystemMatch()
+    {
+        return array( '$not' => new \MongoDB\BSON\Regex( '^(ez|ibexa_lock$)' ) );
+    }
+
+    /**
+     * Whether an object with these states is locked.
+     *
+     * @param string[] $stateIdentifiers as eZContentObject::stateIdentifierArray() gives them, "<group>/<state>"
+     * @return bool|null null: none of them is of the lock group
+     */
+    public static function isLockedByStates( array $stateIdentifiers )
+    {
+        $locked = null;
+        foreach ( $stateIdentifiers as $state )
+        {
+            $parts = explode( '/', (string)$state, 2 );
+            if ( !in_array( $parts[0], self::LOCK_IDENTIFIERS, true ) )
+                continue;
+            if ( isset( $parts[1] ) && $parts[1] === 'locked' )
+                return true;
+            $locked = false;
+        }
+        return $locked;
+    }
+
+    /**
      * Per-request cache for limitations()
      *
      * @var array|null
@@ -212,7 +275,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
 
     /**
      * The conditions this class and eZContentObjectState put into their SQL, as a MongoDB $match: an identifier, an
-     * id, a group id, "identifier NOT LIKE 'ez%'". Another condition cannot be translated: null, and the caller
+     * id, a group id, notSystemSQL(). Another condition cannot be translated: null, and the caller
      * returns nothing rather than every row. Pure.
      *
      * @param string[] $conditions
@@ -234,8 +297,8 @@ class eZContentObjectStateGroup extends eZPersistentObject
             }
             elseif ( preg_match( '/^(ezcobj_state_group|ezcobj_state)\\.id\\s*=\\s*(\\d+)$/', $condition, $m ) )
                 $match[$m[1] === $table ? 'id' : 'group_id'] = (int)$m[2];
-            elseif ( preg_match( "/^identifier NOT LIKE 'ez%'$/i", $condition ) )
-                $match['identifier'] = array( '$not' => new \MongoDB\BSON\Regex( '^ez' ) );
+            elseif ( $condition === self::notSystemSQL() )
+                $match['identifier'] = self::notSystemMatch();
             else
                 return null;
         }
@@ -525,7 +588,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
                 $messages[] = ezpI18n::tr( 'kernel/state/edit', 'Identifier: invalid, it can only consist of characters in the range a-z, 0-9 and underscore.' );
                 $isValid = false;
             }
-            else if ( !self::$allowInternalCUD && strncmp( $this->Identifier, 'ez', 2 ) === 0 )
+            else if ( !self::$allowInternalCUD && self::isSystemIdentifier( $this->Identifier ) )
             {
                 $messages[] = ezpI18n::tr( 'kernel/state/edit', 'Identifier: identifiers starting with "ez" are reserved.' );
                 $isValid = false;
@@ -799,7 +862,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
 
     public function isInternal()
     {
-        return ( $this->ID && strncmp( $this->Identifier, 'ez', 2 ) === 0 );
+        return ( $this->ID && self::isSystemIdentifier( $this->Identifier ) );
     }
 
     public function stateByIdentifier( $stateIdentifier )
@@ -837,23 +900,23 @@ class eZContentObjectStateGroup extends eZPersistentObject
             {
                 $var = $phpCache->restore( array( 'state_limitations' => 'state_limitations' ) );
                 $limitations = $var['state_limitations'];
+                // a list stored by an earlier release may still have a group that is the system's now
+                foreach ( array_keys( $limitations ) as $name )
+                {
+                    if ( self::isSystemIdentifier( substr( $name, strlen( 'StateGroup_' ) ) ) )
+                        unset( $limitations[$name] );
+                }
             }
             else
             {
                 $limitations = array();
 
-                $groups = self::fetchByConditions( array( "identifier NOT LIKE 'ez%'" ), false, false );
+                $groups = self::fetchByConditions( array( self::notSystemSQL() ), false, false );
 
                 foreach ( $groups as $group )
                 {
-                    $name = 'StateGroup_' . $group->attribute( 'identifier' );
-                    $limitations[$name] = array(
-                        'name'   => $name,
-                        'values' => array(),
-                        'class' => __CLASS__,
-                        'function' => 'limitationValues',
-                        'parameter' => array( $group->attribute( 'id' ) )
-                    );
+                    $limitation = self::limitationOf( $group );
+                    $limitations[$limitation['name']] = $limitation;
                 }
 
                 $phpCache->addVariable( 'state_limitations', $limitations );
@@ -891,6 +954,67 @@ class eZContentObjectStateGroup extends eZPersistentObject
         }
 
         return $limitationValues;
+    }
+
+    /**
+     * @param eZContentObjectStateGroup $group
+     * @return array the limitation of a policy to states of the group, as in the function list of a module
+     */
+    private static function limitationOf( eZContentObjectStateGroup $group )
+    {
+        return array( 'name' => 'StateGroup_' . $group->attribute( 'identifier' ),
+                      'values' => array(),
+                      'class' => __CLASS__,
+                      'function' => 'limitationValues',
+                      'parameter' => array( $group->attribute( 'id' ) ) );
+    }
+
+    /**
+     * The limitation to the lock group under its name "ibexa_lock". It is not offered for a policy, but earlier releases
+     * did offer it: a policy that has it keeps it, and the role pages show it with the names of its states.
+     *
+     * @param string $name
+     * @return array|null null: another limitation, or no such group
+     */
+    public static function storedLimitation( $name )
+    {
+        $group = $name === 'StateGroup_ibexa_lock' ? self::fetchByIdentifier( 'ibexa_lock' ) : false;
+        return $group ? self::limitationOf( $group ) : null;
+    }
+
+    /**
+     * The limitations of a function for the page that edits a policy: the offered ones, and what the policy has of
+     * storedLimitation(). The page stores the limitations it shows only, so without it the policy would lose the
+     * limitation, and allow more, when it is saved. The same for the states in its limitation NewState.
+     *
+     * @param array $limitations the limitations of the function, by name
+     * @param int $policyID
+     * @return array
+     */
+    public static function withStoredLimitation( array $limitations, $policyID )
+    {
+        foreach ( (array)eZPolicyLimitation::fetchByPolicyID( $policyID ) as $stored )
+        {
+            $name = (string)$stored->attribute( 'identifier' );
+            $limitation = isset( $limitations[$name] ) ? null : self::storedLimitation( $name );
+            if ( $limitation )
+                $limitations[$name] = $limitation;
+            elseif ( $name === 'NewState' && isset( $limitations[$name] ) )
+                $limitations[$name] = self::withStoredStates( $limitations[$name], $stored->allValues() );
+        }
+        return $limitations;
+    }
+
+    /**
+     * @param array $limitation the definition of a limitation
+     * @param array $stored the values that the policy has of it
+     * @return array the definition; that of NewState lists the stored states of the group "ibexa_lock" as well
+     */
+    public static function withStoredStates( array $limitation, array $stored )
+    {
+        if ( isset( $limitation['name'] ) && $limitation['name'] === 'NewState' )
+            $limitation['parameter'] = array( $stored );
+        return $limitation;
     }
 
     private $LanguageObject;

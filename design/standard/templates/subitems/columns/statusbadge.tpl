@@ -8,7 +8,7 @@
     {set $exp_badge = 'hidden'}
 {elseif $node.is_invisible}
     {set $exp_badge = 'invisible'}
-{elseif $node.object.state_identifier_array|contains( 'ez_lock/locked' )}
+{elseif or( $node.object.state_identifier_array|contains( 'ez_lock/locked' ), $node.object.state_identifier_array|contains( 'ibexa_lock/locked' ) )}
     {set $exp_badge = 'locked'}
 {/if}
 {switch match=$exp_badge}

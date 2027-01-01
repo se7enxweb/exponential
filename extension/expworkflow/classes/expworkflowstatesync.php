@@ -22,11 +22,11 @@ class expWorkflowStateSync
     }
 
     /**
-     * @throws expWorkflowStateSyncException for a named group the kernel never lets anyone assign (ez prefix)
+     * @throws expWorkflowStateSyncException for a named group the kernel never lets anyone assign
      */
     public static function assertUsable( $groupIdentifier, $named )
     {
-        if ( $named && strncmp( $groupIdentifier, 'ez', 2 ) === 0 )
+        if ( $named && eZContentObjectStateGroup::isSystemIdentifier( $groupIdentifier ) )
             throw new expWorkflowStateSyncException( "The state group '$groupIdentifier' belongs to the kernel and cannot be used by a workflow" );
     }
 

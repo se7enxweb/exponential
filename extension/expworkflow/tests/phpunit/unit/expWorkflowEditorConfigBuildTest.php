@@ -142,7 +142,8 @@ class expWorkflowEditorConfigBuildTest extends TestCase
     public function testBuildPassesStateGroupsAndDropsKernelReservedOnes(): void
     {
         $groups = array( array( 'identifier' => 'editorial', 'name' => 'Editorial workflow', 'states' => array( 'approved' => 'Approved' ) ),
-                         array( 'identifier' => 'ez_lock', 'name' => 'Lock', 'states' => array( 'locked' => 'Locked' ) ) );
+                         array( 'identifier' => 'ez_lock', 'name' => 'Lock', 'states' => array( 'locked' => 'Locked' ) ),
+                         array( 'identifier' => 'ibexa_lock', 'name' => 'Lock', 'states' => array( 'locked' => 'Locked' ) ) );
         $conf = expWorkflowEditorConfig::build( 'news', array(), null, array(), array(), array(), array(), array(), $groups );
         $this->assertCount( 1, $conf['stateGroups'] );
         $this->assertSame( 'editorial', $conf['stateGroups'][0]['identifier'] );

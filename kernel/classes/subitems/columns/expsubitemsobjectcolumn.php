@@ -138,18 +138,11 @@ class expSubitemsObjectColumn extends expSubitemsFieldColumn
         return is_array( $states ) && $states ? array_values( $states ) : null;
     }
 
-    /** Whether the object is in the "locked" state of the ez_lock group; null when there is no such group. */
+    /** Whether the object is in the "locked" state of the lock group; null when there is no such group. */
     protected function fieldLocked( eZContentObjectTreeNode $node )
     {
         $states = $this->fieldStateIdentifiers( $node );
-        if ( $states === null )
-            return null;
-        foreach ( $states as $state )
-        {
-            if ( strpos( $state, 'ez_lock/' ) === 0 )
-                return $state === 'ez_lock/locked';
-        }
-        return null;
+        return $states === null ? null : eZContentObjectStateGroup::isLockedByStates( $states );
     }
 
     /** Words in the main text (the first rich text, XML text or text block with content). */

@@ -1118,7 +1118,9 @@ class eZTemplate
     */
     function resourceFor( $uri, &$res, &$template )
     {
-        $args = explode( ":", $uri );
+        // the first colon ends the resource, the rest is the name: file:D:/site/x.tpl is the file D:/site/x.tpl.
+        // A name that starts with a drive letter (D:/site/x.tpl) has no resource
+        $args = preg_match( '#^[a-z]:[/\\\\]#i', (string)$uri ) ? array( $uri ) : explode( ":", (string)$uri, 2 );
         if ( isset( $args[1] ) )
         {
             $res = $args[0];

@@ -538,14 +538,15 @@ class eZContentObjectState extends eZPersistentObject
     /**
      * Get the list of content object states that is used to create the object state limitation list in the policy/edit view
      *
+     * @param array $stored the ids of the states that the policy has: those of the lock group ibexa_lock stay in the list
      * @return array
      */
-    public static function limitationList()
+    public static function limitationList( array $stored = array() )
     {
         $sql = "SELECT g.identifier group_identifier, s.identifier state_identifier, s.priority, s.id " .
                "FROM ezcobj_state s, ezcobj_state_group g " .
                "WHERE s.group_id=g.id " .
-               "AND g.identifier NOT LIKE 'ez%' " .
+               "AND " . eZContentObjectStateGroup::notSystemSQL( 'g.identifier' ) . " " .
                "ORDER BY g.identifier, s.priority";
         $db = eZDB::instance();
         $rows = $db->arrayQuery( $sql );
@@ -553,6 +554,13 @@ class eZContentObjectState extends eZPersistentObject
         foreach ( $rows as $row )
         {
             $limitationList[] = array( 'name' => $row['group_identifier'] . '/' . $row['state_identifier'], 'id' => $row['id'] );
+        }
+
+        $lock = $stored ? eZContentObjectStateGroup::fetchByIdentifier( 'ibexa_lock' ) : false;
+        foreach ( $lock ? $lock->attribute( 'states' ) : array() as $state )
+        {
+            if ( in_array( (string)$state->attribute( 'id' ), array_map( 'strval', $stored ), true ) )
+                $limitationList[] = array( 'name' => 'ibexa_lock/' . $state->attribute( 'identifier' ), 'id' => $state->attribute( 'id' ) );
         }
 
         return $limitationList;

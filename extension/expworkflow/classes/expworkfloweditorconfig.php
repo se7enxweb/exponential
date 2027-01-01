@@ -174,14 +174,14 @@ class expWorkflowEditorConfig
 
     /**
      * @param array[] $groups identifier, name, states
-     * @return array[] The groups a workflow may use: the kernel reserves identifiers starting with "ez".
+     * @return array[] The groups a workflow may use: not those of the kernel.
      */
     public static function usableStateGroups( array $groups )
     {
         $usable = array();
         foreach ( $groups as $group )
         {
-            if ( !is_array( $group ) || !isset( $group['identifier'] ) || strncmp( (string) $group['identifier'], 'ez', 2 ) === 0 )
+            if ( !is_array( $group ) || !isset( $group['identifier'] ) || eZContentObjectStateGroup::isSystemIdentifier( $group['identifier'] ) )
                 continue;
             $usable[] = $group;
         }

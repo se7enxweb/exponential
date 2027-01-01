@@ -25,10 +25,10 @@ $script->initialize();
 
 eZContentObjectStateGroup::$allowInternalCUD = true;
 
-$lockGroup = eZContentObjectStateGroup::fetchByIdentifier( 'ez_lock' );
-if ( $lockGroup )
+foreach ( eZContentObjectStateGroup::LOCK_IDENTIFIERS as $identifier )
 {
-    $script->shutdown( 1, 'ez_lock state group already exists' );
+    if ( eZContentObjectStateGroup::fetchByIdentifier( $identifier ) )
+        $script->shutdown( 1, $identifier . ' state group already exists' );
 }
 
 $db = eZDB::instance();

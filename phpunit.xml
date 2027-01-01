@@ -430,6 +430,7 @@
             <file>tests/tests/lib/ezdb/mongodb/eZContentObjectTreeNodeDistinctMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/eZVatTypeRemovalMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/eZKeywordPagesMongoDBTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/eZSystemStateGroupMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expTextFileSignInMongoDBTest.php</file>
         </testsuite>

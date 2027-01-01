@@ -129,9 +129,9 @@ class Groups extends \Exponential\Runnable\ModuleView
      */
 
     /**
-     * The name a policy limitation gives a state group: StateGroup_<identifier>. Groups whose
-     * identifier starts with "ez" belong to the system and are not offered to policies, so
-     * they have none.
+     * The name a policy limitation gives a state group: StateGroup_<identifier>. The groups of
+     * the system (eZContentObjectStateGroup::isSystemIdentifier()) are not offered to policies,
+     * so they have none.
      *
      * @param string $identifier
      * @return string
@@ -139,7 +139,7 @@ class Groups extends \Exponential\Runnable\ModuleView
     public static function limitationKey( $identifier )
     {
         $identifier = (string)$identifier;
-        if ( $identifier === '' || strncmp( $identifier, 'ez', 2 ) === 0 )
+        if ( $identifier === '' || \eZContentObjectStateGroup::isSystemIdentifier( $identifier ) )
             return '';
         return 'StateGroup_' . $identifier;
     }
