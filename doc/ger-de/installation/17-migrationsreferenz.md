@@ -260,7 +260,8 @@ In dieser Installation gefundene Datentypen aus Extensions:
 - **XmlText zu RichText.** Die Migrationsseite des Herstellers führt XmlText als durch RichText ersetzt und auf der
   Plattform nicht unterstützt; Inhalte werden mit `ezxmltext:convert-to-richtext` aus `ezsystems/ezplatform-xmltext-fieldtype`
   konvertiert (Optionen `--dry-run`, `--export-dir`, `--export-dir-filter`, `--image-content-types`, `--concurrency`).
-  RichText validiert strenger als XmlText, führen Sie daher zuerst den Probelauf aus. In diesem Repository gibt es keinen
+  RichText validiert strenger als XmlText, führen Sie daher zuerst den Probelauf aus.
+  Sichern Sie zuerst die Datenbank: Der Befehl ersetzt den ursprünglichen Text in jeder Version. In diesem Repository gibt es keinen
   solchen Konverter, in keiner Richtung; Exponential rendert die DocBook-Elemente `ezembed`, `para` und `literallayout`, wenn
   sie in importiertem `ezxmltext` vorkommen (`kernel/classes/datatypes/ezxmltext/handlers/output/ezxhtmlxmloutput.php`),
   wodurch solcher Text lesbar bleibt, aber nicht konvertiert wird. Die Zuordnung der Elemente für eine eigene Konvertierung

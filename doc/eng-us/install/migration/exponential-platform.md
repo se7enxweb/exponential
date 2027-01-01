@@ -46,6 +46,7 @@ and no legacy password types. The route:
 1. **Arrive on the 2.5 generation** with the legacy kernel next to it:
    [Platform Legacy `v2.5.0.x`, section 3](exponential-platform-legacy.md#3-from-exponential-6-to-platform-legacy).
 2. **Convert XmlText to RichText** there (`ezxmltext:convert-to-richtext`, [DXP page, step 2](exponential-platform-dxp.md#2-from-exponential-6-to-dxp)).
+   Back up the database first: the command replaces the original text in every version.
 3. **Make every active user's hash type 6 or 7** (resets, or a sign-in on the legacy kernel, which re-hashes).
 4. **Apply the 2.5 to 3.0 file** of this product: `upgrade/db/<engine>/ezplatform-2.5.latest-to-3.0.0.sql` (MySQL
    and PostgreSQL, branch `3.2`). The Platform Legacy book describes what it does: removes the

@@ -91,7 +91,8 @@ The product's chapter 12.4 ("From eZ Publish 4.x and Exponential 6") is the proc
    and Exponential Platform Layouts one content type at a time.
 9. **XmlText stays XmlText on `1.0.0.x`** (`se7enxweb/ezplatform-xmltext-fieldtype v1.8.11` is part of the project).
    Convert to RichText with `ezxmltext:convert-to-richtext` (in that package) only when you need it in the Symfony
-   admin, at the latest before moving to `1.1.0.x`.
+   admin, at the latest before moving to `1.1.0.x`. Back up the database first: the command replaces the original
+   text in every version.
 10. **Passwords**: the 2.5 kernel accepts the legacy hash types; from 3.0 on only types 6 and 7 work. Ask users with
     older types to reset before you move to `1.1.0.x`.
 11. **Build** caches, assets and the search index, verify, and rehearse on a fresh copy for the cut-over.
