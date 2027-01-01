@@ -12,6 +12,7 @@ bc0e813ae82b679a29bca8f2e79cfd2b  .github/PULL_REQUEST_TEMPLATE.md
 615b46b2d4c1115974bae173147c099f  .github/scripts/ci_health_report.py
 c6933944d7163d3844ee0a344f3547e8  .github/scripts/customtag_select.py
 5e1df5c335dbf16933ed625028c35b97  .github/scripts/customtag_translations.py
+03d1f5178dcae891e0dbc36c42634a53  .github/scripts/duckdb_two_libraries.php
 3421c9aab23278c1f4da7edad7fe344e  .github/scripts/new_files_old_database.php
 a8b253dd11acd84e316a13e7fe77b8d7  .github/scripts/run-with-windows-exit-code.ps1
 22334ddefd961e4aaea4da222b7f30ea  .github/scripts/skipped_tests.php
@@ -29,7 +30,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-9e6c272f106e0eb94d90505e7318f477  .github/workflows/phpunit.yml
+ce705109004351023463bf1f00b96220  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -5057,7 +5058,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-9f2287ce897b2423b4a173c412ab2dc6  doc/changelogs/6.0/6.0.15.md
+7c3ef3a37e09bc258383f80aad3eb0cf  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5202,6 +5203,7 @@ b0e82f4c7eb89288d3ed5d94061ea007  doc/eng-us/bc/6.0/behaviour-changes-2026-07-08
 34dc9ac582951a50f20f4af3b12a69ae  doc/eng-us/bc/6.0/behaviour-changes-2026-10.md
 634c9b738dac08042ef4b52dee1d3212  doc/eng-us/bc/6.0/bookmark-folders.md
 262f5d2f4bb5d5e20915eb16f5ce7fea  doc/eng-us/bc/6.0/bookmarks-of-system-pages.md
+c369d8ba92b821e543343bd8ce83726a  doc/eng-us/bc/6.0/built-in-search-result-order.md
 a0f213352c91e9b2751f2b4838283006  doc/eng-us/bc/6.0/cache-console.md
 0dfd9682fb7f66d8feb273b10a21f8d6  doc/eng-us/bc/6.0/cache-until.md
 b0d4715eb86a053a631f7b9121082359  doc/eng-us/bc/6.0/ci.md
@@ -7765,7 +7767,7 @@ c184f07ce7531ffc23499c7c5548b7ca  doc/eng-us/examples/ini-settings/site/RqliteSe
 df2f084f37ea5acebebab85784025ffd  doc/eng-us/examples/ini-settings/site/RunnableSettings.md
 09de9df7c0e910eb860a91bd00a5a9d5  doc/eng-us/examples/ini-settings/site/SQLServerSettings.md
 234ffb8572b80d1ccf09da9d2cfffdd4  doc/eng-us/examples/ini-settings/site/SSLZoneSettings.md
-77cf1e04153b59e0cdea3a53d482bfff  doc/eng-us/examples/ini-settings/site/SearchSettings.md
+92dda5964cf36bbefc2310d82b4e19d2  doc/eng-us/examples/ini-settings/site/SearchSettings.md
 e48642eee4dbd6e70732b2362277b641  doc/eng-us/examples/ini-settings/site/Session.md
 5070c9d5ae4fdbe45aa19dbdf9cbefc8  doc/eng-us/examples/ini-settings/site/SettingsViewSettings.md
 0c4bc8e65ff900dac9c759bc325e4307  doc/eng-us/examples/ini-settings/site/SetupSettings.md
@@ -10758,7 +10760,7 @@ fa8b40a55ca9efdd310547017d6b97aa  doc/eng-us/help/creators/website-creators/shar
 90c6b6772eca139707e2130e5307e452  doc/eng-us/help/creators/website-creators/shop-overview.md
 614a5ec477e34d2b83806f26a53efb9f  doc/eng-us/help/creators/website-creators/site-map-and-content-inventory.md
 2ccf630dac9b76a068dd2ce8483b2bfa  doc/eng-us/help/creators/website-creators/site-packages-and-shipped-themes.md
-94b66e536ff52e0530d07e70b0ca0b4c  doc/eng-us/help/creators/website-creators/site-search.md
+d1fac317e3ec3e9803ed55023ade6d3e  doc/eng-us/help/creators/website-creators/site-search.md
 050af77cb16244eedbfbcf02ec066f91  doc/eng-us/help/creators/website-creators/sitemaps.md
 f17cc0cad1dd7bb22fb944619f923259  doc/eng-us/help/creators/website-creators/spam-protection-for-forms.md
 71fc09c5659b16ee68457ebaaecb19d8  doc/eng-us/help/creators/website-creators/static-cache-and-velocity.md
@@ -11820,7 +11822,7 @@ f598a7d78cb950c8544c5d4e67869389  doc/eng-us/help/government/building/newsletter
 4de20514c2b30c3db228c812e841381d  doc/eng-us/help/government/building/newsletters/one-click-unsubscribe-and-the-mail-gate.md
 15563108d1f74b5ea06e3924e65c385c  doc/eng-us/help/government/building/newsletters/rehearsing-with-the-file-transport.md
 45a288792006d203fe6e372289ac4691  doc/eng-us/help/government/building/search/README.md
-4def43d0d711711edbb4503d818431ef  doc/eng-us/help/government/building/search/built-in-search-for-public-sites.md
+00a4e2bc1bd2d6da55639eb1ff23d208  doc/eng-us/help/government/building/search/built-in-search-for-public-sites.md
 4f027745814cae31d87d3ed98be250bd  doc/eng-us/help/government/building/search/elevation-and-synonyms.md
 a86263ced86af59a9e5714ae592eabd3  doc/eng-us/help/government/building/search/search-box-and-results-page.md
 21b576e4be8d5f05faf47bdce3e21ee8  doc/eng-us/help/government/building/search/search-statistics-and-privacy.md
@@ -14386,7 +14388,7 @@ a5222d6181149b9dc971b6b0e7f50ec8  doc/eng-us/help/resellers/sales/naming-and-bra
 94b50c4cfd073c4dd347688b59d1205a  doc/eng-us/help/resellers/sales/powered-by-exponential.md
 08a8bb70c2939de6fb9ada19750209e7  doc/eng-us/help/resellers/sales/pre-sales-questions-and-answers.md
 a420b17ab5dabd8778223cc4aae2b073  doc/eng-us/help/resellers/sales/sales-process.md
-e7d4a9179f1a92bcd1a9391349dae8eb  doc/eng-us/help/searching.md
+1c01e868d68122244273acca047c9f61  doc/eng-us/help/searching.md
 ac97e2d93279cdc760fa0a6d4f317927  doc/eng-us/help/security-hardening.md
 0e664fa25d750b89071708b2406b538c  doc/eng-us/help/setting-up-editor-and-admin-accounts.md
 633930576e562b5c2200cd0a1ae93a7c  doc/eng-us/help/site-packages/README.md
@@ -15130,9 +15132,9 @@ d5153e3e40606e2add437c17d0b9d086  doc/eng-us/help/trainers/newsletter/module-05-
 d084f678a2604ff9c3f2d02c6477dc99  doc/eng-us/help/trainers/newsletter/module-06-templates-and-skins/writing-your-own-skin.md
 be780bbbe90e3dd95de239a675bd3fd4  doc/eng-us/help/trainers/search/README.md
 b5fe27510203970506413edaef85a443  doc/eng-us/help/trainers/search/module-01-how-search-works/README.md
-df033d29c4bd716b21f72a9b57eb283c  doc/eng-us/help/trainers/search/module-01-how-search-works/choosing-a-search-backend.md
+7ec73b125e2a299fc8128220369acf0b  doc/eng-us/help/trainers/search/module-01-how-search-works/choosing-a-search-backend.md
 eb339bc9386a726e64f11607aa4ac051  doc/eng-us/help/trainers/search/module-01-how-search-works/solr-and-ezfind-at-a-glance.md
-d8dbea8f268d468c5ee613656e5dc7c9  doc/eng-us/help/trainers/search/module-01-how-search-works/the-built-in-search-engine.md
+206a4e81b31b6587cf08cc57ffec3d33  doc/eng-us/help/trainers/search/module-01-how-search-works/the-built-in-search-engine.md
 66ed9b6c9f0567efb21d51c6e0edceb5  doc/eng-us/help/trainers/search/module-01-how-search-works/where-people-search.md
 f552484886f0feae5a5912e8a428cebb  doc/eng-us/help/trainers/search/module-02-indexing/README.md
 fd3dfe9749f18c2095e1f0a0cd7a2792  doc/eng-us/help/trainers/search/module-02-indexing/choosing-searchable-attributes.md
@@ -16835,7 +16837,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-caa9f17616026cfe46e41402887ca740  doc/eng-us/translation-waves.md
+ab15a300238b9d9e1b8ef71464323849  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -16904,7 +16906,7 @@ c5116995edb98ed58f67c2614bdb25a3  doc/ger-de/.examples/descriptions/48-notificat
 37391df70ff9ac521a5d285d4dd116ca  doc/ger-de/.examples/descriptions/49-help-command-memory-limit-2026-11-29.json
 8a402beaf3193e249aff30a8a3f81dd2  doc/ger-de/.examples/descriptions/55-graphql-public-key-command-2026-12-04.json
 4b9bdc94071d1a25104997204510ed14  doc/ger-de/.examples/descriptions/56-webhooks-rotation-console-2026-12-05.json
-d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catchup-2026-12-15.json
+6bc2d1498de7af0fca26467c3ed2a201  doc/ger-de/.examples/descriptions/58-docs-catchup-2026-12-15.json
 5a1e55e795b3d00fcc34a52a2b514e3c  doc/ger-de/.examples/descriptions/59-writer-reported-fixes-2026-12-20.json
 565ac43117ec1856c4c835f56bcbc994  doc/ger-de/.examples/descriptions/60-week-catchup-2026-12-21.json
 6cca7c493bd5e57d4d39130bafbed1cc  doc/ger-de/.examples/descriptions/62-language-leftovers-2026-12-28.json
@@ -16913,7 +16915,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-e7a19f13da4bc7d9158638f3059a3594  doc/ger-de/.paths.json
+5d0d2f611f18ed45b3a5822267c064d8  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -17192,6 +17194,7 @@ ea07b67ad11528eeabcfb2c593d40818  doc/ger-de/bc/6.0/dateimodi.md
 7bf9a3ddc8d22f1a6a7a24b0213daf43  doc/ger-de/bc/6.0/debug-leiste.md
 1ca93780e39ff386b13ea6f6a76267b9  doc/ger-de/bc/6.0/demomodus.md
 639639dd0808e7a81326655b6b971a60  doc/ger-de/bc/6.0/e-mail-einstellungen.md
+91b07fc3b66f53e6e6b873b012f406ab  doc/ger-de/bc/6.0/eingebaute-suche-reihenfolge-der-ergebnisse.md
 c837b1b052fefd9478c4cb6452f2a62a  doc/ger-de/bc/6.0/einstellungen-fuer-seitengroessen.md
 915740269fb505be178d18bf6555eb33  doc/ger-de/bc/6.0/ersatz-locale-fuer-inhaltsobjekte.md
 c35560c5c6dd67bce36a676749c50cf3  doc/ger-de/bc/6.0/expcomponents.md
@@ -19259,7 +19262,7 @@ b1bbd5b632dffcbf06fde8214877c824  doc/ger-de/beispiele/ini-einstellungen/site/Re
 1cc9f1f4b4ed978e4cfc5644ff8a8bbe  doc/ger-de/beispiele/ini-einstellungen/site/RunnableSettings.md
 7cc5dde93fd6d5954f819e2155125804  doc/ger-de/beispiele/ini-einstellungen/site/SQLServerSettings.md
 5e4c3e6299812834a252e9ebed1315a8  doc/ger-de/beispiele/ini-einstellungen/site/SSLZoneSettings.md
-6e52a64d1c0bcd4db6831c49a67de1f7  doc/ger-de/beispiele/ini-einstellungen/site/SearchSettings.md
+e4f5216fdb7be1462050910cbb3bd13c  doc/ger-de/beispiele/ini-einstellungen/site/SearchSettings.md
 6c6a788f8f8b0d0f590d03f0545f958d  doc/ger-de/beispiele/ini-einstellungen/site/Session.md
 fcad2a9141871c1b2031263cf684ae7f  doc/ger-de/beispiele/ini-einstellungen/site/SettingsViewSettings.md
 3710bb5dbe9d2fcba04127cfb50b5b77  doc/ger-de/beispiele/ini-einstellungen/site/SetupSettings.md
@@ -23228,7 +23231,7 @@ b4326ca2685d3e9ea5c956b426f233e8  doc/ger-de/hilfe/ersteller/website-ersteller/s
 edd26a99d983f40f054cef879ab9b1c8  doc/ger-de/hilfe/ersteller/website-ersteller/sprachumschalter-und-sprach-urls.md
 4832ea2712e3895b34ed1ba4d0a49da7  doc/ger-de/hilfe/ersteller/website-ersteller/statischer-cache-und-velocity.md
 8940fe831c675ad17c59f65a77165db5  doc/ger-de/hilfe/ersteller/website-ersteller/stylesheets-und-skripte.md
-9dbdbe4138bf54c9ded20fdfff9f4fb4  doc/ger-de/hilfe/ersteller/website-ersteller/suche-auf-der-website.md
+59f08f72c2bf90491adf857c0cac7edb  doc/ger-de/hilfe/ersteller/website-ersteller/suche-auf-der-website.md
 44e6e73164b6230418491dfa1d13c4e9  doc/ger-de/hilfe/ersteller/website-ersteller/suche-mit-ezfind-und-solr.md
 aeb6078a5f761ad5c1022debe863608f  doc/ger-de/hilfe/ersteller/website-ersteller/svg-und-bildformate.md
 76898ad3beae8af177be8b27c6662cc0  doc/ger-de/hilfe/ersteller/website-ersteller/template-overrides.md
@@ -25240,7 +25243,7 @@ a11a0a28d2d52cd108d2bdb0e51d517c  doc/ger-de/hilfe/statisches-veroeffentlichen/s
 6c6fd11d41e1b182fe18e96da66c6072  doc/ger-de/hilfe/statisches-veroeffentlichen/was-statisches-veroeffentlichen-ist.md
 aa7950ea103082ba387a015e033b0e2a  doc/ger-de/hilfe/statisches-veroeffentlichen/wenn-eine-veroeffentlichung-fehlschlaegt.md
 d33aee31a89c450d6cf2048147ea92af  doc/ger-de/hilfe/statisches-veroeffentlichen/wer-veroeffentlichen-darf-rollen-und-richtlinien.md
-93234eca4fb82aac404a978b00a76b54  doc/ger-de/hilfe/suchen.md
+4a01cac6e46e365cb91df6549c374a46  doc/ger-de/hilfe/suchen.md
 11f6935aa99a4119d4977f067c15fc9a  doc/ger-de/hilfe/systemseiten-als-lesezeichen.md
 a0c368729fab00e20fc5c9c690316850  doc/ger-de/hilfe/tastenkuerzel.md
 649d334ea26ec5ee6659f0e7b1f1b80f  doc/ger-de/hilfe/template-operatoren/README.md
@@ -25744,8 +25747,8 @@ d5b13c2321bce98c8bee090918ac9474  doc/ger-de/hilfe/trainer/redakteure-201/modul-
 f6f7c728302beeed3e9dcdde334da89c  doc/ger-de/hilfe/trainer/redakteure-201/modul-08-qualitaet-und-barrierefreiheit/inhaltspruefungen.md
 84a82e98746206fc8e5dcf3b9535224f  doc/ger-de/hilfe/trainer/suche/README.md
 f47bb9ab92f06548122de7837eb32b8f  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/README.md
-71a4d91f70bf0bcd22a3111c5265b262  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/die-eingebaute-suchmaschine.md
-15d04276a8280d68eb1059b71a612c7b  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/ein-such-backend-waehlen.md
+17d45845b8039e5b5e3da3473d92f252  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/die-eingebaute-suchmaschine.md
+4c45fe2bb7f23811cd78df23602efd5e  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/ein-such-backend-waehlen.md
 0ee809886ad04e090846d3355f0f5f21  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/solr-und-ezfind-auf-einen-blick.md
 a7665e58d80bd07686c13c6d73a4dd0a  doc/ger-de/hilfe/trainer/suche/modul-01-wie-die-suche-funktioniert/wo-gesucht-wird.md
 53597e769fcba8ba6dea7d896d5d70fa  doc/ger-de/hilfe/trainer/suche/modul-02-indizierung/README.md
@@ -26227,7 +26230,7 @@ ad8d8e11c05df81014fb1ec683d4ac0f  doc/ger-de/hilfe/verwaltung/aufbauen/newslette
 def8d8374b575ab6996921fe4ba4591e  doc/ger-de/hilfe/verwaltung/aufbauen/newsletters/ruecklaeufer-sperrliste-und-listenpflege.md
 8f4ca49e2f17ac311317c4657afd449e  doc/ger-de/hilfe/verwaltung/aufbauen/suche/README.md
 84f8b209457bd2706818c3db397cb2c8  doc/ger-de/hilfe/verwaltung/aufbauen/suche/durchsuchbare-felder-und-indizierung.md
-1f73326581512dfa263e12248d72444c  doc/ger-de/hilfe/verwaltung/aufbauen/suche/eingebaute-suche-fuer-oeffentliche-sites.md
+c48b2fa59136675610af5a6a6866f177  doc/ger-de/hilfe/verwaltung/aufbauen/suche/eingebaute-suche-fuer-oeffentliche-sites.md
 47b92e8d05dd8d6b083d894ccda4af4b  doc/ger-de/hilfe/verwaltung/aufbauen/suche/hervorhebung-und-synonyme.md
 eae6ec77ae66ac9bd24142041f19eb8e  doc/ger-de/hilfe/verwaltung/aufbauen/suche/in-dokumenten-suchen.md
 236001a46a7ee53d8e4ea2d708284a96  doc/ger-de/hilfe/verwaltung/aufbauen/suche/solr-mit-ezfind.md
@@ -28502,7 +28505,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-3cae4954b128795d5977c07e069a0ced  doc/ger-de/uebersetzungswellen.md
+94913993ba7b11e01dbd349144e8515d  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30504,7 +30507,7 @@ e4d9cfd9342e7ccf06a85ca1f5f2cbf0  kernel/classes/expcontentlanguagestates.php
 5b940ff2a0273450bbe878464a164d3a  kernel/classes/expcontentpendinglist.php
 8760bf052eba038cc19e830a36420859  kernel/classes/expcontentpreviewlink.php
 70ffef4cb904bc5d4686281d802113d7  kernel/classes/expcontentschedule.php
-7b8601af1dd7063e2da18a05d4b4e050  kernel/classes/expcontentsearchfilters.php
+55f525153b6f9621211bdc3a495e42c0  kernel/classes/expcontentsearchfilters.php
 364a53674fa82921d0bdf3457be62ab7  kernel/classes/expcontenttranslation.php
 5700781916685f480cd77ed5b11b9146  kernel/classes/expcronjobpause.php
 08c765d37ca4ef596cee0ed7dc22c1c3  kernel/classes/expcrontabsetup.php
@@ -32540,7 +32543,7 @@ f6b0b3a92d4461cfbdb88ec0ff299479  kernel/rss/feed.php
 08e974e38952a0c2571f8e84f81647fd  kernel/search/ezsearchfunctioncollection.php
 1d1b7fc2c6863cbcc37c17217a284a77  kernel/search/function_definition.php
 b3bebe83f954d8841549ef8745ab93c4  kernel/search/module.php
-8c62df52d9727962e55f9f5cf91168a2  kernel/search/plugins/ezsearchengine/ezsearchengine.php
+9bcc8bc682cd182b04632d4d84bbd1ee  kernel/search/plugins/ezsearchengine/ezsearchengine.php
 9d8799d99f3b86402bc36e765bdb384a  kernel/search/stats.php
 378d8d232f4f1895fc29a23516caffa0  kernel/secrets/list.php
 229541228f465baa2a2e487d47ea1671  kernel/secrets/module.php
@@ -32628,7 +32631,7 @@ e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 6a6e289b665dadd9c928a9ceaba875c4  kernel/setup/steps/ezstep_database_init.php
 1eb7cf0835903b23ffeeda25b7e8bf6a  kernel/setup/steps/ezstep_email_settings.php
 d252c1fdbb70b34ee56f05351fb1ad10  kernel/setup/steps/ezstep_final.php
-5bcb0262a845533a0a314bc8b56ac937  kernel/setup/steps/ezstep_installer.php
+b47c1572151e0bfad6da02e2f278954b  kernel/setup/steps/ezstep_installer.php
 354ef133bd7fb328e3e815febc5e6530  kernel/setup/steps/ezstep_language_options.php
 0b0e15cf920388c3361a4778b61018b5  kernel/setup/steps/ezstep_package_language_options.php
 15a86df69632da17559f29833414bdfc  kernel/setup/steps/ezstep_registration.php
@@ -33568,7 +33571,7 @@ f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 b3347a6b52997f38df6a69248ff11a94  settings/setup.ini
 d3baeb5d1e66f3b37ee970b66409ffa4  settings/shop.ini
 536ebb4ea06f8573c443632e889207d9  settings/shopaccount.ini
-dbbca7027ed9458aae8589f14a655cdb  settings/site.ini
+2b7ec06c50db613ef052c9e2e2277c98  settings/site.ini
 6ab42322e9bd79fffa4d3ff3e7876b61  settings/siteaccess/mysite/override.ini.append
 2f9737c378b44049bb74006cdbae6bb9  settings/siteaccess/mysite/site.ini.append
 459570c4f6e440a4f8fdc53cc37675b2  settings/siteaccess/plain/override.ini.append
@@ -35119,7 +35122,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-da9114798bef139353df9fedad9056fd  tests/test-map.json
+7987e274bf83cca174ba74f4a9d73139  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -35870,7 +35873,7 @@ fb64c28ba2dc8179f876999084f175c7  tests/tests/kernel/classes/expContentLanguages
 35c886f52f7ad1c216599b12481d7581  tests/tests/kernel/classes/expContentPreviewLinkTest.php
 530d3937f557729c918c83262d7ea3b5  tests/tests/kernel/classes/expContentRemoveLeftoversTest.php
 516f18712d700169b8122616285e9fc0  tests/tests/kernel/classes/expContentScheduleTest.php
-c48ba5febcabb5c7047da60c517c1ceb  tests/tests/kernel/classes/expContentSearchFiltersTest.php
+a3fbf0de7f3d91f5e55b33574f313f8c  tests/tests/kernel/classes/expContentSearchFiltersTest.php
 2a5b9ecef641d594d2ccaf7fbf1b6072  tests/tests/kernel/classes/expCronSingleRunTest.php
 a5025b3202423d945f16380f1c508180  tests/tests/kernel/classes/expCronjobPauseTest.php
 f82d200acfecbea43b1ec8522e462f5f  tests/tests/kernel/classes/expCronjobRunnerScheduleTest.php
@@ -36447,7 +36450,7 @@ c9d7f04ca55c0d534e3521802d1dafdc  tests/tests/kernel/classes/setup/expComposerKe
 9ffd143e40189988616105f7b0dd3533  tests/tests/kernel/classes/setupsteps/eZSetupCheckFunctionsTest.php
 d51526ae21e250767031d78014d6101a  tests/tests/kernel/classes/setupsteps/eZSetupStepTestHelper.php
 46d1032e0ffde172578cab8fa3454f8d  tests/tests/kernel/classes/setupsteps/eZSetupStepsTest.php
-34e4df0b59c0edca6965f591f0c23e90  tests/tests/kernel/classes/setupsteps/eZStepInstallerTest.php
+4d3ae23924fa7119d611c73e562855aa  tests/tests/kernel/classes/setupsteps/eZStepInstallerTest.php
 ec981e9fe7bb2ce62d42a30253a179d1  tests/tests/kernel/classes/shop/eZCurrencyConverterRoundingTest.php
 75bea5b0e662d5af49da4a1899b5c86b  tests/tests/kernel/classes/shop/eZShopOptionSelectionTest.php
 267a5d25f057b7bf16b43121114ebac9  tests/tests/kernel/classes/shop/eZVATManagerUserCountryTest.php
@@ -37080,6 +37083,7 @@ f0ced184cb37ebf6c27b4f00fab076b6  tests/tests/kernel/private/webdav/wrappers.php
 1760203b64bf4314e722110bfa2f66a2  tests/tests/kernel/requestlog/fixtures/request_ending_in_clean_exit.php
 bbcba8d65fd636850e535169640e1920  tests/tests/kernel/search/eZSearchEngineIdsTest.php
 030bc6f7a9db6b95a1a3d2d745799216  tests/tests/kernel/search/eZSearchEngineIntegerClampTest.php
+c4a3e009dd77157eec0f96cb9ff24400  tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
 35e5e2ee0b86524fae0d3b65226fd058  tests/tests/kernel/search/ezsearchengine_regression.php
 ff2a4e1189124e667b8190171db73904  tests/tests/kernel/suite.php
 f6009186708e95367c70b23abf3eee6b  tests/tests/lib/ezdb/columnar/expClickHouseDBTest.php
@@ -37322,7 +37326,7 @@ a61040cb1a3f66819c65d6e1c243b127  tests/tests/lib/eztemplate/eztemplatetextopera
 44b39f430c0184c6d2b17be2ef2e1f91  tests/tests/lib/eztemplate/fixtures/eztemplatenodetoolstub.php
 ba2a644c2dba4afd27b3319bbc18a64b  tests/tests/lib/eztemplate/suite.php
 e98a71b65e28c1dcdd0b89b3975ae356  tests/tests/lib/ezutils/EngineArchiveInstallationRootTest.php
-cb8a261346c57ce4272ee0cec5243b75  tests/tests/lib/ezutils/ErrorCasePageTest.php
+60e7c408d9086cee068558973b760a6c  tests/tests/lib/ezutils/ErrorCasePageTest.php
 1cb86abbb39e758fa2ec557a149ad317  tests/tests/lib/ezutils/PHPUnitTextUICommandShimTest.php
 1a21da1eb112679c9e0f38230d0c70f8  tests/tests/lib/ezutils/RepairQueueTest.php
 067266dbbac0301b918e5eee01c312c3  tests/tests/lib/ezutils/eZCLITest.php
@@ -37720,9 +37724,9 @@ d6bfabe565a38ac00ad802e5912aa41c  tests/tests/kernel/classes/clusterfilehandlers
 e7db846eee724c360f88cc47a4dfac19  tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSSQLServerBackendIntegrationTest.php
 5c8415808e9d8ab9ee50569060253419  tests/tests/kernel/classes/cluster/expClusterGatewayBackendClassTest.php
 030c8e005380e30ebce7e765e88baea8  doc/eng-us/features/6.0/firebird-database-driver.md
-a7f8b37143f3e8b649afbe2f45b55935  doc/eng-us/features/6.0/duckdb-database-driver.md
+a738c0606c0067a2069ae970cb4d7f32  doc/eng-us/features/6.0/duckdb-database-driver.md
 88ed0f818b84e52a26d9500a00593745  doc/ger-de/funktionen/6.0/firebird-datenbanktreiber.md
-c021cd138cbd862cb91867224d8aa1fe  doc/ger-de/funktionen/6.0/duckdb-datenbanktreiber.md
+302e6a189b25b3e0523f1964b5290593  doc/ger-de/funktionen/6.0/duckdb-datenbanktreiber.md
 fedde0b5ed9c837274be9921d7e0adef  kernel/sql/firebird/kernel_schema.sql
 f8df3e315567737d58b9f83fc8333463  lib/ezdb/classes/expfirebirddb.php
 354f06b4537aa64055468e79453411d6  lib/ezdb/classes/expfirebirddialect.php
@@ -37730,7 +37734,7 @@ f8df3e315567737d58b9f83fc8333463  lib/ezdb/classes/expfirebirddb.php
 357fc9b6c95ba895ffe4dc9b92cffc9f  lib/ezdb/classes/expfirebirdtransport.php
 cd7b4b0ce94429efe19d64d5bcb1c0ac  lib/ezdb/classes/expduckdbdb.php
 b75adc92e675d883099975b22ce31e44  lib/ezdb/classes/expduckdbdialect.php
-daa97fbdd750e999460f934e30ca24b7  lib/ezdb/classes/expduckdbffi.php
+3cdc0804308de5f4b902c2d73a397ed4  lib/ezdb/classes/expduckdbffi.php
 e16d6dcad47c3b561c05dc9fb33d6ba3  lib/ezdbschema/classes/expfirebirdschema.php
 e2ae7a59a512cba23f1d8681c9e7a599  lib/ezdbschema/classes/expduckdbschema.php
 82c7209b099f627541bbe394cde86da4  tests/tests/lib/ezdb/firebird/expFirebirdDBTest.php
@@ -37740,7 +37744,7 @@ c0e1d34a3b541f2906e2577dd3859045  tests/tests/lib/ezdb/firebird/expFirebirdTestK
 8361fefa08a013be989fc6c508ce4bc9  tests/tests/lib/ezdb/firebird/live/expFirebirdSchemaLiveTest.php
 f16e60da83135f08f1a99b7114ccb35c  tests/tests/lib/ezdbschema/expFirebirdSchemaTest.php
 7e4147964dad029c70b643e8858f5f4b  kernel/sql/duckdb/kernel_schema.sql
-ca2edd7518efd920fad847af48fee7c7  tests/tests/lib/ezdb/duckdb/expDuckDBDBTest.php
+618a84f404258f6886aea6b040d7726c  tests/tests/lib/ezdb/duckdb/expDuckDBDBTest.php
 445fa0022d997eef42996de95d35b3f0  tests/tests/lib/ezdb/duckdb/expDuckDBDialectTest.php
 4a137f1a141ce8b6095be2da050e7dd1  tests/tests/lib/ezdb/duckdb/expDuckDBSchemaTest.php
 59fc8c72bd182fec9ff902ffb0959342  tests/tests/lib/ezdb/duckdb/expDuckDBTestKit.php
@@ -38094,7 +38098,7 @@ aa948bd9c810de631efa9e1e35c6a247  doc/ger-de/headless/analyse-und-audit.md
 9f6466990e01f58690e4173e3e0620ec  doc/ger-de/headless/rezepte.md
 103c405b90514d5df26419904c1961eb  doc/ger-de/headless/seo-und-routing.md
 7667c45dc184549427c2ac7d12cecd3d  doc/ger-de/headless/sprachen-i18n.md
-de9e19340933b65330a2dd8c040465e4  doc/ger-de/headless/suche.md
+2739e0d7475611c48e0433a50cea3794  doc/ger-de/headless/suche.md
 f81bb9f1cf07b0e236b204500bfb2e2e  doc/ger-de/headless/tron-werkzeuge.md
 9948451d675d9c877bb783e5b268193b  doc/ger-de/headless/ueberblick.md
 84ff61f1ee4e08b0eb740a34a781c394  doc/ger-de/headless/webhooks-api.md
@@ -38105,7 +38109,7 @@ a89def77a36cdfe445b58bc2270edf1a  .github/workflows/api-contract.yml
 212d15d29613d1bfaa8afac7e26370fd  bin/php/expgraphqlschemaexport.php
 a55c3bc8c5ea5bf3f6e33f5e38f6517c  doc/eng-us/headless/astro-react-in-10-minutes.md
 3daa78a649c181c789d8f17aaeb984ff  doc/eng-us/headless/rest-and-openapi.md
-80688754d1927911691dff72daeb69da  doc/eng-us/headless/search.md
+cdaf4d2d128d70159feda68f123f7806  doc/eng-us/headless/search.md
 8ea11da1801df3accd8dc0741d4ab75d  doc/eng-us/headless/seo-and-routing.md
 13832fb28e4a4c712fcde8c41f98da08  doc/ger-de/headless/astro-react-in-10-minuten.md
 35ece150bd9d5127ac97e95fb5798ece  doc/ger-de/headless/rest-und-openapi.md
