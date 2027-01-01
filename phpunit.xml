@@ -422,6 +422,7 @@
             <file>tests/tests/lib/ezdb/mongodb/expMigrationGraphqlMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMigrationPerformanceMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBQueryTranslationLiveTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expMongoDBLongStatementLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBImportFromMySQLLiveTest.php</file>
