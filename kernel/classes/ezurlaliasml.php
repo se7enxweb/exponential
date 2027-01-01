@@ -2372,8 +2372,10 @@ class eZURLAliasML extends eZPersistentObject
                         $defaultRow = $row;
                         break 2;
                     }
-                    // If the 'always available' bit is set AND it corresponds to the main language, then choose it as the default
-                    if ( $langMask & 1 && $objects[$actionValue]->attribute( 'initial_language_id' ) & $langMask )
+                    // If the 'always available' bit is set AND it corresponds to the main language, then choose it as the default.
+                    // An object without a name in the languages of the site is not in the list (its name row may lack the bit,
+                    // as that of the start page the platform's installer makes): the bit of the address decides then
+                    if ( $langMask & 1 && ( !isset( $objects[$actionValue] ) || $objects[$actionValue]->attribute( 'initial_language_id' ) & $langMask ) )
                     {
                         $defaultRow = $row;
                     }
