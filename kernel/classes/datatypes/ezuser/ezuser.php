@@ -1253,6 +1253,104 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /**
+     * The published accounts a login fits on MongoDB, the exact spelling first: read from ezuser, each with its
+     * content object, so that an installation of any size answers.
+     *
+     * @param string $login the typed value
+     * @param bool $matchLogin whether the login may be used to sign in
+     * @param bool $matchEmail whether the e-mail address may
+     * @param bool $withPassword only accounts with a password of their own
+     * @return array[]|false false when they could not be read
+     */
+    private static function publishedAccountsMongo( $login, $matchLogin, $matchEmail, $withPassword )
+    {
+        $db = eZDB::instance();
+        $contentObjectStatus = eZContentObject::STATUS_PUBLISHED;
+        // without regard to letter case, as loginMatchSQL() on the SQL engines
+        $anyCase = self::loginMatchMongo( $login );
+        $loginConditions = [];
+        if ( $matchLogin )
+            $loginConditions[] = [ 'login' => $anyCase ];
+        if ( $matchEmail )
+            $loginConditions[] = [ 'email' => $anyCase ];
+        if ( empty( $loginConditions ) )
+            $loginConditions[] = [ 'login' => $anyCase ];
+
+        $matchUser = count( $loginConditions ) === 1
+            ? $loginConditions[0]
+            : [ '$or' => $loginConditions ];
+        if ( $withPassword )
+            $matchUser['password_hash_type'] = [ '$ne' => 0 ];
+
+        $rawRows = $db->aggregate( 'ezuser', [
+            [ '$match' => $matchUser ],
+            [
+                '$lookup' => [
+                    'from'         => 'ezcontentobject',
+                    'localField'   => 'contentobject_id',
+                    'foreignField' => 'id',
+                    'as'           => '_obj',
+                ],
+            ],
+            [ '$unwind' => '$_obj' ],
+            [ '$match'  => [ '_obj.status' => (int) $contentObjectStatus ] ],
+            [
+                '$project' => [
+                    '_id'                => 0,
+                    'contentobject_id'   => 1,
+                    'password_hash'      => 1,
+                    'password_hash_type' => 1,
+                    'email'              => 1,
+                    'login'              => 1,
+                ],
+            ],
+        ] );
+        if ( $rawRows === false )
+            return false;
+        $users = [];
+        foreach ( $rawRows as $doc )
+        {
+            $row = [];
+            foreach ( $doc as $k => $v )
+                $row[$k] = $v;
+            $users[] = $row;
+        }
+        return self::exactSpellingFirst( $users, $login, $matchEmail );
+    }
+
+    /**
+     * The published accounts that a login handler with a directory or a file of its own (eZLDAPUser, eZTextFileUser)
+     * looks at first: a password stored here signs in without them.
+     *
+     * @param string $login the typed value
+     * @param int $authenticationMatch eZUser::AUTHENTICATE_*
+     * @return array[]|false false when the database could not be read: nobody is signed in then
+     */
+    protected static function localAccounts( $login, $authenticationMatch )
+    {
+        return eZPersistentObject::rowsOrFalse( function () use ( $login, $authenticationMatch )
+        {
+            $db = eZDB::instance();
+            $matchLogin = (bool)( $authenticationMatch & eZUser::AUTHENTICATE_LOGIN );
+            $matchEmail = (bool)( $authenticationMatch & eZUser::AUTHENTICATE_EMAIL );
+            if ( $db->databaseName() === 'mongo' )
+                return self::publishedAccountsMongo( $login, $matchLogin, $matchEmail, false );
+
+            $loginEscaped = $db->escapeString( $login );
+            $conditions = array();
+            if ( $matchLogin || !$matchEmail )
+                $conditions[] = "login='$loginEscaped'";
+            if ( $matchEmail )
+                $conditions[] = "email='$loginEscaped'";
+            return $db->arrayQuery( 'SELECT contentobject_id, password_hash, password_hash_type, email, login
+                  FROM ezuser, ezcontentobject
+                  WHERE ( ' . implode( ' OR ', $conditions ) . " ) AND
+                        ezcontentobject.status='" . eZContentObject::STATUS_PUBLISHED . "' AND
+                        ezcontentobject.id=contentobject_id" );
+        } );
+    }
+
+    /**
      * Logs in an user if applied login and password is valid.
      *
      * This method does not do any house keeping work anymore (writing audits, etc).
@@ -1311,54 +1409,8 @@ WHERE user_id = '" . $userID . "' AND
         // --- MongoDB native path -----------------------------------------
         if ( $db->databaseName() === 'mongo' )
         {
-            // without regard to letter case, as loginMatchSQL() on the SQL engines
-            $anyCase = self::loginMatchMongo( $login );
             $matchEmail = ( $authenticationMatch & self::AUTHENTICATE_EMAIL ) && eZMail::validate( $login );
-            $loginConditions = [];
-            if ( $authenticationMatch & self::AUTHENTICATE_LOGIN )
-                $loginConditions[] = [ 'login' => $anyCase ];
-            if ( $matchEmail )
-                $loginConditions[] = [ 'email' => $anyCase ];
-            if ( empty( $loginConditions ) )
-                $loginConditions[] = [ 'login' => $anyCase ];
-
-            $matchUser = count( $loginConditions ) === 1
-                ? $loginConditions[0]
-                : [ '$or' => $loginConditions ];
-            $matchUser['password_hash_type'] = [ '$ne' => 0 ];
-
-            $rawRows = $db->aggregate( 'ezuser', [
-                [ '$match' => $matchUser ],
-                [
-                    '$lookup' => [
-                        'from'         => 'ezcontentobject',
-                        'localField'   => 'contentobject_id',
-                        'foreignField' => 'id',
-                        'as'           => '_obj',
-                    ],
-                ],
-                [ '$unwind' => '$_obj' ],
-                [ '$match'  => [ '_obj.status' => (int) $contentObjectStatus ] ],
-                [
-                    '$project' => [
-                        '_id'                => 0,
-                        'contentobject_id'   => 1,
-                        'password_hash'      => 1,
-                        'password_hash_type' => 1,
-                        'email'              => 1,
-                        'login'              => 1,
-                    ],
-                ],
-            ] );
-            $users = [];
-            foreach ( $rawRows as $doc )
-            {
-                $row = [];
-                foreach ( $doc as $k => $v )
-                    $row[$k] = $v;
-                $users[] = $row;
-            }
-            $users = self::exactSpellingFirst( $users, $login, $matchEmail );
+            $users = self::publishedAccountsMongo( $login, (bool)( $authenticationMatch & self::AUTHENTICATE_LOGIN ), $matchEmail, true );
         }
         else
         {

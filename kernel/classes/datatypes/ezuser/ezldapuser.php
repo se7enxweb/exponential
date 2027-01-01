@@ -69,32 +69,18 @@ class eZLDAPUser extends eZUser
         if ( $authenticationMatch === false )
             $authenticationMatch = eZUser::authenticationMatch();
 
-        $loginEscaped = $db->escapeString( $login );
-
         $loginLdapEscaped = self::ldap_escape( $login );
-
-        $loginArray = array();
-        if ( $authenticationMatch & eZUser::AUTHENTICATE_LOGIN )
-            $loginArray[] = "login='$loginEscaped'";
-        if ( $authenticationMatch & eZUser::AUTHENTICATE_EMAIL )
-            $loginArray[] = "email='$loginEscaped'";
-        if ( count( $loginArray ) == 0 )
-            $loginArray[] = "login='$loginEscaped'";
-        $loginText = implode( ' OR ', $loginArray );
-
-        $contentObjectStatus = eZContentObject::STATUS_PUBLISHED;
 
         $ini = eZINI::instance();
         $LDAPIni = eZINI::instance( 'ldap.ini' );
-        $query = "SELECT contentobject_id, password_hash, password_hash_type, email, login
-                  FROM ezuser, ezcontentobject
-                  WHERE ( $loginText ) AND
-                        ezcontentobject.status='$contentObjectStatus' AND
-                        ezcontentobject.id=contentobject_id";
-
-        $users = $db->arrayQuery( $query );
+        $users = self::localAccounts( $login, $authenticationMatch );
+        if ( $users === false )
+        {
+            eZDebug::writeError( 'The accounts could not be read from the database, nobody is signed in.', __METHOD__ );
+            return false;
+        }
         $exists = false;
-        if ( is_array( $users ) and count( $users ) >= 1 )
+        if ( $users )
         {
             foreach ( $users as $userRow )
             {
@@ -129,7 +115,7 @@ class eZLDAPUser extends eZUser
                          strtolower( $ini->variable( 'UserSettings', 'UpdateHash' ) ) == 'true' )
                     {
                         $hashType = eZUser::hashType();
-                        $hash = eZUser::createHash( $login, $password, eZUser::site(),
+                        $hash = eZUser::createHash( $userRow['login'], $password, eZUser::site(),
                                                     $hashType );
                         $db->query( "UPDATE ezuser SET password_hash='$hash', password_hash_type='$hashType' WHERE contentobject_id='$userID'" );
                     }

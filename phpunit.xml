@@ -429,6 +429,7 @@
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBImportFromMySQLLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/eZContentObjectTreeNodeDistinctMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expTextFileSignInMongoDBTest.php</file>
         </testsuite>
 
         <!--
