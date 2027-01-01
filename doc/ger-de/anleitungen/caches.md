@@ -142,6 +142,39 @@ leeren.
 
 **Größen messen zeigt „≥“.** Das Zeitbudget von drei Sekunden war aufgebraucht, bevor jede Datei gezählt war.
 
+## Eine Exponential Platform auf derselben Datenbank
+
+Eine Exponential Platform und ein eigenständiges Exponential können eine Datenbank gemeinsam nutzen. Jedes System
+speichert seine Seiten selbst. Nach einer Änderung in der Platform zeigt Exponential deshalb weiter die Seite, die es
+gespeichert hat. Mit dieser Einstellung bemerkt es die Änderung:
+
+```ini
+# settings/override/site.ini.append.php
+[ContentSettings]
+SharedWithPlatform=enabled
+```
+
+- **Beide Seiten müssen mitmachen.** Die Platform schreibt nach jeder Änderung ein Zeichen in die Tabelle
+  `ezsite_data`, sobald sie so eingestellt ist (Linie 6, `ibexa.shared_database.announce_changes: true`). Exponential
+  liest es nur. Eine Platform, die diese Einstellung nicht kennt, schreibt kein Zeichen, und alles bleibt, wie es war.
+- **Wann.** Am Anfang einer Anfrage, auf jedem Server höchstens einmal in zwei Sekunden. Auf einer Seite, die
+  Exponential selbst beantwortet, ist eine Änderung nach etwa zwei Sekunden zu sehen.
+- **Was.** Alle Caches, die Inhalt zeigen, laufen ab: Seiten, Template-Blöcke, Menüs, Klassen, Sprachen, Status,
+  Adressen, Rechte und, wo sie eingeschaltet sind, der SQL-Abfragecache, der HTTP-Cache und die GraphQL-Antworten.
+  Seiten werden beim nächsten Besuch neu erzeugt, bei vielen Änderungen in der Platform also öfter.
+- **Was vor Exponential antwortet**, leert ein Cronjob-Teil: statische Seiten, den Antwort-Cache von Velocity und die
+  Proxys. Er gehört zur Gruppe `frequent`. Soll es schneller gehen, lassen Sie ihn jede Minute allein laufen, für
+  jede Site mit eigenem var-Verzeichnis: `php runcronjobs.php -s <siteaccess> platformchanges`. Statische Seiten
+  werden entfernt; bis sie neu erzeugt sind, antwortet die Site selbst.
+- **Lesende Replikate.** Mit `[DatabaseSettings] UseSlaveServer` kann eine Seite aus einem Replikat entstehen, das
+  noch zurückliegt, und wird dann mit dem alten Inhalt gespeichert. Kombinieren Sie beides nicht, wenn Änderungen
+  sofort zu sehen sein müssen.
+- **Nach dem Ein- oder Ausschalten** leeren Sie den INI-Cache und starten Velocity neu.
+
+Ausgeschaltet, wie ausgeliefert, führt Exponential dafür keine Abfrage aus und öffnet keine Datei. Eine Platform mit
+eingebautem Exponential (Exponential Platform Legacy) leert die Caches von Exponential selbst und braucht die
+Einstellung nicht.
+
 ## Vor den Caches: der Request Shield
 
 Der Request Shield (`exp_request_shield`) entscheidet jede Anfrage vor dem Kernel und vor dem frühen Ausstieg des

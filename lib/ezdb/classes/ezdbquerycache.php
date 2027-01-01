@@ -613,6 +613,9 @@ class eZDBQueryCache
         $hit = null;
         if ( !self::enabled() )
             return null;
+        // arrayQuery( ..., array( 'query_cache' => false ) ): what the database holds now
+        if ( is_array( $params ) && isset( $params['query_cache'] ) && $params['query_cache'] === false )
+            return null;
         self::registerFlush();
         // eZDebug::isDebugEnabled() inlined: with the debug output off, this test is all the
         // debug report costs a statement (no call; measured ~150 ns a lookup with two calls)
@@ -1490,14 +1493,18 @@ class eZDBQueryCache
         self::$pending = array();
     }
 
-    /** Everything stale at once (Setup > Caches, ezcache.php --clear-id=querycache). */
-    public static function clearAll()
+    /**
+     * Everything stale at once (Setup > Caches, ezcache.php --clear-id=querycache).
+     *
+     * @param bool $cleanup remove the result files as well, which takes longer
+     */
+    public static function clearAll( $cleanup = true )
     {
         // A clear also forgets the last lock failure (status() 'lock_failed'): an admin who fixed state.lock clears
         // the cache to see whether the notice comes back.
         self::bump( null, true );
         // Result files from before the new generation are never answered again: free their space now.
-        if ( is_dir( self::entriesDir() ) )
+        if ( $cleanup && is_dir( self::entriesDir() ) )
             self::cleanupFiles();
     }
 

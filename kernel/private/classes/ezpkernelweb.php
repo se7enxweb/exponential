@@ -2027,6 +2027,11 @@ class ezpKernelWeb implements ezpWebBasedKernelHandler
             );
         }
 
+        // An Exponential Platform on the same database has changed content: the caches are expired before the first of
+        // them is used. Off by default. class_exists: a worker started before the class was added.
+        if ( class_exists( 'expPlatformChanges' ) && empty( $this->siteBasics['validity-check-required'] ) )
+            expPlatformChanges::check();
+
         // Demo mode (EXP_DEMO_MODE=1, doc/eng-us/bc/6.0/demo-mode.md) is recorded once per process: security.log and the
         // audit. class_exists: a worker started before the class was added.
         if ( class_exists( 'expDemoMode' ) )

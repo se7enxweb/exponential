@@ -434,6 +434,7 @@
             <file>tests/tests/lib/ezdb/mongodb/eZSystemStateGroupMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expTextFileSignInMongoDBTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expPlatformChangesMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/eZKeywordVersionsMongoDBTest.php</file>
         </testsuite>
 
