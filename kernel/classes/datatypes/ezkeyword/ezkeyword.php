@@ -738,6 +738,38 @@ class eZKeyword
         return $return;
     }
 
+    /**
+     * The rows that a statement over keywords and the published objects that have them reads, for the parameter 'rows'
+     * of arrayQuery(). MongoDB reads only those then, so that the pages with keywords also work on a large site; the
+     * SQL databases do not use it.
+     *
+     * @param string|null $beginning only keywords that begin with this text, as with LIKE '<text>%'; null or '': all
+     * @param int[] $classIDs only keywords of these classes; none: of all
+     * @param string $sortingFromSQL the joins that sort the result, see eZContentObjectTreeNode::createSortingSQLStrings()
+     * @return array
+     */
+    static function neededRows( $beginning = null, array $classIDs = array(), $sortingFromSQL = '' )
+    {
+        $keywords = array( 'table' => 'ezkeyword' );
+        // what follows a wildcard says nothing about how the keyword begins
+        $beginning = substr( (string)$beginning, 0, strcspn( (string)$beginning, '%_\\' ) );
+        if ( $beginning !== '' )
+            $keywords['begins'] = array( 'keyword' => $beginning );
+        if ( $classIDs )
+            $keywords['match'] = array( 'class_id' => $classIDs );
+        $rows = array( $keywords,
+                       array( 'table' => 'ezkeyword_attribute_link', 'in' => array( 'keyword_id', 'ezkeyword', 'id' ) ),
+                       array( 'table' => 'ezcontentobject_attribute', 'in' => array( 'id', 'ezkeyword_attribute_link', 'objectattribute_id' ) ),
+                       array( 'table' => 'ezcontentobject', 'in' => array( 'id', 'ezcontentobject_attribute', 'contentobject_id' ) ) );
+        foreach ( array( 'ezcontentobject_tree', 'ezcontentobject_name', 'ezcobj_state_link' ) as $table )
+            $rows[] = array( 'table' => $table, 'in' => array( 'contentobject_id', 'ezcontentobject', 'id' ) );
+        // sorted by an attribute: its rows of the same objects
+        if ( preg_match_all( '/\.contentclassattribute_id = (\d+)/', $sortingFromSQL, $m ) )
+            $rows[] = array( 'table' => 'ezcontentobject_attribute', 'match' => array( 'contentclassattribute_id' => $m[1] ),
+                             'in' => array( 'contentobject_id', 'ezcontentobject', 'id' ) );
+        return $rows;
+    }
+
     /// Contains the keywords
     public $KeywordArray = array();
 

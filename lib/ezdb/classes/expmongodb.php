@@ -2686,8 +2686,11 @@ class expMongoDB extends eZDBInterface
      * this adapter or for MongoSQLFallbackLifetime seconds; a collection larger than MongoSQLFallbackMaxRows
      * is not copied and the statement is refused: false, never an empty list, and errorMessage() says why.
      *
+     * With $params['rows'] the statement runs on a copy of its own that holds only the rows it needs, see
+     * sqlOnNeededRows(); that limit counts those rows then.
+     *
      * @param string $sql
-     * @param array $params arrayQuery() parameters (limit, offset, column)
+     * @param array $params arrayQuery() parameters (limit, offset, column, rows)
      * @param bool $handled set to true when the fallback answered (the result may be empty)
      * @return array|false false when the statement could not be read; an empty array with $handled false when the
      *                     fallback is switched off
@@ -2698,6 +2701,8 @@ class expMongoDB extends eZDBInterface
         list( $enabled, $maxRows, $lifetime ) = self::fallbackSettings();
         if ( !$enabled || !class_exists( 'SQLite3' ) || !preg_match( '/^\(?\s*SELECT\b/i', $sql ) )
             return array();
+        if ( !empty( $params['rows'] ) )
+            return $this->sqlOnNeededRows( $sql, $params, $handled, $maxRows );
 
         $now = microtime( true );
         if ( $this->FallbackDB !== null && $now - $this->FallbackStamp > $lifetime )
@@ -2725,11 +2730,170 @@ class expMongoDB extends eZDBInterface
                 continue;
             if ( !isset( $collections[$table] ) && !self::declaredColumns( $table ) )
                 continue;   // an alias, a derived table's name, or a table neither stored nor declared
-            if ( !$this->copyCollectionToFallback( $table, isset( $collections[$table] ), $maxRows ) )
+            if ( !$this->copyCollectionToFallback( $this->FallbackDB, $table, isset( $collections[$table] ), $maxRows ) )
                 return false;
             $this->FallbackTables[$table] = true;
         }
+        return $this->fallbackAnswer( $this->FallbackDB, $sql, $params, $handled );
+    }
 
+    /**
+     * Runs a statement on a copy that holds only the rows it needs, so that it is answered also where a collection
+     * is larger than MongoSQLFallbackMaxRows. The copy is made for this statement and never used for another one.
+     *
+     * $params['rows'] lists the rows, one step after the other. Each step reads from one table and may use what an
+     * earlier one read:
+     *   array( 'table'  => 'ezcontentobject_attribute',
+     *          'match'  => array( 'contentclassattribute_id' => 12 ),       a value, or a list of them
+     *          'begins' => array( 'keyword' => 'ski' ),                     the beginning of a text, in any case
+     *          'in'     => array( 'id', 'ezkeyword_attribute_link', 'objectattribute_id' ) )
+     * 'in': the column has a value that the named column of that table has in the rows read so far. Two steps may
+     * read from the same table, each row is there once. A step may read more rows than the statement needs, never
+     * fewer: the statement still applies all its conditions. A step for a table the statement does not name is left
+     * out, and a table without a step is copied whole. Only the columns the statement names are copied, so long
+     * texts stay where they are.
+     *
+     * @param string $sql
+     * @param array $params
+     * @param bool $handled
+     * @param int $maxRows the most rows of one table
+     * @return array|false
+     */
+    protected function sqlOnNeededRows( $sql, $params, &$handled, $maxRows )
+    {
+        try
+        {
+            $db = self::openFallbackDatabase();
+        }
+        catch ( Exception $e )
+        {
+            return $this->refused( 'expMongoDB::sqlFallback could not open SQLite: ' . $e->getMessage() );
+        }
+        if ( $this->FallbackCollections === null )
+            $this->FallbackCollections = array_flip( $this->listCollectionNames() );
+        $collections = $this->FallbackCollections;
+        $tables = self::fallbackTableNames( $sql );
+        preg_match_all( '/\w+/', $sql, $words );
+        $words = preg_match( '/(?:\bSELECT|\bDISTINCT|,|\.)\s*\*/i', $sql ) ? array() : array_flip( $words[0] );
+        foreach ( $words ? $params['rows'] : array() as $step )
+        {
+            if ( isset( $step['in'] ) )
+                $words[$step['in'][2]] = true; // the next step reads it, also where the statement does not name it
+        }
+
+        $documents = array();
+        $columns = array();
+        foreach ( $params['rows'] as $step )
+        {
+            $table = $step['table'];
+            if ( !in_array( $table, $tables, true ) )
+                continue;
+            // without the rows of that table the step would read none, and the answer would be short
+            if ( isset( $step['in'] ) && !isset( $documents[$step['in'][1]] ) )
+                return $this->refused( "expMongoDB::sqlFallback refused: the rows of $table depend on " . $step['in'][1]
+                    . ', which the statement does not name or a later step reads' );
+            if ( !isset( $documents[$table] ) )
+            {
+                $documents[$table] = array();
+                $columns[$table] = $words ? array_keys( array_intersect_key( self::declaredColumns( $table ), $words ) ) : array();
+            }
+            if ( isset( $collections[$table] ) && !$this->readNeededRows( $step, $documents, $columns[$table], $maxRows ) )
+                return false;
+        }
+        foreach ( $tables as $table )
+        {
+            if ( isset( $documents[$table] ) )
+            {
+                if ( !$this->fillFallbackTable( $db, $table, $documents[$table], $columns[$table] ) )
+                    return false;
+                unset( $documents[$table] );
+            }
+            else if ( ( isset( $collections[$table] ) || self::declaredColumns( $table ) )
+                      && !$this->copyCollectionToFallback( $db, $table, isset( $collections[$table] ), $maxRows ) )
+                return false;
+        }
+        $rows = $this->fallbackAnswer( $db, $sql, $params, $handled );
+        $db->close();
+        return $rows;
+    }
+
+    /**
+     * Reads the rows of one step of sqlOnNeededRows().
+     *
+     * @param array $step
+     * @param array $documents table => rows read so far, by their _id
+     * @param string[] $columns the columns to read, none for all
+     * @param int $maxRows
+     * @return bool false when there are too many of them or they could not be read
+     */
+    private function readNeededRows( array $step, array &$documents, array $columns, $maxRows )
+    {
+        $table = $step['table'];
+        $numeric = self::numericColumns( $table );
+        $typed = function ( $column, $values ) use ( $numeric )
+        {
+            $type = isset( $numeric[$column] ) ? $numeric[$column] : '';
+            return array_map( $type === 'int' ? 'intval' : ( $type === '' ? 'strval' : 'floatval' ), array_values( $values ) );
+        };
+        $filter = array();
+        foreach ( isset( $step['match'] ) ? $step['match'] : array() as $column => $value )
+            $filter[$column] = array( '$in' => $typed( $column, (array)$value ) );
+        foreach ( isset( $step['begins'] ) ? $step['begins'] : array() as $column => $text )
+        {
+            if ( (string)$text !== '' )
+                $filter[$column] = new MongoDB\BSON\Regex( '^' . preg_quote( $text ), 'i' );
+        }
+        $filters = array( $filter );
+        if ( isset( $step['in'] ) )
+        {
+            list( $column, $source, $sourceColumn ) = $step['in'];
+            $values = array();
+            foreach ( isset( $documents[$source] ) ? $documents[$source] : array() as $row )
+            {
+                if ( isset( $row[$sourceColumn] ) )
+                    $values[(string)$row[$sourceColumn]] = true;
+            }
+            $filters = array();
+            foreach ( array_chunk( $typed( $column, array_keys( $values ) ), 10000 ) as $chunk )
+                $filters[] = array( '$and' => array( (object)$filter, array( $column => array( '$in' => $chunk ) ) ) );
+        }
+        $options = $columns ? array( 'projection' => array_fill_keys( $columns, 1 ) ) : array();
+        try
+        {
+            $collection = $this->collection( $table );
+            self::profileStatement( 'fallback copy' );
+            foreach ( $filters as $filter )
+            {
+                foreach ( $collection->find( $filter, $options ) as $document )
+                {
+                    $row = self::fallbackRow( $document );
+                    $id = $row['_id'];
+                    unset( $row['_id'] );
+                    $documents[$table][$id] = $row;
+                    if ( count( $documents[$table] ) > $maxRows )
+                        return $this->refused( "expMongoDB::sqlFallback refused: the statement needs more than "
+                            . "MongoSQLFallbackMaxRows ($maxRows) documents of $table" );
+                }
+            }
+        }
+        catch ( Exception $e )
+        {
+            return $this->refused( 'expMongoDB::sqlFallback could not read ' . $table . ': ' . $e->getMessage() );
+        }
+        return true;
+    }
+
+    /**
+     * Runs a statement on the copied tables.
+     *
+     * @param SQLite3 $db
+     * @param string $sql
+     * @param array $params arrayQuery() parameters (limit, offset, column)
+     * @param bool $handled set to true, also when SQLite refuses the statement
+     * @return array|false
+     */
+    private function fallbackAnswer( $db, $sql, $params, &$handled )
+    {
         $lite = self::fallbackDialect( $sql );
         $limit = isset( $params['limit'] ) ? (int)$params['limit'] : 0;
         $offset = isset( $params['offset'] ) ? (int)$params['offset'] : 0;
@@ -2741,7 +2905,7 @@ class expMongoDB extends eZDBInterface
         $handled = true;
         try
         {
-            $result = $this->FallbackDB->query( $lite );
+            $result = $db->query( $lite );
         }
         catch ( Exception $e )
         {
@@ -2952,15 +3116,14 @@ class expMongoDB extends eZDBInterface
      * Copies one collection into the fallback database as a table typed by the .dba schema (INTEGER and REAL
      * columns compare with quoted numbers as the SQL engines do), with every field a document carries.
      *
+     * @param SQLite3 $db
      * @param string $table
      * @param bool $exists whether the collection exists (a declared table without one is created empty)
      * @param int $maxRows
      * @return bool false when the collection is too large or could not be read (logged)
      */
-    protected function copyCollectionToFallback( $table, $exists, $maxRows )
+    protected function copyCollectionToFallback( $db, $table, $exists, $maxRows )
     {
-        $declared = self::declaredColumns( $table );
-        $numeric = self::numericColumns( $table );
         $documents = array();
         if ( $exists )
         {
@@ -2982,7 +3145,25 @@ class expMongoDB extends eZDBInterface
                 return $this->refused( 'expMongoDB::sqlFallback could not read ' . $table . ': ' . $e->getMessage() );
             }
         }
+        return $this->fillFallbackTable( $db, $table, $documents );
+    }
 
+    /**
+     * Makes a table of the fallback database and fills it.
+     *
+     * @param SQLite3 $db
+     * @param string $table
+     * @param array $documents rows of fallbackRow()
+     * @param string[] $only the declared columns the table gets; a statement that names another one is refused by
+     *                       SQLite. None: all
+     * @return bool
+     */
+    private function fillFallbackTable( $db, $table, $documents, array $only = array() )
+    {
+        $declared = self::declaredColumns( $table );
+        if ( $only )
+            $declared = array_intersect_key( $declared, array_flip( $only ) );
+        $numeric = self::numericColumns( $table );
         $columns = array();
         foreach ( $declared as $column => $definition )
             $columns[$column] = true;
@@ -3005,7 +3186,6 @@ class expMongoDB extends eZDBInterface
             $definitions[] = '"' . str_replace( '"', '""', $column ) . '"' . $type;
         }
         $quotedTable = '"' . str_replace( '"', '""', $table ) . '"';
-        $db = $this->FallbackDB;
         try
         {
             $db->exec( 'DROP TABLE IF EXISTS ' . $quotedTable );
