@@ -37,7 +37,7 @@ class eZSearchEngineResultOrderTestDB extends expLanguageTestDriver
 
     function createTempTable( $createTableQuery = '', $server = self::SERVER_SLAVE )
     {
-        $this->made[] = preg_replace( '/^.*(ezsearch_tmp_\w+).*$/s', '$1', $createTableQuery );
+        $this->made[] = preg_replace( '/^.*(ezsearch_tmp_\w+).*$/is', '$1', $createTableQuery );
         return parent::createTempTable( $createTableQuery, $server );
     }
 
