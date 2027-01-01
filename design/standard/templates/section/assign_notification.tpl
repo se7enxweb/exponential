@@ -25,9 +25,9 @@
 {/case}
 {case match=4}
 <h3>
-{"The section < %1 > was not assigned: the objects below could not be read from the database."|i18n( 'design/admin/section/assign_notification', '', hash( '%1', $section_name ) )|wash}
+{'The section was not assigned.'|i18n( 'kernel/moderation' )}
 </h3><p>
-{'Nothing was changed. Try again, or assign the section to the item alone or to everything below it.'|i18n( 'design/admin/section/assign_notification' )}</p>
+{'It could not be done. The debug output says why.'|i18n( 'kernel/contentcheck' )}</p>
 {/case}
 {/switch}
 </h3>

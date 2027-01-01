@@ -201,7 +201,8 @@ class Vattype extends \Exponential\Runnable\ModuleView
             {
                 // not read is not "nothing uses it": the list is shown again with this message
                 \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
-                $errors = array( \ezpI18n::tr( 'kernel/shop/vattype', 'The VAT types were not removed: which products use them could not be read from the database.' ) );
+                $errors = array( \ezpI18n::tr( 'design/admin/content/reverserelations', 'Nothing was removed.' ) . ' ' .
+                           \ezpI18n::tr( 'design/admin/content/reverserelations', 'The references could not be checked.' ) );
                 $unread = true;
             }
 
@@ -288,7 +289,8 @@ class Vattype extends \Exponential\Runnable\ModuleView
                     throw $e;
                 \eZDebug::writeError( $e->getMessage(), 'shop/vattype' );
                 $errors = is_array( $errors ) ? $errors : array();
-                $errors[] = \ezpI18n::tr( 'kernel/shop/vattype', 'The VAT types were not removed: which products use them could not be read from the database.' );
+                $errors[] = \ezpI18n::tr( 'design/admin/content/reverserelations', 'Nothing was removed.' ) . ' ' .
+                           \ezpI18n::tr( 'design/admin/content/reverserelations', 'The references could not be checked.' );
             }
             if ( $db->transactionCounter() > 0 )
                 $db->commit();

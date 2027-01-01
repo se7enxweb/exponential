@@ -32,8 +32,8 @@
     <p>{'Assigning a section needs a section/assign policy whose NewSection limitation includes it, or one without that limitation.'|i18n( 'design/admin/section/assign_notification' )}</p>
 {/case}
 {case match=4}
-    <p><strong>{"The section < %1 > was not assigned: the objects below could not be read from the database."|i18n( 'design/admin/section/assign_notification', '', hash( '%1', $section_name ) )|wash}</strong></p>
-    <p>{'Nothing was changed. Try again, or assign the section to the item alone or to everything below it.'|i18n( 'design/admin/section/assign_notification' )}</p>
+    <p><strong>{'The section was not assigned.'|i18n( 'kernel/moderation' )}</strong></p>
+    <p>{'It could not be done. The debug output says why.'|i18n( 'kernel/contentcheck' )}</p>
 {/case}
 {/switch}
 </div>

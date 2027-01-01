@@ -23434,14 +23434,6 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>Back to the section list.</source>
         <translation>Zurück zur Liste der Sektionen.</translation>
     </message>
-    <message>
-        <source>The section &lt; %1 &gt; was not assigned: the objects below could not be read from the database.</source>
-        <translation>Die Sektion &lt; %1 &gt; wurde nicht zugewiesen: Die Objekte darunter konnten nicht aus der Datenbank gelesen werden.</translation>
-    </message>
-    <message>
-        <source>Nothing was changed. Try again, or assign the section to the item alone or to everything below it.</source>
-        <translation>Es wurde nichts geändert. Versuchen Sie es erneut, oder weisen Sie die Sektion nur dem Element selbst oder allem darunter zu.</translation>
-    </message>
 </context>
 <context>
     <name>design/admin/section/browse_assign</name>
@@ -69037,10 +69029,6 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Wrong VAT percentage (corrected).</source>
         <translation>Falsche USt Prozent (korrigiert).</translation>
-    </message>
-    <message>
-        <source>The VAT types were not removed: which products use them could not be read from the database.</source>
-        <translation>Die USt-Typen wurden nicht entfernt: Welche Produkte sie verwenden, konnte nicht aus der Datenbank gelesen werden.</translation>
     </message>
 </context>
 <context>

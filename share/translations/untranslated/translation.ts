@@ -20380,14 +20380,6 @@ Note: The packages will not be uninstalled.</source>
         <source>Back to the section list.</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <source>The section &lt; %1 &gt; was not assigned: the objects below could not be read from the database.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Nothing was changed. Try again, or assign the section to the item alone or to everything below it.</source>
-        <translation type="unfinished"></translation>
-    </message>
 </context>
 <context>
     <name>design/admin/section/browse_assign</name>
@@ -58816,10 +58808,6 @@ You will need to change the class of the node by using the swap functionality.</
     </message>
     <message>
         <source>Wrong VAT percentage (corrected).</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The VAT types were not removed: which products use them could not be read from the database.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
