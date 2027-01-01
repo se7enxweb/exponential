@@ -14,6 +14,8 @@
  *  SD-L7 DELETE FROM a table without a WHERE empties it (the cleanup() of the kernel's classes)
  *  SD-L8 a unique index on a column that may be NULL allows several rows without a value and refuses the same value
  *        twice: the installer, CREATE TABLE, create_indexes.js and the upgrade step; a search still uses it
+ *  SD-L9 on a database shared with a system that links keywords to single versions, a version keeps its own keywords
+ *  SD-L10 the values of fields Exponential does not know in a content type's attribute are read and written back
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). SD-L4 also needs the MongoDB shell:
  * EXP_TEST_MONGOSH, the command that starts it ("mongosh", "docker exec <container> mongosh"). Everything is written
@@ -31,15 +33,17 @@
 class expMongoDBStoredDataAttribute
 {
     private $id;
+    private $version;
 
-    public function __construct( $id )
+    public function __construct( $id, $version = 2 )
     {
         $this->id = $id;
+        $this->version = $version;
     }
 
     public function attribute( $name )
     {
-        return $name === 'object' ? $this : ( $name === 'id' ? $this->id : 2 );
+        return $name === 'object' ? $this : ( $name === 'id' ? $this->id : ( $name === 'version' ? $this->version : 2 ) );
     }
 }
 
@@ -145,6 +149,86 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $keyword->store( new expMongoDBStoredDataAttribute( 11 ) );
         $this->assertSame( 501, $this->document( 'ezkeyword', array( 'keyword' => 'new' ) )['id'] );
         $this->assertSame( 'one', $this->document( 'ezkeyword', array( 'id' => 1 ) )['keyword'] );
+    }
+
+    /** SD-L9 */
+    public function testAVersionKeepsItsOwnKeywords()
+    {
+        $this->collection( 'ezkeyword' )->insertMany( array( array( 'id' => 1, 'keyword' => 'alpha', 'class_id' => 2 ), array( 'id' => 2, 'keyword' => 'beta', 'class_id' => 2 ) ) );
+        $this->collection( 'ezkeyword_attribute_link' )->insertMany( array( array( 'id' => 1, 'keyword_id' => 1, 'objectattribute_id' => 10, 'version' => 1 ),
+                                                                            array( 'id' => 2, 'keyword_id' => 2, 'objectattribute_id' => 10, 'version' => 1 ) ) );
+        $second = new expMongoDBStoredDataAttribute( 10, 2 );
+        eZKeyword::copyToVersion( $second, new expMongoDBStoredDataAttribute( 10, 1 ) );
+        $this->assertSame( array( 'alpha', 'beta' ), $this->keywords( 10, 2 ), 'a new version' );
+
+        $this->storeKeywords( $second, array( 'beta', 'gamma' ) );
+        $this->assertSame( array( 'beta', 'gamma' ), $this->keywords( 10, 2 ), 'changed' );
+        $this->assertSame( array( 'alpha', 'beta' ), $this->keywords( 10, 1 ), 'the version before' );
+
+        $this->storeKeywords( $second, array() );
+        $this->assertSame( array(), $this->keywords( 10, 2 ), 'emptied' );
+        $this->assertSame( array( 'alpha', 'beta' ), $this->keywords( 10, 1 ), 'the version before' );
+
+        eZKeyword::copyToVersion( new expMongoDBStoredDataAttribute( 10, 3 ), new expMongoDBStoredDataAttribute( 10, 1 ) );
+        eZKeyword::removeVersion( 10, 3 );
+        $this->assertSame( array(), $this->keywords( 10, 3 ), 'discarded' );
+        $this->assertSame( array( 'alpha', 'beta' ), $this->keywords( 10, 1 ), 'the version before' );
+
+        $this->storeKeywords( new expMongoDBStoredDataAttribute( 12, 4 ), array( 'delta' ) );
+        $this->assertSame( array( 'delta' ), $this->keywords( 12, 4 ), 'the first keywords of a field' );
+        $this->assertSame( array(), $this->keywords( 12, 1 ), 'the version before' );
+    }
+
+    /** SD-L9 */
+    public function testLinksForAllVersionsBecomeThoseOfTheOtherVersions()
+    {
+        $this->collection( 'ezcontentobject_attribute' )->insertMany( array( array( 'id' => 10, 'version' => 1 ), array( 'id' => 10, 'version' => 2 ), array( 'id' => 10, 'version' => 3 ) ) );
+        $this->collection( 'ezkeyword' )->insertOne( array( 'id' => 1, 'keyword' => 'alpha', 'class_id' => 2 ) );
+        $this->collection( 'ezkeyword_attribute_link' )->insertMany( array( array( 'id' => 1, 'keyword_id' => 1, 'objectattribute_id' => 10, 'version' => 0 ),
+                                                                            array( 'id' => 2, 'keyword_id' => 1, 'objectattribute_id' => 10, 'version' => 1 ) ) );
+        $this->storeKeywords( new expMongoDBStoredDataAttribute( 10, 3 ), array() );
+        $this->assertSame( array(), $this->keywords( 10, 3 ) );
+        $this->assertSame( array( 'alpha' ), $this->keywords( 10, 2 ) );
+        $this->assertSame( array( 'alpha' ), $this->keywords( 10, 1 ) );
+        $this->assertSame( 0, $this->collection( 'ezkeyword_attribute_link' )->countDocuments( array( 'version' => 0 ) ) );
+    }
+
+    /** SD-L10 */
+    public function testFieldsExponentialDoesNotKnowAreReadAndWrittenBack()
+    {
+        $this->collection( 'ezcontentclass_attribute' )->insertMany( array(
+            array( 'id' => 7, 'version' => 0, 'contentclass_id' => 5, 'identifier' => 'picture', 'is_thumbnail' => 1 ),
+            array( 'id' => 7, 'version' => 1, 'contentclass_id' => 5, 'identifier' => 'picture' ),
+            array( 'id' => 8, 'version' => 0, 'contentclass_id' => 6, 'identifier' => 'other', 'is_thumbnail' => 1 ) ) );
+        $fetch = new ReflectionMethod( 'eZPersistentObject', 'fetchUndefinedColumns' );
+        $store = new ReflectionMethod( 'eZPersistentObject', 'storeUndefinedColumns' );
+        $definition = eZContentClassAttribute::definition();
+        $found = $fetch->invoke( null, $definition, array( 'contentclass_id' => 5, 'version' => array( array( 0, 1 ) ) ) );
+        $this->assertCount( 1, $found );
+        $this->assertSame( array( 'is_thumbnail' => 1 ), $found[0]['unknown'] );
+
+        $store->invoke( null, $definition, array( 'id' => 7, 'version' => 1 ), $found[0]['unknown'] );
+        $row = $this->document( 'ezcontentclass_attribute', array( 'id' => 7, 'version' => 1 ) );
+        $this->assertSame( array( 1, 'picture' ), array( $row['is_thumbnail'], $row['identifier'] ) );
+        $this->assertSame( 3, $this->collection( 'ezcontentclass_attribute' )->countDocuments() );
+    }
+
+    private function storeKeywords( $attribute, array $keywords )
+    {
+        $keyword = new eZKeyword();
+        $keyword->setKeywordArray( $keywords );
+        $keyword->store( $attribute );
+    }
+
+    /** @return array what Exponential shows in this version */
+    private function keywords( $attributeID, $version )
+    {
+        $keyword = new eZKeyword();
+        $attribute = new expMongoDBStoredDataAttribute( $attributeID, $version );
+        $keyword->fetch( $attribute );
+        $words = array_values( (array)$keyword->attribute( 'keywords' ) );
+        sort( $words );
+        return $words;
     }
 
     /** SD-L1 */
