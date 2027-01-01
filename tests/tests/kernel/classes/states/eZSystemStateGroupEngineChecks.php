@@ -277,6 +277,67 @@ trait eZSystemStateGroupEngineChecks
         $this->assertStringNotContainsString( 'StateGroup_ibexa_lock', $page['content'] );
         $this->assertStringContainsString( 'StateGroup_ibexa_review', $page['content'] );
     }
+
+    public static function newStates()
+    {
+        return array( 'lock states only' => array( 'ibexa_lock', array( 1, 2 ), array( 1, 2 ) ),
+                      'one lock state' => array( 'ibexa_lock', array( 2 ), array( 2 ) ),
+                      'a lock state and another' => array( 'ibexa_lock', array( 1, 9001 ), array( 1, 9001 ) ),
+                      'no lock state' => array( 'ibexa_lock', array( 9001 ), array( 9001 ) ),
+                      'ez_lock: not in the list, as before' => array( 'ez_lock', array( 1, 9001 ), array( 9001 ) ) );
+    }
+
+    /** SG-9: the states that a policy allows to assign */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'newStates' )]
+    public function testEditingAPolicyKeepsTheNewStates( $name, array $stored, array $kept )
+    {
+        $this->nameLock( $name );
+        // the page saves only what the user could grant
+        $before = eZUser::currentUser();
+        eZUser::setCurrentlyLoggedInUser( eZUser::fetch( 14 ), 14, eZUser::NO_SESSION_REGENERATE );
+        try
+        {
+            $role = eZRole::create( 'New states' );
+            $role->store();
+            $id = (int)$role->attribute( 'id' );
+            $role->appendPolicy( 'state', 'assign', array( 'NewState' => $stored ) );
+            list( $policyID ) = $this->limits( $id );
+            $limitation = eZPolicyLimitation::fetchByIdentifier( $policyID, 'NewState' );
+            $this->assertSame( $kept, self::ids( array_column( $limitation->allValuesAsArrayWithNames(), 'value' ) ), 'with their names' );
+
+            // the page offers the states of the site and the lock states that the policy has, and those of the policy are chosen
+            list( $offered, $chosen ) = $this->newStateOptions( $policyID );
+            $this->assertSame( self::ids( array_unique( array_merge( $kept, array( 9001, 9002 ) ) ) ), $offered );
+            $this->assertSame( $kept, $chosen );
+
+            // what the browser sends for the page as it is, and a lock state that the policy does not have
+            $other = array_diff( array( 1, 2 ), $stored );
+            $this->policyEdit( $policyID, array( 'UpdatePolicy' => '1', 'NewState' => array_map( 'strval', array_merge( $chosen, $other ) ) ) );
+            $edited = $policyID;
+            list( $policyID, $limits ) = $this->limits( $id );
+            $this->assertNotSame( $edited, $policyID, 'the page saved the policy: a saved policy has a new id' );
+            $this->assertSame( array( 'NewState' => $kept ), $limits, 'saved as it was' );
+
+            $this->policyEdit( $policyID, array( 'UpdatePolicy' => '1', 'NewState' => array( '-1' ) ) );
+            list( $policyID, $limits ) = $this->limits( $id );
+            $this->assertSame( array(), $limits, '"Any" takes it away' );
+            $this->assertSame( array( array( 9001, 9002 ), array() ), $this->newStateOptions( $policyID ) );
+        }
+        finally
+        {
+            eZUser::setCurrentlyLoggedInUser( $before, $before->attribute( 'contentobject_id' ), eZUser::NO_SESSION_REGENERATE );
+        }
+    }
+
+    /** The states in the list "NewState" of the page of a policy, and the chosen ones (without "Any") */
+    private function newStateOptions( $policyID )
+    {
+        $page = $this->policyEdit( $policyID );
+        $this->assertSame( 1, preg_match( '#<select[^>]*name="NewState\[\]".*?</select>#s', $page['content'], $select ) );
+        preg_match_all( '#<option value="(\d+)"([^>]*)>#', $select[0], $options, PREG_SET_ORDER );
+        $chosen = array_filter( $options, function ( $option ) { return strpos( $option[2], 'selected' ) !== false; } );
+        return array( self::ids( array_column( $options, 1 ) ), self::ids( array_column( $chosen, 1 ) ) );
+    }
 }
 
 /** A user with the access to state/assign that the test gives it */

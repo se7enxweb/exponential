@@ -985,7 +985,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
     /**
      * The limitations of a function for the page that edits a policy: the offered ones, and what the policy has of
      * storedLimitation(). The page stores the limitations it shows only, so without it the policy would lose the
-     * limitation, and allow more, when it is saved.
+     * limitation, and allow more, when it is saved. The same for the states in its limitation NewState.
      *
      * @param array $limitations the limitations of the function, by name
      * @param int $policyID
@@ -999,8 +999,22 @@ class eZContentObjectStateGroup extends eZPersistentObject
             $limitation = isset( $limitations[$name] ) ? null : self::storedLimitation( $name );
             if ( $limitation )
                 $limitations[$name] = $limitation;
+            elseif ( $name === 'NewState' && isset( $limitations[$name] ) )
+                $limitations[$name] = self::withStoredStates( $limitations[$name], $stored->allValues() );
         }
         return $limitations;
+    }
+
+    /**
+     * @param array $limitation the definition of a limitation
+     * @param array $stored the values that the policy has of it
+     * @return array the definition; that of NewState lists the stored states of the group "ibexa_lock" as well
+     */
+    public static function withStoredStates( array $limitation, array $stored )
+    {
+        if ( isset( $limitation['name'] ) && $limitation['name'] === 'NewState' )
+            $limitation['parameter'] = array( $stored );
+        return $limitation;
     }
 
     private $LanguageObject;

@@ -458,6 +458,7 @@ class eZPolicyLimitation extends eZPersistentObject
             }
             return $limitationValuesWithNames;
         }
+        $limitation = eZContentObjectStateGroup::withStoredStates( $limitation, (array)$valueList );
 
         if ( $limitation &&
              isset( $limitation['class'] ) &&
