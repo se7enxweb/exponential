@@ -30,7 +30,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-87e4d37fc6388fc06f49df532d693d5c  .github/workflows/phpunit.yml
+099138eb9ff3c8c00feaeede529daac0  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -5058,7 +5058,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-c2c352f1e28b8ef93cfb22892bdc0e2c  doc/changelogs/6.0/6.0.15.md
+6b85b1a9da392cebe4b8c758f13edd38  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -31455,7 +31455,7 @@ bc1482c2299640f3b0e599840050903c  kernel/content/download.php
 66bb27d239d9ed2e58bfa942a9f3aa18  kernel/content/draft.php
 65f4efcab23d54f9c1d46c790d3b35cf  kernel/content/edit.php
 4508f2a72f2e6e1580abc44b95b68c7b  kernel/content/ezcontentfunctioncollection.php
-e7cda3914b9dcaebbc4effe762df685d  kernel/content/ezcontentoperationcollection.php
+e4ef487d6e8b6a1a8b12613de010b3db  kernel/content/ezcontentoperationcollection.php
 0f5737be6c7a9244714fae2da32d3a1b  kernel/content/ezcontentpublishingbehaviour.php
 d9fb6894972f9f902c28f59173399574  kernel/content/function_definition.php
 493e2afbc59ebad3f3f6976f1e8136bc  kernel/content/hide.php
@@ -32543,7 +32543,7 @@ f6b0b3a92d4461cfbdb88ec0ff299479  kernel/rss/feed.php
 08e974e38952a0c2571f8e84f81647fd  kernel/search/ezsearchfunctioncollection.php
 1d1b7fc2c6863cbcc37c17217a284a77  kernel/search/function_definition.php
 b3bebe83f954d8841549ef8745ab93c4  kernel/search/module.php
-935331743ac3a1ddf974c30c080e7ec2  kernel/search/plugins/ezsearchengine/ezsearchengine.php
+907184c9f1832cab8b3bec6459722233  kernel/search/plugins/ezsearchengine/ezsearchengine.php
 9d8799d99f3b86402bc36e765bdb384a  kernel/search/stats.php
 378d8d232f4f1895fc29a23516caffa0  kernel/secrets/list.php
 229541228f465baa2a2e487d47ea1671  kernel/secrets/module.php
@@ -33505,7 +33505,7 @@ cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.m
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
 074c97bf4070b82f4dd150ed04b1d8e9  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
-2f900be9aec5cdd16466efd8d30aa8ff  phpunit.xml
+4af6edd7e3bff12ee3cd0d10a70a0486  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
 d77deb2bcef50e3568c1cbee780869f6  runcronjobs.php
 17f0220e8e577b7bf95ffbea6f562fd2  schemas/translation/ts.rng
@@ -37099,8 +37099,11 @@ f0ced184cb37ebf6c27b4f00fab076b6  tests/tests/kernel/private/webdav/wrappers.php
 5fa2c4b583fb8c02e11711ae6e6d9b13  tests/tests/kernel/requestlog/expRequestLogTest.php
 1760203b64bf4314e722110bfa2f66a2  tests/tests/kernel/requestlog/fixtures/request_ending_in_clean_exit.php
 bbcba8d65fd636850e535169640e1920  tests/tests/kernel/search/eZSearchEngineIdsTest.php
-c6621cc076ecca1953b464d28d543e1b  tests/tests/kernel/search/eZSearchEngineInsertChunksTest.php
+2db56f64daf3aebf988c3856dcdaab98  tests/tests/kernel/search/eZSearchEngineInsertChunksTest.php
 030bc6f7a9db6b95a1a3d2d745799216  tests/tests/kernel/search/eZSearchEngineIntegerClampTest.php
+16db4623a35ccd322b1a99040365cf4c  tests/tests/kernel/search/eZSearchEngineLanguageDatabaseTest.php
+6d0ce38108e3ff6ad818505cf9507934  tests/tests/kernel/search/eZSearchEngineLanguageEngineChecks.php
+58fe9538eead8cd8751c46b8cf54d376  tests/tests/kernel/search/eZSearchEngineLanguageSqliteTest.php
 c4a3e009dd77157eec0f96cb9ff24400  tests/tests/kernel/search/eZSearchEngineResultOrderEveryEngineTest.php
 35e5e2ee0b86524fae0d3b65226fd058  tests/tests/kernel/search/ezsearchengine_regression.php
 ff2a4e1189124e667b8190171db73904  tests/tests/kernel/suite.php
@@ -37169,6 +37172,7 @@ e8ffa49ce92a50b46517ffc2cb1c5773  tests/tests/lib/ezdb/libsql/expLibSQLTestKit.p
 f6301d24408669492b3f754433726934  tests/tests/lib/ezdb/libsql/live/expLibSQLLiveTest.php
 8155c9c33d90e1d770635bc824a66842  tests/tests/lib/ezdb/mongodb/eZKeywordPagesMongoDBTest.php
 8eaeaee5091fefe3e45b6697a98d0375  tests/tests/lib/ezdb/mongodb/eZKeywordVersionsMongoDBTest.php
+42bc6d786893de0e25600d45fe71b968  tests/tests/lib/ezdb/mongodb/eZSearchEngineLanguageMongoDBTest.php
 5b7034869d0b044d6a78c6b1241f29b2  tests/tests/lib/ezdb/mongodb/eZSystemStateGroupMongoDBTest.php
 3b0c2db9a0b88c1612fa8304cdd817ff  tests/tests/lib/ezdb/mongodb/eZVatTypeRemovalMongoDBTest.php
 c798a933db9cd87ee9fd572505387311  tests/tests/lib/ezdb/mongodb/expMigrationCacheSearchAutoloadStepsMongoDBTest.php
