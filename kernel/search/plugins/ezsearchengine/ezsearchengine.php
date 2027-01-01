@@ -44,6 +44,27 @@ class eZSearchEngine implements ezpSearchEngine
         return true;
     }
 
+    /** @var bool[] the answers of storesLanguage(), by database */
+    private static $storesLanguage = array();
+
+    /**
+     * Whether the words are stored with the language of their field: where ezsearch_object_word_link has the column
+     * language_mask, as in a database shared with Exponential Platform, whose search limits the words to languages.
+     * Exponential itself does not read it. Asked once per process and database. MongoDB has no columns: always.
+     *
+     * @param eZDBInterface $db
+     * @return bool
+     */
+    public static function storesLanguage( $db )
+    {
+        if ( $db->databaseName() === 'mongo' )
+            return true;
+        $key = $db->databaseName() . ':' . ( $db->DB ?? '' );
+        if ( !isset( self::$storesLanguage[$key] ) )
+            self::$storesLanguage[$key] = expUpgradeCatalog::hasColumn( $db, 'ezsearch_object_word_link', 'language_mask' ) === true;
+        return self::$storesLanguage[$key];
+    }
+
     /**
      * Adds object $contentObject to the search database.
      *
@@ -88,6 +109,8 @@ class eZSearchEngine implements ezpSearchEngine
 
         // The integer of a numeric word is kept within the range of the integer_value column (clampInteger())
         $db = eZDB::instance();
+        // asked here, before the transaction
+        self::storesLanguage( $db );
         eZContentObject::recursionProtectionStart();
         foreach ( $currentVersion->contentObjectAttributes() as $attribute )
         {
@@ -108,6 +131,11 @@ class eZSearchEngine implements ezpSearchEngine
                         $tmpMetaData = array( array( 'id' => $attribute->attribute( 'contentclass_attribute_identifier' ),
                                                      'text' => $tmpMetaData ) );
                     }
+                    // the bit of the language, and 1 for the main language of an always available object; a language
+                    // without a bit has 0
+                    $languageID = (int)$translation->attribute( 'language_id' );
+                    foreach ( array_keys( $tmpMetaData ) as $key )
+                        $tmpMetaData[$key]['language_mask'] = expExtraLanguage::isExtraID( $languageID ) ? 0 : $languageID;
                     $metaData = array_merge( $metaData, $tmpMetaData );
                 }
 
@@ -138,7 +166,8 @@ class eZSearchEngine implements ezpSearchEngine
                             $indexArray[] = array( 'Word' => $word,
                                                    'ContentClassAttributeID' => $attribute->attribute( 'contentclassattribute_id' ),
                                                    'identifier' => $metaDataPart['id'],
-                                                   'integer_value' => $integerValue );
+                                                   'integer_value' => $integerValue,
+                                                   'language_mask' => $metaDataPart['language_mask'] );
                             $indexArrayOnlyWords[$word] = 1;
                             $wordCount++;
                             //if we have "www." before word than
@@ -149,7 +178,8 @@ class eZSearchEngine implements ezpSearchEngine
                                 $indexArray[] = array( 'Word' => $additionalUrlWord,
                                                        'ContentClassAttributeID' => $attribute->attribute( 'contentclassattribute_id' ),
                                                        'identifier' => $metaDataPart['id'],
-                                                       'integer_value' => $integerValue );
+                                                       'integer_value' => $integerValue,
+                                                       'language_mask' => $metaDataPart['language_mask'] );
                                 $indexArrayOnlyWords[$additionalUrlWord] = 1;
                                 $wordCount++;
                             }
@@ -229,12 +259,13 @@ class eZSearchEngine implements ezpSearchEngine
      *
      * @param string $dbName
      * @param string[] $rows
+     * @param bool $withLanguage whether a row has the thirteenth value, language_mask
      * @return array
      */
-    static function insertChunks( $dbName, array $rows )
+    static function insertChunks( $dbName, array $rows, $withLanguage = false )
     {
         $sizes = array( 'oracle' => 250,      // its SELECT ... UNION ALL form grows with every row
-                        expSQLServerDB::NAME => 160 ); // twelve values a row, and the driver binds up to 2,000 of them
+                        expSQLServerDB::NAME => $withLanguage ? 150 : 160 ); // twelve or thirteen values a row, and the driver binds up to 2,000 of them
         return array_chunk( $rows, $sizes[$dbName] ?? max( 1, count( $rows ) ) );
     }
 
@@ -401,6 +432,9 @@ class eZSearchEngine implements ezpSearchEngine
         $sectionID = $contentObject->attribute( 'section_id' );
         $published = $contentObject->attribute( 'published' );
         $valuesStringList = array();
+        $withLanguage = self::storesLanguage( $db );
+        $languageColumn = $withLanguage ? ', language_mask' : '';
+        $languageValue = '';
         for ( $i = 0; $i < count( $indexArray ); $i++ )
         {
             $indexWord = $indexArray[$i]['Word'];
@@ -421,7 +455,9 @@ class eZSearchEngine implements ezpSearchEngine
             // Calculate the relevans ranking for this word
 //            $frequency = ( $wordCountArray[$indexWord] / $totalWordCount );
             $frequency = 0;
-            $valuesStringList[] = " ( '$wordID', '$contentObjectID', '$frequency', '$placement', '$nextWordID', '$prevWordID', '$classID', '$contentClassAttributeID', '$published', '$sectionID', '$identifier', '$integerValue' ) ";
+            if ( $withLanguage )
+                $languageValue = ", '" . (int)( $indexArray[$i]['language_mask'] ?? 0 ) . "'";
+            $valuesStringList[] = " ( '$wordID', '$contentObjectID', '$frequency', '$placement', '$nextWordID', '$prevWordID', '$classID', '$contentClassAttributeID', '$published', '$sectionID', '$identifier', '$integerValue'$languageValue ) ";
 
             $prevWordID = $wordID;
             $placement++;
@@ -435,11 +471,11 @@ class eZSearchEngine implements ezpSearchEngine
         // multi-row INSERT; the MongoDB driver turns it into one insertMany.
         if ( self::writesInBlocks( $dbName ) )
         {
-            foreach ( self::insertChunks( $dbName, $valuesStringList ) as $chunk )
+            foreach ( self::insertChunks( $dbName, $valuesStringList, $withLanguage ) as $chunk )
             {
                 $db->query( self::multiRowInsertSQL( $db, 'ezsearch_object_word_link',
                     'word_id, contentobject_id, frequency, placement, next_word_id, prev_word_id, contentclass_id, '
-                    . 'contentclass_attribute_id, published, section_id, identifier, integer_value', $chunk ) );
+                    . 'contentclass_attribute_id, published, section_id, identifier, integer_value' . $languageColumn, $chunk ) );
             }
         }
         else
@@ -463,7 +499,7 @@ class eZSearchEngine implements ezpSearchEngine
                              published,
                              section_id,
                              identifier,
-                             integer_value )
+                             integer_value$languageColumn )
                              VALUES $valuesString"  );
                 }
             }

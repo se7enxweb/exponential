@@ -2106,13 +2106,29 @@ class eZContentOperationCollection
         {
             $object->setAlwaysAvailableLanguageID( false );
             eZContentCacheManager::clearContentCacheIfNeeded( $objectID );
+            self::updateLanguageOfWords( $object );
         }
         else if ( !$object->isAlwaysAvailable() & $status == true )
         {
             $object->setAlwaysAvailableLanguageID( $object->attribute( 'initial_language_id' ) );
             eZContentCacheManager::clearContentCacheIfNeeded( $objectID );
+            self::updateLanguageOfWords( $object );
         }
         return array( 'status' => true );
+    }
+
+    /**
+     * The words of the built-in search engine are stored with the language of their field where the database has the
+     * column for it, and the always available language is a part of that value. Registers the object for indexing, at
+     * once or delayed as set for a publish, after that language changed. Other engines and databases: nothing.
+     *
+     * @param eZContentObject $object
+     */
+    private static function updateLanguageOfWords( eZContentObject $object )
+    {
+        if ( (int)$object->attribute( 'status' ) === eZContentObject::STATUS_PUBLISHED &&
+             eZSearch::getEngine() instanceof eZSearchEngine && eZSearchEngine::storesLanguage( eZDB::instance() ) )
+            self::registerSearchObject( $object->attribute( 'id' ) );
     }
 
     /**
@@ -2343,6 +2359,8 @@ class eZContentOperationCollection
             }
 
             eZContentCacheManager::clearContentCacheIfNeeded( $objectID );
+            if ( $object->isAlwaysAvailable() )
+                self::updateLanguageOfWords( $object );
         }
 
         return array( 'status' => true );
@@ -2384,6 +2402,8 @@ class eZContentOperationCollection
             {
                 eZContentOperationCollection::registerSearchObject( $objectID );
             }
+            else
+                self::updateLanguageOfWords( $object );
         }
 
         return array( 'status' => true );

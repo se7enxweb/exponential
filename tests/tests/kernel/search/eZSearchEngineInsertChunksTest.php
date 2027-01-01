@@ -30,6 +30,19 @@ class eZSearchEngineInsertChunksTest extends PHPUnit\Framework\TestCase
         }
     }
 
+    /** IC-01 */
+    public function testSQLServerBindsEveryPortionWithTheLanguage()
+    {
+        $chunks = eZSearchEngine::insertChunks( $this->sqlServer(), $this->rows( 400, 13 ), true );
+        $this->assertSame( array( 150, 150, 100 ), array_map( 'count', $chunks ) );
+        foreach ( $chunks as $chunk )
+        {
+            $bound = expSQLServerDialect::parameterize( 'INSERT INTO ezsearch_object_word_link ( word_id ) VALUES ' . implode( ', ', $chunk ) );
+            $this->assertNotNull( $bound );
+            $this->assertCount( 13 * count( $chunk ), $bound[1] );
+        }
+    }
+
     /** IC-02 */
     public function testTheOtherDatabases()
     {
@@ -58,11 +71,11 @@ class eZSearchEngineInsertChunksTest extends PHPUnit\Framework\TestCase
         return ( new ReflectionClass( 'expSQLServerDB' ) )->newInstanceWithoutConstructor()->databaseName();
     }
 
-    private function rows( $count )
+    private function rows( $count, $values = 12 )
     {
         $rows = array();
         for ( $i = 0; $i < $count; $i++ )
-            $rows[] = "( '$i'" . str_repeat( ", '0'", 11 ) . ' )';
+            $rows[] = "( '$i'" . str_repeat( ", '0'", $values - 1 ) . ' )';
         return $rows;
     }
 }
