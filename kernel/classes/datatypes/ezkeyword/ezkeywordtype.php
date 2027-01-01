@@ -48,6 +48,8 @@ class eZKeywordType extends eZDataType
                     $keyword->store( $contentObjectAttribute );
                 }
             }
+            else if ( $originalContentObjectAttribute->attribute( 'version' ) != $contentObjectAttribute->attribute( 'version' ) )
+                eZKeyword::copyToVersion( $contentObjectAttribute, $originalContentObjectAttribute );
         }
     }
 
@@ -177,8 +179,9 @@ class eZKeywordType extends eZDataType
     */
     function deleteStoredObjectAttribute( $contentObjectAttribute, $version = null )
     {
-        if ( $version != null ) // Do not delete if discarding draft
+        if ( $version != null ) // Discarding a draft leaves the keywords all versions share
         {
+            eZKeyword::removeVersion( (int)$contentObjectAttribute->attribute( 'id' ), (int)$version );
             return;
         }
 

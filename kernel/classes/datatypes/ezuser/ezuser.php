@@ -294,7 +294,9 @@ class eZUser extends eZPersistentObject
             if ( class_exists( 'expDemoMode' ) && expDemoMode::enabled() )
                 expDemoMode::guardStore( $this );
             $auditBefore = $this->auditStoredRow();
+            $storedBefore = self::storedRow( $this->attribute( 'contentobject_id' ) );
             parent::store( $fieldFilters );
+            $this->storePasswordTime( $storedBefore );
             if ( $auditBefore !== null )
                 $this->auditStore( $auditBefore );
             // The session that stores its own user (a new password) stays signed in; its other sessions end on
@@ -302,6 +304,42 @@ class eZUser extends eZPersistentObject
             if ( class_exists( 'expPasswordPolicy' ) )
                 expPasswordPolicy::restampOwnSession( $this );
         }
+    }
+
+    /**
+     * The whole row of an account, with the columns another system that shares the database has added.
+     *
+     * @param int $id
+     * @return array|null
+     */
+    private static function storedRow( $id )
+    {
+        $db = eZDB::instance();
+        $rows = $db->databaseName() === 'mongo'
+            ? $db->aggregate( 'ezuser', [ [ '$match' => [ 'contentobject_id' => (int)$id ] ], [ '$project' => [ '_id' => 0 ] ] ] )
+            : $db->arrayQuery( 'SELECT * FROM ezuser WHERE contentobject_id=' . (int)$id );
+        return is_array( $rows ) && isset( $rows[0] ) ? $rows[0] : null;
+    }
+
+    /**
+     * Another system that shares the database lets passwords expire by the time in the column password_updated_at. Where
+     * it exists, a new password sets it.
+     *
+     * @param array|null $before the row before the store, null for a new account
+     */
+    private function storePasswordTime( $before )
+    {
+        $id = (int)$this->attribute( 'contentobject_id' );
+        if ( $before !== null && (string)$before['password_hash'] === (string)$this->attribute( 'password_hash' ) )
+            return;
+        $row = $before !== null ? $before : self::storedRow( $id );
+        if ( $row === null || !array_key_exists( 'password_updated_at', $row ) )
+            return;
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            $db->upsert( 'ezuser', [ 'contentobject_id' => $id ], [ 'password_updated_at' => time() ] );
+        else
+            $db->query( 'UPDATE ezuser SET password_updated_at=' . time() . " WHERE contentobject_id=$id" );
     }
 
     /**

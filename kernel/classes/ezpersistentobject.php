@@ -487,6 +487,74 @@ class eZPersistentObject
     }
 
     /**
+     * The rows that match $conditions and have columns the definition does not name, each as
+     * array( 'row' => the whole row, 'unknown' => the values of those columns ). Another system that shares the
+     * database adds such columns to tables of Exponential. Code that removes a row and inserts it again reads them
+     * first and writes them back with storeUndefinedColumns(). Empty, after one query, for a table without such columns.
+     *
+     * @param array $def
+     * @param array $conditions as for conditionText()
+     * @return array
+     */
+    protected static function fetchUndefinedColumns( $def, $conditions )
+    {
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+        {
+            $match = array();
+            foreach ( $conditions as $field => $condition )
+                $match[$field] = is_array( $condition ) ? array( '$in' => array_map( 'intval', $condition[0] ) ) : (int)$condition;
+            $rows = $db->aggregate( $def['name'], array( array( '$match' => $match ), array( '$project' => array( '_id' => 0 ) ) ) );
+        }
+        else
+            $rows = $db->arrayQuery( 'SELECT * FROM ' . $def['name'] . self::conditionText( $conditions ) );
+
+        $defined = array();
+        foreach ( $def['fields'] as $name => $field )
+        {
+            $defined[strtolower( $name )] = true;
+            if ( is_array( $field ) && !empty( $field['short_name'] ) )
+                $defined[strtolower( $field['short_name'] )] = true;
+        }
+
+        $found = array();
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+        {
+            $unknown = array();
+            foreach ( $row as $column => $value )
+                if ( !isset( $defined[strtolower( $column )] ) && self::isConditionColumn( $column ) )
+                    $unknown[$column] = $value;
+            if ( $unknown )
+                $found[] = array( 'row' => $row, 'unknown' => $unknown );
+        }
+        return $found;
+    }
+
+    /**
+     * Writes values read by fetchUndefinedColumns() to the rows that match $conditions.
+     *
+     * @param array $def
+     * @param array $conditions column => integer value
+     * @param array $values column => value
+     */
+    protected static function storeUndefinedColumns( $def, $conditions, $values )
+    {
+        if ( !$values )
+            return;
+
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+        {
+            $db->upsert( $def['name'], array_map( 'intval', $conditions ), $values );
+            return;
+        }
+        $set = array();
+        foreach ( $values as $column => $value )
+            $set[] = $column . ( $value === null ? '=NULL' : "='" . $db->escapeString( is_bool( $value ) ? (string)(int)$value : (string)$value ) . "'" );
+        $db->query( 'UPDATE ' . $def['name'] . ' SET ' . implode( ', ', $set ) . self::conditionText( $conditions ) );
+    }
+
+    /**
      * Stores the object in the database, uses storeObject() to do the actual
      * job and passes $fieldFilters to it.
      *

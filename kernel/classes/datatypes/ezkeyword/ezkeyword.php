@@ -163,24 +163,9 @@ class eZKeyword
             }
 
             // --- 3. Get current keyword links for this attribute ---
-            $currentWordArray = array();
-            if ( $attributeID !== null )
-            {
-                $links = $db->aggregate( 'ezkeyword_attribute_link', [
-                    [ '$match'   => [ 'objectattribute_id' => (int)$attributeID ] ],
-                    [ '$project' => [ '_id' => 0, 'keyword_id' => 1 ] ],
-                ] );
-                if ( !empty( $links ) )
-                {
-                    $kwIDs = array_map( function( $l ) { return (int)$l['keyword_id']; }, $links );
-                    $kwRows = $db->aggregate( 'ezkeyword', [
-                        [ '$match'   => [ 'id' => [ '$in' => $kwIDs ] ] ],
-                        [ '$project' => [ '_id' => 0, 'id' => 1, 'keyword' => 1 ] ],
-                    ] );
-                    foreach ( $kwRows as $r )
-                        $currentWordArray[] = $r;
-                }
-            }
+            $links = $attributeID !== null ? self::separateVersions( $attribute, self::links( $attributeID ) ) : array();
+            $hasVersions = self::hasVersions( $links ) || ( !$links && $this->KeywordArray && self::tableHasVersions() );
+            $currentWordArray = self::words( $links );
 
             // Determine which existing words are new for this attribute
             foreach ( $existingWordArray as $existingWord )
@@ -219,7 +204,7 @@ class eZKeyword
                 $db->deleteWhere( 'ezkeyword_attribute_link', [
                     'keyword_id'          => [ '$in' => $removeIDs ],
                     'objectattribute_id'  => (int)$attributeID,
-                ] );
+                ] + ( $hasVersions ? [ 'version' => (int)$attribute->attribute( 'version' ) ] : [] ) );
             }
 
             // --- 5. Insert new attribute-keyword links ---
@@ -228,8 +213,10 @@ class eZKeyword
                 $db->insert( 'ezkeyword_attribute_link', [
                     'keyword_id'         => (int)$kw['id'],
                     'objectattribute_id' => (int)$attribute->attribute( 'id' ),
-                ] );
+                ] + ( $hasVersions ? [ 'version' => (int)$attribute->attribute( 'version' ) ] : [] ) );
             }
+
+            self::linkVersion( $attribute, $links, $this->KeywordArray );
 
             // --- 6. Remove orphan keywords (keywords with no links) ---
             $allKwRows = $db->aggregate( 'ezkeyword', [
@@ -308,14 +295,9 @@ class eZKeyword
         }
 
         // Find the words which is new for this attribute
-        if ( $attributeID !== null )
-        {
-            $currentWordArray = $db->arrayQuery( "SELECT ezkeyword.id, ezkeyword.keyword FROM ezkeyword, ezkeyword_attribute_link
-                                                   WHERE ezkeyword.id=ezkeyword_attribute_link.keyword_id
-                                                   AND ezkeyword_attribute_link.objectattribute_id='$attributeID'" );
-        }
-        else
-            $currentWordArray = array();
+        $links = $attributeID !== null ? self::separateVersions( $attribute, self::links( $attributeID ) ) : array();
+        $hasVersions = self::hasVersions( $links ) || ( !$links && $this->KeywordArray && self::tableHasVersions() );
+        $currentWordArray = self::words( $links );
 
         foreach ( $existingWordArray as $existingWord )
         {
@@ -353,15 +335,20 @@ class eZKeyword
         if ( count( $removeWordRelationIDArray ) > 0 )
         {
             $removeIDString = implode( ', ', $removeWordRelationIDArray );
-            $db->query( "DELETE FROM ezkeyword_attribute_link WHERE keyword_id IN ( $removeIDString ) AND  ezkeyword_attribute_link.objectattribute_id='$attributeID'" );
+            $db->query( "DELETE FROM ezkeyword_attribute_link WHERE keyword_id IN ( $removeIDString ) AND  ezkeyword_attribute_link.objectattribute_id='$attributeID'"
+                        . ( $hasVersions ? " AND version='" . (int)$attribute->attribute( 'version' ) . "'" : '' ) );
         }
 
         // Only store relation to new keywords
         // Store relations to keyword for this content object
         foreach ( $addRelationWordArray as $keywordArray )
         {
-            $db->query( "INSERT INTO ezkeyword_attribute_link ( keyword_id, objectattribute_id ) VALUES ( '" . $keywordArray['id'] ."', '" . $attribute->attribute( 'id' ) . "' )" );
+            $db->query( "INSERT INTO ezkeyword_attribute_link ( keyword_id, objectattribute_id" . ( $hasVersions ? ', version' : '' )
+                        . " ) VALUES ( '" . $keywordArray['id'] . "', '" . $attribute->attribute( 'id' ) . "'"
+                        . ( $hasVersions ? ", '" . (int)$attribute->attribute( 'version' ) . "'" : '' ) . " )" );
         }
+
+        self::linkVersion( $attribute, $links, $this->KeywordArray );
 
         /* Clean up no longer used words:
          * 1. Select words having no links.
@@ -395,40 +382,218 @@ class eZKeyword
         if ( $attribute->attribute( 'id' ) === null )
             return;
 
-        $db = eZDB::instance();
-        $attrID = (int)$attribute->attribute( 'id' );
+        $this->ObjectAttributeID = $attribute->attribute( 'id' );
+        foreach ( self::linksOfVersion( $attribute, self::links( (int)$attribute->attribute( 'id' ) ) ) as $link )
+            $this->KeywordArray[] = $link['keyword'];
+        $this->KeywordArray = array_unique ( $this->KeywordArray );
+    }
 
+    /**
+     * The links of a field with their keywords. Exponential links the keywords of a field to all its versions. Another
+     * system that shares the database can add the column version and link each version on its own; 0 stands for all.
+     *
+     * @param int $attributeID
+     * @return array of array( 'id' => the id of the keyword, 'keyword' =>, 'version' => null without that column )
+     */
+    private static function links( $attributeID )
+    {
+        $db = eZDB::instance();
+        $links = array();
         if ( $db->databaseName() === 'mongo' )
         {
-            $links = $db->aggregate( 'ezkeyword_attribute_link', [
-                [ '$match'   => [ 'objectattribute_id' => $attrID ] ],
-                [ '$project' => [ '_id' => 0, 'keyword_id' => 1 ] ],
+            $rows = $db->aggregate( 'ezkeyword_attribute_link', [
+                [ '$match'   => [ 'objectattribute_id' => (int)$attributeID ] ],
+                [ '$project' => [ '_id' => 0, 'keyword_id' => 1, 'version' => 1 ] ],
             ] );
-            $this->ObjectAttributeID = $attrID;
-            if ( !empty( $links ) )
-            {
-                $kwIDs = array_map( function( $l ) { return (int)$l['keyword_id']; }, $links );
-                $kwRows = $db->aggregate( 'ezkeyword', [
-                    [ '$match'   => [ 'id' => [ '$in' => $kwIDs ] ] ],
-                    [ '$project' => [ '_id' => 0, 'keyword' => 1 ] ],
-                ] );
-                foreach ( $kwRows as $r )
-                    $this->KeywordArray[] = $r['keyword'];
-            }
-            $this->KeywordArray = array_unique( $this->KeywordArray );
-            return;
+            if ( empty( $rows ) )
+                return array();
+            $words = array();
+            foreach ( $db->aggregate( 'ezkeyword', [
+                [ '$match'   => [ 'id' => [ '$in' => array_map( function( $row ) { return (int)$row['keyword_id']; }, $rows ) ] ] ],
+                [ '$project' => [ '_id' => 0, 'id' => 1, 'keyword' => 1 ] ],
+            ] ) as $word )
+                $words[(int)$word['id']] = $word['keyword'];
+            foreach ( $rows as $row )
+                if ( isset( $words[(int)$row['keyword_id']] ) )
+                    $links[] = array( 'id' => (int)$row['keyword_id'], 'keyword' => $words[(int)$row['keyword_id']],
+                                      'version' => isset( $row['version'] ) ? (int)$row['version'] : null );
+            return $links;
         }
 
-        $wordArray = $db->arrayQuery( "SELECT ezkeyword.keyword FROM ezkeyword_attribute_link, ezkeyword
+        foreach ( $db->arrayQuery( "SELECT ezkeyword.keyword, ezkeyword_attribute_link.* FROM ezkeyword_attribute_link, ezkeyword
                                     WHERE ezkeyword_attribute_link.keyword_id=ezkeyword.id AND
-                                    ezkeyword_attribute_link.objectattribute_id='" . $attribute->attribute( 'id' ) ."' " );
+                                    ezkeyword_attribute_link.objectattribute_id='" . (int)$attributeID . "'" ) as $row )
+            $links[] = array( 'id' => $row['keyword_id'], 'keyword' => $row['keyword'],
+                              'version' => isset( $row['version'] ) ? (int)$row['version'] : null );
+        return $links;
+    }
 
-        $this->ObjectAttributeID = $attribute->attribute( 'id' );
-        foreach ( array_keys( $wordArray ) as $wordKey )
+    /**
+     * @param array $links see links()
+     * @return array of array( 'id' =>, 'keyword' => ), every keyword once
+     */
+    private static function words( $links )
+    {
+        $words = array();
+        foreach ( $links as $link )
+            $words[$link['id']] = array( 'id' => $link['id'], 'keyword' => $link['keyword'] );
+        return array_values( $words );
+    }
+
+    /**
+     * Whether another system linked single versions of a field.
+     */
+    private static function hasVersions( $links )
+    {
+        return (bool)array_filter( array_column( $links, 'version' ) );
+    }
+
+    /**
+     * Whether another system links single versions in this database. It counts for a field that has no links yet: its
+     * first keywords then belong to the version they are typed in. An empty table says nothing, and the keywords are
+     * linked to all versions.
+     */
+    private static function tableHasVersions()
+    {
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            return (bool)$db->aggregate( 'ezkeyword_attribute_link', [ [ '$match' => [ 'version' => [ '$exists' => true ] ] ], [ '$limit' => 1 ] ] );
+        $rows = $db->arrayQuery( 'SELECT * FROM ezkeyword_attribute_link', array( 'limit' => 1 ) );
+        return $rows && array_key_exists( 'version', $rows[0] );
+    }
+
+    /**
+     * The links that count for the version of $attribute: its own, or all of them where none is for a single version or
+     * some are for all versions.
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @param array $links see links()
+     * @return array
+     */
+    private static function linksOfVersion( $attribute, $links )
+    {
+        $version = (int)$attribute->attribute( 'version' );
+        $own = array_filter( $links, function( $link ) use ( $version ) { return $link['version'] === $version; } );
+        $shared = array_filter( $links, function( $link ) { return !$link['version']; } );
+        return !$own && $shared ? $links : array_values( $own );
+    }
+
+    /**
+     * Where some links are for single versions and some for all, gives every other version without links of its own those
+     * for all versions. The version of $attribute can then be left without keywords.
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @param array $links see links()
+     * @return array the links after that
+     */
+    private static function separateVersions( $attribute, $links )
+    {
+        $linked = array_unique( array_column( $links, 'version' ) );
+        if ( !self::hasVersions( $links ) || !in_array( 0, $linked, true ) )
+            return $links;
+
+        $db = eZDB::instance();
+        $attributeID = (int)$attribute->attribute( 'id' );
+        $mongo = $db->databaseName() === 'mongo';
+        $rows = eZPersistentObject::fetchObjectList( eZContentObjectAttribute::definition(), array( 'version' ),
+                                                     array( 'id' => $attributeID ), null, null, false );
+        foreach ( array_unique( array_map( 'intval', array_column( $rows, 'version' ) ) ) as $version )
         {
-            $this->KeywordArray[] = $wordArray[$wordKey]['keyword'];
+            if ( $version === (int)$attribute->attribute( 'version' ) || in_array( $version, $linked, true ) )
+                continue;
+            foreach ( self::words( $links ) as $word )
+            {
+                if ( $mongo )
+                    $db->insert( 'ezkeyword_attribute_link', [ 'keyword_id' => (int)$word['id'], 'objectattribute_id' => $attributeID, 'version' => $version ] );
+                else
+                    $db->query( 'INSERT INTO ezkeyword_attribute_link ( keyword_id, objectattribute_id, version ) VALUES ( ' . (int)$word['id'] . ", $attributeID, $version )" );
+            }
         }
-        $this->KeywordArray = array_unique ( $this->KeywordArray );
+        if ( $mongo )
+            $db->deleteWhere( 'ezkeyword_attribute_link', [ 'objectattribute_id' => $attributeID, 'version' => 0 ] );
+        else
+            $db->query( "DELETE FROM ezkeyword_attribute_link WHERE objectattribute_id=$attributeID AND version=0" );
+        return self::links( $attributeID );
+    }
+
+    /**
+     * Links the keywords to the version of $attribute, where another system links single versions of this field.
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @param array $links the links before the change, see links()
+     * @param array $keywords
+     */
+    private static function linkVersion( $attribute, $links, $keywords )
+    {
+        if ( !$keywords || !self::hasVersions( $links ) )
+            return;
+
+        $db = eZDB::instance();
+        $version = (int)$attribute->attribute( 'version' );
+        $attributeID = (int)$attribute->attribute( 'id' );
+        $ids = $linked = array();
+        foreach ( self::links( $attributeID ) as $link )
+        {
+            $ids[(string)$link['keyword']] = (int)$link['id'];
+            if ( $link['version'] === $version )
+                $linked[(string)$link['keyword']] = true;
+        }
+        foreach ( $keywords as $keyword )
+        {
+            $keyword = (string)$keyword;
+            if ( isset( $linked[$keyword] ) || !isset( $ids[$keyword] ) )
+                continue;
+            if ( $db->databaseName() === 'mongo' )
+                $db->insert( 'ezkeyword_attribute_link', [ 'keyword_id' => $ids[$keyword], 'objectattribute_id' => $attributeID, 'version' => $version ] );
+            else
+                $db->query( "INSERT INTO ezkeyword_attribute_link ( keyword_id, objectattribute_id, version ) VALUES ( '{$ids[$keyword]}', '$attributeID', '$version' )" );
+        }
+    }
+
+    /**
+     * Removes the links of a single version of a field, and the keywords nothing else uses.
+     *
+     * @param int $attributeID
+     * @param int $version
+     */
+    public static function removeVersion( $attributeID, $version )
+    {
+        $links = self::links( $attributeID );
+        $ids = array();
+        foreach ( $links as $link )
+            if ( $link['version'] === (int)$version )
+                $ids[(int)$link['id']] = (int)$link['id'];
+        if ( !$ids || (int)$version === 0 )
+            return;
+
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            $db->deleteWhere( 'ezkeyword_attribute_link', [ 'objectattribute_id' => (int)$attributeID, 'version' => (int)$version ] );
+        else
+            $db->query( 'DELETE FROM ezkeyword_attribute_link WHERE objectattribute_id=' . (int)$attributeID . ' AND version=' . (int)$version );
+        foreach ( $ids as $id )
+        {
+            if ( $db->databaseName() === 'mongo' )
+            {
+                if ( !$db->aggregate( 'ezkeyword_attribute_link', [ [ '$match' => [ 'keyword_id' => $id ] ], [ '$limit' => 1 ] ] ) )
+                    $db->deleteWhere( 'ezkeyword', [ 'id' => $id ] );
+            }
+            else if ( !$db->arrayQuery( "SELECT keyword_id FROM ezkeyword_attribute_link WHERE keyword_id=$id", array( 'limit' => 1 ) ) )
+                $db->query( "DELETE FROM ezkeyword WHERE id=$id" );
+        }
+    }
+
+    /**
+     * Gives a new version of a field the keywords of the version it is made from.
+     *
+     * @param eZContentObjectAttribute $attribute the field in the new version
+     * @param eZContentObjectAttribute $original
+     */
+    public static function copyToVersion( $attribute, $original )
+    {
+        $links = self::separateVersions( $attribute, self::links( (int)$original->attribute( 'id' ) ) );
+        if ( self::hasVersions( $links ) )
+            self::linkVersion( $attribute, $links, array_column( self::linksOfVersion( $original, $links ), 'keyword' ) );
     }
 
     /*!

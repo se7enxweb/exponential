@@ -101,6 +101,7 @@ class Copy extends \Exponential\Runnable\ModuleView
         }
 
         $classAttributeCopies = array();
+        $copiedIDs = array();
         $classAttributes = $class->fetchAttributes();
         foreach ( array_keys( $classAttributes ) as $classAttributeKey )
         {
@@ -119,9 +120,11 @@ class Copy extends \Exponential\Runnable\ModuleView
             $classAttributeCopy->setAttribute( 'contentclass_id', $classCopy->attribute( 'id' ) );
             $classAttributeCopy->setAttribute( 'version', \eZContentClass::VERSION_STATUS_MODIFIED );
             $classAttributeCopy->store();
+            $copiedIDs[(int)$classAttribute->attribute( 'id' )] = (int)$classAttributeCopy->attribute( 'id' );
             $classAttributeCopies[] =& $classAttributeCopy;
             unset( $classAttributeCopy );
         }
+        $classCopy->copyUndefinedColumns( $class, $copiedIDs );
 
         $ini = \eZINI::instance( 'content.ini' );
         $classRedirect = strtolower( trim( $ini->variable( 'CopySettings', 'ClassRedirect' ) ) );
