@@ -163,7 +163,7 @@ class expMongoDB extends eZDBInterface
     }
 
     /**
-     * A statement this driver cannot carry out: nothing was written. It goes to the log, and errorMessage() says so to
+     * A statement this driver cannot carry out: nothing was read or written. It goes to the log, and errorMessage() says so to
      * a caller that asks; errorNumber() stays 0, as the server never saw the statement.
      *
      * @param string $message
@@ -172,7 +172,7 @@ class expMongoDB extends eZDBInterface
     private function refused( $message )
     {
         $this->logError( $message );
-        if ( $this->RecordError )
+        if ( $this->RecordError && (string)$this->ErrorMessage === '' ) // the first one names the cause
             $this->ErrorMessage = $message;
         return false;
     }
@@ -2367,18 +2367,28 @@ class expMongoDB extends eZDBInterface
     {
         $dbName = $this->DB;
         $sql = trim( $sql );
+        // as in query(): errorMessage() describes this statement
+        $this->setError();
         $this->traceStatement( 'arrayQuery: ' . $sql );
+        // The patterns below run over the whole statement and would stop at pcre.backtrack_limit, from about 225 kB on
+        $longValues = array();
+        $shortSQL = strlen( $sql ) > 50000 ? self::shortenLongValues( $sql, $longValues ) : $sql;
 
         // --- SELECT col[, col...] FROM single_table [[AS] alias] WHERE conditions [ORDER BY ...] [LIMIT n] ---
         // Only handle single-table, no JOINs, no sub-queries
         if ( preg_match( '/^\s*SELECT\s+(?:DISTINCT\s+)?(.+?)\s+FROM\s+([\w]+)'
                 . '(?:\s+(?:AS\s+)?(?!' . self::NOT_AN_ALIAS . ')(\w+))?\s*'
                 . '(?:WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+(.+?))?'
-                . '(?:\s+LIMIT\s+(\d+)(?:\s*,\s*(\d+))?)?\s*$/is', $sql, $m )
+                . '(?:\s+LIMIT\s+(\d+)(?:\s*,\s*(\d+))?)?\s*$/is', $shortSQL, $m )
              && strpos( $m[2], ',' ) === false     // single table only
              && !preg_match( '/\sFROM\s/i', $m[1] ) // "SELECT id FROM a UNION SELECT id FROM b" is two of them
-             && stripos( $sql, ' GROUP BY ' ) === false )
+             && stripos( $shortSQL, ' GROUP BY ' ) === false )
         {
+            if ( $longValues )
+            {
+                foreach ( $m as $index => $part )
+                    $m[$index] = strtr( $part, $longValues );
+            }
             $selectClause = trim( $m[1] );
             $table        = trim( $m[2] );
             $tableAlias   = isset( $m[3] ) && $m[3] !== '' ? trim( $m[3] ) : null;
@@ -2410,9 +2420,8 @@ class expMongoDB extends eZDBInterface
                     $rows = $this->sqlFallback( $sql, $params, $handled );
                     if ( $handled )
                         return $rows;
-                    $this->logError( 'expMongoDB::arrayQuery aggregate refused, its WHERE could not '
+                    return $this->refused( 'expMongoDB::arrayQuery aggregate refused, its WHERE could not '
                         . 'be translated: ' . substr( $sql, 0, 200 ) );
-                    return false;
                 }
                 return $this->runAggregateSelect( $table, $filter, $aggregates, $sql );
             }
@@ -2458,9 +2467,8 @@ class expMongoDB extends eZDBInterface
                     return $rows;
                 // Returning every document would render one page's content on
                 // another, which is exactly what the old silent-drop did.
-                $this->logError( 'expMongoDB::query SELECT refused, its WHERE could not be translated: '
+                return $this->refused( 'expMongoDB::query SELECT refused, its WHERE could not be translated: '
                     . substr( $sql, 0, 200 ) );
-                return false;
             }
 
             // Pagination from $params
@@ -2538,7 +2546,9 @@ class expMongoDB extends eZDBInterface
                     $result[] = $row;
                 }
             } catch ( Exception $e ) {
+                $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::arrayQuery SELECT failed: ' . $e->getMessage() . ' SQL: ' . substr( $sql, 0, 200 ) );
+                return false; // no rows, or only some of them: never to be taken for the answer
             }
             if ( $distinct )
             {
@@ -2735,7 +2745,7 @@ class expMongoDB extends eZDBInterface
         }
         catch ( Exception $e )
         {
-            $this->logError( 'expMongoDB::sqlFallback SQLite refused the statement (' . $e->getMessage()
+            $this->refused( 'expMongoDB::sqlFallback SQLite refused the statement (' . $e->getMessage()
                 . '): ' . substr( $sql, 0, 300 ) );
             return array();
         }
@@ -2959,9 +2969,8 @@ class expMongoDB extends eZDBInterface
                 $count = $collection->estimatedDocumentCount();
                 if ( $count > $maxRows )
                 {
-                    $this->logError( "expMongoDB::sqlFallback refused: $table holds $count documents, more than "
+                    return $this->refused( "expMongoDB::sqlFallback refused: $table holds $count documents, more than "
                         . "MongoSQLFallbackMaxRows ($maxRows)" );
-                    return false;
                 }
                 self::profileStatement( 'fallback copy' );
                 foreach ( $collection->find( array(), array( 'projection' => array( '_id' => 0 ) ) ) as $document )
@@ -2969,8 +2978,7 @@ class expMongoDB extends eZDBInterface
             }
             catch ( Exception $e )
             {
-                $this->logError( 'expMongoDB::sqlFallback could not read ' . $table . ': ' . $e->getMessage() );
-                return false;
+                return $this->refused( 'expMongoDB::sqlFallback could not read ' . $table . ': ' . $e->getMessage() );
             }
         }
 
@@ -4802,6 +4810,80 @@ class expMongoDB extends eZDBInterface
     }
 
     /**
+     * The statement with a short mark in place of each long text value and each long list of values, for a pattern that
+     * looks at the clauses around them. strtr() with $values puts them back.
+     *
+     * @param string $sql
+     * @param string[] $values set to mark => what it stands for
+     * @return string
+     */
+    static function shortenLongValues( $sql, &$values )
+    {
+        $values = array();
+        $short = '';
+        $length = strlen( $sql );
+        $sign = "\x01"; // no text value of the statement begins with it
+        while ( strpos( $sql, "'" . $sign ) !== false )
+            $sign .= "\x01";
+        for ( $i = 0; $i < $length; )
+        {
+            $plain = strcspn( $sql, "'(", $i );
+            $short .= substr( $sql, $i, $plain );
+            $i += $plain;
+            if ( $i >= $length )
+                break;
+            if ( $sql[$i] === "'" )
+                $end = self::endOfText( $sql, $i );
+            else
+            {
+                // a list: numbers and texts with commas between them, up to the closing bracket
+                $end = $i + 1;
+                do
+                {
+                    $end += strspn( $sql, "0123456789-+., \t\r\n", $end );
+                    $text = $end < $length && $sql[$end] === "'";
+                    if ( $text )
+                        $end = self::endOfText( $sql, $end );
+                }
+                while ( $text );
+                $end = $end < $length && $sql[$end] === ')' ? $end + 1 : $i + 1;
+            }
+            $value = substr( $sql, $i, $end - $i );
+            if ( $end - $i > 1000 )
+            {
+                $mark = "'" . $sign . count( $values ) . "'";
+                if ( $sql[$i] === '(' )
+                    $mark = '( ' . $mark . ' )';
+                $values[$mark] = $value;
+                $value = $mark;
+            }
+            $short .= $value;
+            $i = $end;
+        }
+        return $short;
+    }
+
+    /**
+     * The position after the text value that starts with the quote at $start: a backslash carries the next character
+     * with it, '' is one quote.
+     *
+     * @param string $sql
+     * @param int $start
+     * @return int the length of $sql when the value has no end
+     */
+    private static function endOfText( $sql, $start )
+    {
+        $length = strlen( $sql );
+        for ( $i = $start + 1; $i < $length; $i += 2 )
+        {
+            $i += strcspn( $sql, "'\\", $i );
+            if ( $i < $length && $sql[$i] === "'" && ( $i + 1 >= $length || $sql[$i + 1] !== "'" ) )
+                return $i + 1;
+        }
+        return $length;
+    }
+
+    /**
      * The assignments and the condition of an UPDATE: the text from $offset on up to the first WHERE outside a quoted
      * value, and the text after it. Read step by step, so that neither the length of a value nor the word WHERE in it
      * matters.
@@ -4821,16 +4903,9 @@ class expMongoDB extends eZDBInterface
                 $clauses = array( trim( substr( $sql, $offset, $i + $m[0][1] - $offset ) ), trim( substr( $sql, $i + $m[0][1] + 7 ) ) );
                 return $clauses[0] !== '' && $clauses[1] !== '' ? $clauses : false;
             }
-            // over the quoted value: a backslash carries the next character with it, '' is one quote
-            for ( $i += strlen( $plain ) + 1; $i < $length; $i += 2 )
-            {
-                $i += strcspn( $sql, "'\\", $i );
-                if ( $i < $length && $sql[$i] === "'" && ( $i + 1 >= $length || $sql[$i + 1] !== "'" ) )
-                {
-                    ++$i;
-                    break;
-                }
-            }
+            $i += strlen( $plain );
+            if ( $i < $length )
+                $i = self::endOfText( $sql, $i );
         }
         return false;
     }

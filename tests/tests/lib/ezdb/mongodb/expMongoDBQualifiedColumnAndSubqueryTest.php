@@ -40,7 +40,14 @@ class expMongoDBQualifiedColumnCollection extends StubMongoCollection
                 continue;
             }
             if ( $key === '$expr' )
-                throw new LogicException( 'no $expr here' );
+            {
+                // "1 = 0", which the adapter writes for a subquery without a row: two constants, nothing else
+                if ( array_keys( $condition ) !== array( '$eq' ) || array_filter( $condition['$eq'], 'is_int' ) !== $condition['$eq'] )
+                    throw new LogicException( 'no other $expr here' );
+                if ( $condition['$eq'][0] !== $condition['$eq'][1] )
+                    return false;
+                continue;
+            }
             $has = array_key_exists( $key, $doc );
             $value = $has ? $doc[$key] : null;
             if ( !is_array( $condition ) || !$condition || strpos( (string)key( $condition ), '$' ) !== 0 )

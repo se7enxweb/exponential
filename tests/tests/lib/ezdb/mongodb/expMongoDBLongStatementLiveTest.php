@@ -8,6 +8,8 @@
  *  LS-02 an UPDATE writes a long text, also one with what looks like an SQL function, and next to a real one
  *  LS-03 the word WHERE in a text is part of the text, in an UPDATE of one table and in one with a join
  *  LS-04 a SELECT, an UPDATE and a DELETE with a long list of ids find their rows
+ *  LS-06 a SELECT of any length is read from MongoDB itself, also where a table is too large for the SQL fallback; one
+ *        that could not be read gives false and an error message, never an empty list
  *  LS-05 a statement the server or the driver refuses gives false and an error message
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). Everything is written to a database of
@@ -147,6 +149,54 @@ class expMongoDBLongStatementLiveTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 2, (int)$this->db->count( self::TABLE, array( 'data_int' => 5 ) ) );
         $this->assertTrue( $this->db->query( 'DELETE FROM ' . self::TABLE . " WHERE id IN ( $list )" ) );
         $this->assertSame( 1, (int)$this->db->count( self::TABLE ) );
+    }
+
+    /** LS-06 */
+    public function testALongSelectNeedsNoCopyOfTheTable()
+    {
+        $long = self::text( 400000 );
+        $this->db->query( $this->insertSQL( array( 1 => 'one', 2 => 'or ( where', 3 => 'three', 4 => $long ) ) );
+        $settings = new ReflectionProperty( 'expMongoDB', 'FallbackSettings' );
+        if ( PHP_VERSION_ID < 80100 )
+            $settings->setAccessible( true );
+        $saved = $settings->getValue();
+        $settings->setValue( null, array( true, 2, 2.0 ) ); // a table of more than two rows is not copied
+        try
+        {
+            $ids = implode( ', ', array_merge( range( 1000000, 1040000 ), array( 1, 3 ) ) );
+            $mark = "\x010"; // looks like the mark the driver puts in place of a long value
+            $texts = implode( ',', array_map( function( $id ) { return "'it''s $id'"; }, range( 1, 30000 ) ) ) . ", 'or ( where'";
+            $table = self::TABLE;
+            foreach ( array(
+                "SELECT id FROM $table WHERE id IN ( $ids ) ORDER BY id" => array( 1, 3 ),
+                "SELECT id FROM $table WHERE id IN ( $ids ) ORDER BY id DESC LIMIT 1" => array( 3 ),
+                "SELECT a.id FROM $table a WHERE a.version = 1 AND ( a.id IN ( $ids ) OR a.data_text IN ($texts) ) ORDER BY a.id" => array( 1, 2, 3 ),
+                "SELECT id FROM $table WHERE id IN ( $ids ) AND data_text <> '$mark' ORDER BY id" => array( 1, 3 ),
+                "SELECT id FROM $table WHERE id NOT IN ( $ids ) AND data_type_string = 'ezstring' ORDER BY id" => array( 2, 4 ),
+                "SELECT id FROM $table WHERE data_text = '" . $this->db->escapeString( $long ) . "'" => array( 4 ),
+            ) as $sql => $expected )
+            {
+                $rows = $this->db->arrayQuery( $sql );
+                $this->assertSame( $expected, array_map( 'intval', array_column( (array)$rows, 'id' ) ), substr( $sql, 0, 90 ) );
+                $this->assertSame( '', (string)$this->db->errorMessage() );
+            }
+            $rows = $this->db->arrayQuery( "SELECT COUNT(*) AS count FROM $table WHERE id IN ( $ids )" );
+            $this->assertSame( 2, (int)$rows[0]['count'] );
+
+            // what only the SQL fallback can read is refused for this table, and the caller can see it
+            $this->assertEmpty( $this->db->arrayQuery( "SELECT version FROM $table GROUP BY version" ) );
+            $this->assertStringContainsString( 'MongoSQLFallbackMaxRows', $this->db->errorMessage() );
+        }
+        finally
+        {
+            $settings->setValue( null, $saved );
+        }
+
+        // more than a statement to the server may hold
+        $this->assertFalse( $this->db->arrayQuery( "SELECT id FROM $table WHERE data_text = '" . str_repeat( 'a', 17 * 1024 * 1024 ) . "'" ) );
+        $this->assertNotSame( '', (string)$this->db->errorMessage() );
+        $this->assertCount( 4, $this->db->arrayQuery( "SELECT id FROM $table" ) );
+        $this->assertSame( '', (string)$this->db->errorMessage() );
     }
 
     /** LS-05 */
