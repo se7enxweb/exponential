@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-18147f93206c856f9abbdc64818eae8d  doc/changelogs/6.0/6.0.15.md
+06996b08fb65664c147e4ab4f2c0c070  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -15770,7 +15770,7 @@ ef08584b9c815c40dcb7b26b0eef6587  doc/eng-us/install/10-after-installing.md
 d0097e7e739ce1abd4accff44203ca5a  doc/eng-us/install/14-migrating-from-4x.md
 1b0c7dc3ec5b106d9de75f4dd62e5298  doc/eng-us/install/15-migrating-from-5x-legacy.md
 170a8c6d9c1f05680613406809a6a75d  doc/eng-us/install/16-migrating-from-ez-platform-and-ibexa.md
-7afcde086263ea94c39076da70f874e4  doc/eng-us/install/17-migration-reference.md
+77a8406603b29491064befdfde9ff61c  doc/eng-us/install/17-migration-reference.md
 4c05189f68dd3ebf631f6c4717930920  doc/eng-us/install/README.md
 38b50bebd3349b3dc0a4008e4823e03b  doc/eng-us/install/migration/README.md
 03d6bc80a686bcf304b966e92a13eb73  doc/eng-us/install/migration/adobe-aem.md
@@ -15780,10 +15780,10 @@ ea7890fc80862b2d326622eefcf6d8c6  doc/eng-us/install/migration/checklist.md
 55ebb79049cd7774c27f0bdd3492f2cc  doc/eng-us/install/migration/contentful.md
 5eee0cce908c43209a48490c4c97d50a  doc/eng-us/install/migration/drupal.md
 3e7b852c0ab395ae612648a92b7a316e  doc/eng-us/install/migration/exponential-basic.md
-b7e00d361323574d95490f15f821e2ae  doc/eng-us/install/migration/exponential-platform-dxp.md
+f988a335ad67aaed357b767178ab9d88  doc/eng-us/install/migration/exponential-platform-dxp.md
 80b52cab7c4afea1b73ef5346fa5c21f  doc/eng-us/install/migration/exponential-platform-legacy.md
-1c3322e03baed8fdab62f6e4023a2d3b  doc/eng-us/install/migration/exponential-platform-nexus.md
-18ab62014b3a3139064172bbb423311e  doc/eng-us/install/migration/exponential-platform.md
+ace98f6ebc2cabf59759df551fe74b00  doc/eng-us/install/migration/exponential-platform-nexus.md
+7113f835f1d4c04e4e2418f2d0f9a61c  doc/eng-us/install/migration/exponential-platform.md
 5af0c1e052a0fba1f53a0437067f364e  doc/eng-us/install/migration/exponential-tools.md
 5379adb9d56749c8087941dfc3eda5b8  doc/eng-us/install/migration/javascript-apps.md
 f4e763598322e7540830057fa6d7faaa  doc/eng-us/install/migration/joomla.md
@@ -16838,7 +16838,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-d31c2ae3be595ae17a7c77adb5958ca4  doc/eng-us/translation-waves.md
+14fab558b6c8dc27686a4ff82614bdd2  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -27460,7 +27460,7 @@ b94326801cfcc17b9677a347a6bdb416  doc/ger-de/installation/12-fehlerbehebung.md
 de7abfb778687c15fd143f5f2f4c827a  doc/ger-de/installation/14-migration-von-4x.md
 55f808840a012eba8d3aa4c3326791a3  doc/ger-de/installation/15-migration-von-5x-legacy.md
 4268c31f7006bfc0923d7dcf1e6888df  doc/ger-de/installation/16-migration-von-ez-platform-und-ibexa.md
-382da75b9b634e734051b6eaea468cc6  doc/ger-de/installation/17-migrationsreferenz.md
+968069e3602cb85379f088f7b5de9df5  doc/ger-de/installation/17-migrationsreferenz.md
 07d66eb81707428a977037e430958d96  doc/ger-de/installation/README.md
 70161e97ef801b2d71f4b79ef9e3f098  doc/ger-de/installation/migration/README.md
 6eb05ceb29e5bc7a065373ed6dffdc5b  doc/ger-de/installation/migration/adobe-aem.md
@@ -27471,10 +27471,10 @@ addc49ce28f9028936edeb8522fc3f99  doc/ger-de/installation/migration/aeltere-vers
 8532102515de82d8c3357bf99de0198f  doc/ger-de/installation/migration/contentful.md
 819ea18c0625d7644b5777d59997d243  doc/ger-de/installation/migration/drupal.md
 b64bd024620a1984554340fc875bc14e  doc/ger-de/installation/migration/exponential-basic.md
-b801c3e386a939f928a8ddfc836bb2b5  doc/ger-de/installation/migration/exponential-platform-dxp.md
+d81120875657c57bf8b3db08a3932c77  doc/ger-de/installation/migration/exponential-platform-dxp.md
 457a32f9ea1c8d54b3408901542cd636  doc/ger-de/installation/migration/exponential-platform-legacy.md
-370686a5027bced9ffe02f460acefebe  doc/ger-de/installation/migration/exponential-platform-nexus.md
-3103914a09ee6b76bfd17cd2bc9bc937  doc/ger-de/installation/migration/exponential-platform.md
+28b6f33ae1b810b8af9f4bd824c863c4  doc/ger-de/installation/migration/exponential-platform-nexus.md
+696109d502f20f53043a28f51fd4f17c  doc/ger-de/installation/migration/exponential-platform.md
 0a707532d9780ffcb58e479917a3658d  doc/ger-de/installation/migration/exponential-tools.md
 3f0d466ccc3d6c5868f940377bdd0f6a  doc/ger-de/installation/migration/exponential-verlassen.md
 3cb1ffb908bf180190e1c838f234ef5b  doc/ger-de/installation/migration/inhaltsmodell-zuordnen.md
@@ -28506,7 +28506,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-8b229015783f13c1d84f821e0dd2d680  doc/ger-de/uebersetzungswellen.md
+9dacaf8bdbcbb553815aa8a90b409dc5  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
