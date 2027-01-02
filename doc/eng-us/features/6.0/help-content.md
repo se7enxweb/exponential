@@ -63,7 +63,7 @@ editors left them unless `--update` is given.
 
 ### On a new installation
 
-The kickstarter and `./console exp:install --apply` queue the build of the manuals at the end of an installation
+The kickstarter and `./console exp:install --apply` queue the build of the manuals at the end of an installation, after the migrations
 (`./console exp:help:content build-manuals --apply -s admin --queue`, from `expKickstarter::installHelpManuals()`) and do not
 wait for it: the installation takes a few seconds longer, no more. The content job `helpmanuals` installs the help
 as content (classes, tree, roles) and then builds the manuals in the background over the next 20 to 30 minutes,
