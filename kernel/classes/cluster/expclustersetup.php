@@ -604,7 +604,9 @@ class expClusterSetup
                 expDFSFileHandlerMongoDBBackend::createSchema( $manager, $database, $root . '/kernel/sql/mongodb/cluster_dfs_schema.json' );
             $count = function ( $collection ) use ( $manager, $database )
             {
-                $r = $manager->executeCommand( $database, new MongoDB\Driver\Command( array( 'count' => $collection ) ) )->toArray();
+                // not the command "count": without a filter it answers from statistics, which can be wrong
+                $r = $manager->executeCommand( $database, new MongoDB\Driver\Command( array( 'aggregate' => $collection, 'cursor' => new stdClass(),
+                                               'pipeline' => array( array( '$group' => array( '_id' => null, 'n' => array( '$sum' => 1 ) ) ) ) ) ) )->toArray();
                 return (int)( $r[0]->n ?? 0 );
             };
             $n = $count( 'ezdfsfile' );
