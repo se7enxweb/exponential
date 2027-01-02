@@ -3132,6 +3132,7 @@
     "kernel/classes/ezpersistentobject.php": [
       "tests/tests/kernel/classes/eZPersistentObjectMongoConditionTest.php",
       "tests/tests/kernel/classes/eZPersistentObjectShortNameTest.php",
+      "tests/tests/kernel/classes/eZPersistentObjectTranslatedColumnsTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "kernel/classes/migration/expmigrationeditor.php": [
