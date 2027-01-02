@@ -568,7 +568,8 @@ class eZContentObjectState extends eZPersistentObject
 
     /**
      * The defaults are cached in a static class variable, so subsequent calls to this method do not require
-     * queries to the database each time. To clear this cache use {@link eZContentObjectState::cleanDefaultsCache()}.
+     * queries to the database each time. To clear this cache use {@link eZContentObjectState::cleanDefaultsCache()},
+     * as eZContentObject::assignDefaultStates() does for every new object.
      *
      * @return array an array of all default content object states
      */

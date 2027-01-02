@@ -56,7 +56,8 @@ class expContentStatementCountTest extends PHPUnit\Framework\TestCase
 {
     /** step => number of statements */
     const COUNTS = array(
-        'create' => 28,
+        // one more than before: the default states are read for every new object, see expObjectDefaultStatesTest
+        'create' => 29,
         'publish' => 53,
         'translate ger-DE' => 26,
         'translate fre-FR' => 26,

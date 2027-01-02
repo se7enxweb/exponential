@@ -132,6 +132,25 @@ class expReviewHoldTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $mongo->queries );
     }
 
+    public function testObjectsStoredMeanwhileAreLinkedTooAtMostThreeTimes()
+    {
+        $method = new ReflectionMethod( 'expReviewHold', 'linkUntilComplete' );
+        if ( PHP_VERSION_ID < 80100 )
+            $method->setAccessible( true );
+        $run = function ( array $plans ) use ( $method ) {
+            $links = array();
+            $asked = 0;
+            $linked = $method->invoke( null, function () use ( &$plans, &$asked ) { $asked++; return array_shift( $plans ); },
+                                       function ( array $entry ) use ( &$links ) { $links[] = $entry['missing']; } );
+            return array( $linked, $links, $asked );
+        };
+        $missing = function ( $number ) { return array( 'missing' => $number ); };
+        $this->assertSame( array( 0, array(), 1 ), $run( array( $missing( 0 ) ) ), 'nothing to do: one look' );
+        $this->assertSame( array( 0, array(), 1 ), $run( array( null ) ), 'no group' );
+        $this->assertSame( array( 7, array( 5, 2 ), 3 ), $run( array( $missing( 5 ), $missing( 2 ), $missing( 0 ) ) ), 'two objects were stored meanwhile' );
+        $this->assertSame( array( 3, array( 1, 1, 1 ), 3 ), $run( array_fill( 0, 9, $missing( 1 ) ) ), 'it ends' );
+    }
+
     public function testTheStepIsListedAndTheRefusalIsInTheAuditCatalogue()
     {
         $step = new expUpgradeStepReviewHold();

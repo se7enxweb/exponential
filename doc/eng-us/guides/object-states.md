@@ -263,7 +263,9 @@ eZOperationHandler::execute( 'content', 'updateobjectstate',
 ```
 
 `./console exp:adddefaultstates --allow-root-user` lists per group how many objects lack a state of it (a dry run);
-`./console exp:adddefaultstates --apply --allow-root-user` gives each of them that group's default. It is a repair tool: objects imported by SQL, or a group whose links were deleted by hand.
+`./console exp:adddefaultstates --apply --allow-root-user` gives each of them that group's default. It is a repair tool: objects imported by SQL, or a group whose links were deleted by hand, or objects
+made by a worker that had read the default states before an upgrade added the group.
+Until then a policy limited to a state of that group does not apply to them.
 
 ## 8. States in roles and policies
 
