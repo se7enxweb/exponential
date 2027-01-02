@@ -1024,6 +1024,27 @@ class expSQLServerLiveTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( '1' => '4', '2' => (string)$high, '3' => '2', '5' => '2' ), array_column( $rows, 'language_id', 'id' ) );
     }
 
+    // the statement of expExtraLanguageState::databaseTime(); the table goes with the transaction
+    public function testTheTimeOfTheDatabaseIsRead()
+    {
+        $instance = eZDB::hasInstance() ? eZDB::instance() : null;
+        $this->db->begin();
+        try
+        {
+            eZDB::setInstance( $this->db );
+            if ( (string)$this->value( "SELECT OBJECT_ID(N'ezsite_data') AS id" ) === '' )
+                $this->assertTrue( $this->db->query( 'CREATE TABLE ezsite_data ( name NVARCHAR(60) NOT NULL PRIMARY KEY, value NVARCHAR(MAX) NOT NULL )' ), (string)$this->db->errorMessage() );
+            expExtraLanguageState::setValue( expExtraLanguageState::NAME, expExtraLanguageState::PENDING );
+            $this->assertSame( expExtraLanguageState::PENDING, expExtraLanguageState::read() );
+            $this->assertEqualsWithDelta( time(), expExtraLanguageState::databaseTime(), 5 );
+        }
+        finally
+        {
+            $this->db->rollback();
+            eZDB::setInstance( $instance );
+        }
+    }
+
     public function testMysqlBackticksWork()
     {
         $t = $this->table( 'id INT PRIMARY KEY, [key] NVARCHAR(10)' );

@@ -12,9 +12,9 @@
 
 # The live tests of the database engines: each engine has a job of its own
 # The DuckDB job runs the six of expDuckDBLiveTest that came last (columns of tables with indexes, the repair of a file)
-# The SQL Server job runs the two of expSQLServerLiveTest that came last (masks of many languages); the SQL text they
+# The SQL Server job runs the three of expSQLServerLiveTest that came last (masks of many languages, the time of the database); the SQL text they
 # send is tested without a server, too (expSQLServerDBTest, expSQLServerDialectLiteralsTest)
-524 a server or a service
+525 a server or a service
 
 # No map template; a class another test loaded
 2 other
