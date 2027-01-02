@@ -33,63 +33,20 @@ class expPasskeySchema
     }
 
     /**
-     * Whether the table exists. "Yes" is kept for the database connection; reset() forgets it.
+     * Whether the table exists. "Yes" is kept for the process (expKernelTableSchema::has()); reset() forgets it.
      *
      * @param eZDBInterface|null $db
      * @return bool|null null when it cannot be told
      */
     public static function exists( $db = null )
     {
-        $db = $db ?: eZDB::instance();
-        $key = 'expPasskeySchemaExists_' . spl_object_id( $db );
-        if ( array_key_exists( $key, $GLOBALS ) )
-            return $GLOBALS[$key];
-        $type = expAuditIndexSchema::type( $db );
-        switch ( $type )
-        {
-            case 'sqlite':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'exppasskey'" );
-                break;
-            case 'mysql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'exppasskey'" );
-                break;
-            case 'postgresql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT relname AS name FROM pg_class WHERE relkind = 'r' AND relname = 'exppasskey'" );
-                break;
-            case 'oracle':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM user_tables WHERE table_name = 'EXPPASSKEY'" );
-                break;
-            case 'mongodb':
-                $rows = null;
-                if ( method_exists( $db, 'listCollectionNames' ) )
-                {
-                    try
-                    {
-                        $rows = in_array( self::TABLE, (array)$db->listCollectionNames(), true ) ? array( 1 ) : array();
-                    }
-                    catch ( Throwable $e )
-                    {
-                        $rows = null;
-                    }
-                }
-                break;
-            default:
-                $rows = null;
-        }
-        $result = $rows === null ? null : count( $rows ) > 0;
-        // only "exists" is kept (a table is not dropped while the site runs): a missing table or a database that could
-        // not answer is asked again, so the table created by the update script is seen by a persistent worker at once
-        if ( $result === true )
-            $GLOBALS[$key] = $result;
-        return $result;
+        return expKernelTableSchema::has( self::TABLE, $db );
     }
 
     /** Forgets what exists() found (after install(), and at the start of a request of a persistent worker). */
     public static function reset()
     {
-        foreach ( array_keys( $GLOBALS ) as $k )
-            if ( strpos( (string)$k, 'expPasskeySchemaExists_' ) === 0 )
-                unset( $GLOBALS[$k] );
+        expKernelTableSchema::forget( self::TABLE );
     }
 
     /**
@@ -120,9 +77,8 @@ class expPasskeySchema
             $messages[] = 'share/db_schema.dba has no exppasskey table';
             return false;
         }
-        $type = expAuditIndexSchema::type( $db );
-        $handler = eZDbSchema::instance( array( 'type' => $type === 'mongodb' ? $db->databaseName() : $type,
-                                                'instance' => $db, 'schema' => $schema ) );
+        $type = expKernelTableSchema::type( $db );
+        $handler = expKernelTableSchema::handler( $db, $schema );
         if ( !$handler )
         {
             $messages[] = "no schema handler for $type";

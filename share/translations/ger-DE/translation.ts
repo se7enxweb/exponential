@@ -37761,6 +37761,30 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <translation>Beide Prüfungen lesen nur: Sie ändern keine Datei und keine Tabelle.</translation>
     </message>
     <message>
+        <source>Passkeys</source>
+        <translation>Passkeys</translation>
+    </message>
+    <message>
+        <source>API keys</source>
+        <translation>API-Schlüssel</translation>
+    </message>
+    <message>
+        <source>Security activity of the accounts</source>
+        <translation>Sicherheitsaktivität der Konten</translation>
+    </message>
+    <message>
+        <source>Security functions that are off because of the database</source>
+        <translation>Sicherheitsfunktionen, die wegen der Datenbank aus sind</translation>
+    </message>
+    <message>
+        <source>%name: the database does not tell whether the table %table is there.</source>
+        <translation>%name: Die Datenbank sagt nicht, ob es die Tabelle %table gibt.</translation>
+    </message>
+    <message>
+        <source>%name: the table %table is missing. The database check below shows the SQL that creates it.</source>
+        <translation>%name: Die Tabelle %table fehlt. Die Datenbankprüfung unten zeigt das SQL, das sie anlegt.</translation>
+    </message>
+    <message>
         <source>%seconds s</source>
         <translation>%seconds s</translation>
     </message>

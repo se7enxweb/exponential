@@ -22,9 +22,6 @@ class expKernelTransferRunSchema
 {
     const TABLE = 'exp_transfer_run';
 
-    /** @var array database key => bool|null */
-    protected static $known = array();
-
     /**
      * The table's definition, from share/db_schema.dba.
      *
@@ -51,48 +48,13 @@ class expKernelTransferRunSchema
      */
     public static function exists( $db = null, $fresh = false )
     {
-        $db = $db ?: eZDB::instance();
-        $key = spl_object_id( $db );
-        if ( !$fresh && array_key_exists( $key, self::$known ) )
-            return self::$known[$key];
-        switch ( expAuditIndexSchema::type( $db ) )
-        {
-            case 'sqlite':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'exp_transfer_run'" );
-                break;
-            case 'mysql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'exp_transfer_run'" );
-                break;
-            case 'postgresql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT relname AS name FROM pg_class WHERE relkind = 'r' AND relname = 'exp_transfer_run'" );
-                break;
-            case 'oracle':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM user_tables WHERE table_name = 'EXP_TRANSFER_RUN'" );
-                break;
-            case 'mongodb':
-                $rows = null;
-                if ( method_exists( $db, 'listCollectionNames' ) )
-                {
-                    try
-                    {
-                        return self::$known[$key] = in_array( self::TABLE, (array)$db->listCollectionNames(), true );
-                    }
-                    catch ( Throwable $e )
-                    {
-                        $rows = null;
-                    }
-                }
-                break;
-            default:
-                $rows = null;
-        }
-        return self::$known[$key] = ( $rows === null ? null : count( $rows ) > 0 );
+        return expKernelTableSchema::has( self::TABLE, $db, $fresh );
     }
 
     /** Forgets what exists() found (tests, after install()). */
     public static function reset()
     {
-        self::$known = array();
+        expKernelTableSchema::forget( self::TABLE );
     }
 
     /**
@@ -123,8 +85,7 @@ class expKernelTransferRunSchema
             return false;
         }
         $type = expAuditIndexSchema::type( $db );
-        $handler = eZDbSchema::instance( array( 'type' => $type === 'mongodb' ? $db->databaseName() : $type,
-                                                'instance' => $db, 'schema' => $schema ) );
+        $handler = expKernelTableSchema::handler( $db, $schema );
         if ( !$handler )
         {
             $messages[] = "no schema handler for $type";

@@ -34729,6 +34729,30 @@ Note: The packages will not be uninstalled.</translation>
         <translation>Both checks only read: they change no file and no table.</translation>
     </message>
     <message>
+        <source>Passkeys</source>
+        <translation>Passkeys</translation>
+    </message>
+    <message>
+        <source>API keys</source>
+        <translation>API keys</translation>
+    </message>
+    <message>
+        <source>Security activity of the accounts</source>
+        <translation>Security activity of the accounts</translation>
+    </message>
+    <message>
+        <source>Security functions that are off because of the database</source>
+        <translation>Security functions that are off because of the database</translation>
+    </message>
+    <message>
+        <source>%name: the database does not tell whether the table %table is there.</source>
+        <translation>%name: the database does not tell whether the table %table is there.</translation>
+    </message>
+    <message>
+        <source>%name: the table %table is missing. The database check below shows the SQL that creates it.</source>
+        <translation>%name: the table %table is missing. The database check below shows the SQL that creates it.</translation>
+    </message>
+    <message>
         <source>%seconds s</source>
         <translation>%seconds s</translation>
     </message>

@@ -87,9 +87,7 @@ class expUserAudit
     public static function reset()
     {
         self::$settings = null;
-        foreach ( array_keys( $GLOBALS ) as $k )
-            if ( strpos( (string)$k, 'expUserAuditExists_' ) === 0 )
-                unset( $GLOBALS[$k] );
+        expKernelTableSchema::forget( self::TABLE );
     }
 
     /**
@@ -587,7 +585,7 @@ class expUserAudit
     }
 
     /**
-     * Whether the table exists. "Yes" is kept for the database connection; reset() forgets it.
+     * Whether the table exists. "Yes" is kept for the process (expKernelTableSchema::has()); reset() forgets it.
      *
      * @param eZDBInterface|null $db
      * @return bool|null null when it cannot be told (MongoDB, an unknown engine)
@@ -595,37 +593,11 @@ class expUserAudit
     public static function exists( $db = null )
     {
         $db = $db ?: eZDB::instance();
-        $key = 'expUserAuditExists_' . spl_object_id( $db );
-        if ( array_key_exists( $key, $GLOBALS ) )
-            return $GLOBALS[$key];
-        switch ( expAuditIndexSchema::type( $db ) )
-        {
-            case 'sqlite':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'expuser_audit'" );
-                break;
-            case 'mysql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'expuser_audit'" );
-                break;
-            case 'postgresql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT relname AS name FROM pg_class WHERE relkind = 'r' AND relname = 'expuser_audit'" );
-                break;
-            case 'oracle':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM user_tables WHERE table_name = 'EXPUSER_AUDIT'" );
-                break;
-            case 'mongodb':
-                // the collection list is the catalogue (the summaries read with GROUP BY are answered by the
-                // adapter's SQL fallback; without it the security activity stays reported as unsupported)
-                $rows = method_exists( $db, 'listCollectionNames' ) && expMongoDB::sqlFallbackAvailable()
-                    ? array_values( array_intersect( (array)$db->listCollectionNames(), array( 'expuser_audit' ) ) ) : null;
-                break;
-            default:
-                $rows = null;
-        }
-        $result = $rows === null ? null : count( $rows ) > 0;
-        // only "exists" is kept, so a table created by the update script is seen by a persistent worker at once
-        if ( $result === true )
-            $GLOBALS[$key] = $result;
-        return $result;
+        // on MongoDB the summaries read with GROUP BY are answered by the adapter's SQL fallback; without it the
+        // security activity stays reported as unsupported
+        if ( expKernelTableSchema::type( $db ) === 'mongodb' && !expMongoDB::sqlFallbackAvailable() )
+            return null;
+        return expKernelTableSchema::has( self::TABLE, $db );
     }
 
     /**
@@ -662,8 +634,8 @@ class expUserAudit
             $messages[] = 'the table ' . self::TABLE . ' is missing and would be created (dry run, nothing changed)';
             return false;
         }
-        $type = expAuditIndexSchema::type( $db );
-        $handler = eZDbSchema::instance( array( 'type' => $type, 'instance' => $db, 'schema' => $schema ) );
+        $type = expKernelTableSchema::type( $db );
+        $handler = expKernelTableSchema::handler( $db, $schema );
         if ( !$handler )
         {
             $messages[] = "no schema handler for $type";

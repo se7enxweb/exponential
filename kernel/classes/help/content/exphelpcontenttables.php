@@ -58,42 +58,14 @@ class expHelpContentTables
      *
      * @param string $table
      * @param eZDBInterface|null $db
+     * @param bool $fresh ask the database again
      * @return bool|null null when it cannot be told
      */
-    public static function exists( $table, $db = null )
+    public static function exists( $table, $db = null, $fresh = false )
     {
         if ( !in_array( $table, self::tables(), true ) )
             return false;
-        $db = $db ?: eZDB::instance();
-        switch ( expAuditIndexSchema::type( $db ) )
-        {
-            case 'sqlite':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = '$table'" );
-                break;
-            case 'mysql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '$table'" );
-                break;
-            case 'postgresql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT relname AS name FROM pg_class WHERE relkind = 'r' AND relname = '$table'" );
-                break;
-            case 'oracle':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM user_tables WHERE table_name = '" . strtoupper( $table ) . "'" );
-                break;
-            case 'mongodb':
-                if ( !method_exists( $db, 'listCollectionNames' ) )
-                    return null;
-                try
-                {
-                    return in_array( $table, (array)$db->listCollectionNames(), true );
-                }
-                catch ( Throwable $e )
-                {
-                    return null;
-                }
-            default:
-                return null;
-        }
-        return $rows === null ? null : count( $rows ) > 0;
+        return expKernelTableSchema::has( $table, $db, $fresh );
     }
 
     /**
@@ -139,7 +111,7 @@ class expHelpContentTables
         $ok = true;
         foreach ( self::tables() as $table )
         {
-            $exists = self::exists( $table, $db );
+            $exists = self::exists( $table, $db, true );
             if ( $exists === true )
                 continue;
             if ( $exists === null )
@@ -162,8 +134,7 @@ class expHelpContentTables
                 continue;
             }
             $type = expAuditIndexSchema::type( $db );
-            $handler = eZDbSchema::instance( array( 'type' => $type === 'mongodb' ? $db->databaseName() : $type,
-                                                    'instance' => $db, 'schema' => $schema ) );
+            $handler = expKernelTableSchema::handler( $db, $schema );
             if ( !$handler )
             {
                 $messages[] = "no schema handler for $type";
@@ -171,7 +142,7 @@ class expHelpContentTables
                 continue;
             }
             $created = $handler->insertSchema( array( 'schema' => true, 'data' => false, 'table_type' => $type === 'mysql' ? 'innodb' : '' ) );
-            $created = $created && self::exists( $table, $db ) === true;
+            $created = $created && self::exists( $table, $db, true ) === true;
             $messages[] = $created ? "created table $table" : "could not create table $table";
             $ok = $ok && $created;
         }

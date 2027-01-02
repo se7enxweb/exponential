@@ -122,6 +122,12 @@
 
 {* ---- What is installed ---------------------------------------------------------------------------------------- *}
 {if $info}
+    {if first_set( $info.functions_off, array() )|count|gt( 0 )}
+<div class="a4-notice is-warn" role="status">
+    <h2 class="a4-h2">{'Security functions that are off because of the database'|i18n( 'design/admin/setup/systemupgrade' )}</h2>
+    <ul>{foreach $info.functions_off as $off}<li>{if $off.unknown}{'%name: the database does not tell whether the table %table is there.'|i18n( 'design/admin/setup/systemupgrade',, hash( '%name', $off.name|wash, '%table', $off.table|wash ) )}{else}{'%name: the table %table is missing. The database check below shows the SQL that creates it.'|i18n( 'design/admin/setup/systemupgrade',, hash( '%name', $off.name|wash, '%table', $off.table|wash ) )}{/if}</li>{/foreach}</ul>
+</div>
+    {/if}
 <section aria-labelledby="upgrade-overview-title">
 <h2 class="a4-sr-only" id="upgrade-overview-title">{'Overview'|i18n( 'design/admin/setup/systemupgrade' )}</h2>
 <ul class="a4-figures">

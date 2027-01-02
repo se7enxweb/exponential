@@ -52,9 +52,6 @@ class expBookmarkView extends eZPersistentObject
     /// The longest address taken, in characters.
     const MAX_URI_LENGTH = 2000;
 
-    /** @var array database key => bool|null, see exists() */
-    protected static $known = array();
-
     /** @var array user id => array( bookmark id => address ), for one request */
     protected static $uris = array();
 
@@ -164,45 +161,13 @@ class expBookmarkView extends eZPersistentObject
                 return null;
             }
         }
-        $key = spl_object_id( $db );
-        if ( !$fresh && array_key_exists( $key, self::$known ) )
-            return self::$known[$key];
-        $rows = null;
-        switch ( expAuditIndexSchema::type( $db ) )
-        {
-            case 'sqlite':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'expbookmark_view'" );
-                break;
-            case 'mysql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'expbookmark_view'" );
-                break;
-            case 'postgresql':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT relname AS name FROM pg_class WHERE relkind = 'r' AND relname = 'expbookmark_view'" );
-                break;
-            case 'oracle':
-                $rows = expAuditIndexSchema::tryArrayQuery( $db, "SELECT table_name AS name FROM user_tables WHERE table_name = 'EXPBOOKMARK_VIEW'" );
-                break;
-            case 'mongodb':
-                if ( method_exists( $db, 'listCollectionNames' ) )
-                {
-                    try
-                    {
-                        return self::$known[$key] = in_array( self::TABLE, (array)$db->listCollectionNames(), true );
-                    }
-                    catch ( Throwable $e )
-                    {
-                        $rows = null;
-                    }
-                }
-                break;
-        }
-        return self::$known[$key] = ( $rows === null ? null : count( $rows ) > 0 );
+        return expKernelTableSchema::has( self::TABLE, $db, $fresh );
     }
 
     /** Forgets what exists() found and what was read for this request (tests, after install()). */
     public static function reset()
     {
-        self::$known = array();
+        expKernelTableSchema::forget( self::TABLE );
         self::$uris = array();
         self::$access = array();
         self::$types = null;
@@ -299,8 +264,7 @@ class expBookmarkView extends eZPersistentObject
             return false;
         }
         $type = expAuditIndexSchema::type( $db );
-        $handler = eZDbSchema::instance( array( 'type' => $type === 'mongodb' ? $db->databaseName() : $type,
-                                                'instance' => $db, 'schema' => $schema ) );
+        $handler = expKernelTableSchema::handler( $db, $schema );
         if ( !$handler )
         {
             $messages[] = "no schema handler for $type";

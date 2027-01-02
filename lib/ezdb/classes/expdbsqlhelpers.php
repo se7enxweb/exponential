@@ -481,6 +481,18 @@ class expDBSQLHelpers
     }
 
     /**
+     * A text that a LIKE pattern takes as it is: %, _ and the escape character get a "!" in front. The pattern needs
+     * ESCAPE '!' behind it, which every engine reads alike; a backslash is an escape character on some only.
+     *
+     * @param string $text not quoted for SQL yet
+     * @return string
+     */
+    public static function likeLiteral( $text )
+    {
+        return strtr( (string)$text, array( '!' => '!!', '%' => '!%', '_' => '!_' ) );
+    }
+
+    /**
      * A LIKE pattern with escape character $escape, its literal characters split from its wildcards: a list of
      * array( kind, char ) with kind 'wild' (an unescaped % or _) or 'lit'. A trailing escape character is literal.
      *

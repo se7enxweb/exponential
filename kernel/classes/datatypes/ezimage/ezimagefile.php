@@ -105,27 +105,20 @@ class eZImageFile extends eZPersistentObject
         // See eZImageAliasHandler::initialize()
         // Ref https://jira.ez.no/browse/EZP-20090
         $filepath = $db->escapeString(
-            htmlspecialchars(
-                $filepath,
-                // Forcing default flags to be able to specify encoding. See http://php.net/htmlspecialchars
-                version_compare( PHP_VERSION, '5.4.0', '>=' ) ? ENT_COMPAT | ENT_HTML401 : ENT_COMPAT,
-                'UTF-8'
+            expDBSQLHelpers::likeLiteral(
+                htmlspecialchars(
+                    $filepath,
+                    // Forcing default flags to be able to specify encoding. See http://php.net/htmlspecialchars
+                    version_compare( PHP_VERSION, '5.4.0', '>=' ) ? ENT_COMPAT | ENT_HTML401 : ENT_COMPAT,
+                    'UTF-8'
+                )
             )
         );
-        // Escape _ in like to avoid it to act as a wildcard !
-        $filepath = addcslashes( $filepath, "_" );
         $query = "SELECT id, version, language_code
                   FROM   ezcontentobject_attribute
                   WHERE  contentobject_id = $contentObjectID AND
                          contentclassattribute_id = $contentClassAttributeID AND
-                         data_text LIKE '%url=\"$filepath\"%'";
-        // MySQL takes the backslash as its LIKE escape by default; Oracle and
-        // SQLite only with ESCAPE (without it SQLite read "\_" literally and
-        // never found a path with an underscore)
-        if ( $db->databaseName() == 'oracle' || $db->databaseName() == 'sqlite' )
-        {
-            $query .= " ESCAPE '\'";
-        }
+                         data_text LIKE '%url=\"$filepath\"%' ESCAPE '!'";
         $rows = $db->arrayQuery( $query );
         return $rows;
     }

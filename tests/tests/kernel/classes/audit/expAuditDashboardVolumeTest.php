@@ -67,10 +67,10 @@ class expAuditDashboardVolumeTest extends PHPUnit\Framework\TestCase
     public function testFamilyConditionPerEngine()
     {
         $sqlite = new expAuditQuery( new expAuditDashboardVolumeTestDb( 'sqlite' ), false );
-        $this->assertSame( "(name = 'access.session' OR (name >= 'access.session.' AND name < 'access.session/' AND name LIKE 'access.session.%' ESCAPE '\\'))",
+        $this->assertSame( "(name = 'access.session' OR (name >= 'access.session.' AND name < 'access.session/' AND name LIKE 'access.session.%' ESCAPE '!'))",
                            $sqlite->where( array( 'name' => 'access.session.*' ) ) );
         $mysql = new expAuditQuery( new expAuditDashboardVolumeTestDb( 'mysql' ), false );
-        $this->assertSame( "(name = 'access.session' OR name LIKE 'access.session.%')", $mysql->where( array( 'name' => 'access.session.*' ) ) );
+        $this->assertSame( "(name = 'access.session' OR name LIKE 'access.session.%' ESCAPE '!')", $mysql->where( array( 'name' => 'access.session.*' ) ) );
         $postgres = new expAuditQuery( new expAuditDashboardVolumeTestDb( 'postgresql' ), false );
         $this->assertStringNotContainsString( '>=', $postgres->where( array( 'name' => 'content.*' ) ) );
         // a single name and every name are unchanged

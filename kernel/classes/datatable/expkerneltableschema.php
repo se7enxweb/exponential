@@ -11,8 +11,9 @@
  * Tables of a .dba schema on any engine: whether a table exists (asked of the engine's own catalogue, never inferred
  * from a query result: MongoDB answers an empty list for a collection that does not exist, MySQL raises), its columns
  * as the engine reports them, and creating the missing ones through the engine's schema handler (MySQL/MariaDB,
- * PostgreSQL, SQLite, Oracle with ezoracle, MongoDB).
+ * PostgreSQL, SQLite, SQL Server, DuckDB, Oracle with ezoracle, MongoDB).
  *
+ *   expKernelTableSchema::has( 'exppasskey' );                            // the same, for a function that needs its table
  *   expKernelTableSchema::exists( 'exp_secret' );                         // true, false, null (cannot tell)
  *   expKernelTableSchema::install( array( 'exp_secret', 'exp_data_connection' ), null, null, $messages );
  *
@@ -26,6 +27,9 @@ class expKernelTableSchema
 {
     /** @var array "<db key>:<table>" => bool|null */
     protected static $known = array();
+
+    /** @var array "<db key>:<table>" => array( WeakReference to the connection, bool|null, request ), has() */
+    protected static $asked = array();
 
     /**
      * Seconds a check after a schema change waits for the change to show: behind a read/write split (ProxySQL sending
@@ -99,6 +103,102 @@ class expKernelTableSchema
             return self::$known[$key] = null;
         $lower = array_map( 'strtolower', $names );
         return self::$known[$key] = in_array( strtolower( $table ), $lower, true );
+    }
+
+    /**
+     * Whether one table exists, for the functions that are off without their table. Asks for this table alone.
+     *
+     * "Yes" is kept for the process. "No" and "cannot be told" are kept for the request only: a persistent worker sees
+     * a table that an upgrade creates later.
+     *
+     * @param string $table
+     * @param eZDBInterface|null $db
+     * @param bool $fresh ask the database again
+     * @return bool|null null when it cannot be told
+     */
+    public static function has( $table, $db = null, $fresh = false )
+    {
+        $db = $db ?: eZDB::instance();
+        $table = (string)$table;
+        if ( !preg_match( '/^[a-z_][a-z0-9_]{0,127}$/', $table ) )
+            return false;
+        $key = spl_object_id( $db ) . ':' . $table;
+        $request = isset( $_SERVER['REQUEST_TIME_FLOAT'] ) ? (string)$_SERVER['REQUEST_TIME_FLOAT'] : '';
+        if ( !$fresh && isset( self::$asked[$key] ) )
+        {
+            list( $connection, $answer, $when ) = self::$asked[$key];
+            // the id of a closed connection is given to a new one
+            if ( $connection->get() === $db && ( $answer === true || $when === $request ) )
+                return $answer;
+        }
+        $answer = self::ask( $table, $db );
+        self::$asked[$key] = array( WeakReference::create( $db ), $answer, $request );
+        return $answer;
+    }
+
+    /**
+     * Asks the engine's catalogue for one table; an engine without a known catalogue gets a SELECT that returns no rows.
+     *
+     * @param string $table checked by has()
+     * @param eZDBInterface $db
+     * @return bool|null
+     */
+    protected static function ask( $table, $db )
+    {
+        $type = self::type( $db );
+        $documents = in_array( $type, array( 'mongodb', 'couchbase', 'couchdb', 'neo4j', 'neptune', 'arangodb', 'surrealdb' ), true );
+        switch ( $type )
+        {
+            case 'sqlite':
+                $sql = "SELECT name FROM sqlite_master WHERE type = 'table' AND name = '$table'";
+                break;
+            case 'mysql':
+                $sql = "SELECT table_name AS name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = '$table'";
+                break;
+            case 'postgresql':
+                if ( $db instanceof expPostgreSQLWireDB && $db->wireProfile()['catalog'] === 'information_schema' )
+                    $sql = null;
+                else
+                    $sql = "SELECT relname AS name FROM pg_class WHERE relkind = 'r' AND relname = '$table'";
+                break;
+            case 'oracle':
+                $sql = "SELECT table_name AS name FROM user_tables WHERE table_name = '" . strtoupper( $table ) . "'";
+                break;
+            case 'sqlserver':
+                // OBJECT_ID() finds the name as a statement would: in the user's schema, then in dbo
+                $sql = "SELECT name FROM sys.tables WHERE object_id = OBJECT_ID( '$table' )";
+                break;
+            case 'duckdb':
+                $sql = "SELECT table_name AS name FROM duckdb_tables() WHERE schema_name = 'main' AND NOT temporary AND database_name = current_database() AND table_name = '$table'";
+                break;
+            default:
+                $sql = null;
+        }
+        if ( $sql !== null )
+        {
+            $rows = self::tryArrayQuery( $db, $sql );
+            if ( $rows !== null )
+                return count( $rows ) > 0;
+        }
+        else
+        {
+            try
+            {
+                $names = self::tables( $db );
+            }
+            catch ( Throwable $e )
+            {
+                $names = null;
+            }
+            // an empty list can also mean that an unknown driver has none to give
+            if ( $names || ( $names !== null && $documents ) )
+                return in_array( $table, array_map( 'strtolower', $names ), true );
+        }
+        // a document database answers for a collection that is not there, too; inside a transaction a refused statement
+        // can end it
+        if ( $documents || $db->transactionCounter() > 0 )
+            return null;
+        return self::tryArrayQuery( $db, "SELECT * FROM $table WHERE 1 = 0" ) === null ? null : true;
     }
 
     /**
@@ -229,10 +329,23 @@ class expKernelTableSchema
         }, $seconds );
     }
 
-    /** Forgets what exists() found (tests, after install()). */
+    /**
+     * Forgets what has() found for one table.
+     *
+     * @param string $table
+     */
+    public static function forget( $table )
+    {
+        foreach ( array_keys( self::$asked ) as $key )
+            if ( substr( $key, strpos( $key, ':' ) + 1 ) === $table )
+                unset( self::$asked[$key] );
+    }
+
+    /** Forgets what exists() and has() found (tests, after install()). */
     public static function reset()
     {
         self::$known = array();
+        self::$asked = array();
     }
 
     /**
