@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-5c5e245a6280c3833110b4bddcd528a1  doc/changelogs/6.0/6.0.15.md
+b115b933ba50189ae7887009404240d0  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30687,7 +30687,7 @@ f92ba0b8f7be2dda4c648449f2936a0b  kernel/classes/ezpackagedownload.php
 7555c972a57e8ab38bdb0ca244b73036  kernel/classes/ezpathelement.php
 b370f012b26ae8e608e05ae8e0f839a2  kernel/classes/ezpdfexport.php
 015565b91f69dfab73d367ae71575337  kernel/classes/ezpendingactions.php
-7e5fc33d100fd8b21ff8482d345ef479  kernel/classes/ezpersistentobject.php
+e5592ecda61bdab421221f4aa0427e5b  kernel/classes/ezpersistentobject.php
 0e407a6467b0ec6babbdb0e03e0557b4  kernel/classes/ezpolicy.php
 d502702425abe0671b82b8345218b295  kernel/classes/ezpolicylimitation.php
 21846d376d4d9d74c8ce26999e03b67a  kernel/classes/ezpolicylimitationvalue.php
@@ -35127,7 +35127,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-7987e274bf83cca174ba74f4a9d73139  tests/test-map.json
+a2b292b30295ce23eb3094cd794940ac  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -35813,6 +35813,7 @@ d85c15bc27f4e6ab27a4c0cfafcc381e  tests/tests/kernel/classes/eZPackageVersionTes
 c1eb42b947c56880b3663d03b5169818  tests/tests/kernel/classes/eZPersistentObjectMongoConditionTest.php
 aba325b4d5be5a1e04b829c226c3f19f  tests/tests/kernel/classes/eZPersistentObjectPlainIdentifierTest.php
 3d566ea93d9c046fc2d8e917889e6988  tests/tests/kernel/classes/eZPersistentObjectShortNameTest.php
+4ab5402d37022543b6da82e13bbc2c4e  tests/tests/kernel/classes/eZPersistentObjectTranslatedColumnsTest.php
 829ca3cd2f7335385d63be5569c70794  tests/tests/kernel/classes/eZPhp85NoEffectCallsTest.php
 79a12098853a613f001aa087865363c7  tests/tests/kernel/classes/eZPhp8CallableMethodsTest.php
 09467fe18013134857cfff3550d94ecf  tests/tests/kernel/classes/eZPolicySaveTemporaryTest.php
