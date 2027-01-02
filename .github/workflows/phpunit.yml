@@ -118,6 +118,11 @@ jobs:
           coverage: xdebug
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install system packages
         run: |
           sudo apt-get -o Acquire::Retries=3 update
@@ -256,6 +261,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       # Every upstream symfony/yaml 3.4 release carries open advisories, so Composer's security blocking refuses
       # them; Exponential Platform Legacy 2.5 takes symfony/yaml from se7enxweb/synergy, the maintained Symfony 3.4
       # that replaces it, and lists the advisories that release fixes. The leg installs the same way: synergy as in
@@ -371,6 +381,11 @@ jobs:
           ini-values: opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install system packages
         run: |
@@ -686,6 +701,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -809,6 +829,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -908,6 +933,11 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, pdo, pdo_odbc, sqlsrv, pdo_sqlsrv, pcntl, posix, zip
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: |
@@ -1023,6 +1053,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -1080,6 +1115,12 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, sockets, sqlsrv, pdo_sqlsrv, zip
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        shell: bash
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Start LocalDB
         id: localdb
@@ -1153,6 +1194,11 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, pdo, pdo_firebird, zip
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: |
@@ -1334,6 +1380,11 @@ jobs:
           ini-values: memory_limit=1G
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       # setup-php's ":pdo_sqlsrv" left the runner's sqlsrv extensions loaded on PHP 8.5, where pdo_sqlsrv then ended
       # PHP at start: every ini line that loads an ODBC or SQL Server extension is commented out
@@ -1571,6 +1622,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -1682,6 +1738,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -1765,6 +1826,11 @@ jobs:
           ini-values: ffi.enable=true, memory_limit=1G
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: |
@@ -1901,6 +1967,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies (with mroosz/php-cassandra)
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -1985,6 +2056,11 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, pdo, odbc, pdo_odbc, zip
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: |
@@ -2072,6 +2148,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -2154,6 +2235,11 @@ jobs:
           ini-values: memory_limit=1G
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: |
@@ -2246,6 +2332,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
@@ -2326,6 +2417,11 @@ jobs:
           ini-values: memory_limit=1G
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install dependencies
         run: |
@@ -2417,6 +2513,11 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, sockets, pdo, pdo_odbc, odbc, pdo_sqlite, sqlite3, zip
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install the Access Database Engine (x64)
         shell: pwsh

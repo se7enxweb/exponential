@@ -73,6 +73,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
