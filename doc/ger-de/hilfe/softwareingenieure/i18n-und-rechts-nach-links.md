@@ -41,7 +41,7 @@ Das README zählt in der Linie 6.0.15 mehr als 360 Gebietsschemata; die Administ
 Jede Inhaltssprache ist ein Bit: Ihre ID ist eine Zweierpotenz, und ein Objekt, eine Version, eine Klasse und ein
 Objektzustand halten alle ihre Sprachen in einer Ganzzahl fest, `language_mask`. Das macht "Welche Objekte gibt es auf
 Deutsch?" zu einem Bit-Test je Zeile, weshalb das Filtern nach Sprache in jeder Kernel-Abfrage günstig ist. Der Preis ist
-eine Grenze: **höchstens 62 Inhaltssprachen unter 64-Bit-PHP** (30 unter 32 Bit), aus `eZContentLanguage::maxCount()`.
+eine Grenze, in 6.0.14 und älter für alle Sprachen: **höchstens 62 Inhaltssprachen unter 64-Bit-PHP** (30 unter 32 Bit), aus `eZContentLanguage::maxCount()`.
 Angebotene, aber nicht hinzugefügte Gebietsschemata zählen nicht
 ([Die Grenze von 62 Inhaltssprachen](../../sprachen.md#11-die-grenze-von-62-inhaltssprachen)). Auf dem Hauptzweig (main)
 kann eine Installation weitere Sprachen ohne Bit haben, die in eigenen Tabellen stehen, wenn das eingeschaltet ist;

@@ -36,7 +36,7 @@ a decision and its source.
 - [ ] Content classes, attributes and datatypes; which need custom datatypes?
       ([The content model for engineers](content-model-for-engineers.md))
 - [ ] The shape of the content tree, sections and object states, and how permissions follow them.
-- [ ] Languages: how many content languages (at most 62), which fallbacks, right-to-left needs
+- [ ] Languages: how many content languages (6.0.14 and older: at most 62), which fallbacks, right-to-left needs
       ([Internationalization and right to left](i18n-and-right-to-left.md)).
 - [ ] Custom tables: persistent classes, schema files for every driver ([Schema changes and migrations](schema-changes-and-migrations.md)).
 - [ ] Which database, and is it tested in CI? ([Databases: choosing and running one](databases-and-choosing-one.md))

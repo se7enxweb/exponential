@@ -247,7 +247,7 @@ Decided on: <date>   by: <names>
 | Copies instead of locations | Two objects drift apart | One object with several locations |
 | Sections used as folders | Sections are not places in the tree | Use the tree for structure, sections for permissions |
 | Languages decided late | Translation flags, siteaccesses and roles change | Decide languages in workshop 4 |
-| Too many languages added "just in case" | Each language is a bit of a limited mask (at most 62) and removing one is only possible when nothing uses it | Add a language when it is needed ([Content languages](../../guides/content-languages.md)) |
+| Too many languages added "just in case" | Each language is a bit of a limited mask (6.0.14 and older: at most 62 languages) and removing one is only possible when nothing uses it | Add a language when it is needed ([Content languages](../../guides/content-languages.md)) |
 | Alternative text left optional | Accessibility gaps found in QA | Make it required in workshop 2 |
 
 ## Related pages

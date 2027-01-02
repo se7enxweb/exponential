@@ -91,9 +91,9 @@ hinzugefügt werden können, und lehnt eine Sprache über der Grenze ab
 **Mehr als 62.** Auf dem Hauptzweig (main) von Exponential kann eine Installation weitere Inhaltssprachen haben. Das ist
 standardmäßig aus und wird mit einem Befehl oder unter Setup > Sprachen eingeschaltet. Inhalte werden in eine weitere
 Sprache übersetzt und nie in ihr angelegt: Die Hauptsprache hat immer einen der 62 Plätze, und eine weitere Sprache ist
-nie *immer verfügbar*. Exponential Platform auf derselben Datenbank: Linie 6 liest diese Sprachen und verweigert das
-Speichern, damit keine Übersetzung verloren geht, und das vollständige Speichern wird gerade fertiggestellt; die Linien
-5 und 4.6 verweigern das Speichern. Lesen Sie [Abschnitt 13 von
+nie *immer verfügbar*. Exponential Platform auf derselben Datenbank: Core 6.0.0.9, 5.1.7 (nur Platform Legacy 5),
+4.6.33.10 und neuere speichern in diesen Sprachen. Ältere Versionen verweigern das Speichern oder verlieren die
+Übersetzungen. Lesen Sie [Abschnitt 13 von
 Inhaltssprachen](../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen), bevor Sie damit planen.
 
 Zwei Folgen für die Planung:

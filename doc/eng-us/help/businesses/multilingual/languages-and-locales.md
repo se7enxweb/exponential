@@ -87,8 +87,8 @@ added, and refuses a language beyond the limit
 **More than 62.** On Exponential's main branch an installation can have further content languages. This is off by
 default and is switched on with a command or on Setup > Languages. Content is translated into a further language, never
 created in it: the main language always has one of the 62 places, and a further language is never *always available*.
-Exponential Platform on the same database: line 6 reads these languages and refuses to save, so that no translation is
-lost, and full saving is being finished; lines 5 and 4.6 refuse to save. Read [section 13 of Content
+Exponential Platform on the same database: core 6.0.0.9, 5.1.7 (only Platform Legacy 5), 4.6.33.10 and later save in
+these languages. Older versions refuse to save or lose the translations. Read [section 13 of Content
 languages](../../../guides/content-languages.md#13-more-than-62-languages) before you plan with it.
 
 Two consequences for planning:

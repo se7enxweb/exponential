@@ -46,7 +46,7 @@ From [Languages in Exponential](../../../languages.md), the reference page for e
 | Locale files that can be chosen as content languages and site locales | 368 (361 languages and countries, the test language Lorem Ipsum and 6 variations) |
 | Locales written right to left | 43 |
 | Administration translations | see the totals at the top of the languages page |
-| Content languages one installation can hold at the same time | at most 62 on 64-bit PHP, 30 on 32-bit PHP |
+| Content languages one installation can hold at the same time | no fixed maximum in 6.0.15 (main branch, 62 of them as main language); 6.0.14 and older: at most 62 on 64-bit PHP, 30 on 32-bit PHP |
 
 > **Note**
 > The project README's feature summary rounds ("more than 360 locales"). The exact counts above come from

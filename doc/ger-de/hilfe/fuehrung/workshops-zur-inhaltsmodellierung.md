@@ -257,7 +257,7 @@ Decided on: <date>   by: <names>
 | Kopien statt Orte | Zwei Objekte entwickeln sich auseinander | Ein Objekt mit mehreren Orten |
 | Sektionen als Ordner verwendet | Sektionen sind keine Plätze im Baum | Den Baum für die Struktur verwenden, Sektionen für Berechtigungen |
 | Sprachen spät entschieden | Übersetzungskennzeichen, Siteaccesses und Rollen ändern sich | Sprachen in Workshop 4 entscheiden |
-| Zu viele Sprachen „vorsichtshalber“ hinzugefügt | Jede Sprache ist ein Bit einer begrenzten Maske (höchstens 62), und eine Sprache lässt sich nur entfernen, wenn nichts sie verwendet | Eine Sprache dann hinzufügen, wenn sie gebraucht wird ([Inhaltssprachen](../../anleitungen/inhaltssprachen.md)) |
+| Zu viele Sprachen „vorsichtshalber“ hinzugefügt | Jede Sprache ist ein Bit einer begrenzten Maske (6.0.14 und älter: höchstens 62 Sprachen), und eine Sprache lässt sich nur entfernen, wenn nichts sie verwendet | Eine Sprache dann hinzufügen, wenn sie gebraucht wird ([Inhaltssprachen](../../anleitungen/inhaltssprachen.md)) |
 | Alternativtext optional gelassen | Lücken in der Barrierefreiheit werden erst in der Qualitätssicherung gefunden | In Workshop 2 zum Pflichtfeld machen |
 
 ## Verwandte Seiten
