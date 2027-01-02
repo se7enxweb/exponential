@@ -42,7 +42,8 @@ als 30 Sprachen auf einer Website brauchen ein 64-Bit-PHP ([2. Anforderungen](..
 
 Exponential 6.0.15 (Hauptzweig main) hat keine feste Höchstzahl: 62 davon können Hauptsprache von Inhalten sein, jede weitere
 ist eine Sprache für Übersetzungen und wird einmal eingeschaltet. 6.0.14 und älter: höchstens 62 (30 unter 32-Bit-PHP).
-Exponential Platform, alle Linien: heute höchstens 62. Siehe
+Exponential Platform: mehr als 62 ab Core 6.0.0.9, 5.1.7 (nur Platform Legacy 5) und 4.6.33.10; ältere Versionen und alle
+anderen Linien höchstens 62. Siehe
 [Die Grenze von 62 Sprachen](../sprachen/die-grenze-von-62-sprachen.md).
 
 ## Werden Sprachen mit Schreibrichtung von rechts nach links unterstützt?

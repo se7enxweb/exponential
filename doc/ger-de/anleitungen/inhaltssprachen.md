@@ -38,8 +38,8 @@ ausprobieren.
   Sie dann die alte Übersetzung.
 - **Wie viele?** Exponential 6.0.15 (Hauptzweig main) hat keine feste Höchstzahl an Inhaltssprachen. 62 davon können
   Hauptsprache von Inhalten sein; jede weitere ist eine Sprache für Übersetzungen und wird einmal eingeschaltet
-  (Abschnitt 13). 6.0.14 und älter: höchstens 62 (30 unter 32-Bit-PHP). Exponential Platform, alle Linien: heute höchstens
-  62.
+  (Abschnitt 13). 6.0.14 und älter: höchstens 62 (30 unter 32-Bit-PHP). Exponential Platform: mehr als
+  62 ab Core 6.0.0.9, 5.1.7 (nur Platform Legacy 5) und 4.6.33.10; ältere Versionen und alle anderen Linien höchstens 62.
 
 ## Inhalt
 
@@ -599,14 +599,20 @@ PHP-Klassen geladen: Führen Sie `./console exp:velocity cache clear --apply` au
 Inhalten sein; jede weitere ist eine Sprache für Übersetzungen. Die weiteren werden einmal eingeschaltet:
 `./console exp:language:extra`.
 
-**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP). **Exponential Platform, Nexus, Legacy
-und DXP, alle Linien:** heute höchstens 62 Inhaltssprachen.
+**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP).
+
+**Exponential Platform:** mehr als 62 Inhaltssprachen ab Core 6.0.0.9, 5.1.7 und 4.6.33.10. 62 davon können Hauptsprache
+von Inhalten sein; die weiteren sind für Übersetzungen. Auf Linie 5 gilt das nur für Exponential Platform Legacy 5.
+Ältere Versionen und alle anderen Linien: höchstens 62.
 
 | Produkt und Version | Inhaltssprachen insgesamt | Davon als Hauptsprache möglich | Einschalten |
 |---|---|---|---|
 | Exponential 6.0.15 (Hauptzweig main) | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal `./console exp:language:extra` |
 | Exponential 6.0.14 und älter | Höchstens 62 (30 unter 32-Bit-PHP) | Alle | Nichts zu tun |
-| Exponential Platform, Nexus, Legacy und DXP, alle Linien | Heute höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
+| Exponential Platform mit Core 6, ab 6.0.0.9 | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal, im Exponential auf derselben Datenbank (siehe unten) |
+| Exponential Platform mit Core 4.6, ab 4.6.33.10 | **Mehr als 62** | 62 | Ebenso |
+| Exponential Platform Legacy 5, Core ab 5.1.7 | **Mehr als 62** | 62 | Ebenso, in seinem eigenen Exponential |
+| Exponential Platform: ältere Versionen, Nexus 1.3 und alle anderen Linien | Höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
 
 Die Sprachen der Oberfläche, also die Übersetzungen der Administration, sind etwas anderes und werden getrennt gezählt.
 
@@ -656,7 +662,44 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
 |---|---|
 | Exponential 6.0.15 oder neuer | Kennt diese Sprachen |
 | Ein älteres Exponential | Kennt sie nicht und verliert deren Übersetzungen: nicht einschalten |
-| Exponential Platform und Exponential Platform Legacy | Noch kennt keine veröffentlichte Version diese Sprachen oder verweigert das Speichern: nicht einschalten. Die niedrigsten Versionen stehen hier, sobald sie veröffentlicht sind |
+| Exponential Platform | Das hängt von der Version ab, siehe die nächste Tabelle |
+
+**Mit einer Exponential Platform auf derselben Datenbank**
+
+Jede Platform, die die Datenbank benutzt, muss in der ersten Versionsspalte stehen oder wenigstens in der zweiten. Sehen
+Sie mit `composer show se7enxweb/<Paket>` in ihrem Ordner nach:
+
+| Paket | Speichert in diesen Sprachen | Liest sie, verweigert das Speichern | Verliert deren Übersetzungen: nicht einschalten |
+|---|---|---|---|
+| `exponential-platform-dxp-core` 6 | 6.0.0.9 und neuer | 6.0.0.7 und 6.0.0.8 | 6.0.0.6 und älter |
+| `exponential-platform-dxp-core` 5 | 5.1.7 und neuer, nur in Platform Legacy 5 | 5.1.6 | 5.1.5 und älter |
+| `exponential-platform-dxp-core` 4.6 | 4.6.33.10 und neuer | 4.6.33.8 und 4.6.33.9 | 4.6.33.7 und älter |
+| `ezplatform-kernel` 1.3 | noch keine Version | 1.3.50 | 1.3.49 und älter |
+| `ezpublish-kernel` 7.5 | noch keine Version | noch keine Version | 7.5.45 und älter |
+
+Eine Platform, deren Linie nicht in dieser Tabelle steht, darf die Datenbank nicht benutzen.
+
+Bevor Sie einschalten:
+
+1. Erstellen Sie eine Sicherung.
+2. Aktualisieren Sie jede Platform auf dieser Datenbank. Wo Tags benutzt werden, aktualisieren Sie `se7enxweb/tagsbundle`
+   mit: mindestens 7.0.1 mit Core 6, 6.0.4 mit Core 5, 5.3.5 mit Core 4.6 und 4.0.21 mit Kernel 1.3.
+3. Bereiten Sie die Datenbank im Ordner der Platform vor. Nehmen Sie nur den Befehl, der passt: auf einer Datenbank mit den
+   Tabellen von Exponential `php bin/console exponential:database:adopt --apply`, auf einer Datenbank der Platform
+   `php bin/console ibexa:doctrine:migrations:migrate`. Führen Sie die Migrationen nie auf einer Datenbank aus, die ein
+   eigenständiges Exponential benutzt.
+4. Bringen Sie in Platform Legacy 5 `se7enxweb/sevenx_exponential_platform_v5_database_translator` auf 1.0.3 oder neuer.
+   Mit einer älteren Version kann Exponential danach keine Klassen speichern.
+
+Eingeschaltet werden die Sprachen in Exponential. Eine Platform ohne ein Exponential auf ihrer Datenbank hat also höchstens
+62. Ein Exponential 6.0.14 oder älter, auch eines in einem Platform-Projekt, hat den Befehl nicht. Benutzen Sie diese
+Sprachen mit einer Platform auf SQLite, MySQL, MariaDB oder PostgreSQL; auf Oracle, SQL Server und MongoDB noch nicht für
+eine öffentliche Site.
+
+In der Platform gelten für ein Auswahlfeld in diesen Sprachen die Optionen der Hauptsprache, und ein Ort hat in einer
+solchen Sprache nur dann eine Adresse, wenn er auch eine in einer Sprache mit Platz hat. Ihre eigenen Anleitungen:
+[Core 6](https://github.com/se7enxweb/core/blob/v6.0.0.11/doc/ger-de/content-languages.md), [Core 5, englisch](https://github.com/se7enxweb/core/blob/v5.1.7/doc/content-languages.md),
+[Core 4.6](https://github.com/se7enxweb/core/blob/v4.6.33.10/doc/ger-de/content-languages.md).
 
 Derselbe Schalter ist unter **Setup > Sprachen**, im Abschnitt **More than 62 languages**, mit einem Kästchen für die
 Bestätigung. Er nennt, was gegen das

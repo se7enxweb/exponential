@@ -34,7 +34,8 @@ practise on content people use; section 9 shows how to try it safely.
   version. Translate first, make the new language the main one, then remove the old translation.
 - **How many?** Exponential 6.0.15 (main branch) has no fixed maximum number of content languages. 62 of them can be the
   main language of content; every further one is a language for translations and is switched on once (section 13).
-  6.0.14 and older: at most 62 (30 on 32-bit PHP). Exponential Platform, all lines: at most 62 today.
+  6.0.14 and older: at most 62 (30 on 32-bit PHP). Exponential Platform: more than 62 from core 6.0.0.9, 5.1.7 (only
+  Platform Legacy 5) and 4.6.33.10 on; older versions and all other lines at most 62.
 
 ## Contents
 
@@ -550,14 +551,20 @@ loaded: run `./console exp:velocity cache clear --apply`, and after an update of
 of content; every further one is a language for translations. The further ones are switched on once:
 `./console exp:language:extra`.
 
-**Exponential 6.0.14 and older:** at most 62 content languages (30 on 32-bit PHP). **Exponential Platform, Nexus, Legacy and
-DXP, all lines:** at most 62 content languages today.
+**Exponential 6.0.14 and older:** at most 62 content languages (30 on 32-bit PHP).
+
+**Exponential Platform:** more than 62 content languages from core 6.0.0.9, 5.1.7 and 4.6.33.10 on. 62 of them can be the
+main language of content; the further ones are for translations. On line 5 this is only for Exponential Platform Legacy 5.
+Older versions and all other lines: at most 62.
 
 | Product and version | Content languages in total | Of these possible as main language | How to switch on |
 |---|---|---|---|
 | Exponential 6.0.15 (main branch) | **No fixed maximum** | 62 | The first 62: nothing to do. Every further one: once, `./console exp:language:extra` |
 | Exponential 6.0.14 and older | At most 62 (30 on 32-bit PHP) | All of them | Nothing to do |
-| Exponential Platform, Nexus, Legacy and DXP, all lines | At most 62 today | All of them | Nothing to do. Do not switch on further ones in a shared database |
+| Exponential Platform on core 6, from 6.0.0.9 | **No fixed maximum** | 62 | The first 62: nothing to do. Every further one: once, in the Exponential on the same database (see below) |
+| Exponential Platform on core 4.6, from 4.6.33.10 | **More than 62** | 62 | The same |
+| Exponential Platform Legacy 5, core from 5.1.7 | **More than 62** | 62 | The same, in its own Exponential |
+| Exponential Platform: older versions, Nexus 1.3 and all other lines | At most 62 | All of them | Nothing to do. Do not switch on further ones in a shared database |
 
 Interface languages, the translations of the administration, are something else and are counted separately.
 
@@ -604,7 +611,43 @@ with up to 62 languages, and nothing changes there.
 |---|---|
 | Exponential 6.0.15 or later | Knows these languages |
 | An older Exponential | Does not know them and loses their translations: do not switch on |
-| Exponential Platform and Exponential Platform Legacy | No released version knows these languages or refuses to save yet: do not switch on. The lowest versions are named here as soon as they are released |
+| Exponential Platform | It depends on the version, see the next table |
+
+**With an Exponential Platform on the same database**
+
+Every Platform that uses the database has to be in the first column of versions, or at least in the second. Look with
+`composer show se7enxweb/<package>` in its folder:
+
+| Package | Saves in these languages | Reads them, refuses to save | Loses their translations: do not switch on |
+|---|---|---|---|
+| `exponential-platform-dxp-core` 6 | 6.0.0.9 and newer | 6.0.0.7 and 6.0.0.8 | 6.0.0.6 and older |
+| `exponential-platform-dxp-core` 5 | 5.1.7 and newer, only in Platform Legacy 5 | 5.1.6 | 5.1.5 and older |
+| `exponential-platform-dxp-core` 4.6 | 4.6.33.10 and newer | 4.6.33.8 and 4.6.33.9 | 4.6.33.7 and older |
+| `ezplatform-kernel` 1.3 | no release yet | 1.3.50 | 1.3.49 and older |
+| `ezpublish-kernel` 7.5 | no release yet | no release yet | 7.5.45 and older |
+
+A Platform whose line is not in this table must not use the database.
+
+Before you switch on:
+
+1. Make a backup.
+2. Update every Platform on this database. Where tags are used, update `se7enxweb/tagsbundle` with it: at least 7.0.1 with
+   core 6, 6.0.4 with core 5, 5.3.5 with core 4.6 and 4.0.21 with kernel 1.3.
+3. Prepare the database, in the folder of the Platform. Use only the command that fits: on a database with the tables of
+   Exponential `php bin/console exponential:database:adopt --apply`, on a database of the Platform
+   `php bin/console ibexa:doctrine:migrations:migrate`. Never run the migrations on a database that a separate
+   Exponential uses.
+4. In Platform Legacy 5, bring `se7enxweb/sevenx_exponential_platform_v5_database_translator` to 1.0.3 or newer. With an
+   older one Exponential cannot save classes then.
+
+The languages are switched on in Exponential, so a Platform without an Exponential on its database has at most 62. An
+Exponential 6.0.14 or older, also one inside a Platform project, does not have the command. With a Platform, use these
+languages on SQLite, MySQL, MariaDB or PostgreSQL; on Oracle, SQL Server and MongoDB not yet for a public site.
+
+In the Platform a selection field uses the options of the main language in these languages, and a location has an address
+in one only next to an address in a language with a place. Its own guides:
+[core 6](https://github.com/se7enxweb/core/blob/v6.0.0.11/doc/content-languages.md), [core 5](https://github.com/se7enxweb/core/blob/v5.1.7/doc/content-languages.md),
+[core 4.6](https://github.com/se7enxweb/core/blob/v4.6.33.10/doc/content-languages.md).
 
 The same switch is on **Setup > Languages**, under **More than 62 languages**, with a box to tick for the confirmation. It names what stands against switching on;
 only the command counts the files.

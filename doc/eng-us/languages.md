@@ -1885,14 +1885,20 @@ a different matter: see [section 11](#11-the-limit-of-62-content-languages).)
 of content; every further one is a language for translations. The further ones are switched on once:
 `./console exp:language:extra`.
 
-**Exponential 6.0.14 and older:** at most 62 content languages (30 on 32-bit PHP). **Exponential Platform, Nexus, Legacy and
-DXP, all lines:** at most 62 content languages today.
+**Exponential 6.0.14 and older:** at most 62 content languages (30 on 32-bit PHP).
+
+**Exponential Platform:** more than 62 content languages from core 6.0.0.9, 5.1.7 and 4.6.33.10 on. 62 of them can be the
+main language of content; the further ones are for translations. On line 5 this is only for Exponential Platform Legacy 5.
+Older versions and all other lines: at most 62.
 
 | Product and version | Content languages in total | Of these possible as main language | How to switch on |
 |---|---|---|---|
 | Exponential 6.0.15 (main branch) | **No fixed maximum** | 62 | The first 62: nothing to do. Every further one: once, `./console exp:language:extra` |
 | Exponential 6.0.14 and older | At most 62 (30 on 32-bit PHP) | All of them | Nothing to do |
-| Exponential Platform, Nexus, Legacy and DXP, all lines | At most 62 today | All of them | Nothing to do. Do not switch on further ones in a shared database |
+| Exponential Platform on core 6, from 6.0.0.9 | **No fixed maximum** | 62 | The first 62: nothing to do. Every further one: once, in the Exponential on the same database ([section 13](guides/content-languages.md#13-more-than-62-languages)) |
+| Exponential Platform on core 4.6, from 4.6.33.10 | **More than 62** | 62 | The same |
+| Exponential Platform Legacy 5, core from 5.1.7 | **More than 62** | 62 | The same, in its own Exponential |
+| Exponential Platform: older versions, Nexus 1.3 and all other lines | At most 62 | All of them | Nothing to do. Do not switch on further ones in a shared database |
 
 **The 62 places.** 62 languages have a bit on 64-bit PHP (30 on 32-bit PHP;
 `eZContentLanguage::maxCount()` is `8 * PHP_INT_SIZE - 2`). Setup > Languages shows how many are in use and how
