@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-8079a44d92a60d0de4b82821dbb65cd5  doc/changelogs/6.0/6.0.15.md
+79156de691d50ced624426bde7aa4be4  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9436,7 +9436,7 @@ d6e990cd38a2f63ea5ccb97e2d1cf564  doc/eng-us/guides/cloudflare/security.md
 fc6e2dffd1873aeecd103931a403f380  doc/eng-us/guides/cloudflare/storage-and-media.md
 3152cc284088510408225ad1cd3e2c20  doc/eng-us/guides/collected-information.md
 a94049905edd33b0e2e840ef24521023  doc/eng-us/guides/content-history.md
-4b983b11ef4982a4c5c3221d4ba7b69c  doc/eng-us/guides/content-languages.md
+802000a40c01fffba905196358d15ec9  doc/eng-us/guides/content-languages.md
 9d935a48c2378e8c3ac44f2fa582f788  doc/eng-us/guides/content-model-and-editing.md
 b771e77a312cac5ddfd45aeda70aeb6a  doc/eng-us/guides/contributing-to-expcomponents.md
 88a479f21678467c1dcda9c05032d0b3  doc/eng-us/guides/cronjobs.md
@@ -10431,10 +10431,10 @@ b13e251588378ee8de46aa33d9f466c3  doc/eng-us/help/businesses/mobile-and-headless
 0874d60f7e9ef26640fd23aea59523f2  doc/eng-us/help/businesses/mobile-and-headless/responsive-sites.md
 1ee14ff1f07bde4d028e1c7d746c8328  doc/eng-us/help/businesses/mobile-and-headless/rest-api-v1-and-v2-for-businesses.md
 360223647a244383e9d960f8030ad201  doc/eng-us/help/businesses/mobile-and-headless/selling-through-networks-and-partners.md
-222bb3c2ade96e63ae56c1bfd869d723  doc/eng-us/help/businesses/multilingual/README.md
+9874530df0f41aa80e7711cb29a374b0  doc/eng-us/help/businesses/multilingual/README.md
 b8fc54c6727ab5fefa2be2301d476d38  doc/eng-us/help/businesses/multilingual/assisted-translation-with-exponential-intelligence.md
 ab76f8fef268071a653f411c233dbb09  doc/eng-us/help/businesses/multilingual/currencies-dates-and-formats.md
-38b8ec3d8870135062c5c4846a188d0a  doc/eng-us/help/businesses/multilingual/languages-and-locales.md
+4856aeb478f6ab42dfb061363000b5ce  doc/eng-us/help/businesses/multilingual/languages-and-locales.md
 0efac84c9ddb6bde6842cb21d9f0d006  doc/eng-us/help/businesses/multilingual/multilingual-checklist.md
 8dd3ab2d0201deb36d5ef00b9e4151c0  doc/eng-us/help/businesses/multilingual/multilingual-planning.md
 4b90bcd22f96de7bf2bb24666a21cc30  doc/eng-us/help/businesses/multilingual/right-to-left-markets.md
@@ -11870,7 +11870,7 @@ eeba2f6309dbcb121b35955fd2d36949  doc/eng-us/help/government/faq/exit-and-lock-i
 0801c6a1dcacd816c4e97ab8e2a572a5  doc/eng-us/help/government/faq/forms-and-newsletters-faq.md
 01b4400830104d8357f641ab7e98e870  doc/eng-us/help/government/faq/hosting-and-data-location-faq.md
 cdb6968085980a6d16dfb7dea2c72503  doc/eng-us/help/government/faq/integrations-faq.md
-252a9cc9291f345c9820d4a8f4db4f46  doc/eng-us/help/government/faq/languages-faq.md
+864a545bce4d8571f6c0fa74da592ecb  doc/eng-us/help/government/faq/languages-faq.md
 adc622c201983b8056eb509ba05ee1b0  doc/eng-us/help/government/faq/licensing-and-open-source-faq.md
 96e42cc3915ff72047e2773fb63d5fed  doc/eng-us/help/government/faq/migration-faq.md
 f6b9424423248211557e73c5235701b1  doc/eng-us/help/government/faq/multisite-faq.md
@@ -11917,7 +11917,7 @@ d50a16418fff84bc6a6630e73a4f27a3  doc/eng-us/help/government/languages/right-to-
 64fd2d15eacd7bbb9ed597bfa85ad2ae  doc/eng-us/help/government/languages/right-to-left-languages-on-public-sites.md
 ca3fbe7f306e6469b013486f341a1d6d  doc/eng-us/help/government/languages/second-and-third-official-languages.md
 d8d77a82f13e5e7c45ec5d94f9ea4944  doc/eng-us/help/government/languages/testing-a-multilingual-site.md
-47dca71e3caef6dd479c6c854b7511d5  doc/eng-us/help/government/languages/the-62-language-limit.md
+bca89da9bcecbd6dfec1deb3377f454e  doc/eng-us/help/government/languages/the-62-language-limit.md
 bfb9a6ceb549eabc85f4b41e7204c5c7  doc/eng-us/help/government/languages/the-language-switcher.md
 bd8f1ba64b087746a4eda3d3b137b278  doc/eng-us/help/government/languages/translating-an-item-step-by-step.md
 8521df5eec3962cb3867148eb862fe0a  doc/eng-us/help/government/languages/translation-workflow-and-approval.md
@@ -13507,7 +13507,7 @@ ae2f2c55a8152a8c547dd07f12111d00  doc/eng-us/help/layouts-editor.md
 c7754493e8c61a55b097f531f20f4adf  doc/eng-us/help/leadership/accessibility-security-and-compliance-checklists.md
 b16d84109ce2b74811efe3823775a2db  doc/eng-us/help/leadership/becoming-a-community-leader.md
 1ea8745e49e61d6cf1b7946cee526c80  doc/eng-us/help/leadership/choosing-hosting-database-and-os.md
-1ad7d78ce1e7c22a39392c46955decc6  doc/eng-us/help/leadership/content-modeling-workshops.md
+b2a11aa3f4d8aeda2a2ad5d09cdf4622  doc/eng-us/help/leadership/content-modeling-workshops.md
 1b77295ff8932d55f7f56211bbbe320f  doc/eng-us/help/leadership/estimating-and-scoping-with-extensions.md
 5a9449936d618b025a0066f11d43c109  doc/eng-us/help/leadership/kpis-from-logs-and-audit.md
 f164d156ea1b513d68b65635162fb17c  doc/eng-us/help/leadership/leadership-reading-path.md
@@ -14488,7 +14488,7 @@ fddcebc1a764733787a063ec90d5c2a2  doc/eng-us/help/software-engineers/databases-a
 0a9d521a244a9b34b586ae73d19f4f1c  doc/eng-us/help/software-engineers/db-less-tests-and-test-suites.md
 855dc128d42e54dc79130bc31253810d  doc/eng-us/help/software-engineers/dependency-management-with-composer.md
 1773511673a35c6a7a9bf20c76c7cf0d  doc/eng-us/help/software-engineers/deploying-a-change.md
-1d10d28043f7bddd7a73c2103c3afde7  doc/eng-us/help/software-engineers/design-review-checklist.md
+1aa2b25df889453c5e231eb004106519  doc/eng-us/help/software-engineers/design-review-checklist.md
 50f019491e59cca0b67e2f34934220e5  doc/eng-us/help/software-engineers/documentation-as-code.md
 9a6fd316cf7eaf26a8edd55619672d93  doc/eng-us/help/software-engineers/evaluating-exponential.md
 46f8df574e714859b368d2af4633d2d5  doc/eng-us/help/software-engineers/events-extension-points-and-plugins.md
@@ -14496,7 +14496,7 @@ b5a173de7fbbcf4fb8e5e0f4f5f7733e  doc/eng-us/help/software-engineers/exponential
 9c2f302ca8896e3ad7345fb277e0bf35  doc/eng-us/help/software-engineers/git-workflow.md
 7d93f547408e729d47bc65360d8e3c0c  doc/eng-us/help/software-engineers/glossary-for-software-engineers.md
 5e8a8e67a5a61c361232522b0689b51d  doc/eng-us/help/software-engineers/http-security-csp-and-proxies.md
-5ec37d3940080774c92e0062c37756ff  doc/eng-us/help/software-engineers/i18n-and-right-to-left.md
+106757eedba2e1a806ddb324244d209e  doc/eng-us/help/software-engineers/i18n-and-right-to-left.md
 0f27d10fdb2be0b5bb7f052d52b4f675  doc/eng-us/help/software-engineers/incident-handling.md
 e85ae4119222d905b1bac798c79aa3ca  doc/eng-us/help/software-engineers/kernel-lib-and-extensions.md
 41402c72ed94d1225e02856e62fb0f94  doc/eng-us/help/software-engineers/migrations-for-software-engineers.md
@@ -15796,7 +15796,7 @@ e9e96bfe1a547715698636f3b5ca4a07  doc/eng-us/install/migration/other-application
 0abfe339c3b8505840a67bc0ead04f08  doc/eng-us/install/migration/static-html.md
 77086c0914a9e5e8d960262ffd85eccc  doc/eng-us/install/migration/symfony-apps.md
 470354c857d794827531e5cf374d7859  doc/eng-us/install/migration/wordpress.md
-59070196dd385af1a9cb74cfafdfda01  doc/eng-us/languages.md
+0fcaf4f2978113cb74d7665d2e0d5cb2  doc/eng-us/languages.md
 a25155d5913245ea88ebe3990ce801be  doc/eng-us/reference/custom-tags/commerce/README.md
 9678cc319fb48353d19480bcfebe2e36  doc/eng-us/reference/custom-tags/commerce/ad_disclosure.md
 2abb00ec03425d66bfab4bc892744c3a  doc/eng-us/reference/custom-tags/commerce/add_to_cart_button.md
@@ -16838,7 +16838,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-14fab558b6c8dc27686a4ff82614bdd2  doc/eng-us/translation-waves.md
+330f963dc7ef0325b645aee36360daaf  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -17028,7 +17028,7 @@ a112654cf252d9f6aeadced5e29898ce  doc/ger-de/anleitungen/haproxy/topologien.md
 79aac653572eeb930b4393d072ec1e84  doc/ger-de/anleitungen/ihre-geraete-und-sitzungen.md
 885d3b7c7bc4fd22e0233531eea6d8eb  doc/ger-de/anleitungen/inhalte-aus-php-schreiben.md
 4d38533637ba2e7df8f317c5a2a6bedf  doc/ger-de/anleitungen/inhaltsmodell-und-bearbeitung.md
-3289c5f0cd695f78f41939c8cb2a7e90  doc/ger-de/anleitungen/inhaltssprachen.md
+0b2c9183dfb1da1a3c7bd6cce0fc1f4c  doc/ger-de/anleitungen/inhaltssprachen.md
 4655d8bbfbafc40c91f5844c20a95036  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
@@ -23482,7 +23482,7 @@ c98641650244b4cc1e3ea0aceb77e219  doc/ger-de/hilfe/fuehrung/projektvorlagen.md
 d7929a8f83f9a7d3fc9fd98131aec2f9  doc/ger-de/hilfe/fuehrung/risikomanagement.md
 abc371e20212b733ef9a142558fff293  doc/ger-de/hilfe/fuehrung/schaetzen-und-abgrenzen-mit-erweiterungen.md
 1f8ba7e35d0882c344e8da99073adc4d  doc/ger-de/hilfe/fuehrung/was-exponential-ist.md
-4417fa9148486f29d72a20a2b79d0c09  doc/ger-de/hilfe/fuehrung/workshops-zur-inhaltsmodellierung.md
+84787ec28812b3d22ca756ddd2f2a7c2  doc/ger-de/hilfe/fuehrung/workshops-zur-inhaltsmodellierung.md
 51c7185880eaae7468dc302419c289ad  doc/ger-de/hilfe/fuehrung/zusammenarbeiten.md
 56ef31e19c7ab38f7c3c75f4b6795b76  doc/ger-de/hilfe/fuersprecher/7x-und-die-foundation.md
 12a36c876b461f2781d876f863cef9df  doc/ger-de/hilfe/fuersprecher/ablaufplan-praxis-workshop.md
@@ -25158,7 +25158,7 @@ c2ad7e04e73bc039c3529e9c93d01f23  doc/ger-de/hilfe/softwareingenieure/authentifi
 7d2e552c32906a631d228928865bfd78  doc/ger-de/hilfe/softwareingenieure/caching-ebenen-fuer-ingenieure.md
 40198f9ba7b229f55f32710c55b43ba3  doc/ger-de/hilfe/softwareingenieure/changelogs-und-bc-hinweise.md
 e29260acad09199e42c7ab42b33d2fbb  doc/ger-de/hilfe/softwareingenieure/checkliste-fuer-code-reviews.md
-6001f3a7cbbc56c3377c7ed8e3c7f000  doc/ger-de/hilfe/softwareingenieure/checkliste-fuer-design-reviews.md
+db7958b518689e6229b189eac18a4fb6  doc/ger-de/hilfe/softwareingenieure/checkliste-fuer-design-reviews.md
 0643133ce71cc85afe514c04e6b7ef92  doc/ger-de/hilfe/softwareingenieure/checkliste-fuer-sicherheitspruefungen.md
 49b42e04e55b349a7df9006e5ead101d  doc/ger-de/hilfe/softwareingenieure/ci-gates.md
 d8eec73719e30ae6b2d8734787236d5e  doc/ger-de/hilfe/softwareingenieure/datenbanken-und-die-wahl-einer-datenbank.md
@@ -25171,7 +25171,7 @@ d8eec73719e30ae6b2d8734787236d5e  doc/ger-de/hilfe/softwareingenieure/datenbanke
 71fe1ec8fd5d9a62e01499670c157dbf  doc/ger-de/hilfe/softwareingenieure/git-arbeitsablauf.md
 f63297f52a23d6b5168b7a6968a77566  doc/ger-de/hilfe/softwareingenieure/glossar-fuer-softwareingenieure.md
 8d9c0466c088dcbc1266733a8c62d4ec  doc/ger-de/hilfe/softwareingenieure/http-sicherheit-csp-und-proxys.md
-3bc592dd7c95f03f016cb086b776ba3e  doc/ger-de/hilfe/softwareingenieure/i18n-und-rechts-nach-links.md
+480f1820a126b6467bbd3b2e78de60c7  doc/ger-de/hilfe/softwareingenieure/i18n-und-rechts-nach-links.md
 d236a154eed13360483c0ed581c41fca  doc/ger-de/hilfe/softwareingenieure/inhaltsmodell-fuer-ingenieure.md
 463542f114a699d1b81561671022d101  doc/ger-de/hilfe/softwareingenieure/installationen-mit-mehreren-websites.md
 d702cef1e6eb44cd220774fabdcce50b  doc/ger-de/hilfe/softwareingenieure/kernel-lib-und-erweiterungen.md
@@ -26001,11 +26001,11 @@ a8785cb5d302f13197c748ce3e9a8cca  doc/ger-de/hilfe/unternehmen/kosten/durchgerec
 69c7c6fe9a778b6e4bd2547ce438e30f  doc/ger-de/hilfe/unternehmen/kosten/rendite-der-stabilitaet.md
 72fcbcde651f1c9e8fec4d3131f8864c  doc/ger-de/hilfe/unternehmen/kosten/wofuer-sie-nicht-bezahlen.md
 ff2358bf51fadc566b9924ca5564a412  doc/ger-de/hilfe/unternehmen/lesepfad-fuer-unternehmen.md
-b9d07e55ae9d5ed9bf9026c2a05ac707  doc/ger-de/hilfe/unternehmen/mehrsprachig/README.md
+b4e15fb9ecc82b29078b0c1a83ee36b5  doc/ger-de/hilfe/unternehmen/mehrsprachig/README.md
 a9126c34c33b6c8b70d86e0cc7a502f7  doc/ger-de/hilfe/unternehmen/mehrsprachig/checkliste-mehrsprachigkeit.md
 6b94ff10b381ea827ce4b6d120480d22  doc/ger-de/hilfe/unternehmen/mehrsprachig/maerkte-mit-rechts-nach-links-schrift.md
 f7e45e6c2be241ed5083a246d727149d  doc/ger-de/hilfe/unternehmen/mehrsprachig/mehrsprachigkeit-planen.md
-90707d533bff3657cfee914b97d28120  doc/ger-de/hilfe/unternehmen/mehrsprachig/sprachen-und-locales.md
+29d54d6a45ad7983ee0f4b592dc7b73d  doc/ger-de/hilfe/unternehmen/mehrsprachig/sprachen-und-locales.md
 16862f815ee2f93a364d4f01329e9c13  doc/ger-de/hilfe/unternehmen/mehrsprachig/uebersetzungsablauf.md
 219179c166f8708f00a52e0fbb3ce9f0  doc/ger-de/hilfe/unternehmen/mehrsprachig/unterstuetzte-uebersetzung-mit-exponential-intelligence.md
 fdcf308cb382a15bd34e1cff3f21e0a7  doc/ger-de/hilfe/unternehmen/mehrsprachig/waehrungen-datumsangaben-und-formate.md
@@ -26874,7 +26874,7 @@ b3a8fca7edb8d3d150886dc08b19dbfd  doc/ger-de/hilfe/verwaltung/faq/faq-releases-u
 90293a056efe2cc1c9f63570b7e224e6  doc/ger-de/hilfe/verwaltung/faq/faq-schriftgut-und-audit.md
 56e14a7651dc6c758a681c06962cf30e  doc/ger-de/hilfe/verwaltung/faq/faq-schulung.md
 117369b5fd79bdfbed9ce7ea02a95cf3  doc/ger-de/hilfe/verwaltung/faq/faq-sicherheit.md
-5b736dc1514287cd991a4065b64c5ed2  doc/ger-de/hilfe/verwaltung/faq/faq-sprachen.md
+4948083025dd0f9eb2c160ccf29f9759  doc/ger-de/hilfe/verwaltung/faq/faq-sprachen.md
 8f70c03c4ec129f12d89ac041d06c8e8  doc/ger-de/hilfe/verwaltung/faq/faq-suche.md
 f734d4de84e76f1d0b8fa157639b77a2  doc/ger-de/hilfe/verwaltung/faq/faq-support.md
 b906eae24204714ad88048a78a5e58f4  doc/ger-de/hilfe/verwaltung/glossar/README.md
@@ -26994,7 +26994,7 @@ eb407b2f2ed59b810390880ea57537f9  doc/ger-de/hilfe/verwaltung/souveraenitaet/zu-
 98367d6e12decd4574ccd98e0574c408  doc/ger-de/hilfe/verwaltung/sprachen/checkliste-sprachen.md
 e3e30e089762799b7e549daa3325811a  doc/ger-de/hilfe/verwaltung/sprachen/datum-zahlen-und-waehrung-pro-sprache.md
 8ff0d0f7af06ce96562ffb9788c8c104  doc/ger-de/hilfe/verwaltung/sprachen/der-sprachumschalter.md
-7ee39a65b4e1c5c1a49e620155187886  doc/ger-de/hilfe/verwaltung/sprachen/die-grenze-von-62-sprachen.md
+396e017ae3a2651a6d5eba6f4ad36ede  doc/ger-de/hilfe/verwaltung/sprachen/die-grenze-von-62-sprachen.md
 bcc0a9fc293c470115b6c6dfb3dc023e  doc/ger-de/hilfe/verwaltung/sprachen/eigene-locales-fuer-nicht-gelistete-sprachen.md
 62ad57b11fc6f785a41a1d5bce0f43e5  doc/ger-de/hilfe/verwaltung/sprachen/ein-siteaccess-pro-sprache.md
 bc782ea2647a650dced4bd60dba0fc34  doc/ger-de/hilfe/verwaltung/sprachen/eine-inhaltssprache-hinzufuegen.md
@@ -28301,7 +28301,7 @@ c26c10f120d2b58bf79e3ceefedb7568  doc/ger-de/spezifikationen/6.0/velocity-http2-
 abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design.txt
 98f1a02b1408223d32f67fdbc303ab53  doc/ger-de/spezifikationen/trunk/webdav/readme.txt
 51bc2087567b61328ee13ab371704a59  doc/ger-de/spezifikationen/trunk/webdav/testing.txt
-8fbdb35aeaac5bcea2eaaf0fc3b34ada  doc/ger-de/sprachen.md
+f2a9e26dba8b1246c39b853940739a98  doc/ger-de/sprachen.md
 646670ae34963ff3e0c2c29b89df73d0  doc/ger-de/standards/README.md
 4da5d1193233e0620584fcac83818576  doc/ger-de/standards/apis-und-protokolle.md
 0b0f0ca714c2ab620eab9538302ed3dc  doc/ger-de/standards/architektur/kernel-architektur.md
@@ -28506,7 +28506,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-9dacaf8bdbcbb553815aa8a90b409dc5  doc/ger-de/uebersetzungswellen.md
+424ce68ff34985f4c6e18e3f33b7daf8  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
