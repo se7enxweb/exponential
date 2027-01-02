@@ -29,10 +29,10 @@ class expWorkflowTranslationDrafts
             . " WHERE source = 'translation' AND id > " . (int) $afterId . ' ORDER BY id', array( 'limit' => max( 1, (int) $limit ) ) );
     }
 
-    /** eZTableList() only knows the prefix `ez`, so expai_draft_log is asked for directly. D:add-workflow-integrations/7 */
+    /** expai_draft_log in the catalogue of the engine. D:add-workflow-integrations/7 */
     public static function tableExists( $db, $table = 'expai_draft_log' )
     {
-        return (bool) $db->arrayQuery( "SHOW TABLES LIKE '" . addslashes( $table ) . "'" );
+        return expKernelTableSchema::has( $table, $db ) === true;
     }
 
     /** @return bool the gate event is in the content/publish/before workflow; without it a publish would skip the review */

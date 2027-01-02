@@ -265,7 +265,39 @@ class Systemupgrade extends \Exponential\Runnable\ModuleView
             'in_root_manifest' => $covered,
             'without' => count( $list ) - $own - $covered,
             'engine' => \eZDB::instance()->databaseName(),
+            'functions_off' => self::functionsOff(),
         );
+    }
+
+    /**
+     * The security functions that are switched on and do nothing because their table is missing. Their pages say so, or
+     * have none: a sign-in, a removed account and the audit go on without a word.
+     *
+     * @param callable|null $has table name => true, false, or null when the database does not tell (tests)
+     * @param bool[]|null $on table name => switched on (tests)
+     * @return array list of array( name, table, unknown )
+     */
+    public static function functionsOff( $has = null, $on = null )
+    {
+        $has = $has ?: function ( $table ) { return \expKernelTableSchema::has( $table ); };
+        if ( $on === null )
+        {
+            $audit = \expUserAudit::settings();
+            $on = array( 'exppasskey' => \expPasskeySettings::read()->enabled(), 'expuser_audit' => $audit['enabled'] );
+        }
+        $names = array( 'exppasskey' => \ezpI18n::tr( 'design/admin/user/edit', 'Passkeys' ),
+                        'expapikey' => \ezpI18n::tr( 'design/admin/user/edit', 'API keys' ),
+                        'expuser_audit' => \ezpI18n::tr( 'design/admin/user/edit', 'Security activity' ) );
+        $off = array();
+        foreach ( $names as $table => $name )
+        {
+            if ( isset( $on[$table] ) && !$on[$table] )
+                continue;
+            $exists = $has( $table );
+            if ( $exists !== true )
+                $off[] = array( 'name' => $name, 'table' => $table, 'unknown' => $exists === null );
+        }
+        return $off;
     }
 
     /**

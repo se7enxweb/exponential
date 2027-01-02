@@ -122,6 +122,12 @@
 
 {* ---- What is installed ---------------------------------------------------------------------------------------- *}
 {if $info}
+    {if first_set( $info.functions_off, array() )|count|gt( 0 )}
+<div class="a4-notice is-warn" role="status">
+    <h2 class="a4-h2">{'Security'|i18n( 'design/admin/audit' )}</h2>
+    <ul>{foreach $info.functions_off as $off}<li>{$off.name|wash}: {if $off.unknown}{$off.table|wash} ({'Unknown'|i18n( 'design/admin/setup/maintenance' )}){else}{'The table %table is missing: run the database update.'|i18n( 'kernel/mailpreferences/status',, hash( '%table', $off.table|wash ) )}{/if}</li>{/foreach}</ul>
+</div>
+    {/if}
 <section aria-labelledby="upgrade-overview-title">
 <h2 class="a4-sr-only" id="upgrade-overview-title">{'Overview'|i18n( 'design/admin/setup/systemupgrade' )}</h2>
 <ul class="a4-figures">

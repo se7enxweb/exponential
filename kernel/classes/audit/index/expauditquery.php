@@ -266,7 +266,7 @@ class expAuditQuery
             if ( substr( $f['name'], -2 ) === '.*' )
             {
                 $prefix = substr( $f['name'], 0, -2 );
-                $like = 'name LIKE ' . $q( str_replace( '_', '\\_', $prefix ) . '.%' ) . ( $this->likeEscape() );
+                $like = 'name LIKE ' . $q( expDBSQLHelpers::likeLiteral( $prefix ) . '.%' ) . " ESCAPE '!'";
                 // SQLite's LIKE is without case and cannot use the (binary) name index: every record of the period
                 // was read (280 ms for 100 000). The same rows by a range of the index, "." to "/" being adjacent
                 // in a binary order, with the LIKE kept for the meaning; other engines plan the LIKE themselves.
@@ -312,12 +312,6 @@ class expAuditQuery
                 $c[] = $text;
         }
         return $c ? implode( ' AND ', $c ) : '1=1';
-    }
-
-    /** @return string the ESCAPE clause for LIKE with \ as escape character, where the engine needs it */
-    protected function likeEscape()
-    {
-        return in_array( $this->type, array( 'sqlite', 'oracle' ), true ) ? " ESCAPE '\\'" : '';
     }
 
     /**
@@ -370,7 +364,7 @@ class expAuditQuery
      */
     protected function likeTerm( $term )
     {
-        return 'search_text LIKE ' . "'%" . $this->db->escapeString( str_replace( array( '\\', '%', '_' ), array( '\\\\', '\\%', '\\_' ), $term ) ) . "%'" . $this->likeEscape();
+        return "search_text LIKE '%" . $this->db->escapeString( expDBSQLHelpers::likeLiteral( $term ) ) . "%' ESCAPE '!'";
     }
 
     /**

@@ -16,6 +16,7 @@
  *  UC-10 - The CSV and text reports; cells a spreadsheet would run are quoted
  *  UC-11 - The summary of a manifest: entries per area, header, malformed lines
  *  UC-12 - The page groups findings by state and lists at most ITEMS_LIMIT of them
+ *  UC-13 - The page names the security functions that are switched on and have no table
  *  SC-01 - No differences: ok, no SQL
  *  SC-02 - An unreadable database: failed
  *  SC-03 - Missing, extra and changed tables, by table, with their SQL, sources and what removes something
@@ -361,6 +362,22 @@ class expUpgradeCheckReportsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'unlisted', $groups[1]['state'] );
         $this->assertSame( 0, $groups[1]['shown'], 'the limit is for all findings together' );
         $this->assertFalse( $groups[1]['problem'] );
+    }
+
+    /** UC-13 */
+    public function testSecurityFunctionsWithoutTheirTable()
+    {
+        $view = 'Exponential\View\Kernel\Setup\Systemupgrade';
+        $all = array( 'exppasskey' => true, 'expuser_audit' => true );
+        $this->assertSame( array(), $view::functionsOff( function () { return true; }, $all ) );
+        $has = function ( $table ) { return $table === 'expapikey' ? null : false; };
+        $off = $view::functionsOff( $has, $all );
+        $this->assertSame( array( 'exppasskey', 'expapikey', 'expuser_audit' ), array_column( $off, 'table' ) );
+        $this->assertSame( array( false, true, false ), array_column( $off, 'unknown' ) );
+        $off = $view::functionsOff( $has, array( 'exppasskey' => false, 'expuser_audit' => false ) );
+        $this->assertSame( array( 'expapikey' ), array_column( $off, 'table' ), 'what is switched off on purpose is not named' );
+        foreach ( array( 'admin', 'admin4' ) as $design )
+            $this->assertStringContainsString( 'foreach $info.functions_off', file_get_contents( dirname( __DIR__, 5 ) . "/design/$design/templates/setup/systemupgrade.tpl" ) );
     }
 
     /** SC-01 */
