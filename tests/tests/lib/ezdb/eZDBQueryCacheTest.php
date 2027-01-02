@@ -1469,17 +1469,51 @@ class eZDBQueryCacheTest extends PHPUnit\Framework\TestCase
         return $raw === false ? null : unserialize( $raw, array( 'allowed_classes' => false ) );
     }
 
+    /**
+     * Waits until a process has this file open $times times, or has ended. Without /proc it waits a
+     * moment only: a test may then prove less, and never fails because the other process is slow.
+     */
+    private function waitUntilOpen( $pid, $file, $times )
+    {
+        $wanted = fstat( $file );
+        if ( !is_dir( '/proc/' . getmypid() . '/fd' ) )
+        {
+            usleep( 200000 );
+            return true;
+        }
+        for ( $end = microtime( true ) + 30; microtime( true ) < $end; usleep( 1000 ) )
+        {
+            $open = 0;
+            foreach ( (array)@scandir( "/proc/$pid/fd" ) as $fd )
+            {
+                clearstatcache();
+                if ( is_numeric( $fd ) && ( $stat = @stat( "/proc/$pid/fd/$fd" ) ) && $stat['ino'] === $wanted['ino'] && $stat['dev'] === $wanted['dev'] )
+                    $open++;
+            }
+            if ( $open >= $times || pcntl_waitpid( $pid, $status, WNOHANG ) !== 0 )
+                return true;
+        }
+        return false;
+    }
+
     /** QC-45 */
     public function testALockOnAReplacedLockFileIsTakenAgain()
     {
         if ( !function_exists( 'pcntl_fork' ) || !function_exists( 'posix_kill' ) )
             $this->markTestSkipped( 'needs pcntl and posix' );
         $this->existingState();
-        $old = fopen( $this->dir . '/state.lock', 'c' );
+        $path = $this->dir . '/state.lock';
+        $old = fopen( $path, 'c' );
         $this->assertTrue( flock( $old, LOCK_EX ) );
+        // The next writer's lock file, locked before it is at the path: between a deletion and the lock on a new
+        // file the other process could take the new one first, and write rightly.
+        $new = fopen( $path . '.new', 'c' );
+        $this->assertTrue( flock( $new, LOCK_EX ) );
         $pid = pcntl_fork();
         if ( $pid === 0 )
         {
+            // only this process's own locks count
+            fclose( $new );
             // the other process: waits for the lock, then notes its write; never back into PHPUnit
             eZDBQueryCache::noteWrite( $this->db, 'UPDATE ezsection SET x = 1' );
             posix_kill( getmypid(), SIGKILL );
@@ -1487,21 +1521,21 @@ class eZDBQueryCacheTest extends PHPUnit\Framework\TestCase
         $this->assertGreaterThan( 0, $pid );
         try
         {
-            usleep( 200000 );
-            // the cache directory's lock file is deleted while the other process waits for it; the next writer
-            // makes a new one and takes it
-            unlink( $this->dir . '/state.lock' );
-            $new = fopen( $this->dir . '/state.lock', 'c' );
-            $this->assertTrue( flock( $new, LOCK_EX ) );
+            // twice: the handle it has from this process, and its own
+            $this->assertTrue( $this->waitUntilOpen( $pid, $old, 2 ), 'the other process opens the lock file' );
+            // the lock file is replaced while the other process waits for it
+            $this->assertTrue( rename( $path . '.new', $path ) );
             flock( $old, LOCK_UN );
-            fclose( $old );
-            usleep( 300000 );
+            $this->assertTrue( $this->waitUntilOpen( $pid, $new, 1 ), 'it opens the new lock file, or has written' );
             $this->assertArrayNotHasKey( 'ezsection', $this->stateOnDisk()['tables'], 'the lock on the deleted file is not taken as the lock: it waits for the new one' );
-            flock( $new, LOCK_UN );
-            fclose( $new );
         }
         finally
         {
+            // also after a failure: the other process must not wait for ever
+            flock( $old, LOCK_UN );
+            flock( $new, LOCK_UN );
+            fclose( $old );
+            fclose( $new );
             pcntl_waitpid( $pid, $status );
         }
         $this->assertArrayHasKey( 'ezsection', $this->stateOnDisk()['tables'], 'then it writes' );
