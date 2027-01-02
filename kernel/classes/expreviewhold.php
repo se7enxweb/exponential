@@ -354,13 +354,33 @@ class expReviewHold
         }
         eZRole::expireCache();
 
-        $unlinked = self::unlinkedPlan();
-        if ( $unlinked !== null && $unlinked['missing'] > 0 )
-        {
-            self::linkUnlinked( eZDB::instance(), $unlinked );
-            $done[] = sprintf( 'gave %d object(s) without a state of %s the state %s/%s', $unlinked['missing'], self::GROUP, self::GROUP, self::STATE_FREE );
-        }
+        $linked = self::linkUntilComplete( function () { return self::unlinkedPlan(); },
+                                           function ( array $entry ) { self::linkUnlinked( eZDB::instance(), $entry ); } );
+        if ( $linked > 0 )
+            $done[] = sprintf( 'gave %d object(s) without a state of %s the state %s/%s', $linked, self::GROUP, self::GROUP, self::STATE_FREE );
         return $done;
+    }
+
+    /**
+     * Links what the plan finds, and looks again: while this runs, another process can store objects it began to
+     * create before the group existed. At most three times; what is missing then is an error of the step.
+     *
+     * @param callable $plan as unlinkedPlan()
+     * @param callable $link gets what the plan returned
+     * @return int the number of objects linked
+     */
+    protected static function linkUntilComplete( callable $plan, callable $link )
+    {
+        $linked = 0;
+        for ( $round = 0; $round < 3; $round++ )
+        {
+            $unlinked = $plan();
+            if ( $unlinked === null || $unlinked['missing'] <= 0 )
+                break;
+            $link( $unlinked );
+            $linked += $unlinked['missing'];
+        }
+        return $linked;
     }
 
     /**

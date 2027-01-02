@@ -8827,6 +8827,8 @@ class eZContentObject extends eZPersistentObject
         {
             try
             {
+                // read for every new object: in a process that runs for long, another one may have added a state group since
+                eZContentObjectState::cleanDefaultsCache();
                 $defaultStates = eZContentObjectState::defaults();
                 $contentObjectID = $this->ID;
                 foreach ( $defaultStates as $state )
