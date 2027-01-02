@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-dfbb859242a8b09da7f62185a79144df  doc/changelogs/6.0/6.0.15.md
+58f2efdc217b62f7e3d19a2ec399af09  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -29370,7 +29370,7 @@ eb4821be993923e989e8e373f47ed141  extension/ezjscore/autoloads/eztemplateautoloa
 085f0c74fcd47634d69afe00cb78f6e3  extension/ezjscore/classes/ajaxuploader/ezpajaxuploaderhandlerinterface.php
 f8016a0d147e70b8062bea20dbf5a033  extension/ezjscore/classes/ajaxuploader/ezprelationajaxuploader.php
 b4bfad8b2ca1ede89f1ebac2864da828  extension/ezjscore/classes/ajaxuploader/ezprelationlistajaxuploader.php
-0beca70c22246d4eee1967c51fee53f1  extension/ezjscore/classes/ezjscajaxcontent.php
+4726e68d8ec31968e318d4c573fc1f7f  extension/ezjscore/classes/ezjscajaxcontent.php
 086708e7b7c35ad13cbd799aba3cfbbf  extension/ezjscore/classes/ezjsccachemanager.php
 8fa24023960ca540de1c6f051f8f6973  extension/ezjscore/classes/ezjsccssoptimizer.php
 850d8833e4e0e843a9a1b50d9a18755d  extension/ezjscore/classes/ezjscjavascriptoptimizer.php
@@ -35410,6 +35410,7 @@ bf92d179ff71d9ad9c34a8b6553633eb  tests/tests/extension/expservices/users/expSes
 63f1210778fca68d6548215d9865edef  tests/tests/extension/ezflow/js/ezflow_edit.js
 f770f6887ead2724f148e7b2864e6975  tests/tests/extension/ezjscore/ezjscAjaxContentJsonTest.php
 77fc7b9a38641ad39ea7652fdc5d83a3  tests/tests/extension/ezjscore/ezjscAjaxContentMissingObjectTest.php
+40812890ba04cf788b8d4264bcb3e5a0  tests/tests/extension/ezjscore/ezjscAjaxContentThumbnailTest.php
 f4d93aa7d38b4f0dd87d499d11a6c885  tests/tests/extension/ezjscore/ezjscCacheManagerGracePeriodTest.php
 5ad448eadec667be359496296bc03e16  tests/tests/extension/ezjscore/ezjscPackerContentHashNameTest.php
 bc83b32aa1ddb2f8e8b13cf1b1a33d10  tests/tests/extension/ezjscore/ezjscPackerGeneratedContentTest.php
