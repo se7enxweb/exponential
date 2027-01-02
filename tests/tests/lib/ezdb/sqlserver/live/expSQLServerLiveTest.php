@@ -985,12 +985,12 @@ class expSQLServerLiveTest extends PHPUnit\Framework\TestCase
 
     public function testBitOperatorsWithTheMasksOfManyLanguages()
     {
-        $t = $this->table( 'id INT NOT NULL, m BIGINT NOT NULL' );
-        $this->assertTrue( $this->db->query( "INSERT INTO $t ( id, m ) VALUES ( 1, 4611686018427387905 ), ( 2, 2147483648 ), ( 3, 2 )" ) );
+        $t = $this->table( 'id INT NOT NULL, m BIGINT NOT NULL, c NVARCHAR(10) NOT NULL' );
+        $this->assertTrue( $this->db->query( "INSERT INTO $t ( id, m, c ) VALUES ( 1, 4611686018427387905, 'x' ), ( 2, 2147483648, 'y' ), ( 3, 2, 'z' )" ) );
         $this->assertSame( '1', $this->value( "SELECT id FROM $t WHERE m & 4611686018427387904 > 0" ) );
         $this->assertSame( '2', $this->value( "SELECT id FROM $t WHERE m & 2147483648 > 0" ) );
         $this->assertSame( '3', $this->value( "SELECT COUNT(*) AS n FROM $t WHERE m & 9223372036854775807 > 0" ) );
-        $this->assertSame( '1', $this->value( "SELECT ( m - 4611686018427387904 ) & 1 AS v FROM $t WHERE id = 1 AND 'x' = 'x'" ) );
+        $this->assertSame( '1', $this->value( "SELECT ( m - 4611686018427387904 ) & 1 AS v FROM $t WHERE id = 1 AND c = 'x'" ) );
     }
 
     // SQL Server 2017 and 2019 have no << and >>
