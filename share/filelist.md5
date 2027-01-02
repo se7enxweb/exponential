@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-5a6e6ece97c5e206eed9d0dcccb1e374  doc/changelogs/6.0/6.0.15.md
+8c955f278eb5ff9c7b76c30bcc800e9e  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -35127,7 +35127,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-a2b292b30295ce23eb3094cd794940ac  tests/test-map.json
+b1cf2cb303a58ab5770ce0038abde156  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -36563,9 +36563,11 @@ e0dec99dd4944eec1ad6c2b83a0453b4  tests/tests/kernel/classes/upgrade/expUpgradeC
 6cb8de81e320beb570bd2ab0c5b8c1ff  tests/tests/kernel/classes/upgrade/expUpgradeKernelTablesTest.php
 c0bc42288f01a5e8c3bac0325a9fa892  tests/tests/kernel/classes/upgrade/expUpgradeRegistryAccessExtensionsTest.php
 ec314851f8b7fb97fad8af6bd4e2b596  tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php
+f2f6e4107b33e4d7fecd1e789383eaf7  tests/tests/kernel/classes/upgrade/expUpgradeSchemaColumnsTest.php
 15d206ad872d8022b137f001b0be1624  tests/tests/kernel/classes/upgrade/expUpgradeSqliteCompositeKeysTest.php
 21616129242b5ebc04f24bfdb04ae775  tests/tests/kernel/classes/upgrade/expUpgradeStagesTest.php
 62d76958dec0f86d2b7b4a418fdfe6f7  tests/tests/kernel/classes/upgrade/fixtures/composer_noisy.php
+7b9dc17025bea5b15c0d3a52f9d74b7f  tests/tests/kernel/classes/upgrade/fixtures/schema-columns-6.0.0.json
 33657c27e67d9aac48a0c98137d2de53  tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
 a74487bb309f2275c4112a388b3dce4a  tests/tests/kernel/classes/urlalias/eZURLAliasMLHistoryLiveTest.php
 d70b199f797dcdbab475150788cbb47c  tests/tests/kernel/classes/urlalias/eZURLAliasMLMongoMoveChildrenTest.php
