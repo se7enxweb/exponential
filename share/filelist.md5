@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-e6e99b04ced6ee46f36b7b49669f7572  doc/changelogs/6.0/6.0.15.md
+5c5e245a6280c3833110b4bddcd528a1  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30750,7 +30750,7 @@ f305b6a6ee844c77a532bbbee497ff31  kernel/classes/graphql/expgraphqlcontext.php
 3b4fe26ad4d16a51b40ac3cff28eeee3  kernel/classes/graphql/expgraphqlerror.php
 ad4312efff4c474edcc9274348376317  kernel/classes/graphql/expgraphqleventextension.php
 9b9410660214c53869ff1be0033c1833  kernel/classes/graphql/expgraphqleventkinds.php
-ab20197f72eb912bf8ed5114c3e7ea40  kernel/classes/graphql/expgraphqleventlistener.php
+53625624b7179766f350e17f9c13e0ca  kernel/classes/graphql/expgraphqleventlistener.php
 fc3fcf059e5fdfcf5b462f61345e8128  kernel/classes/graphql/expgraphqlevents.php
 9aabbcc2f68917fd956c6147767aeca5  kernel/classes/graphql/expgraphqlfieldinput.php
 3a89b28874606567feda32b3d24e0b26  kernel/classes/graphql/expgraphqlfieldmapper.php
@@ -36040,6 +36040,7 @@ ada12a27bcfadf71919b4c8019d3cafd  tests/tests/kernel/classes/ezxFormTokenCompare
 fdf74846c1ef632485fd4a85d4ef5158  tests/tests/kernel/classes/graphql/expGraphQLAccountFormsShopTest.php
 dabd0190b7e61dca150b7236f9593d27  tests/tests/kernel/classes/graphql/expGraphQLBenchTest.php
 e2cd5649a2a0c313b035f12bf5a6d164  tests/tests/kernel/classes/graphql/expGraphQLDatatypesTest.php
+d9ebd7877e46750d88db156da0e873ae  tests/tests/kernel/classes/graphql/expGraphQLEventClearWithoutInstallationTest.php
 892a0cf653747c07d4b40858094f11cd  tests/tests/kernel/classes/graphql/expGraphQLEventKindsTest.php
 d59cf5684d72442b43bb2bbd8bbbf17b  tests/tests/kernel/classes/graphql/expGraphQLFormFieldsTest.php
 514ee730a0a7b8dfd130ce2ea9175043  tests/tests/kernel/classes/graphql/expGraphQLLayoutsDynamicCollectionTest.php
