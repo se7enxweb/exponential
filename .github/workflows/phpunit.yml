@@ -582,6 +582,14 @@ jobs:
             --testdox --display-skipped --fail-on-skipped \
             tests/tests/kernel/datatypes/ezkeyword/eZKeywordPagesDatabaseTest.php
 
+      # Fields without a datatype in every copy of a version, in the group "database" as well. A skipped test fails the step.
+      - name: Run the database tests of fields without a datatype
+        if: matrix.db != 'mongodb'
+        run: |
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
+            --testdox --display-skipped --fail-on-skipped \
+            tests/tests/kernel/classes/eZContentObjectAttributeWithoutDatatypeTest.php
+
       # The state groups of the system on the job's own server, in the group "database" as well. A skipped test fails the step.
       - name: Run the system state group database tests
         if: matrix.db != 'mongodb'
