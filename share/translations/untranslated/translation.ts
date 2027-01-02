@@ -34373,30 +34373,6 @@ Note: The packages will not be uninstalled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Passkeys</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>API keys</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Security activity of the accounts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Security functions that are off because of the database</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%name: the database does not tell whether the table %table is there.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%name: the table %table is missing. The database check below shows the SQL that creates it.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>%seconds s</source>
         <translation type="unfinished"></translation>
     </message>

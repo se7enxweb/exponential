@@ -48,10 +48,10 @@ the top.
 | Active extensions with a manifest of their own | How many active extensions carry their own `share/filelist.md5` |
 | Database engine | `mysql`, `postgresql`, `sqlite` or `mongo`: the schema differences depend on it |
 
-**Security functions that are off because of the database** appears above the figures when passkeys, API keys or the
-security activity of the accounts are switched on and their table is missing, or the database does not tell whether it
-is there. Without their table these functions do nothing and say nothing at a sign-in. The database check (section 6)
-shows the SQL that creates the table.
+**Security** appears above the figures when passkeys, API keys or the security activity of the accounts are switched on
+and their table is missing. "Unknown" means that the database does not tell whether the table is there. Without their
+table these functions do nothing and say nothing at a sign-in. The database check (section 6) shows the SQL that
+creates the table.
 
 **What the file check reads** (folded, at the bottom) lists the manifest of Exponential with its number of files, its
 malformed lines if any, its dates, and every active extension that is checked: by **its own manifest** (with the

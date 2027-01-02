@@ -285,9 +285,9 @@ class Systemupgrade extends \Exponential\Runnable\ModuleView
             $audit = \expUserAudit::settings();
             $on = array( 'exppasskey' => \expPasskeySettings::read()->enabled(), 'expuser_audit' => $audit['enabled'] );
         }
-        $names = array( 'exppasskey' => \ezpI18n::tr( 'design/admin/setup/systemupgrade', 'Passkeys' ),
-                        'expapikey' => \ezpI18n::tr( 'design/admin/setup/systemupgrade', 'API keys' ),
-                        'expuser_audit' => \ezpI18n::tr( 'design/admin/setup/systemupgrade', 'Security activity of the accounts' ) );
+        $names = array( 'exppasskey' => \ezpI18n::tr( 'design/admin/user/edit', 'Passkeys' ),
+                        'expapikey' => \ezpI18n::tr( 'design/admin/user/edit', 'API keys' ),
+                        'expuser_audit' => \ezpI18n::tr( 'design/admin/user/edit', 'Security activity' ) );
         $off = array();
         foreach ( $names as $table => $name )
         {
