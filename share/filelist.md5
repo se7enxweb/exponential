@@ -30,7 +30,7 @@ b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 3e983d02fb873a1fa039c190ec895f01  .github/workflows/odbc-platforms.yml
 00e3d027217dd3690fe04a0dd0bfcaf2  .github/workflows/performance.yml
-2d38363fc580b669ff000425f7bb4d39  .github/workflows/phpunit.yml
+36101071c2362df04b9ae99935bab289  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
@@ -47,7 +47,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 9ff38cefffec40709d074123161661a6  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
-bb6552b544051db9578b38bc6cc1519d  autoload/ezp_kernel.php
+349cce3bfd3e43af0d818bba9a0fdcf4  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-09e0b2c36db4d5d731280472e9fe8de5  doc/changelogs/6.0/6.0.15.md
+dfbb859242a8b09da7f62185a79144df  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9436,7 +9436,7 @@ d6e990cd38a2f63ea5ccb97e2d1cf564  doc/eng-us/guides/cloudflare/security.md
 fc6e2dffd1873aeecd103931a403f380  doc/eng-us/guides/cloudflare/storage-and-media.md
 3152cc284088510408225ad1cd3e2c20  doc/eng-us/guides/collected-information.md
 a94049905edd33b0e2e840ef24521023  doc/eng-us/guides/content-history.md
-802000a40c01fffba905196358d15ec9  doc/eng-us/guides/content-languages.md
+aaf0d6a2f83225fc8d716dcc29fedc54  doc/eng-us/guides/content-languages.md
 9d935a48c2378e8c3ac44f2fa582f788  doc/eng-us/guides/content-model-and-editing.md
 b771e77a312cac5ddfd45aeda70aeb6a  doc/eng-us/guides/contributing-to-expcomponents.md
 88a479f21678467c1dcda9c05032d0b3  doc/eng-us/guides/cronjobs.md
@@ -9620,9 +9620,9 @@ a654fb5699b48dc94e77a30171739d7a  doc/eng-us/guides/twig-templates.md
 ece15ec77c80cf6be557056386321c5a  doc/eng-us/guides/two-factor-login.md
 d3d05fbd49424c70b1e24d18c20d6225  doc/eng-us/guides/ui-switch-design.md
 601ae064ee2f4daf3ca688b1020c2062  doc/eng-us/guides/ui-switch-settings.md
-8133ce25b08fb262da4638ef7ba5f8ed  doc/eng-us/guides/upgrade-check.md
+30ff96f25bfc66d67c16e1a3e5c49f11  doc/eng-us/guides/upgrade-check.md
 dd4acb3114392fbaac07d6148d4af8c1  doc/eng-us/guides/upgrade-steps-for-extensions.md
-33d728feea59b872d0e12c6a368c0e4a  doc/eng-us/guides/upgrading-with-the-console.md
+accea4fe24abcab68fe5d26b0eecb275  doc/eng-us/guides/upgrading-with-the-console.md
 c5b4ed3d7bf3380b73802047e3d33f2f  doc/eng-us/guides/upgrading-with-xne.md
 03fcda8a0af29207801ae429755b279e  doc/eng-us/guides/upgrading.md
 8c83c286abed55c79cca43869a20860d  doc/eng-us/guides/url-maps.md
@@ -10935,7 +10935,7 @@ c5a551b215bec55a858288d4a11849ca  doc/eng-us/help/customers/value/features-custo
 d5394140aa0f893580a2e77c150e9120  doc/eng-us/help/customers/value/roi-example-assumptions.md
 9e3662b84c208fac88b0ad7dc439b659  doc/eng-us/help/customers/value/roi-worksheet.md
 d540ac722870544539a5c7f96833d41e  doc/eng-us/help/customers/what-you-own.md
-122e23905feb0b5ed1f64e11f1e7d76d  doc/eng-us/help/database-administrators/applying-the-6-0-15-database-update.md
+f96665deb808f0483f9dfdb3cca9a99f  doc/eng-us/help/database-administrators/applying-the-6-0-15-database-update.md
 3166fa5de6bcd9cb1c001b2a081eaf1f  doc/eng-us/help/database-administrators/backups-per-engine.md
 34ea4b80750aaacd74e8cdf4b4f35c60  doc/eng-us/help/database-administrators/character-sets-and-collations.md
 e3a7e6b926d370d8343a37a93311fe54  doc/eng-us/help/database-administrators/checking-the-schema-after-an-upgrade.md
@@ -15764,7 +15764,7 @@ a355f7d58618e87ad1c90728a99e26ab  doc/eng-us/install/01-introduction.md
 07aad3b63fb725e2ca3a48aa954e39f6  doc/eng-us/install/08-serving-the-site.md
 5fcae9a7ee153efb9700f4062f69cf7b  doc/eng-us/install/09-databases.md
 ef08584b9c815c40dcb7b26b0eef6587  doc/eng-us/install/10-after-installing.md
-35dca9ad17a830379fc810538f41727d  doc/eng-us/install/11-upgrading.md
+270b1ada874d26f94c92246eef6bf4d9  doc/eng-us/install/11-upgrading.md
 6f68131b32580cf7dfbe75091af365cf  doc/eng-us/install/12-troubleshooting.md
 311dc1363a91c90c78f4d57a63ee0ed2  doc/eng-us/install/13-security-hardening.md
 d0097e7e739ce1abd4accff44203ca5a  doc/eng-us/install/14-migrating-from-4x.md
@@ -16838,7 +16838,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-1445741a8725a3e5cf9b43d3da893195  doc/eng-us/translation-waves.md
+d1a3d47e2925181d3a800c9c5253ea0a  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -28506,7 +28506,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-746cda4b84c837f086d956ebbcdd252f  doc/ger-de/uebersetzungswellen.md
+6f49bd4a3367e8806ae3df9ccfe07636  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30500,6 +30500,7 @@ e2152b33becbb000f388e2a63ad67533  kernel/classes/expcontentdraftlist.php
 947bd8546c02912263a927e9a753e4c4  kernel/classes/expcontentfieldmarker.php
 733a38697416031fd1f08824e3cdc248  kernel/classes/expcontenthistorylist.php
 e26d285574db129a763c5b11e0fab8fd  kernel/classes/expcontenthostpreview.php
+cd82f2c9b83ac9a7512c94c35dcc966f  kernel/classes/expcontentlanguagecolumns.php
 89fae4685a14e56a5bb4864ad79606de  kernel/classes/expcontentlanguageleftovers.php
 6c86f2c4fd4ee0629ba3769828d531a6  kernel/classes/expcontentlanguageplaces.php
 5946c1c6352db106a6f7d4e25dc19e74  kernel/classes/expcontentlanguageset.php
@@ -30636,7 +30637,7 @@ faa32c5012edc5d2ba3ae4f76b9c2a7f  kernel/classes/ezcontentclassgroup.php
 5d510da75400be2c768aa05bee1b4456  kernel/classes/ezcontentclassnamelist.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
-56854d35a81645a65a0895c40a54197d  kernel/classes/ezcontentlanguage.php
+c9d61f1cc35449936ea2f9e18ffc4e85  kernel/classes/ezcontentlanguage.php
 94ab33f1fb0599dd70e26d03cec83a5a  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 c284a88314d3d368feadef66d2262bcc  kernel/classes/ezcontentobjectattribute.php
@@ -30945,7 +30946,7 @@ d84c285aa26a7f2b92781f450aabe991  kernel/classes/mailpreferences/expmailpreferen
 c98fcef51c957d1c64d795ff2da47c30  kernel/classes/mailpreferences/expmailsuppression.php
 4c4ff0da584de7f44811f740434175e1  kernel/classes/mailpreferences/expmailtoken.php
 3b3547c2957f4a2399506a6de05c5699  kernel/classes/migration/expmigration.php
-9b2ec0b24cbc14b24310b191ba9957c3  kernel/classes/migration/expmigrationadmin.php
+c067377700a0d2d701f442d460f2dbc6  kernel/classes/migration/expmigrationadmin.php
 b9a30a660ee03260ef169edd5dad58b4  kernel/classes/migration/expmigrationafterrun.php
 b75de4541231370ba77154e793029ea6  kernel/classes/migration/expmigrationcaption.php
 d168ada19575ab3502436a5f013ac64b  kernel/classes/migration/expmigrationcheck.php
@@ -30996,11 +30997,11 @@ aee5f9b1fae03f0d1b1b2d51a5b1e53d  kernel/classes/migration/expmigrationreposplit
 80226e73785fe47e2bcec9127827d36a  kernel/classes/migration/expmigrationrevertiblesteptype.php
 307ce1c734c3a73948eff84d8aca9234  kernel/classes/migration/expmigrationrollback.php
 5deed1b98e0553b5573d231ca2cf0469  kernel/classes/migration/expmigrationrunflow.php
-9363d6c67ef8de339f32c7ae80c3b1b7  kernel/classes/migration/expmigrationrunner.php
+7e42c5abea050aeaf62384b13bec8d36  kernel/classes/migration/expmigrationrunner.php
 60a6fb4fb10f51cecc19e4618c9c737c  kernel/classes/migration/expmigrationservice.php
 e825da0864c28f1f3a2732af922856ce  kernel/classes/migration/expmigrationsimulation.php
 8e0c70e5037268f53f61934374a194b2  kernel/classes/migration/expmigrationsql.php
-5069430b944a98ab670d2107edc456d5  kernel/classes/migration/expmigrationstatus.php
+e3e40697ea6c2f0258a38c99aacf3baa  kernel/classes/migration/expmigrationstatus.php
 d05524f8c24e32551068ba60373f70b7  kernel/classes/migration/expmigrationstatusmirror.php
 218c586df8db68cfbdba006f6cbc5fe7  kernel/classes/migration/expmigrationstepregistry.php
 248cdbd79b756973c79fce499b23813e  kernel/classes/migration/expmigrationstepschema.php
@@ -31271,6 +31272,7 @@ e68aa61be692ded315cec051b92d4216  kernel/classes/upgrade/steps/expupgradestephel
 a12f73e377039f5765628fb412d8e2b3  kernel/classes/upgrade/steps/expupgradestephelpcontenttables.php
 6b69ba968e372733f4e32fc05023679a  kernel/classes/upgrade/steps/expupgradestephelpreadpolicy.php
 832d78f572d009d0f94a5bc3f9a07fb0  kernel/classes/upgrade/steps/expupgradestepkerneltables.php
+992f7356942e61d37d0effd4fea109fc  kernel/classes/upgrade/steps/expupgradesteplanguagecolumns.php
 636a0578270c61cc1ad48e82db857280  kernel/classes/upgrade/steps/expupgradesteplibrariesinstall.php
 9a9fc2539b5b36ea0454c4fcfa2c660f  kernel/classes/upgrade/steps/expupgradesteplibrariesupdate.php
 3aac35c10fb1cd8cc89fc9998a6ca34c  kernel/classes/upgrade/steps/expupgradestepmailpreferencetables.php
@@ -31763,7 +31765,7 @@ f5c92e9dc61fe97e5f302939604dd8a1  kernel/private/classes/commands/expmigrationre
 7065e723ffc007b005ab0c90767e1eee  kernel/private/classes/commands/expmigrationreposplit.php
 48df57cde78e14c4101aab85b44cd541  kernel/private/classes/commands/expmigrationresume.php
 ffee252d09cba5ea9cd4072c553b500e  kernel/private/classes/commands/expmigrationrollback.php
-3229cc7a5ffaaaaf950f31ac0040adef  kernel/private/classes/commands/expmigrationstatus.php
+4ef100e22f6a85b622ba6a8b34b8c881  kernel/private/classes/commands/expmigrationstatus.php
 aa177500ded458547bf503e1b250615b  kernel/private/classes/commands/expneo4jimport.php
 a8aa3a0347453ae0a511f32d23b01147  kernel/private/classes/commands/expneptuneimport.php
 6f81ff966a7402045a3a66f6c14b6b3b  kernel/private/classes/commands/expoauthclient.php
@@ -31982,7 +31984,7 @@ c071fc9b6ec6853f0545de6a5fbc965e  kernel/private/classes/expcontentaccessreport.
 fa761a40fe7d41e91ba862bc49165f1b  kernel/private/classes/expcontentsecuritypolicy.php
 593e066cdddeeb429a9d16958b69be48  kernel/private/classes/expcontentsecuritypolicyreport.php
 99a7be417851b08224e1c53742d69089  kernel/private/classes/expfileconsistencyreport.php
-bc700a486222b794056eb604d48f012c  kernel/private/classes/expschemaconsistencyreport.php
+685cce213a66256895402e76413c5d82  kernel/private/classes/expschemaconsistencyreport.php
 8193b6b93699a60b0aa853393bbd9ec6  kernel/private/classes/ezautoloadgenerator.php
 d69b09c0ea95da2b2808b2fd709216e9  kernel/private/classes/ezcontentobjectstate.php
 28ac488ea02f6af81a8b81ae8f2cfb4f  kernel/private/classes/ezcontentobjectstategroup.php
@@ -32723,7 +32725,7 @@ f867022af48e3a4fd25cfe3e1dc0f332  kernel/sql/oracle/cluster_dfs_schema.sql
 29afd8df73eba555fd45c5094ddc396f  kernel/sql/oracle/cluster_dfs_schema_upgrade.sql
 1f160cf1375120d222db0f71f45ad2ea  kernel/sql/postgresql/cluster_dfs_schema.sql
 3476a249dab9f67fa94485ecf830ef20  kernel/sql/postgresql/cluster_dfs_schema_upgrade.sql
-5ba4dad3ffda95fe813ee3930b43c667  kernel/sql/postgresql/kernel_schema.sql
+559530f274fb4c159b27d35bd7ed58aa  kernel/sql/postgresql/kernel_schema.sql
 6282ae4bda1726832a6d91216c8cfda5  kernel/sql/postgresql/sequence.sql.template
 ec0241cd4a59c412fb10fa8bbe4d3a17  kernel/sql/postgresql/setval.sql
 5c9d5cac680c60494aeaf6a45c72979a  kernel/sql/sqlite/cleandata.sql
@@ -32887,10 +32889,10 @@ a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 0a39f5022a1eeb4b9b85493a346fd089  lib/ezdbschema/classes/expmongoschema.php
 f523c567ac0aa2e12b3d911dcb49ec4d  lib/ezdbschema/classes/ezdbschema.php
 0464e128dd16fb574515a050d7e8cb7b  lib/ezdbschema/classes/ezdbschemachecker.php
-a6768e53e3e41a49527808cd78ddf1cc  lib/ezdbschema/classes/ezdbschemainterface.php
+450109130d69f7b032e48f411dc6d75b  lib/ezdbschema/classes/ezdbschemainterface.php
 431c44fadd89d4faf8d94951ba9f7dc4  lib/ezdbschema/classes/ezlintschema.php
-4310147c9b532847b95c5b8021be4738  lib/ezdbschema/classes/ezmysqlschema.php
-3d29dbd9929a43fb5519e0ca042af701  lib/ezdbschema/classes/ezpgsqlschema.php
+13487f6836409d96131f7c4909c18e31  lib/ezdbschema/classes/ezmysqlschema.php
+f06e937155fc883ad6b5a01d3f4fb958  lib/ezdbschema/classes/ezpgsqlschema.php
 345dc65e5e2e6e283e7d1bd9a0180a66  lib/ezdbschema/classes/ezsqliteschema.php
 d7126b3acb82bb59c2a37e362deb2e6d  lib/ezdiff/classes/ezdiff.php
 b4ee49ddeef44648695d632cf71f4deb  lib/ezdiff/classes/ezdiffcontainerobject.php
@@ -33595,7 +33597,7 @@ af0b62d748bba41c371d96991d3aea96  settings/transfer.ini
 c80250dec48448bcda0865588dfc740c  settings/twig.ini
 074de6a07b41cfcc25307f4e9156daa6  settings/uiswitch.ini
 f23fe66b3019c3e623ade3854c3af1c5  settings/units.ini
-1692d239b3a4a49f8fdb994dc96df249  settings/upgrade.ini
+afebba9f2b09faba687fad4b56aacb37  settings/upgrade.ini
 a053b7b38c86a24626be0de5c4370c9c  settings/upload.ini
 b58259ca53a7959be923b217f8670dbb  settings/velocity.ini
 99ba14e3ae84b81321aa9670447764e8  settings/viewcache.ini
@@ -35663,6 +35665,7 @@ be60639f26f353c955a39d9763a1c2ff  tests/tests/kernel/classes/contentmodel/eZSeri
 19a30f92736194bde0d40da7f4330e4c  tests/tests/kernel/classes/contentmodel/eZTemplateRoleOperatorLiveTest.php
 0c3e5eb5563703f81e0f593edf4319df  tests/tests/kernel/classes/contentmodel/eZUserAndRoleLiveTest.php
 d1fd31ebf186e12f466dde0b52e7a965  tests/tests/kernel/classes/contentmodel/expContentLanguageAllPlacesTest.php
+b58c2f1984a640669f59e83aa7628da1  tests/tests/kernel/classes/contentmodel/expContentLanguageColumnsTest.php
 a779a6b92dc65ba6edec4a53ba204dbb  tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesConcurrencyTest.php
 ec3e1d85305f71e738fb8bbdbaf2623a  tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesTest.php
 eb2c636e280d79b5d62f0e8d7921dddd  tests/tests/kernel/classes/contentmodel/expContentModelLiveTestCase.php
@@ -36260,7 +36263,7 @@ efbeb2e20c795fccf6e39dbc913b4380  tests/tests/kernel/classes/migration/expMigrat
 2e4981c9e6ebdf7a2a2fb0c5cbedb4cd  tests/tests/kernel/classes/migration/expMigrationUpgradeSourceEngineChecks.php
 19fa6af6a73533f1f9ccb6316249a8d5  tests/tests/kernel/classes/migration/expMigrationUpgradeSourceFakes.php
 1548f15d7bb28e0a802e7d88a1787a4e  tests/tests/kernel/classes/migration/expMigrationUpgradeSourceSqliteTest.php
-214458edc7ffd276054534e6e05af1d4  tests/tests/kernel/classes/migration/expMigrationUpgradeSourceTest.php
+9bc37f832c61e4d341243822e808ab23  tests/tests/kernel/classes/migration/expMigrationUpgradeSourceTest.php
 7f6bdf2282e5a4948e7bac2c751b8546  tests/tests/kernel/classes/migration/expMigrationYamlDatabaseTest.php
 cf078739f8b8e21a19198d11238bdb4f  tests/tests/kernel/classes/migration/expMigrationYamlEngineChecks.php
 af8de62e1d55af1d523dd8b32281ef42  tests/tests/kernel/classes/migration/expMigrationYamlFakes.php
@@ -36542,7 +36545,7 @@ eefb436cccaf9cc200f8f516ac01e954  tests/tests/kernel/classes/uiswitch/expUISwitc
 a3c76d93104f3029db64d37470e30d9c  tests/tests/kernel/classes/uiswitch/expUISwitchTest.php
 dcf9f5f48075276b6b606c7f0b333719  tests/tests/kernel/classes/uiswitch/expUISwitchTestLanguageTest.php
 578f0c2da4dad48ad498d304d3bfab2b  tests/tests/kernel/classes/updatesql/CheckDbFilesVersionListTest.php
-4f63012283059b07ee106f9a84065188  tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php
+d6459a8bb9cde2bc4ef59ffa9df04a01  tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php
 b443457ea0c55aff9252b4c47b1614a1  tests/tests/kernel/classes/updatesql/PasswordHashWideningUpdateSqlTest.php
 a01f576a2ee091dcf9b068c9296a5ba8  tests/tests/kernel/classes/updatesql/PostgreSQLSequenceFilesTest.php
 b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPathSchemaUpdateSqlTest.php
@@ -36838,7 +36841,7 @@ ba4dfa6a14d94304964afcad7e4575f3  tests/tests/kernel/private/classes/commands/ez
 b14a3390e5865fd70028766364fc04f4  tests/tests/kernel/private/classes/expContentSecurityPolicyReportTest.php
 2d31949c78089167ba3f33c9b1ee28c9  tests/tests/kernel/private/classes/expContentSecurityPolicyTest.php
 29e334a0659c3412b930b8fe397e7262  tests/tests/kernel/private/classes/expGraphQLTokenViewTest.php
-ce4e4ada77b07e64e14b71400181000e  tests/tests/kernel/private/classes/expUpgradeCheckReportsTest.php
+34c386136a951a19fbe608b953177070  tests/tests/kernel/private/classes/expUpgradeCheckReportsTest.php
 e2078f63934a70739932ee9998291908  tests/tests/kernel/private/classes/ezpExtensionInfoTest.php
 45b0e1499c6a0b32c91b3b6ce3660000  tests/tests/kernel/private/classes/ezpFormTokenRefusalTest.php
 21170cd5a75329e7a5f736a9a674160d  tests/tests/kernel/private/classes/ezpKernelResultAndEventTest.php
@@ -37153,6 +37156,7 @@ e7c428ffa18e115fd9afa3ac417d175c  tests/tests/lib/ezdb/eZSQLite3MirrorTest.php
 4fa559a034caccc32eb71ed6c1b64e78  tests/tests/lib/ezdb/eZSQLite3SerialIDTest.php
 93485baf21fa525ff5ac425c1ab7170d  tests/tests/lib/ezdb/eZSQLite3ShippedSchemaTest.php
 2492b7c27b4784ae78428d51f88fabf8  tests/tests/lib/ezdb/eZSQLite3TransactionWaitTest.php
+5b2e28a0160cfffdf0505b2d6d7d7f86  tests/tests/lib/ezdb/expContentLanguageColumnsLiveTest.php
 68a90671d4a37ecb96197d545a02ed5a  tests/tests/lib/ezdb/expDBDriverCloseAndForkTest.php
 233e848c1a0a34a06d03a915dc725736  tests/tests/lib/ezdb/expDBInListTest.php
 15c15d050b44398a2261b221c2ec2c71  tests/tests/lib/ezdb/expMongoDBInsertSelectPlanTest.php
@@ -37246,7 +37250,7 @@ eeb545192c7f69066c2cdeac837cb446  tests/tests/lib/ezdb/pgwire/live/expSpannerPGL
 2212f9b4a6e60a5b36d1b22fb6d8b9a4  tests/tests/lib/ezdb/pgwire/live/expYugabyteDBDFSClusterLiveTest.php
 fd58ef74a16748ba1db297409bfbba14  tests/tests/lib/ezdb/pgwire/live/expYugabyteDBLiveTest.php
 f40f3832378c387d480f1c50678e6c9b  tests/tests/lib/ezdb/suite.php
-deeb7754c39ccd4d81eff5872974987e  tests/tests/lib/ezdbschema/eZDbSchemaGenerationTest.php
+1b60a6cb9b91d665300d5ef217b0d750  tests/tests/lib/ezdbschema/eZDbSchemaGenerationTest.php
 2fa0feb87e200ba1987cfbeae789e037  tests/tests/lib/ezdbschema/expClassAttributeTextLengthTest.php
 ee224aafb1dfe0a05eea085f3dbedd29  tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php
 bf56cd696b1c3561ffb9158f765ac630  tests/tests/lib/ezdbschema/expInsertSchemaDataOnlyTest.php
@@ -37648,7 +37652,7 @@ a61043bda3eb3efaf8eaffbf565f08a2  update/database/mysql/5.1/dbupdate-5.0.0-to-5.
 7321a019827e7ce24573ae8826624b81  update/database/mysql/5.4/dbupdate-5.3.0-to-5.4.0.sql
 7680457ef9ecafd8fe9a146626d2d8a5  update/database/mysql/5.4/dbupdate-cluster-5.3.0-to-5.4.0.sql
 43c32f318d8ec6354ab033b790353089  update/database/mysql/6.0/dbupdate-5.4.0-6.0.0.sql
-dd602e38d757ebe24df8e3827c900cdc  update/database/mysql/6.0/dbupdate-6.0.0-6.0.15.sql
+161ebaf2c48933183a07326109c4109b  update/database/mysql/6.0/dbupdate-6.0.0-6.0.15.sql
 3806e9ec4c551f214c5e0f86f860b64f  update/database/mysql/6.12/dbupdate-5.4.0-to-6.12.0.sql
 bb0ce89d1c76bb76695febd06a28ca46  update/database/mysql/7.3/dbupdate-7.2.0-to-7.3.0.sql
 30a23dcc574e39f354b36f05f5bf0f94  update/database/postgresql/4.0/dbupdate-3.10.0-to-4.0.0.sql
@@ -37707,7 +37711,7 @@ f196d3eba4d08d12080638cb99775ce9  update/database/postgresql/5.0/unstable/dbupda
 0a900e1a2ac54e8f4846de13cd7d1f30  update/database/postgresql/5.3/dbupdate-5.2.0-to-5.3.0.sql
 ab1512294f4ace4ea923fcf1d330aca5  update/database/postgresql/5.4/dbupdate-5.3.0-to-5.4.0.sql
 4cc9de0f1e3d43a26058cd19bf3108bb  update/database/postgresql/6.0/dbupdate-5.4-to-6.0.sql
-2c84c404ac6fc7cc252bfcd0ed50c4de  update/database/postgresql/6.0/dbupdate-6.0.0-6.0.15.sql
+4c8a08248f2a57dceaf5ee3fa42bf830  update/database/postgresql/6.0/dbupdate-6.0.0-6.0.15.sql
 313e455d9c0200725889659590a92293  update/database/postgresql/6.12/dbupdate-5.4.0-to-6.12.0.sql
 35a6d893420f38ab6f24bf95a93484a9  update/database/postgresql/7.2/dbupdate-6.13.0-to-7.2.0.sql
 df0a9f5046cb6496859e5d8a2769d085  update/database/postgresql/7.3/dbupdate-7.2.0-to-7.3.0.sql
