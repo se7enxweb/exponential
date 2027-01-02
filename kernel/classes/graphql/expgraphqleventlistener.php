@@ -428,6 +428,17 @@ class expGraphQLEventListener
     }
 
     /**
+     * The autoloads of the extensions are generated. As long as they are not, there is no installation yet, and the
+     * Platform gives Exponential no settings of a database: those in the files are the ones Exponential ships with.
+     *
+     * @return bool
+     */
+    protected static function isInstalled()
+    {
+        return file_exists( dirname( __DIR__, 3 ) . '/var/autoload/ezp_extension.php' );
+    }
+
+    /**
      * What an event says about its content, read from the database at the end of the request (or, for a removal,
      * when it is noted): class, section, owner, name, languages, nodes, parents, paths, states.
      *
@@ -440,7 +451,9 @@ class expGraphQLEventListener
         $who = array( 'userId' => 0, 'siteaccess' => '' );
         try
         {
-            $who['userId'] = class_exists( 'eZUser' ) ? (int)eZUser::currentUserID() : 0;
+            // the Platform clears the caches while its packages are installed: nobody is signed in, and no database is set
+            if ( $data['event'] !== expGraphQLEvents::CLEAR || static::isInstalled() )
+                $who['userId'] = class_exists( 'eZUser' ) ? (int)eZUser::currentUserID() : 0;
             $who['siteaccess'] = class_exists( 'expGraphQL' ) ? expGraphQL::currentSiteAccess() : '';
         }
         catch ( Throwable $e )
