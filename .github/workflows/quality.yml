@@ -66,6 +66,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Changed range
         id: range
         run: |
@@ -197,6 +202,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Cache development tools
         uses: actions/cache@v6
         with:
@@ -263,6 +273,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: Cache development tools
         uses: actions/cache@v6
         with:
@@ -316,6 +331,11 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mysqli, pdo_sqlite, sqlite3, zip
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: PHP 8.0 syntax of every PHP file (enums, readonly, never, new in initializers, ... are refused)
         run: make lint80-all PHP80=php
@@ -376,6 +396,11 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
       - name: PHP 7.4 syntax of every PHP file (union types, nullsafe, match, named arguments, ... are refused)
         run: make lint74-all PHP74=php
 
@@ -429,6 +454,11 @@ jobs:
           ini-values: error_reporting=-1, display_errors=stderr
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: PHP 8.6 syntax of every PHP file (a deprecated name such as a function called readonly is reported too)
         run: |

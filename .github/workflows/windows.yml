@@ -79,6 +79,21 @@ jobs:
           coverage: none
           tools: composer:v2
 
+      - name: The security check of Composer stays on
+        shell: bash
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
+      - name: The next steps have the security check on
+        # in PowerShell, the shell of the job: what the step above wrote has to be there, too
+        shell: pwsh
+        run: |
+          if ($env:COMPOSER_NO_AUDIT -ne '0') {
+            Write-Output "::error::COMPOSER_NO_AUDIT is '$env:COMPOSER_NO_AUDIT', so Composer leaves out its security check"
+            exit 1
+          }
+
       - name: Install dependencies
         shell: bash
         run: |
@@ -285,6 +300,21 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, sockets, pdo, pdo_odbc, odbc, pdo_sqlite, sqlite3, zip
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        shell: bash
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
+      - name: The next steps have the security check on
+        # in PowerShell, the shell of the job: what the step above wrote has to be there, too
+        shell: pwsh
+        run: |
+          if ($env:COMPOSER_NO_AUDIT -ne '0') {
+            Write-Output "::error::COMPOSER_NO_AUDIT is '$env:COMPOSER_NO_AUDIT', so Composer leaves out its security check"
+            exit 1
+          }
 
       # LocalDB and Microsoft's ODBC driver come with the runner image: the newest driver it has is the one tested.
       # Some runner VMs have a system disk whose physical sector size is 8 KB (measured: PhysicalBytesPerSector 8192 on
@@ -497,6 +527,21 @@ jobs:
           extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, zlib, pdo_sqlite, sqlite3, zip
           coverage: none
           ini-values: date.timezone=UTC, memory_limit=1G
+
+      - name: The security check of Composer stays on
+        shell: bash
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
+
+      - name: The next steps have the security check on
+        # in PowerShell, the shell of the job: what the step above wrote has to be there, too
+        shell: pwsh
+        run: |
+          if ($env:COMPOSER_NO_AUDIT -ne '0') {
+            Write-Output "::error::COMPOSER_NO_AUDIT is '$env:COMPOSER_NO_AUDIT', so Composer leaves out its security check"
+            exit 1
+          }
 
       - name: composer.phar for the installs
         shell: pwsh

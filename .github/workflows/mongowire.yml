@@ -32,6 +32,7 @@ env:
   # Installs and upgrades in CI are our own test runs: their reports to install.exponential.earth
   # are counted as internal, never in the public figures.
   EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
+  COMPOSER_ROOT_VERSION: dev-main
   CI_COMPOSER_FILE: composer.ci-mongowire.json
 
 jobs:
@@ -87,6 +88,11 @@ jobs:
           ini-values: memory_limit=1G
           coverage: none
           tools: composer:v2
+
+      - name: The security check of Composer stays on
+        run: |
+          # setup-php switches it off
+          echo COMPOSER_NO_AUDIT=0 >> "$GITHUB_ENV"
 
       - name: Install dependencies (with mongodb/mongodb)
         run: |
