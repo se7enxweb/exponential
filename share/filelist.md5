@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-61e45721712d8a0a476da90ed220ab15  doc/changelogs/6.0/6.0.15.md
+e6e99b04ced6ee46f36b7b49669f7572  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9531,7 +9531,7 @@ e7789680bbe704595ff5a67d1353d0fd  doc/eng-us/guides/migrations.md
 6477c61a852fd6926117dee78d9defb4  doc/eng-us/guides/moving-caches-out-of-the-dfs-cluster-into-valkey.md
 c16f7bb9ba5be0218ef063840c48580c  doc/eng-us/guides/notifications-administrator.md
 4b2e10355b9cc27306b9e84fe619b288  doc/eng-us/guides/notifications-developer.md
-ddbe1a76e85453bb67b54a60ac50b4c3  doc/eng-us/guides/object-states.md
+7d2d645d8095f09dcb18d607ffe1ff64  doc/eng-us/guides/object-states.md
 aa0eaa682c2b49c6fbbc9e3dd817f5b6  doc/eng-us/guides/operating-a-site.md
 9616c17f692d708958fb6bd0d01041f3  doc/eng-us/guides/packages.md
 d09e65d17a04039d2ca586466614ff6a  doc/eng-us/guides/page-anchors-backport.md
@@ -16838,7 +16838,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-4c7103fb706b04c4b505e427b4fe6bdf  doc/eng-us/translation-waves.md
+e0391752ab8866223e8630f2ec164dd7  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -28506,7 +28506,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-cd4d13811252b4fa6d5de36dc0620800  doc/ger-de/uebersetzungswellen.md
+69471a98b3ffe857bffc3c03684cd758  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30292,7 +30292,7 @@ dca63696f6279b3c4056f72e6ef5ec24  kernel/classes/cloudnosql/expdynamodbreader.ph
 813cd84cfe9535a5097d84589257b662  kernel/classes/cloudnosql/expfirestorereader.php
 6a56313df542118e0c8daac7867d75da  kernel/classes/cloudnosql/expgoogleauth.php
 2a7cda0fa245290702db44efc40dc3ec  kernel/classes/cluster/expclusters3tools.php
-25c49a0737b69d3dd8d9c3edf6cc112a  kernel/classes/cluster/expclustersetup.php
+ed2c8bd5dfd9788cd85d2f78b48a9b3f  kernel/classes/cluster/expclustersetup.php
 6b7db9abd89a682ec3b07f4d40e464a2  kernel/classes/clusterfilehandlers/dbbackends/mysqlbackenderror.php
 baca712b41e28d928f6ae077cb1d88ff  kernel/classes/clusterfilehandlers/ezfsfilehandler.php
 55e9b950eeff71f4f9c34985a18fdbae  kernel/classes/collaborationhandlers/ezapprove/ezapprovecollaborationhandler.php
@@ -30568,7 +30568,7 @@ dd5300d027422ab106abc5e497e7e143  kernel/classes/exppreloadhistory.php
 e48feb590395b53bcc6b7312bf11f3bd  kernel/classes/exppreloadjob.php
 ef06559f449cd7ac6647772a73e61a38  kernel/classes/exppreloadlock.php
 42c683040d2718976e98088a7c7021c6  kernel/classes/expprocesstools.php
-e045f72cc4f2b7babe58a9501f5bc6e6  kernel/classes/expreviewhold.php
+d2553462dacf4258f95386564da8e706  kernel/classes/expreviewhold.php
 f9c3a2f76b2cdf5e438c789b896f715b  kernel/classes/expreviewholdauto.php
 afb2513e75fc4aac5845415fcb286b09  kernel/classes/expscriptstatus.php
 e2c41f36607bd2e2fb2067c9cab90bee  kernel/classes/expsearchalert.php
@@ -30638,7 +30638,7 @@ faa32c5012edc5d2ba3ae4f76b9c2a7f  kernel/classes/ezcontentclassgroup.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
 c9d61f1cc35449936ea2f9e18ffc4e85  kernel/classes/ezcontentlanguage.php
-94ab33f1fb0599dd70e26d03cec83a5a  kernel/classes/ezcontentobject.php
+80106db6262a0b39022bfc4adff9c603  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 c284a88314d3d368feadef66d2262bcc  kernel/classes/ezcontentobjectattribute.php
 5952412606856c73114b64187e87c938  kernel/classes/ezcontentobjectedithandler.php
@@ -31986,7 +31986,7 @@ fa761a40fe7d41e91ba862bc49165f1b  kernel/private/classes/expcontentsecuritypolic
 99a7be417851b08224e1c53742d69089  kernel/private/classes/expfileconsistencyreport.php
 685cce213a66256895402e76413c5d82  kernel/private/classes/expschemaconsistencyreport.php
 8193b6b93699a60b0aa853393bbd9ec6  kernel/private/classes/ezautoloadgenerator.php
-d69b09c0ea95da2b2808b2fd709216e9  kernel/private/classes/ezcontentobjectstate.php
+9367c80e0796d6f55d189cf8638d3245  kernel/private/classes/ezcontentobjectstate.php
 28ac488ea02f6af81a8b81ae8f2cfb4f  kernel/private/classes/ezcontentobjectstategroup.php
 50935fc2c64f81773c0c96aff36bc07f  kernel/private/classes/ezcontentobjectstategrouplanguage.php
 ccc84975f4e6d518ce40785da1f20065  kernel/private/classes/ezcontentobjectstatelanguage.php
@@ -32840,7 +32840,7 @@ c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
 9dd757e69f13e13c3ae45e2d352009ab  lib/ezdb/classes/expmonetdbdb.php
 8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
-fc51a0f72abbfe58ff590c9c2f2b42f0  lib/ezdb/classes/expmongodb.php
+961896eebb56175052fafb8dc76b4615  lib/ezdb/classes/expmongodb.php
 464cba8b0a50fd4cd174fc9985af680f  lib/ezdb/classes/expmongodbtransaction.php
 f89e2bfa3b02fde8591c4e920bf687dc  lib/ezdb/classes/expmongodbtransactioncollection.php
 8c5246860e977e95a860fed4fb822304  lib/ezdb/classes/expmongodbtransactionexception.php
@@ -35670,9 +35670,10 @@ b58c2f1984a640669f59e83aa7628da1  tests/tests/kernel/classes/contentmodel/expCon
 a779a6b92dc65ba6edec4a53ba204dbb  tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesConcurrencyTest.php
 ec3e1d85305f71e738fb8bbdbaf2623a  tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesTest.php
 eb2c636e280d79b5d62f0e8d7921dddd  tests/tests/kernel/classes/contentmodel/expContentModelLiveTestCase.php
-eff3902a9073ebc644adcd2c645bb641  tests/tests/kernel/classes/contentmodel/expContentStatementCountTest.php
+d9b86e13814e25f15d124c00c5d57b99  tests/tests/kernel/classes/contentmodel/expContentStatementCountTest.php
 7379755b5ceed9173189892d598c0431  tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
 5e68de039a57bf7790edef480e7ccc76  tests/tests/kernel/classes/contentmodel/expExtraLanguageTest.php
+29700e903a8243b13e60efcbee26163c  tests/tests/kernel/classes/contentmodel/expObjectDefaultStatesTest.php
 20da71c3789f4db58851f8f2b2a4e646  tests/tests/kernel/classes/contentmodel/expObjectStateEventsTest.php
 372a2eb65f2010567dbbf38e50747490  tests/tests/kernel/classes/contentmodel/expWorkflowEventLanguagesTest.php
 6ba680976350a64ba0a28e6d735dbc03  tests/tests/kernel/classes/contentmodel/fixtures/language_test_database.php
@@ -35928,7 +35929,7 @@ cc38909f3dcddfe21cef1e8d241e1fa9  tests/tests/kernel/classes/expPlatformChangesD
 7fca8794d5d0b2c32d1669e58a28f293  tests/tests/kernel/classes/expRemoveSubtreeMultiLocationTest.php
 c0b83a4f6e6aed79404e74c324e393e8  tests/tests/kernel/classes/expReverseRelationCheckTest.php
 758d281f066a213b78eacb9c8b1cd245  tests/tests/kernel/classes/expReviewHoldAutoTest.php
-2cdad2b77895d6285283bda5e09b7a4f  tests/tests/kernel/classes/expReviewHoldTest.php
+23b7382439cd2451f24782961c42fede  tests/tests/kernel/classes/expReviewHoldTest.php
 7e485406ca38633d40837524f7f354a3  tests/tests/kernel/classes/expRoleGrantCheckTest.php
 53576eff40f40bd840cffd77af2c4ab0  tests/tests/kernel/classes/expRolePageAffectedTest.php
 fa7a663e1189dcd71ca885edfa9acb48  tests/tests/kernel/classes/expRolePagesTest.php
@@ -37211,9 +37212,9 @@ ffb2e96684d7f3e0f4fb2a262d6ccb38  tests/tests/lib/ezdb/mongodb/expMongoDBEscapeS
 5653ca7f0fab780a9b6a48dd07b1d3f7  tests/tests/lib/ezdb/mongodb/expMongoDBIntegrationTest.php
 8483777e1358d8a3d1ff6629d9889569  tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php
 3001c4a1322421c10a7d112f59a4aa7c  tests/tests/lib/ezdb/mongodb/expMongoDBLongStatementLiveTest.php
-a1fce34c3959053290bc84725c9e825e  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
+d34d24ee62152d3358f31ebf6a8c00e2  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
 7240d36c24b96e95237aa1ed28c1e06c  tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php
-c7babc01f0927c6db070b771384107d8  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php
+9614bc170bc5920b2667c36004479c4e  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php
 6b3a90e0b09ecf4eb8e15a9d4153626e  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionRulesTest.php
 09ce521967346d0e15fe255830c96519  tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php
 f763a9d955dc6a62b3fe4a002bd63855  tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php
