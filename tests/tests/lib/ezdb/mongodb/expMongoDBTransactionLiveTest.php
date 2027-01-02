@@ -13,6 +13,7 @@
  *  TX-L9  a transaction the server ended for its age is made again
  *  TX-L10 several savers at once lose nothing
  *  TX-L12 a row inserted and changed in one transaction is not taken for a change of someone else when it is repeated
+ *  TX-L13 the _id of a new document does not depend on the host name and the process id
  *  TX-L11 a standalone server works as before and says that it has no transactions
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string); all but TX-L11 a replica set (one member is
@@ -376,5 +377,26 @@ class expMongoDBTransactionLiveTest extends PHPUnit\Framework\TestCase
         $this->db->insert( 'exp_tx_a', array( 'id' => 2, 'name' => 'y' ) );
         $this->assertTrue( $this->db->rollback() );
         $this->assertCount( 2, $this->stored( 'exp_tx_a' ) );
+    }
+
+    // TX-L13: within one process, the ids of the driver differ only in their last three bytes
+    public function testNewDocumentsGetAnIDOfTheirOwn()
+    {
+        $this->db->query( "INSERT INTO ezsite_data ( name, value ) VALUES ( 'one', '1' )" );
+        $this->db->query( "INSERT INTO ezsite_data ( name, value ) VALUES ( 'two', '2' ), ( 'three', '3' )" );
+        $this->assertTrue( $this->db->insert( 'ezsite_data', array( 'name' => 'four', 'value' => '4' ) ) );
+        $this->db->begin();
+        $this->db->query( "INSERT INTO ezsite_data ( name, value ) VALUES ( 'five', '5' )" );
+        $this->db->commit();
+
+        $middle = array();
+        foreach ( $this->db->getClient()->selectCollection( $this->database, 'ezsite_data' )->find() as $document )
+        {
+            $this->assertInstanceOf( MongoDB\BSON\ObjectId::class, $document['_id'] );
+            $this->assertEqualsWithDelta( time(), $document['_id']->getTimestamp(), 60 );
+            $middle[] = substr( (string)$document['_id'], 8, 10 );
+        }
+        $this->assertCount( 5, $middle );
+        $this->assertSame( $middle, array_values( array_unique( $middle ) ) );
     }
 }

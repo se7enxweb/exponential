@@ -262,6 +262,18 @@ class expMongoDBTransaction
     }
 
     /**
+     * A new _id. The driver makes its ids from the host name, the process id and the time: two containers with the same
+     * host name and the same process ids can get the same one, and the server refuses the second document. So the part
+     * after the seconds is random here.
+     *
+     * @return MongoDB\BSON\ObjectId
+     */
+    public static function newDocumentID()
+    {
+        return new MongoDB\BSON\ObjectId( sprintf( '%08x', time() & 0xFFFFFFFF ) . bin2hex( random_bytes( 8 ) ) );
+    }
+
+    /**
      * The arguments of a write with the _id of the documents it inserts. Without it every repetition would insert them under
      * a new _id, and the rows this transaction inserted and changed would look changed by someone else.
      *
@@ -274,9 +286,9 @@ class expMongoDBTransaction
         $identified = function ( $document )
         {
             if ( is_array( $document ) && !array_key_exists( '_id', $document ) )
-                return array( '_id' => new MongoDB\BSON\ObjectId() ) + $document;
+                return array( '_id' => self::newDocumentID() ) + $document;
             if ( $document instanceof ArrayObject && !$document->offsetExists( '_id' ) )
-                $document['_id'] = new MongoDB\BSON\ObjectId();
+                $document['_id'] = self::newDocumentID();
             return $document;
         };
         if ( $method === 'insertOne' )
@@ -285,7 +297,7 @@ class expMongoDBTransaction
             $arguments[0] = array_map( $identified, $arguments[0] );
         elseif ( strncmp( $method, 'update', 6 ) === 0 && !empty( $arguments[2]['upsert'] )
                  && !isset( $arguments[0]['_id'] ) && !isset( $arguments[1]['$setOnInsert']['_id'] ) )
-            $arguments[1]['$setOnInsert']['_id'] = new MongoDB\BSON\ObjectId();
+            $arguments[1]['$setOnInsert']['_id'] = self::newDocumentID();
         return $arguments;
     }
 
