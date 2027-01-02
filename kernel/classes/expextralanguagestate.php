@@ -125,9 +125,7 @@ class expExtraLanguageState
             }
             else
             {
-                $dialect = strtr( preg_replace( '/^pdo_/', '', $db->databaseName() ), array( 'pgsql' => 'postgresql', 'oci' => 'oracle', 'sqlsrv' => 'sqlserver' ) );
-                // a driver without a dialect of its own understands the forms of MySQL
-                $now = expDBSQLHelpers::unixTimestamp( in_array( $dialect, expDBSQLHelpers::DIALECTS, true ) ? $dialect : 'mysql' );
+                $now = expDBSQLHelpers::unixTimestamp( expDBSQLHelpers::dialectOf( $db ) );
                 $rows = $db->arrayQuery( "SELECT $now AS database_time FROM ezsite_data WHERE name = '" . $db->escapeString( self::NAME ) . "'", array(), eZDBInterface::SERVER_MASTER );
                 $time = is_array( $rows ) && $rows ? reset( $rows[0] ) : false;
             }

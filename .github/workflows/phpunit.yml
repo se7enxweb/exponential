@@ -946,7 +946,7 @@ jobs:
           EXP_TEST_SQLSERVER_LAYER: ${{ matrix.layer }}
         run: |
           php vendor/bin/phpunit --colors=always --testsuite sqlserver
-          php vendor/bin/phpunit --colors=always --testsuite sqlserver-live
+          php vendor/bin/phpunit --colors=always --testdox --testsuite sqlserver-live
 
       # The kernel's DFS cluster backend on SQL Server (expDFSFileHandlerSQLServerBackend) and its gateway: the parity
       # checks every backend passes, in a database of their own (exp_dfs_test), and the DB-less unit test. The two

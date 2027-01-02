@@ -983,6 +983,68 @@ class expSQLServerLiveTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '7', $this->value( 'SELECT ' . $this->db->bitOr( 5, 3 ) ) );
     }
 
+    public function testBitOperatorsWithTheMasksOfManyLanguages()
+    {
+        $t = $this->table( 'id INT NOT NULL, m BIGINT NOT NULL, c NVARCHAR(10) NOT NULL' );
+        $this->assertTrue( $this->db->query( "INSERT INTO $t ( id, m, c ) VALUES ( 1, 4611686018427387905, 'x' ), ( 2, 2147483648, 'y' ), ( 3, 2, 'z' )" ) );
+        $this->assertSame( '1', $this->value( "SELECT id FROM $t WHERE m & 4611686018427387904 > 0" ) );
+        $this->assertSame( '2', $this->value( "SELECT id FROM $t WHERE m & 2147483648 > 0" ) );
+        $this->assertSame( '3', $this->value( "SELECT COUNT(*) AS n FROM $t WHERE m & 9223372036854775807 > 0" ) );
+        $this->assertSame( '1', $this->value( "SELECT ( m - 4611686018427387904 ) & 1 AS v FROM $t WHERE id = 1 AND c = 'x'" ) );
+    }
+
+    // SQL Server 2017 and 2019 have no << and >>
+    public function testContentIsReadInItsLanguageOfTheHighestPriority()
+    {
+        $high = 1 << 40;
+        $t = $this->table( 'id INT NOT NULL, language_id BIGINT NOT NULL, language_mask BIGINT NOT NULL' );
+        $this->assertTrue( $this->db->query( "INSERT INTO $t VALUES ( 1, 2, 6 ), ( 1, 4, 6 ), ( 2, 2, " . ( $high | 2 ) . " ), ( 2, $high, " . ( $high | 2 ) . " ),
+                                              ( 3, 2, 2 ), ( 4, 8, 8 ), ( 5, 2, 10 ), ( 5, 8, 10 )" ) );
+        $globals = array( 'eZContentLanguageList', 'eZContentLanguagePrioritizedLanguages', 'eZContentLanguagePrioritizedLanguagesSet', 'eZContentLanguagePrioritizedLanguagesStack' );
+        $saved = array_intersect_key( $GLOBALS, array_flip( $globals ) );
+        $instance = eZDB::hasInstance() ? eZDB::instance() : null;
+        try
+        {
+            eZDB::setInstance( $this->db );
+            $GLOBALS['eZContentLanguageList'] = array();
+            foreach ( array( 2 => 'eng-GB', 4 => 'ger-DE', 8 => 'fre-FR', $high => 'nor-NO' ) as $id => $locale )
+                $GLOBALS['eZContentLanguageList'][$id] = new eZContentLanguage( array( 'id' => $id, 'locale' => $locale, 'name' => $locale, 'disabled' => 0 ) );
+            eZContentLanguage::setPrioritizedLanguages( array( 'ger-DE', 'nor-NO', 'eng-GB' ) );
+            $rows = $this->db->arrayQuery( "SELECT id, language_id FROM $t WHERE " . eZContentLanguage::languagesSQLFilter( $t ) . ' AND ' . eZContentLanguage::sqlFilter( $t ) . ' ORDER BY id' );
+        }
+        finally
+        {
+            foreach ( $globals as $name )
+                unset( $GLOBALS[$name] );
+            foreach ( $saved as $name => $value )
+                $GLOBALS[$name] = $value;
+            eZDB::setInstance( $instance );
+        }
+        $this->assertIsArray( $rows, (string)$this->db->errorMessage() );
+        $this->assertSame( array( '1' => '4', '2' => (string)$high, '3' => '2', '5' => '2' ), array_column( $rows, 'language_id', 'id' ) );
+    }
+
+    // the statement of expExtraLanguageState::databaseTime(); the table goes with the transaction
+    public function testTheTimeOfTheDatabaseIsRead()
+    {
+        $instance = eZDB::hasInstance() ? eZDB::instance() : null;
+        $this->db->begin();
+        try
+        {
+            eZDB::setInstance( $this->db );
+            if ( (string)$this->value( "SELECT OBJECT_ID(N'ezsite_data') AS id" ) === '' )
+                $this->assertTrue( $this->db->query( 'CREATE TABLE ezsite_data ( name NVARCHAR(60) NOT NULL PRIMARY KEY, value NVARCHAR(MAX) NOT NULL )' ), (string)$this->db->errorMessage() );
+            expExtraLanguageState::setValue( expExtraLanguageState::NAME, expExtraLanguageState::PENDING );
+            $this->assertSame( expExtraLanguageState::PENDING, expExtraLanguageState::read() );
+            $this->assertEqualsWithDelta( time(), expExtraLanguageState::databaseTime(), 5 );
+        }
+        finally
+        {
+            $this->db->rollback();
+            eZDB::setInstance( $instance );
+        }
+    }
+
     public function testMysqlBackticksWork()
     {
         $t = $this->table( 'id INT PRIMARY KEY, [key] NVARCHAR(10)' );

@@ -8,6 +8,7 @@
  *          other literals; never twice); a backslash before a line break (T-SQL's line continuation) is kept
  *  LI-04 - parameterize(): literals of a query or data change become ? parameters with the exact values; DDL,
  *          GROUP BY, open literals, existing ? and more than 2,000 literals fall back to unicodeLiterals()
+ *  LI-06 - bigintLiterals(): whole numbers above 2147483647 are BIGINT in a statement with bit operators, nowhere else
  *  LI-05 - The old extension's regular expression for N'' (bug 5) failed on an odd number of quotes, on a
  *          backslash before a quote and on numeric text; the lexer handles each of them
  *
@@ -195,6 +196,30 @@ class expSQLServerDialectLiteralsTest extends PHPUnit\Framework\TestCase
         $sql = 'SELECT 1 WHERE a IN (' . implode( ', ', array_fill( 0, 2001, "'x'" ) ) . ')';
         $this->assertNull( expSQLServerDialect::parameterize( $sql ) );
         $this->assertLessThan( expSQLServerDialect::MAX_PARAMETERS, expSQLServerDialect::PARAMETER_BUDGET );
+    }
+
+    public static function bigNumbers()
+    {
+        $cast = 'CAST(4611686018427387905 AS BIGINT)';
+        return array(
+            'mask' => array( 'SELECT a FROM t WHERE m & 4611686018427387905 > 0', "SELECT a FROM t WHERE m & $cast > 0" ),
+            'just above INT' => array( 'SELECT m & 2147483648', 'SELECT m & CAST(2147483648 AS BIGINT)' ),
+            'the largest' => array( 'SELECT m | 9223372036854775807', 'SELECT m | CAST(9223372036854775807 AS BIGINT)' ),
+            'every number of the statement' => array( 'UPDATE t SET m = 4611686018427387905 WHERE ( m - 4611686018427387905 ) & 2 = 0', "UPDATE t SET m = $cast WHERE ( m - $cast ) & 2 = 0" ),
+            'INT stays' => array( 'SELECT m & 2147483647', 'SELECT m & 2147483647' ),
+            'more than BIGINT stays' => array( 'SELECT m & 9223372036854775808', 'SELECT m & 9223372036854775808' ),
+            'decimals stay' => array( 'SELECT m & 1, 30000000000.5', 'SELECT m & 1, 30000000000.5' ),
+            'no bit operator' => array( 'SELECT m / 30000000000', 'SELECT m / 30000000000' ),
+            'bit operator in a text only' => array( "SELECT m / 30000000000, 'a & b'", "SELECT m / 30000000000, 'a & b'" ),
+            'number in a text or a name' => array( "SELECT m & 1, '4611686018427387905', [4611686018427387905], a4611686018427387905", "SELECT m & 1, '4611686018427387905', [4611686018427387905], a4611686018427387905" ),
+            'DDL' => array( 'CREATE TABLE t ( m BIGINT CHECK ( m & 4611686018427387905 > 0 ) )', 'CREATE TABLE t ( m BIGINT CHECK ( m & 4611686018427387905 > 0 ) )' ),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('bigNumbers')]
+    public function testBigNumbersBesideBitOperatorsAreBigint( $sql, $expected )
+    {
+        $this->assertSame( $expected, expSQLServerDialect::bigintLiterals( $sql ) );
     }
 
     public function testNulIsDroppedFromBoundValue()

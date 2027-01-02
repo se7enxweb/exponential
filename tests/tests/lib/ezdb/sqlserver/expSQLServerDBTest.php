@@ -19,6 +19,8 @@
  *          transaction, application locks, retryOnDeadlock()
  *  DB-09 - Read replica routing: anonymous GET reads go to the replica; writes, POST, temp tables, transactions and
  *          an unreadable replica keep the primary; a failing replica falls back
+ *  DB-11 - The filter for the language of the highest priority: no << and >> (SQL Server has them since 2022 only), its
+ *          large numbers as BIGINT
  *  DB-10 - Relations, versions, helpers (sqlLimit, sqlUpsert, sqlGroupConcat, unix timestamps, IN lists)
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -988,5 +990,63 @@ class expSQLServerDBTest extends PHPUnit\Framework\TestCase
         $db->close();
         $this->assertFalse( $fake->isOpen() );
         $this->assertFalse( $db->isConnected() );
+    }
+
+    // ---------------------------------------------------------------- DB-11
+
+    public function testTheFilterForLanguagesHasNoShiftOperators()
+    {
+        $fake = $this->fake();
+        $db = expSQLServerTestKit::driver( $fake );
+        $high = 1 << 40;
+        $globals = array( 'eZContentLanguageList', 'eZContentLanguagePrioritizedLanguages', 'eZContentLanguagePrioritizedLanguagesSet', 'eZContentLanguagePrioritizedLanguagesStack' );
+        $saved = array_intersect_key( $GLOBALS, array_flip( $globals ) );
+        $instance = eZDB::hasInstance() ? eZDB::instance() : null;
+        try
+        {
+            eZDB::setInstance( $db );
+            $GLOBALS['eZContentLanguageList'] = array();
+            foreach ( array( 2 => 'eng-GB', 4 => 'ger-DE', $high => 'nor-NO' ) as $id => $locale )
+                $GLOBALS['eZContentLanguageList'][$id] = new eZContentLanguage( array( 'id' => $id, 'locale' => $locale, 'name' => $locale, 'disabled' => 0 ) );
+            eZContentLanguage::setPrioritizedLanguages( array( 'ger-DE', 'nor-NO', 'eng-GB' ) );
+            $filter = eZContentLanguage::sqlFilter( 't' );
+            $db->arrayQuery( "SELECT id FROM t WHERE $filter" );
+        }
+        finally
+        {
+            foreach ( $globals as $name )
+                unset( $GLOBALS[$name] );
+            foreach ( $saved as $name => $value )
+                $GLOBALS[$name] = $value;
+            eZDB::setInstance( $instance );
+        }
+        $this->assertDoesNotMatchRegularExpression( '/<<|>>/', $filter );
+        // ger-DE (4) has the rank 8, nor-NO (2^40) the rank 4
+        $this->assertStringContainsString( "& 4 ) * 2", preg_replace( '/\s+/', ' ', $filter ) );
+        $this->assertStringContainsString( "& $high ) / " . ( $high / 4 ), preg_replace( '/\s+/', ' ', $filter ) );
+        $sent = end( $fake->log )[0];
+        $this->assertStringContainsString( "CAST($high AS BIGINT)", $sent );
+        $this->assertDoesNotMatchRegularExpression( "/(?<!CAST\()\\b$high\\b/", $sent );
+    }
+
+    /** DB-11: the clock of the database, which the switch for more than 62 languages reads */
+    public function testTheTimeOfTheDatabaseIsReadInTheWordsOfSQLServer()
+    {
+        $fake = $this->fake();
+        $fake->on( '/AS database_time/', array( array( 'database_time' => 1800000000 ) ) );
+        $instance = eZDB::hasInstance() ? eZDB::instance() : null;
+        try
+        {
+            eZDB::setInstance( expSQLServerTestKit::driver( $fake ) );
+            $time = expExtraLanguageState::databaseTime();
+        }
+        finally
+        {
+            eZDB::setInstance( $instance );
+        }
+        $this->assertSame( 1800000000, $time );
+        $sent = end( $fake->log )[0];
+        $this->assertStringContainsString( expSQLServerDialect::unixTimestamp( null ), $sent );
+        $this->assertStringNotContainsString( 'UNIX_TIMESTAMP', $sent );
     }
 }

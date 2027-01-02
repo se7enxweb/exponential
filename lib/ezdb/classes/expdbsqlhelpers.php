@@ -28,6 +28,38 @@ class expDBSQLHelpers
                             'monetdb', 'clickhouse', 'hana', 'ase', 'generic' );
 
     /**
+     * The dialect of a connection, by the name its driver gives: the one place that knows that the name of SQL Server is
+     * "SQLServer", that PDO puts "pdo_" in front, and so on. A driver without a dialect of its own is taken to read the
+     * forms of MySQL.
+     *
+     * @param object $db a driver with databaseName()
+     * @return string one of DIALECTS
+     */
+    public static function dialectOf( $db )
+    {
+        static $known = array();
+        $name = (string)$db->databaseName();
+        if ( !isset( $known[$name] ) )
+        {
+            $dialect = strtr( preg_replace( '/^pdo_/', '', strtolower( $name ) ), array( 'pgsql' => 'postgresql', 'oci' => 'oracle', 'sqlsrv' => 'sqlserver', 'dblib' => 'sqlserver' ) );
+            $known[$name] = in_array( $dialect, self::DIALECTS, true ) ? $dialect : 'mysql';
+        }
+        return $known[$name];
+    }
+
+    /**
+     * Whether every version of the database we support has the operators << and >>: Oracle has none, SQL Server only
+     * since 2022.
+     *
+     * @param object $db a driver with databaseName()
+     * @return bool
+     */
+    public static function hasShiftOperators( $db )
+    {
+        return !in_array( self::dialectOf( $db ), array( 'oracle', 'sqlserver' ), true );
+    }
+
+    /**
      * The limit and offset as integers: limit false for "no limit" (false, null, '', negative or not a number).
      *
      * @return array( int|false, int )
