@@ -567,6 +567,9 @@ class eZPersistentObject
      * field that comes back with the number of a column is this column. Written back as an unknown one, the column
      * would overwrite the field.
      *
+     * On MongoDB no name is translated: the Platform stores its documents with the names of Exponential, and no
+     * connection to MongoDB adds others (Storage::toDocument() and ExponentialNames in its core).
+     *
      * @param array $def
      * @param array $conditions as for conditionText(), matching at least one row
      * @param array $defined lower-case names of the fields => true
