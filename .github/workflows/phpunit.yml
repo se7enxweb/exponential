@@ -590,6 +590,14 @@ jobs:
             --testdox --display-skipped --fail-on-skipped \
             tests/tests/kernel/classes/states/eZSystemStateGroupDatabaseTest.php
 
+      # A test database that is not there yet is made on the job's own server. In the group "database" too. A skipped test fails the step.
+      - name: Run the test of the test database helper
+        if: matrix.db != 'mongodb'
+        run: |
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
+            --testdox --display-skipped --fail-on-skipped \
+            tests/tests/lib/ezdb/ezpTestDatabaseHelperCreateTest.php
+
       # The driver's md5() against the job's own server, also without the extension pgcrypto. In the group "database" too.
       - name: Run the PostgreSQL driver's md5 tests
         if: matrix.db == 'postgresql'

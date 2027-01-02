@@ -42,34 +42,71 @@ class ezpTestDatabaseHelper
             return $db;
         }
 
-        $dsnRoot = clone $dsn;
-        $dsnRoot->parts['database'] = null;
+        $db = self::connect( $dsn );
+        if ( $db !== null )
+        {
+            eZDB::setInstance( $db );
+            self::clean( $db );
+            return $db;
+        }
 
-        try {
-            $dbRoot = ezpDatabaseHelper::dbAsRootInstance( $dsnRoot );
-            if ( !$dbRoot->IsConnected )
-            {
-                throw new Exception( $dbRoot->ErrorMessage );
-            }
+        // the server does not have the database yet: it is made through a connection that does not name it
+        $error = '';
+        $dbRoot = self::connect( self::serverDsn( $dsn ), $error );
+        if ( $dbRoot === null )
+        {
+            echo $error . PHP_EOL;
+            eZExecution::cleanExit();
+        }
+        $dbRoot->createDatabase( $dsn->database );
+        $dbRoot->close();
+
+        $db = self::connect( $dsn, $error );
+        if ( $db === null )
+            throw new RuntimeException( "the test database '" . $dsn->database . "' could not be made: " . $error );
+        eZDB::setInstance( $db );
+        return $db;
+    }
+
+    /**
+     * The server of a DSN without its database, which may not exist yet. PostgreSQL takes the name of the user for a
+     * database that is not named, so there it is the server's own, "postgres".
+     *
+     * @param ezpDsn $dsn stays as it is
+     * @return ezpDsn
+     */
+    public static function serverDsn( ezpDsn $dsn )
+    {
+        // ezpDsn gives its parts away as a copy: changed there, the DSN would still name the database
+        $parts = $dsn->parts;
+        $parts['database'] = in_array( $dsn->phptype, array( 'postgresql', 'pgsql' ), true ) ? 'postgres' : null;
+        $server = clone $dsn;
+        $server->parts = $parts;
+        return $server;
+    }
+
+    /**
+     * A new connection, null when the server does not answer or does not have the database.
+     *
+     * @param ezpDsn $dsn
+     * @param string $error set to the message of the server
+     * @return eZDBInterface|null
+     */
+    private static function connect( ezpDsn $dsn, &$error = '' )
+    {
+        try
+        {
+            $db = ezpDatabaseHelper::dbAsRootInstance( $dsn );
         }
         catch ( Exception $e )
         {
-            echo $e->getMessage() . PHP_EOL;
-            eZExecution::cleanExit();
+            $error = $e->getMessage();
+            return null;
         }
-
-        if ( self::exists( $dbRoot, $dsn->database ) )
-        {
-            $db = ezpDatabaseHelper::useDatabase( $dsn );
-            self::clean( $db );
-        }
-        else
-        {
-            $dbRoot->createDatabase( $dsn->database );
-            $db = ezpDatabaseHelper::useDatabase( $dsn );
-        }
-
-        return $db;
+        if ( $db->IsConnected )
+            return $db;
+        $error = (string)$db->ErrorMessage;
+        return null;
     }
 
     /**
