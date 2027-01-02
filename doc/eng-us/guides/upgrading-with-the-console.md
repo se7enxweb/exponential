@@ -353,7 +353,8 @@ Every upgrade step is also a migration of the source `kernel`, with the step id 
 A migration run leaves the stages `code`, `libraries` and `finish` to `exp:upgrade`: a pending step of those stages
 (or an optional step) is listed as `deferred`, a warning names the command that runs it
 (`./console exp:upgrade:code --apply` ...), and a migration that requires it waits. After a migration run that
-applied steps, `./console exp:upgrade:finish --apply` makes them live (deploy, caches, smoke check). A step keeps
+applied steps, `./console exp:upgrade:finish --apply` makes them live (deploy, caches, smoke check). A pending
+optional step does not count for `--fail-on-pending`, in `exp:upgrade:status` and in `exp:migration:status`. A step keeps
 what makes it a step: its state comes from `detect()`, there is no checksum guard on its class file, no transaction
 around it, and it has no `down()` (a caption restores it).
 

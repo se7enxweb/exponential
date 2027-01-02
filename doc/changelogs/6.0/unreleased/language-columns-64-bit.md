@@ -11,3 +11,5 @@
 
 - Fixed: The 31st content language on such a database is refused with a message that names this command. Before, the message
   said that another language had been added at the same time. The database check names the command next to these columns.
+- Fixed: `exp:migration:status --fail-on-pending` and the dashboard no longer count an optional upgrade step that nobody
+  has to run. `exp:upgrade:status --fail-on-pending` never counted it.

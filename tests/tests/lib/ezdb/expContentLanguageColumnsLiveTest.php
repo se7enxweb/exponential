@@ -18,9 +18,11 @@ class expContentLanguageColumnsLiveTest extends ezpDatabaseTestCase
 {
     private $columns;
     private $last;
+    private $exceptionHandler;
 
     protected function setUp(): void
     {
+        $this->exceptionHandler = eZExecution::currentExceptionHandler();
         if ( ezpTestRunner::dsn()->dbsyntax !== 'postgresql' )
             self::markTestSkipped( 'No PostgreSQL server: start tests/runtests.php with the --dsn of one' );
         parent::setUp();
@@ -39,6 +41,14 @@ class expContentLanguageColumnsLiveTest extends ezpDatabaseTestCase
             $db->query( 'INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( ' . ( 2 << $i ) . ", '$locale', '$locale', 0 )" );
         $db->query( "INSERT INTO ezcontentobject_name ( contentobject_id, content_version, content_translation, language_id, name, real_translation ) VALUES ( 999001, 1, 'x', 1073741825, 'kept', 'x' )" );
         eZContentLanguage::expireCache();
+    }
+
+    protected function tearDown(): void
+    {
+        // adding a language clears the content cache, and with it the kernel registers its handlers once for the process
+        while ( eZExecution::currentExceptionHandler() !== null && eZExecution::currentExceptionHandler() !== $this->exceptionHandler )
+            restore_exception_handler();
+        parent::tearDown();
     }
 
     private function context( $apply )

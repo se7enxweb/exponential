@@ -1189,6 +1189,7 @@ class expMigrationRunner
             'source' => $source,
             'description' => (string)$migration->description(),
             'stage' => method_exists( $migration, 'stage' ) ? (string)$migration->stage() : 'migration',
+            'optional' => method_exists( $migration, 'optional' ) && $migration->optional(),
             'file' => $file,
             'checksum' => $checksum,
             'record_checksum' => $record ? (string)$record['checksum'] : '',

@@ -95,6 +95,22 @@ class expMigrationStatus
     }
 
     /**
+     * How many migrations are pending or failed, for --fail-on-pending. A pending optional upgrade step does not count:
+     * nothing waits for it, and exp:upgrade:status --fail-on-pending leaves it out too. Pure.
+     *
+     * @param array $report
+     * @return int
+     */
+    public static function waiting( array $report )
+    {
+        $waiting = 0;
+        foreach ( $report['migrations'] as $entry )
+            if ( $entry['state'] === expMigration::FAILED || ( $entry['state'] === expMigration::PENDING && empty( $entry['optional'] ) ) )
+                $waiting++;
+        return $waiting;
+    }
+
+    /**
      * A run row as the status lists it. Pure.
      *
      * @param array $run a row of exp_migration_run

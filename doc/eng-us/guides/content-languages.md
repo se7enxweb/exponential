@@ -540,6 +540,10 @@ more, make the columns wide once:
 3. Run it again with `--apply` while nobody works on the site: PostgreSQL writes each table anew, and until a table is done
    nobody can read or write it. If it stops because a table is in use, run it again; it goes on where it stopped.
 
+How long it takes depends on the size of the tables, the disk and the load. Measured once, on PostgreSQL 17 with 2 processors
+and an NVMe disk: `ezcontentobject_attribute` with 1 million rows (474 MB with its indexes) was locked for 11 seconds, and a
+page that read it in that time waited as long.
+
 An Exponential Platform on the same database does not check this: widen the columns before you add the 31st language there.
 
 **A language appeared that nobody added.** Importing a class package (an extension's install step, or **Setup >
