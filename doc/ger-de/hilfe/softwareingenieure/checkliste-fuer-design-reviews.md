@@ -36,7 +36,7 @@ Entscheidungsprotokoll und beantworten Sie jeden Punkt mit einer Entscheidung un
 - [ ] Inhaltsklassen, Attribute und Datentypen; welche brauchen eigene Datentypen?
       ([Das Inhaltsmodell für Ingenieure](inhaltsmodell-fuer-ingenieure.md))
 - [ ] Die Form des Inhaltsbaums, Sektionen und Objektzustände und wie die Berechtigungen ihnen folgen.
-- [ ] Sprachen: wie viele Inhaltssprachen (höchstens 62), welche Rückfälle, Bedarf an Rechts-nach-links
+- [ ] Sprachen: wie viele Inhaltssprachen (6.0.14 und älter: höchstens 62), welche Rückfälle, Bedarf an Rechts-nach-links
       ([Internationalisierung und Rechts-nach-links](i18n-und-rechts-nach-links.md)).
 - [ ] Eigene Tabellen: Persistenzklassen, Schemadateien für jeden Treiber
       ([Schemaänderungen und Migrationen](schemaaenderungen-und-migrationen.md)).
