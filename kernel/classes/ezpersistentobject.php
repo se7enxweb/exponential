@@ -512,6 +512,7 @@ class eZPersistentObject
      * array( 'row' => the whole row, 'unknown' => the values of those columns ). Another system that shares the
      * database adds such columns to tables of Exponential. Code that removes a row and inserts it again reads them
      * first and writes them back with storeUndefinedColumns(). Empty, after one query, for a table without such columns.
+     * A field of the definition under the name another system gives it is not one of them (translatedColumns()).
      *
      * @param array $def
      * @param array $conditions as for conditionText()
@@ -548,7 +549,48 @@ class eZPersistentObject
             if ( $unknown )
                 $found[] = array( 'row' => $row, 'unknown' => $unknown );
         }
-        return $found;
+
+        $translated = $found ? self::translatedColumns( $def, $conditions, $defined, array_keys( $found[0]['unknown'] ) ) : array();
+        foreach ( $translated ? $found : array() as $index => $entry )
+        {
+            $found[$index]['unknown'] = array_diff_key( $entry['unknown'], $translated );
+            if ( !$found[$index]['unknown'] )
+                unset( $found[$index] );
+        }
+        return array_values( $found );
+    }
+
+    /**
+     * Those of $columns that are fields of the definition under another name. Where a system that shares the database
+     * has renamed columns, the connection can translate the names (ImplementationAlias in site.ini); its rows have such
+     * a column under both names. The connection itself is asked: each column is selected as a number of its own, and a
+     * field that comes back with the number of a column is this column. Written back as an unknown one, the column
+     * would overwrite the field.
+     *
+     * @param array $def
+     * @param array $conditions as for conditionText(), matching at least one row
+     * @param array $defined lower-case names of the fields => true
+     * @param array $columns
+     * @return array column => true; all columns if the connection does not answer
+     */
+    private static function translatedColumns( $def, $conditions, $defined, $columns )
+    {
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            return array();
+
+        $select = array();
+        foreach ( $columns as $number => $column )
+            $select[] = "$number AS $column";
+        $rows = $db->arrayQuery( 'SELECT ' . implode( ', ', $select ) . ' FROM ' . $def['name'] . self::conditionText( $conditions ), array( 'limit' => 1 ) );
+        if ( !is_array( $rows ) || !isset( $rows[0] ) )
+            return array_fill_keys( $columns, true );
+
+        $translated = array();
+        foreach ( $rows[0] as $name => $number )
+            if ( isset( $defined[strtolower( $name )], $columns[(int)$number] ) )
+                $translated[$columns[(int)$number]] = true;
+        return $translated;
     }
 
     /**
