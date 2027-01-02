@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-58f2efdc217b62f7e3d19a2ec399af09  doc/changelogs/6.0/6.0.15.md
+6ac1b810e5b3bf2ceff539bd6532209e  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -32840,8 +32840,8 @@ c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
 9dd757e69f13e13c3ae45e2d352009ab  lib/ezdb/classes/expmonetdbdb.php
 8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
-6fcdeba19acf1974ad4355af3e44f200  lib/ezdb/classes/expmongodb.php
-cada4fafbab2bda0ae4aff34646470c5  lib/ezdb/classes/expmongodbtransaction.php
+fc51a0f72abbfe58ff590c9c2f2b42f0  lib/ezdb/classes/expmongodb.php
+464cba8b0a50fd4cd174fc9985af680f  lib/ezdb/classes/expmongodbtransaction.php
 f89e2bfa3b02fde8591c4e920bf687dc  lib/ezdb/classes/expmongodbtransactioncollection.php
 8c5246860e977e95a860fed4fb822304  lib/ezdb/classes/expmongodbtransactionexception.php
 21077a776f41aa1a3a11b95c36a71d42  lib/ezdb/classes/expmongowireprofile.php
@@ -37213,7 +37213,7 @@ ffb2e96684d7f3e0f4fb2a262d6ccb38  tests/tests/lib/ezdb/mongodb/expMongoDBEscapeS
 3001c4a1322421c10a7d112f59a4aa7c  tests/tests/lib/ezdb/mongodb/expMongoDBLongStatementLiveTest.php
 a1fce34c3959053290bc84725c9e825e  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
 7240d36c24b96e95237aa1ed28c1e06c  tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php
-151dbda9a055bfc3c8f5d0e0c3c1bcf5  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php
+c7babc01f0927c6db070b771384107d8  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php
 6b3a90e0b09ecf4eb8e15a9d4153626e  tests/tests/lib/ezdb/mongodb/expMongoDBTransactionRulesTest.php
 09ce521967346d0e15fe255830c96519  tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php
 f763a9d955dc6a62b3fe4a002bd63855  tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php
