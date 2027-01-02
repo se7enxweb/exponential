@@ -483,7 +483,7 @@ class expDataTableSchema
             }
             try
             {
-                $all = $handler->schema( array( 'format' => 'generic' ) );
+                $all = $handler->schema( array( 'format' => 'generic', 'engine_kind' => true ) );
             }
             catch ( Throwable $e )
             {
@@ -497,8 +497,12 @@ class expDataTableSchema
             {
                 if ( empty( $changes[$kind] ) )
                     continue;
-                foreach ( array_keys( $changes[$kind] ) as $name )
-                    $step['held'][] = str_replace( '_', ' ', $kind ) . ': ' . $name . ( empty( $options[$option] ) ? '' : ' (done)' );
+                foreach ( $changes[$kind] as $name => $change )
+                {
+                    // the schema handler writes no statement for a computed column or a full-text index
+                    $kept = is_array( $change ) && isset( $change[eZDBSchemaInterface::ENGINE_KIND] );
+                    $step['held'][] = str_replace( '_', ' ', $kind ) . ': ' . $name . ( empty( $options[$option] ) || $kept ? '' : ' (done)' );
+                }
                 if ( empty( $options[$option] ) )
                     unset( $changes[$kind] );
             }

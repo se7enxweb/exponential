@@ -478,6 +478,20 @@ class expUpgradeCheckReportsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 0, $result['counts']['noise'] );
     }
 
+    /** SC-04b: a comment line instead of a statement is listed as a difference, and it removes nothing */
+    public function testSchemaDifferenceWithoutAStatement()
+    {
+        $differences = array( 'table_changes' => array( 'ezlog' => array( 'removed_indexes' => array( 'words' => array( 'type' => 'non-unique', 'fields' => array( 'text' ) ) ) ) ) );
+        foreach ( array( "-- ezlog.words: no statement.\n\n" => false, "-- ezlog.words: note\nDROP INDEX words;\n" => true ) as $sql => $destructive )
+        {
+            $report = expSchemaConsistencyReport::fromDifferences( $differences, function () use ( $sql ) { return $sql; }, 'mysql' );
+            $result = $report->result();
+            $this->assertSame( 'differences', $result['status'] );
+            $this->assertSame( $destructive, $result['tables'][0]['destructive'] );
+            $this->assertStringContainsString( 'Make a backup of the database first.', $report->sqlText() );
+        }
+    }
+
     /** SC-05 */
     public function testSchemaWordsAndDownload()
     {

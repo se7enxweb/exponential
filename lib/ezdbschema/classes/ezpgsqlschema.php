@@ -69,6 +69,32 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         WHERE a.attrelid = \'<<indexrelid>>\' AND a.attnum IN (<<attids>>) AND NOT a.attisdropped
         ORDER BY a.attnum';
 
+    // The computed columns that read a column. PostgreSQL notes that either on the column or on its expression
+    const FETCH_COMPUTED_FROM_QUERY = '
+        SELECT DISTINCT a.attname
+        FROM pg_catalog.pg_attribute s
+             JOIN pg_catalog.pg_class c ON c.oid = s.attrelid
+             JOIN pg_catalog.pg_depend d ON d.refclassid = \'pg_catalog.pg_class\'::regclass AND d.refobjid = c.oid AND d.refobjsubid = s.attnum
+             LEFT JOIN pg_catalog.pg_attrdef e ON d.classid = \'pg_catalog.pg_attrdef\'::regclass AND e.oid = d.objid
+             JOIN pg_catalog.pg_attribute a ON a.attrelid = c.oid AND a.attnum <> s.attnum AND NOT a.attisdropped
+                  AND ( a.attnum = e.adnum OR ( d.classid = \'pg_catalog.pg_class\'::regclass AND d.objid = c.oid AND a.attnum = d.objsubid ) )
+        WHERE pg_catalog.pg_table_is_visible(c.oid) AND c.relname = \'<<tablename>>\' AND s.attname = \'<<field>>\'
+        ORDER BY a.attname';
+
+    // What an index is that the schema files have no word for
+    const FETCH_INDEX_KIND_QUERY = '
+        SELECT c.relname, m.amname, i.indpred IS NOT NULL AS partial, i.indexprs IS NOT NULL AS expression
+        FROM pg_catalog.pg_index i
+             JOIN pg_catalog.pg_class c ON c.oid = i.indexrelid
+             JOIN pg_catalog.pg_am m ON m.oid = c.relam
+        WHERE i.indrelid = \'<<oid>>\' AND ( m.amname <> \'btree\' OR i.indpred IS NOT NULL OR i.indexprs IS NOT NULL )';
+
+    // to_jsonb() because PostgreSQL before 12 has no such column
+    const FETCH_COMPUTED_COLUMNS_QUERY = '
+        SELECT a.attname
+        FROM pg_catalog.pg_attribute a
+        WHERE a.attrelid = \'<<oid>>\' AND a.attnum > 0 AND NOT a.attisdropped AND to_jsonb(a) ->> \'attgenerated\' <> \'\'';
+
     function schema( $params = array() )
     {
         $params = array_merge( array( 'meta_data' => false,
@@ -78,7 +104,10 @@ class eZPgsqlSchema extends eZDBSchemaInterface
                                $params );
         $schema = array();
 
-        if ( $this->Schema === false )
+        // Read for the database check, with what the schema files cannot describe (ENGINE_KIND): such a schema is never
+        // kept, so nobody else gets it, and nothing of it is written to a schema file or taken to another database
+        $kinds = !empty( $params['engine_kind'] ) && is_object( $this->DBInstance );
+        if ( $this->Schema === false || $kinds )
         {
             $resultArray = $this->tableListRows();
 
@@ -98,7 +127,8 @@ class eZPgsqlSchema extends eZDBSchemaInterface
             }
             $this->transformSchema( $schema, $params['format'] == 'local' );
             ksort( $schema );
-            $this->Schema = $schema;
+            if ( !$kinds )
+                $this->Schema = $schema;
         }
         else
         {
@@ -192,6 +222,7 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         $fields = array();
 
         $resultArray = $this->tableDefinitionRows( $table );
+        $computed = empty( $params['engine_kind'] ) ? array() : $this->computedColumns( $table );
         foreach( $resultArray as $row )
         {
             if ( $this->isEngineOnlyType( $row['format_type'] ) )
@@ -286,6 +317,9 @@ class eZPgsqlSchema extends eZDBSchemaInterface
             if ( !$field['not_null'] )
                 unset( $field['not_null'] );
 
+            if ( in_array( $row['attname'], $computed, true ) )
+                $field[self::ENGINE_KIND] = 'computed';
+
             $fields[$row['attname']] = $field;
         }
         if ( $params['sort_columns'] )
@@ -319,6 +353,7 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         $oid = $row['oid'];
 
         $resultArray = $this->DBInstance->arrayQuery( str_replace( '<<oid>>', $oid, eZPgsqlSchema::FETCH_INDEX_DEF_QUERY ) );
+        $kinds = $profile || empty( $params['engine_kind'] ) ? array() : $this->indexKinds( $oid );
 
         foreach( $resultArray as $row )
         {
@@ -355,6 +390,9 @@ class eZPgsqlSchema extends eZDBSchemaInterface
                 $indexes[$kn]['type'] = self::isTrue( $row['indisunique'] ) ? 'unique' : 'non-unique';
             }
 
+            if ( isset( $kinds[$row['relname']] ) )
+                $indexes[$kn][self::ENGINE_KIND] = $kinds[$row['relname']];
+
             /* getting fieldnames requires yet another query and it doesn't return it 'in order' either.
              * grumbl, stupid pgsql :) */
             $att_ids = join( ', ',  $column_id_array );
@@ -379,7 +417,7 @@ class eZPgsqlSchema extends eZDBSchemaInterface
             }
             foreach ( $column_id_array as $rank => $id )
             {
-                $indexes[$kn]['fields'][$rank] = $fields[$id];
+                $indexes[$kn]['fields'][$rank] = !isset( $fields[$id] ) && !empty( $params['engine_kind'] ) ? '(expression)' : $fields[$id];
             }
         }
         if ( $params['sort_indexes'] )
@@ -885,6 +923,26 @@ class eZPgsqlSchema extends eZDBSchemaInterface
         return $sql_def;
     }
 
+    /**
+     * One DO block for both, so PostgreSQL does both or nothing. Databases of its protocol and the engines built on
+     * this class get two statements.
+     *
+     * @param string $table
+     * @param string $index
+     * @param array $def
+     * @param array $params
+     * @return string
+     * @since 6.0.15
+     */
+    protected function generateReplaceIndexSql( $table, $index, $def, $params )
+    {
+        $two = parent::generateReplaceIndexSql( $table, $index, $def, $params );
+        if ( $this->schemaType() !== 'postgresql' || $this->wireProfile( $params ) )
+            return $two;
+        // on one line: SQL text is split into statements at a ";" that ends a line
+        return 'DO $$ BEGIN ' . trim( preg_replace( '/\\s+/', ' ', $two ) ) . ' END $$;' . "\n";
+    }
+
     /*!
      * \private
      */
@@ -947,24 +1005,126 @@ class eZPgsqlSchema extends eZDBSchemaInterface
      */
     function generateAlterFieldSql( $table_name, $field_name, $def, $params )
     {
-        $sql = "ALTER TABLE $table_name RENAME COLUMN $field_name TO " . $field_name . "_tmp;\n";
-        $sql .= "ALTER TABLE $table_name ADD COLUMN ";
-        $sql .= eZPgsqlSchema::generateFieldDef( $table_name, $field_name, $def, false, $params ) . ";\n";
-        $defaultSQL = eZPGSQLSchema::generateDefaultDef( $table_name, $field_name, $def, $params );
-        if ( $defaultSQL )
-            $sql .= $defaultSQL . ";\n";
-        $nullSQL = eZPGSQLSchema::generateNullDef( $table_name, $field_name, $def, $params );
-        // the rows get their values before SET NOT NULL, which PostgreSQL refuses while one of them has none
-        $sql .= "UPDATE $table_name SET $field_name=" . $field_name . "_tmp;\n";
-        if ( $nullSQL )
+        $column = in_array( $field_name, $this->reservedKeywordList() ) ? '"' . $field_name . '"' : $field_name;
+        $alter = "ALTER TABLE $table_name ALTER COLUMN $column ";
+        $profile = $this->wireProfile( $params );
+        $options = isset( $params['different-options'] ) ? (array)$params['different-options'] : array( 'type' );
+        // a difference in the type says nothing about the default and NOT NULL: all three are written then
+        $all = in_array( 'type', $options, true );
+        $serial = $def['type'] === 'auto_increment';
+        $sql = '';
+
+        if ( $all || in_array( 'length', $options, true ) )
         {
-            $fill = $this->generateFillExistingRowsSql( $table_name, $field_name, $def, $params );
-            if ( $fill )
-                $sql .= $fill . ";\n";
-            $sql .= $nullSQL . ";\n";
+            $computed = $this->generatedColumnsFrom( $table_name, $field_name );
+            if ( $computed )
+            {
+                return "-- $table_name.$field_name: no statement. PostgreSQL does not change the type of a column another column is\n"
+                     . "-- computed from (" . implode( ', ', $computed ) . "). Take the computed column away, change this one, and add it again.\n\n";
+            }
+            if ( $serial )
+                $type = 'integer';
+            else
+                $type = trim( substr( $this->generateFieldDef( $table_name, $field_name, $def, false, $params ), strlen( $column ) ) );
+            // The old default first: it need not be a value of the new type
+            if ( $all )
+                $sql .= $alter . "DROP DEFAULT;\n";
+            // A cast written out cuts a text that is too long without a word. Without one PostgreSQL stops with an
+            // error and keeps the text, and it needs none for a text type
+            $text = in_array( $def['type'], array( 'char', 'varchar', 'text', 'mediumtext', 'longtext' ), true );
+            $sql .= $alter . "TYPE $type" . ( $text ? '' : " USING $column::$type" ) . ";\n";
         }
-        $sql .= "ALTER TABLE $table_name DROP COLUMN " . $field_name . "_tmp;\n\n";
-        return $sql;
+
+        if ( $serial )
+        {
+            if ( $all && ( !$profile || $profile['sequences'] !== 'none' ) )
+            {
+                $sequence = $table_name . '_' . $field_name . '_seq';
+                $sql .= "CREATE SEQUENCE IF NOT EXISTS $sequence;\n"
+                      . "SELECT setval('$sequence', GREATEST((SELECT COALESCE(MAX($column), 0) + 1 FROM $table_name), (SELECT last_value FROM $sequence)));\n"
+                      . $alter . "SET DEFAULT nextval('$sequence'::text);\n";
+            }
+            return $sql . $alter . "SET NOT NULL;\n\n";
+        }
+
+        if ( $all || in_array( 'default', $options, true ) )
+        {
+            $default = trim( (string)$this->generateDefaultDef( false, false, $def, $params ) );
+            if ( $default !== '' )
+                $sql .= $alter . "SET $default;\n";
+            else if ( !$all )
+                $sql .= $alter . "DROP DEFAULT;\n";
+        }
+
+        if ( $all || in_array( 'not_null', $options, true ) )
+        {
+            if ( !empty( $def['not_null'] ) )
+            {
+                // the rows get their values before SET NOT NULL, which PostgreSQL refuses while one of them has none
+                $fill = $this->generateFillExistingRowsSql( $table_name, $field_name, $def, $params );
+                if ( $fill )
+                    $sql .= $fill . ";\n";
+                $sql .= $alter . "SET NOT NULL;\n";
+            }
+            else
+                $sql .= $alter . "DROP NOT NULL;\n";
+        }
+        return $sql . "\n";
+    }
+
+    /**
+     * The computed columns of a table (GENERATED ALWAYS AS).
+     *
+     * @param string $table
+     * @return string[]
+     * @since 6.0.15
+     */
+    protected function computedColumns( $table )
+    {
+        if ( $this->wireProfile() )
+            return array();
+        $rows = $this->DBInstance->arrayQuery( str_replace( '<<tablename>>', $table, eZPgsqlSchema::FETCH_TABLE_OID_QUERY ) );
+        if ( empty( $rows[0]['oid'] ) )
+            return array();
+        $rows = $this->DBInstance->arrayQuery( str_replace( '<<oid>>', $rows[0]['oid'], eZPgsqlSchema::FETCH_COMPUTED_COLUMNS_QUERY ) );
+        return is_array( $rows ) ? array_column( $rows, 'attname' ) : array();
+    }
+
+    /**
+     * The indexes of a table the schema files have no word for, by name: 'partial', 'expression' or the access
+     * method (gin, gist, hash, brin).
+     *
+     * @param string $oid The table
+     * @return string[]
+     * @since 6.0.15
+     */
+    protected function indexKinds( $oid )
+    {
+        $kinds = array();
+        $rows = $this->DBInstance->arrayQuery( str_replace( '<<oid>>', $oid, eZPgsqlSchema::FETCH_INDEX_KIND_QUERY ) );
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+        {
+            if ( isset( $row['amname'] ) )
+                $kinds[$row['relname']] = $row['amname'] !== 'btree' ? $row['amname'] : ( self::isTrue( $row['partial'] ) ? 'partial' : 'expression' );
+        }
+        return $kinds;
+    }
+
+    /**
+     * The columns of a table PostgreSQL computes from one of its columns (GENERATED ALWAYS AS), such as the audit
+     * log's search_tsv from search_text. Empty without a connection and on the databases of the PostgreSQL protocol.
+     *
+     * @param string $table
+     * @param string $field
+     * @return string[]
+     * @since 6.0.15
+     */
+    protected function generatedColumnsFrom( $table, $field )
+    {
+        if ( !is_object( $this->DBInstance ) || $this->wireProfile() )
+            return array();
+        $rows = $this->DBInstance->arrayQuery( str_replace( array( '<<tablename>>', '<<field>>' ), array( $table, $field ), eZPgsqlSchema::FETCH_COMPUTED_FROM_QUERY ) );
+        return is_array( $rows ) ? array_column( $rows, 'attname' ) : array();
     }
 
     /**

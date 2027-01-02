@@ -183,6 +183,143 @@ class eZDbSchemaGenerationTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( "DROP TABLE old;\n", $upgrade );
     }
 
+    /** A changed column stays the same column on PostgreSQL: its keys, its indexes and its values are not touched */
+    public function testPostgresqlChangesAColumnInPlace()
+    {
+        $s = new eZPgsqlSchema( array( 'instance' => null ) );
+        $change = function ( array $was, array $shipped ) use ( $s ) {
+            return $s->generateUpgradeFile( eZDbSchemaChecker::diff( array( 't' => array( 'fields' => array( 'n' => $was ), 'indexes' => array() ) ),
+                                                                      array( 't' => array( 'fields' => array( 'n' => $shipped ), 'indexes' => array() ) ) ) );
+        };
+        $a = 'ALTER TABLE t ALTER COLUMN n ';
+        $int = array( 'type' => 'int', 'length' => 11, 'not_null' => '1', 'default' => 0 );
+        $big = array( 'type' => 'bigint', 'length' => 20, 'not_null' => '1', 'default' => 0 );
+        $this->assertSame( "{$a}DROP DEFAULT;\n{$a}TYPE bigint USING n::bigint;\n{$a}SET DEFAULT '0';\nUPDATE t SET n = '0' WHERE n IS NULL;\n{$a}SET NOT NULL;\n\n", $change( $int, $big ) );
+
+        $text = array( 'type' => 'varchar', 'length' => 255, 'default' => null );
+        $this->assertSame( "{$a}TYPE character varying(50);\n\n", $change( $text, array( 'length' => 50 ) + $text ), 'no cast: PostgreSQL refuses a text that is too long, and does not cut it' );
+        $this->assertSame( "{$a}SET DEFAULT 7;\n\n", $change( $int, array( 'default' => 7 ) + $int ), 'only what differs' );
+        $this->assertSame( "{$a}DROP DEFAULT;\n\n", $change( array( 'default' => 7 ) + $int, array( 'default' => false ) + $int ) );
+        $this->assertSame( "{$a}DROP NOT NULL;\n\n", $change( $int, array( 'not_null' => '0' ) + $int ) );
+        $this->assertStringNotContainsString( 'DROP COLUMN', $change( $text, array( 'type' => 'auto_increment', 'default' => false ) ) );
+    }
+
+    /** An index is replaced in one statement: when the new one cannot be made, the old one is still there */
+    public function testAnIndexIsReplacedInOneStatement()
+    {
+        $new = self::schema();
+        $old = self::schema();
+        $old['t']['indexes']['t_n']['type'] = 'non-unique';
+        $diff = eZDbSchemaChecker::diff( $old, $new );
+        $this->assertSame( "ALTER TABLE t DROP INDEX t_n, ADD UNIQUE t_n ( n, name );\n", ( new eZMysqlSchema( array( 'instance' => null ) ) )->generateUpgradeFile( $diff ) );
+        $sql = ( new eZPgsqlSchema( array( 'instance' => null ) ) )->generateUpgradeFile( $diff );
+        $this->assertSame( "DO \$\$ BEGIN DROP INDEX t_n; CREATE UNIQUE INDEX t_n ON t USING btree ( n, name ); END \$\$;\n", $sql );
+        $this->assertCount( 1, expUpgradeCatalog::statements( $sql ) );
+    }
+
+    /** No statement removes or replaces what the schema files cannot describe; an ordinary one beside it still goes */
+    public function testNoStatementForWhatTheSchemaFilesCannotDescribe()
+    {
+        $kind = eZDBSchemaInterface::ENGINE_KIND;
+        $new = self::schema();
+        $old = self::schema();
+        $old['t']['fields']['sum'] = array( 'type' => 'int', 'length' => 11, 'default' => null, $kind => 'computed' );
+        $old['t']['fields']['n'] = array( 'type' => 'bigint', $kind => 'computed' );
+        $old['t']['fields']['plain'] = array( 'type' => 'int', 'length' => 11, 'default' => null );
+        $old['t']['indexes']['t_words'] = array( 'type' => 'non-unique', 'fields' => array( 'body' ), $kind => 'fulltext' );
+        $old['t']['indexes']['t_n'] = array( 'type' => 'non-unique', 'fields' => array( 'body' ), $kind => 'fulltext' );
+        $old['t']['indexes']['t_plain'] = array( 'type' => 'non-unique', 'fields' => array( 'price' ) );
+        $old['t']['indexes']['t_name'][$kind] = 'partial'; // the same otherwise: no difference
+
+        $diff = eZDbSchemaChecker::diff( $old, $new );
+        $this->assertSame( array( 't_n' ), array_keys( $diff['table_changes']['t']['changed_indexes'] ) );
+        $this->assertSame( array( 't_words', 't_plain' ), array_keys( $diff['table_changes']['t']['removed_indexes'] ) );
+        foreach ( array( 'eZMysqlSchema', 'eZPgsqlSchema' ) as $class )
+        {
+            $sql = ( new $class( array( 'instance' => null ) ) )->generateUpgradeFile( $diff );
+            $statements = implode( "\n", preg_grep( '/^--/', explode( "\n", $sql ), PREG_GREP_INVERT ) );
+            foreach ( array( 'sum', 't_words', 't_n' ) as $name )
+                $this->assertDoesNotMatchRegularExpression( "/\\b$name\\b/", $statements, "$class: $name" );
+            $this->assertDoesNotMatchRegularExpression( '/\bbigint\b|COLUMN n\b/', $statements );
+            foreach ( array( 't.sum: no statement', '(computed)', 't.t_words: no statement', '(fulltext)', 't.t_n: no statement', 't.n: no statement' ) as $text )
+                $this->assertStringContainsString( $text, $sql );
+            $this->assertMatchesRegularExpression( '/DROP (COLUMN )?plain;/', $statements );
+            $this->assertMatchesRegularExpression( '/DROP INDEX t_plain;/', $statements );
+        }
+    }
+
+    /** The MySQL reader says which indexes and columns the schema files have no word for */
+    public function testMysqlReaderNamesWhatItCannotDescribe()
+    {
+        $db = new class {
+            public function arrayQuery( $sql )
+            {
+                $index = function ( $name, $column, $type ) {
+                    return array( 'Key_name' => $name, 'Non_unique' => 1, 'Column_name' => $column, 'Sub_part' => null, 'Seq_in_index' => 1, 'Index_type' => $type );
+                };
+                if ( strpos( $sql, 'SHOW INDEX' ) === 0 )
+                    return array( $index( 'plain', 'a', 'BTREE' ), $index( 'words', 'a', 'FULLTEXT' ), $index( 'lower', null, 'BTREE' ) );
+                $field = function ( $name, $extra ) {
+                    return array( 'Field' => $name, 'Type' => 'int(11)', 'Null' => 'YES', 'Default' => null, 'Extra' => $extra );
+                };
+                return array( $field( 'a', '' ), $field( 'b', 'STORED GENERATED' ), $field( 'c', 'VIRTUAL GENERATED' ), $field( 'd', 'DEFAULT_GENERATED' ) );
+            }
+        };
+        $s = new eZMysqlSchema( array( 'instance' => $db ) );
+        $kind = eZDBSchemaInterface::ENGINE_KIND;
+        $this->assertSame( array( 'words' => 'fulltext', 'lower' => 'expression' ), array_filter( array_map( function ( $i ) use ( $kind ) { return isset( $i[$kind] ) ? $i[$kind] : null; }, $s->fetchTableIndexes( 't', array( 'sort_indexes' => false, 'engine_kind' => true ) ) ) ) );
+        $this->assertSame( array( 'b' => 'computed', 'c' => 'computed' ), array_filter( array_map( function ( $f ) use ( $kind ) { return isset( $f[$kind] ) ? $f[$kind] : null; }, $s->fetchTableFields( 't', array( 'sort_columns' => false, 'engine_kind' => true ) ) ) ) );
+    }
+
+    /** Only who asks gets ENGINE_KIND: no schema file, no dump and no copy to another database has it, whatever was read before */
+    public function testEngineKindIsInNoSchemaFile()
+    {
+        $db = new class {
+            public function arrayQuery( $sql )
+            {
+                if ( $sql === 'SHOW TABLES' )
+                    return array( array( 't' ) );
+                if ( strpos( $sql, 'SHOW INDEX' ) === 0 )
+                    return array( array( 'Key_name' => 'words', 'Non_unique' => 1, 'Column_name' => 'a', 'Sub_part' => null, 'Seq_in_index' => 1, 'Index_type' => 'FULLTEXT' ) );
+                return array( array( 'Field' => 'a', 'Type' => 'int(11)', 'Null' => 'YES', 'Default' => null, 'Extra' => 'STORED GENERATED' ) );
+            }
+        };
+        $s = new eZMysqlSchema( array( 'instance' => $db ) );
+        $key = eZDBSchemaInterface::ENGINE_KIND;
+        $asked = $s->schema( array( 'engine_kind' => true ) );
+        $this->assertSame( array( 'computed', 'fulltext' ), array( $asked['t']['fields']['a'][$key], $asked['t']['indexes']['words'][$key] ) );
+
+        $plain = $s->schema();
+        $this->assertSame( array( 'length' => 11, 'type' => 'int', 'default' => null ), $plain['t']['fields']['a'] );
+        $this->assertSame( array( 'type' => 'non-unique', 'fields' => array( 'a' ) ), $plain['t']['indexes']['words'] );
+        $file = tempnam( sys_get_temp_dir(), 'dba' );
+        foreach ( array( 'writeArraySchemaFile', 'writeSerializedSchemaFile', 'writeSQLSchemaFile' ) as $write )
+        {
+            $this->assertNotFalse( $s->$write( $file, array( 'format' => 'generic' ) ) );
+            $text = file_get_contents( $file );
+            $this->assertStringContainsString( 'words', $text, $write );
+            $this->assertStringNotContainsString( $key, $text, $write );
+        }
+        unlink( $file );
+        $this->assertSame( 'computed', $s->schema( array( 'engine_kind' => true ) )['t']['fields']['a'][$key], 'asked again after a plain read' );
+    }
+
+    /** CHANGE COLUMN on MySQL names the column's own collation and comment, or they would be gone */
+    public function testMysqlChangeKeepsCollationAndComment()
+    {
+        $db = new class {
+            public $row = array( 'charset_name' => 'utf8mb4', 'collation_name' => 'utf8mb4_bin', 'comment_text' => "it's", 'table_collation' => 'utf8mb4_general_ci' );
+            public function arrayQuery( $sql ) { return array( $this->row ); }
+            public function escapeString( $text ) { return addslashes( $text ); }
+        };
+        $s = new eZMysqlSchema( array( 'instance' => $db ) );
+        $def = array( 'type' => 'varchar', 'length' => 100, 'not_null' => '1', 'default' => 'x' );
+        $this->assertSame( "ALTER TABLE t CHANGE COLUMN c c varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT 'x' COMMENT 'it\\'s';\n", $s->generateAlterFieldSql( 't', 'c', $def, array() ) );
+        $db->row['collation_name'] = $db->row['table_collation'];
+        $db->row['comment_text'] = '';
+        $this->assertSame( "ALTER TABLE t CHANGE COLUMN c c varchar(100) NOT NULL DEFAULT 'x';\n", $s->generateAlterFieldSql( 't', 'c', $def, array() ) );
+    }
+
     public function testUpgradeCommentsAreWrittenAsSqlComments()
     {
         $s = new eZMysqlSchema( array( 'instance' => null ) );

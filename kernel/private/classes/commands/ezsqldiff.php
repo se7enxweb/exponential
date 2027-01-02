@@ -219,7 +219,7 @@ class Ezsqldiff extends \Exponential\Runnable\Command
 
         if ( $options['reverse'] )
         {
-            $differences = \eZDbSchemaChecker::diff( $sourceSchema->schema(), $matchSchema->schema(), $sourceType, $matchType );
+            $differences = \eZDbSchemaChecker::diff( $sourceSchema->schema( array( 'engine_kind' => true ) ), $matchSchema->schema( array( 'engine_kind' => true ) ), $sourceType, $matchType );
             if ( !$options['check-only'] )
             {
                 $cli->output( "-- Difference in SQL commands for " . $sourceSchema->schemaName() );
@@ -229,7 +229,7 @@ class Ezsqldiff extends \Exponential\Runnable\Command
         }
         else
         {
-            $differences = \eZDbSchemaChecker::diff( $matchSchema->schema(), $sourceSchema->schema(), $matchType, $sourceType );
+            $differences = \eZDbSchemaChecker::diff( $matchSchema->schema( array( 'engine_kind' => true ) ), $sourceSchema->schema( array( 'engine_kind' => true ) ), $matchType, $sourceType );
             if ( !$options['check-only'] )
             {
                 $cli->output( "-- Difference in SQL commands from " . $sourceSchema->schemaName() . " to " . $matchSchema->schemaName() );

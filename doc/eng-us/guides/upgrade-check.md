@@ -137,6 +137,20 @@ shipped and the current definition) and the SQL for that table:
 | **Changed table** | Fields or indexes differ from the shipped definition. | Read each statement and run the ones you agree with, after a backup. Statements that remove or change a field or an index are marked **Removes something**: they can remove data of your own. |
 | **Engine notes** | The engine's schema handler writes no SQL for the difference. On SQLite the check first sets aside what SQLite cannot tell apart (`text` and `longtext`, the display width of an `auto_increment` key, a default left out or written as false), so a table as the SQLite schema files create it matches; what is left and still has no SQL is an engine note. | Nothing. They are listed in one folded group and do not fail the check. |
 
+For some differences the SQL has a line of explanation instead of a statement:
+
+- A column or an index that the schema files cannot describe: a computed column, a full-text, spatial or GIN index, an
+  index on an expression or on a part of the rows. It is listed, and never dropped or replaced: that the schema files do
+  not have it does not say that nothing uses it.
+- On PostgreSQL, a column of another type from which another column is computed. PostgreSQL does not change its type;
+  the computed column has to go first and be added again.
+
+On PostgreSQL a changed column is changed in place (`ALTER COLUMN ... TYPE`), so its primary key and its indexes stay. A
+text that is too long for the shipped length ends the statement with an error, and nothing is cut. MySQL and MariaDB
+do the same in their strict mode, which is the default.
+The statements were tried on PostgreSQL itself, not on CockroachDB and the other databases that speak its protocol.
+While a type is changed the table is locked, and PostgreSQL may write it anew: plan that for large tables.
+
 **All statements** (folded) has the whole SQL as one block, as the page showed it before. The page never runs any of
 it.
 

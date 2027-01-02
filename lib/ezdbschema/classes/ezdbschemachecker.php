@@ -111,12 +111,12 @@ class eZDbSchemaChecker
         {
             if ( !isset( $table2['fields'][$name] ) )
             {
-                $table_diff['removed_fields'][$name] = true;
+                $table_diff['removed_fields'][$name] = self::engineKind( $def ) ?: true;
             }
             else if ( isset( $table2['fields'][$name]['removed'] ) and
                       $table2['fields'][$name]['removed'] )
             {
-                $table_diff['removed_fields'][$name] = true;
+                $table_diff['removed_fields'][$name] = self::engineKind( $def ) ?: true;
             }
         }
         /* See if there are any changed definitions */
@@ -126,7 +126,7 @@ class eZDbSchemaChecker
             {
                 if ( is_array( $field_diff = eZDbSchemaChecker::diffField( $def, $table2['fields'][$name], $schema1Type, $schema2Type ) ) )
                 {
-                    $table_diff['changed_fields'][$name] = $field_diff;
+                    $table_diff['changed_fields'][$name] = $field_diff + self::engineKind( $def );
                 }
             }
         }
@@ -165,12 +165,25 @@ class eZDbSchemaChecker
             {
                 if ( is_array( $index_diff = eZDbSchemaChecker::diffIndex( $def, $table2Indexes[$name], $schema1Type, $schema2Type ) ) )
                 {
-                    $table_diff['changed_indexes'][$name] = $index_diff;
+                    $table_diff['changed_indexes'][$name] = $index_diff + self::engineKind( $def );
                 }
             }
         }
 
         return $table_diff;
+    }
+
+    /**
+     * What the database's reader said about a column or an index the schema files cannot describe, to go with the
+     * difference: the SQL writer then writes no statement for it.
+     *
+     * @param array $def
+     * @return array
+     */
+    private static function engineKind( $def )
+    {
+        $key = eZDBSchemaInterface::ENGINE_KIND;
+        return is_array( $def ) && isset( $def[$key] ) ? array( $key => $def[$key] ) : array();
     }
 
     /*!
@@ -228,6 +241,9 @@ class eZDbSchemaChecker
     */
     static function diffIndex( $index1, $index2, $schema1Type, $schema2Type )
     {
+        // what the database's reader adds about its own kind of index is no difference by itself
+        unset( $index1[eZDBSchemaInterface::ENGINE_KIND], $index2[eZDBSchemaInterface::ENGINE_KIND] );
+
         if ( ( $index1['type'] != $index2['type'] ) ||
              serialize( $index1 ) !== serialize( $index2 ) )
         {

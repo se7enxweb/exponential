@@ -33,6 +33,7 @@
   {else}
     <div class="feedback">
     {"Warning, your database is not consistent with the distribution database."|i18n("design/standard/setup")}<br />
+    {"Remember to make a backup of the Exponential directory and the database before you upgrade."|i18n("design/admin/setup")}<br />
     {"To revert your database to distribution setup, run the following SQL queries"|i18n("design/standard/setup")}:<br />
     <p>
       {$upgrade_sql|wash|break}
