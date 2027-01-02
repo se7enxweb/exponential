@@ -457,6 +457,10 @@ class expMigrationLongRunTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( "\nMigrate=disabled\n", file_get_contents( self::$root . '/settings/velocity.ini' ) );
         $package = file_get_contents( self::$root . '/kernel/classes/ezpackage.php' );
         $this->assertStringContainsString( 'expMigrationInstall::afterPackageInstall(', $package );
-        $this->assertStringContainsString( 'expMigrationInstall::afterKickstart(', file_get_contents( self::$root . '/kernel/classes/expkickstarter.php' ) );
+        $kickstarter = file_get_contents( self::$root . '/kernel/classes/expkickstarter.php' );
+        $this->assertStringContainsString( 'expMigrationInstall::afterKickstart(', $kickstarter );
+        // the help's manuals, whose content a worker creates in the background, are queued once the migrations are done
+        $this->assertSame( 1, substr_count( $kickstarter, '$this->installHelpManuals();' ) );
+        $this->assertGreaterThan( strpos( $kickstarter, '$this->runMigrations();' ), strpos( $kickstarter, '$this->installHelpManuals();' ) );
     }
 }

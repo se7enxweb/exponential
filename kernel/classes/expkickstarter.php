@@ -189,19 +189,14 @@ class expKickstarter
         {
             expSetupLog::finish( 'installed', true );
             expSetupTelemetry::cliResult( $telemetryRun, $telemetrySteps, true, $this->persistenceList, $telemetryReinstall );
-            // DuckDB lets one process write at a time, and the manuals are built by a worker in the background for 20
-            // to 30 minutes: there the migrations and the cluster go first, the manuals last
-            // (MonetDB too: one writer at a time through its driver's write lock)
-            $singleWriter = eZDB::hasInstance() && in_array( eZDB::instance()->databaseName(), array( 'duckdb', 'monetdb' ), true );
-            // still in maintenance: the help's content classes and the manuals made from the Markdown help
-            if ( !$singleWriter )
-                $this->installHelpManuals();
-            // and the migrations of the site, its extensions and packages (migration.ini [InstallSettings] RunOnKickstart)
+            // still in maintenance: the migrations of the site, its extensions and packages (migration.ini [InstallSettings] RunOnKickstart)
             $migrationsFailed = !$this->runMigrations();
             // a one-node DFS cluster when kickstart.ini asks for it ([cluster] Mode=one-node; exp:cluster:enable)
             $migrationsFailed = !$this->enableCluster() || $migrationsFailed;
-            if ( $singleWriter )
-                $this->installHelpManuals();
+            // the help's content classes and the manuals made from the Markdown help last: a worker in the background
+            // creates their content for 20 to 30 minutes. A migration that gives every object something, as the review
+            // hold does, would miss the ones made while it runs, and DuckDB and MonetDB let one process write at a time
+            $this->installHelpManuals();
         }
         else
             expSetupLog::finish( 'stopped after ' . $this->stopStep . ' (nothing installed)' );
