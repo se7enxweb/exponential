@@ -2100,7 +2100,7 @@ class expMongoDB extends eZDBInterface
             {
                 $collection = $this->collection( $table );
                 $documents = $this->applyAutoIncrementBatch( $table, $documents );
-                $documents = self::toBsonSafe( $documents );
+                $documents = expMongoDBTransaction::withDocumentId( 'insertMany', array( self::toBsonSafe( $documents ) ) )[0];
                 if ( count( $documents ) === 1 )
                     $collection->insertOne( $documents[0] );
                 else
@@ -2153,7 +2153,7 @@ class expMongoDB extends eZDBInterface
                 {
                     $collection = $this->collection( $table );
                     foreach ( array_chunk( $documents, 1000 ) as $chunk )
-                        $collection->insertMany( self::toBsonSafe( $this->applyAutoIncrementBatch( $table, $chunk ) ) );
+                        $collection->insertMany( expMongoDBTransaction::withDocumentId( 'insertMany', array( self::toBsonSafe( $this->applyAutoIncrementBatch( $table, $chunk ) ) ) )[0] );
                 }
             }
             catch ( Exception $e )
@@ -3672,7 +3672,7 @@ class expMongoDB extends eZDBInterface
         $this->fallbackInvalidate();
         try {
             $doc = $this->applyAutoIncrement( $table, $doc );
-            $this->collection( $table )->insertOne( self::toBsonSafe( $doc ) );
+            $this->collection( $table )->insertOne( expMongoDBTransaction::withDocumentId( 'insertOne', array( self::toBsonSafe( $doc ) ) )[0] );
             return true;
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::insert ' . $table . ' ' . $e->getMessage() );
