@@ -2851,9 +2851,13 @@
       "tests/tests/kernel/classes/migration/expMigrationGraphqlDatabaseTest.php",
       "tests/tests/lib/ezdb/mongodb/expMigrationGraphqlMongoDBTest.php"
     ],
+    "tests/tests/kernel/classes/upgrade/fixtures/schema-columns-*.json": [
+      "tests/tests/kernel/classes/upgrade/expUpgradeSchemaColumnsTest.php"
+    ],
     "kernel/classes/upgrade/*": [
       "tests/tests/kernel/classes/migration/expMigrationUpgradeSourceTest.php",
-      "tests/tests/kernel/classes/migration/expMigrationUpgradeSourceSqliteTest.php"
+      "tests/tests/kernel/classes/migration/expMigrationUpgradeSourceSqliteTest.php",
+      "tests/tests/kernel/classes/upgrade/expUpgradeSchemaColumnsTest.php"
     ],
     "tests/tests/kernel/classes/migration/expMigrationUpgradeSource*": [
       "tests/tests/kernel/classes/migration/expMigrationUpgradeSourceTest.php",
@@ -2924,13 +2928,15 @@
     ],
     "settings/upgrade.ini": [
       "tests/tests/kernel/classes/migration/expMigrationRecordTest.php",
-      "tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php"
+      "tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php",
+      "tests/tests/kernel/classes/upgrade/expUpgradeSchemaColumnsTest.php"
     ],
     "share/db_schema.dba": [
       "tests/tests/kernel/classes/migration/expMigrationRecordTest.php",
       "tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php",
       "tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php",
-      "tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php"
+      "tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php",
+      "tests/tests/kernel/classes/upgrade/expUpgradeSchemaColumnsTest.php"
     ],
     "kernel/sql/*/*schema.sql": [
       "tests/tests/kernel/classes/migration/expMigrationRecordTest.php",
