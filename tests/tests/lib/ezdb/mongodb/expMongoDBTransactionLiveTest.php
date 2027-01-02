@@ -14,6 +14,7 @@
  *  TX-L10 several savers at once lose nothing
  *  TX-L12 a row inserted and changed in one transaction is not taken for a change of someone else when it is repeated
  *  TX-L13 the _id of a new document does not depend on the host name and the process id
+ *  TX-L14 the cluster setup stops at documents that are not its own, also when the server's statistics say there are none
  *  TX-L11 a standalone server works as before and says that it has no transactions
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string); all but TX-L11 a replica set (one member is
@@ -398,5 +399,41 @@ class expMongoDBTransactionLiveTest extends PHPUnit\Framework\TestCase
         }
         $this->assertCount( 5, $middle );
         $this->assertSame( $middle, array_values( array_unique( $middle ) ) );
+    }
+
+    /** TX-L14: an open transaction that deletes them makes the statistics say 0 while the documents are there */
+    public function testTheClusterSetupStopsAtForeignDocuments()
+    {
+        $this->needsReplicaSet();
+        $root = dirname( __DIR__, 5 );
+        $parts = parse_url( trim( (string)getenv( 'EXP_TEST_MONGO_URI' ) ) );
+        $plan = array( 'host' => $parts['host'], 'port' => isset( $parts['port'] ) ? $parts['port'] : 27017, 'socket' => '',
+                       'db' => array( 'Database' => $this->database, 'User' => isset( $parts['user'] ) ? rawurldecode( $parts['user'] ) : '',
+                                      'Password' => isset( $parts['pass'] ) ? rawurldecode( $parts['pass'] ) : '' ) );
+        $setup = new ReflectionMethod( 'expClusterSetup', 'mongoCollections' );
+        $this->assertSame( 0, $setup->invoke( null, $root, $plan, false ), 'the collections are made, nothing is in them' );
+
+        $client = $this->db->getClient();
+        foreach ( array( 'ezdfsfile', 'ezdfsfile_cache' ) as $name )
+        {
+            $files = $client->selectCollection( $this->database, $name );
+            $files->insertMany( array( array( 'name_hash' => 'a', 'name' => 'a' ), array( 'name_hash' => 'b', 'name' => 'b' ) ) );
+            $session = $client->startSession();
+            $session->startTransaction();
+            try
+            {
+                $files->deleteMany( array(), array( 'session' => $session ) );
+                $this->assertSame( 0, $files->estimatedDocumentCount(), 'the statistics' );
+                $result = $setup->invoke( null, $root, $plan, false );
+            }
+            finally
+            {
+                $session->abortTransaction();
+            }
+            $this->assertIsString( $result, $name );
+            $this->assertStringContainsString( 'hold documents that are not from a switch of ours', $result );
+            $this->assertSame( 2, $files->countDocuments(), 'they are still there' );
+            $files->deleteMany( array() );
+        }
     }
 }

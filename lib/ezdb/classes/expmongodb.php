@@ -3130,12 +3130,9 @@ class expMongoDB extends eZDBInterface
             try
             {
                 $collection = $this->collection( $table );
-                $count = $collection->estimatedDocumentCount();
-                if ( $count > $maxRows )
-                {
-                    return $this->refused( "expMongoDB::sqlFallback refused: $table holds $count documents, more than "
-                        . "MongoSQLFallbackMaxRows ($maxRows)" );
-                }
+                // counted, and no further than needed; estimatedDocumentCount() answers from statistics, which can be wrong
+                if ( $collection->countDocuments( array(), array( 'limit' => $maxRows + 1 ) ) > $maxRows )
+                    return $this->refused( "expMongoDB::sqlFallback refused: $table holds more than MongoSQLFallbackMaxRows ($maxRows) documents" );
                 self::profileStatement( 'fallback copy' );
                 foreach ( $collection->find( array(), array( 'projection' => array( '_id' => 0 ) ) ) as $document )
                     $documents[] = self::fallbackRow( $document );

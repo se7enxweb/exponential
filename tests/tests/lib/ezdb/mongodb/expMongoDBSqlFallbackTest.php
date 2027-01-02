@@ -38,9 +38,18 @@ class expMongoDBSqlFallbackCollection
         $this->rows = &$rows;
     }
 
+    /** @var int|null what the server's statistics say, null for the truth */
+    public static $estimate = null;
+
     public function estimatedDocumentCount()
     {
-        return count( $this->rows );
+        return self::$estimate === null ? count( $this->rows ) : self::$estimate;
+    }
+
+    public function countDocuments( $filter = array(), array $options = array() )
+    {
+        $count = count( $this->find( $filter ) );
+        return isset( $options['limit'] ) ? min( $count, $options['limit'] ) : $count;
     }
 
     public function find( array $filter = array(), array $options = array() )
@@ -254,6 +263,25 @@ class expMongoDBSqlFallbackTest extends PHPUnit\Framework\TestCase
         $rows = $db->arrayQuery( 'SELECT o.id FROM ezcontentobject o JOIN ezcontentobject_tree t ON t.contentobject_id = o.id' );
         $this->assertFalse( $rows, 'an empty list would say that there are no such rows' );
         $this->assertStringContainsString( 'MongoSQLFallbackMaxRows', implode( "\n", $db->errors ) );
+    }
+
+    /** SF-06: the server's statistics can be wrong, the documents decide */
+    public function testTheLimitDoesNotTrustTheStatistics()
+    {
+        $sql = 'SELECT o.id FROM ezcontentobject o JOIN ezcontentobject_tree t ON t.contentobject_id = o.id ORDER BY o.id';
+        try
+        {
+            expMongoDBSqlFallbackCollection::$estimate = 0;
+            $this->setStatic( 'FallbackSettings', array( true, 3, 2.0 ) );
+            $this->assertFalse( $this->driver()->arrayQuery( $sql ), 'more documents than the statistics say' );
+            expMongoDBSqlFallbackCollection::$estimate = 5000;
+            $this->setStatic( 'FallbackSettings', array( true, 1000, 2.0 ) );
+            $this->assertSame( array( 1, 4, 57, 58 ), $this->driver()->arrayQuery( $sql, array( 'column' => 0 ) ), 'fewer documents than the statistics say' );
+        }
+        finally
+        {
+            expMongoDBSqlFallbackCollection::$estimate = null;
+        }
     }
 
     public function testDisabledFallbackKeepsTheEmptyResult()
