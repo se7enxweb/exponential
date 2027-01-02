@@ -92,7 +92,7 @@ The demo data creates an administrator account that the guide documents publicly
 php bin/console cache:clear --env=prod                # after configuration or code changes
 php bin/console cache:warmup --env=prod
 php bin/console cache:pool:clear cache.tagaware.filesystem
-php bin/console fos:httpcache:invalidate:path / --all # when Varnish or the HTTP cache is in use
+php bin/console fos:httpcache:invalidate:tag ez-all   # only behind Varnish: purge all pages
 php bin/console exponential:reindex --content-type=article
 php bin/console doctrine:migration:migrate --dry-run  # preview pending migrations
 php bin/console doctrine:migration:migrate --allow-no-migration

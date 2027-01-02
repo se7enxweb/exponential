@@ -3,7 +3,7 @@ title: HTTP-Cache und Varnish
 audience: dxp-developer
 category: dxp-development
 order: 29
-summary: Wie die DXP mit ibexa/http-cache ganze Antworten zwischenspeichert - standardmäßig der eingebaute Symfony-Proxy, Varnish als Option, die Einstellungen zum Purging, die Lebensdauer, Purging nach Pfad und Tag und was Sie prüfen, wenn eine Seite veraltet bleibt.
+summary: Wie die DXP mit ibexa/http-cache ganze Antworten zwischenspeichert - der eingebaute HTTP-Cache, Varnish, die Einstellungen zum Purging, die Lebensdauer, das Leeren von Hand und was Sie prüfen, wenn eine Seite veraltet bleibt.
 keywords: HTTP-Cache, ibexa/http-cache, Varnish, Symfony HttpCache, APP_HTTP_CACHE, HTTPCACHE_PURGE_TYPE, Purge, Invalidierung, fos:httpcache, Tags, TTL, TRUSTED_PROXIES, HTTP cache, purge, invalidate, tags
 type: help
 ---
@@ -11,8 +11,8 @@ type: help
 
 Diese Seite richtet sich an Entwickler und Administratoren, die eine DXP-Website schnell machen. Die DXP liefert
 `ibexa/http-cache` mit: Ganze Antworten werden zwischengespeichert, mit den Inhalten getaggt, die sie zeigen, und
-geleert, wenn sich diese Inhalte ändern. Ohne Varnish übernimmt der HTTP-Cache-Proxy von Symfony innerhalb der
-Anwendung diese Aufgabe.
+geleert, wenn sich diese Inhalte ändern. Varnish hält sie vor dem Webserver bereit, oder der in Exponential Platform
+eingebaute HTTP-Cache hält sie innerhalb der Anwendung bereit.
 
 ## Inhalt
 
@@ -26,8 +26,12 @@ Anwendung diese Aufgabe.
 
 | Betriebsart | Setzen | Purge-Typ |
 |---|---|---|
-| HTTP-Cache von Symfony (Standard) | `APP_HTTP_CACHE=1` im Webserver | `HTTPCACHE_PURGE_TYPE=local` |
-| Varnish davor | `APP_HTTP_CACHE=0` (stattdessen speichert Varnish) | `HTTPCACHE_PURGE_TYPE=varnish` |
+| Eingebauter HTTP-Cache (Proxy von Symfony) | `public/index.php` setzt `AppCache` vor den Kernel | `HTTPCACHE_PURGE_TYPE=local` |
+| Varnish davor | `public/index.php` gibt Anfragen direkt an den Kernel | `HTTPCACHE_PURGE_TYPE=varnish` |
+
+Die `public/index.php` der DXP-Skeletons und -Starter gibt jede Anfrage direkt an den Kernel. Sie liest `APP_HTTP_CACHE`
+nicht; ein Cache für ganze Seiten läuft deshalb vor dem Webserver. Der Front-Controller von Exponential Platform Nexus
+(ab 1.1) enthält den eingebauten HTTP-Cache; dort schaltet `APP_HTTP_CACHE=1` ihn ein.
 
 Die `config/packages/ibexa.yaml` eines installierten Projekts erklärt, warum eine lange Lebensdauer sicher ist: Das
 HTTP-Cache-Bundle "is designed to expire all affected cache on changes".
@@ -55,23 +59,31 @@ Aus der Anleitung des Skeletons (Abschnitt 19):
    TRUSTED_PROXIES=127.0.0.1
    ```
 
-2. Setzen Sie `APP_HTTP_CACHE=0` in der Konfiguration des Webservers.
-3. Laden Sie eine VCL, die die Tags und Purge-Anfragen des Bundles versteht. Die Anleitung verweist auf ein Verzeichnis
+2. Laden Sie eine VCL, die die Tags und Purge-Anfragen des Bundles versteht. Die Anleitung verweist auf ein Verzeichnis
    `doc/varnish/` "if present" oder auf die Upstream-Dokumentation; im Skeleton selbst wird keine VCL mitgeliefert.
-4. Leeren Sie den Cache und leeren Sie einmal alles:
+3. Leeren Sie den Cache und entfernen Sie einmal alle Seiten aus Varnish:
 
    ```bash
    php bin/console cache:clear
-   php bin/console fos:httpcache:invalidate:path / --all
+   php bin/console fos:httpcache:invalidate:tag ez-all
    ```
 
 Varnish 6.0 oder 7.1 und neuer sind die Versionen, die die Anleitung nennt.
 
 ## Von Hand leeren
 
+`cache:clear` leert den eingebauten HTTP-Cache; er liegt in `var/cache/<env>/http_cache/`:
+
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all     # every path
-php bin/console fos:httpcache:invalidate:tag <tag>        # one tag
+php bin/console cache:clear --env=prod
+```
+
+Nur hinter Varnish leeren Sie mit den Befehlen `fos:httpcache`. Den eingebauten HTTP-Cache leeren sie nicht:
+
+```bash
+php bin/console fos:httpcache:invalidate:tag ez-all                                    # all pages
+php bin/console fos:httpcache:invalidate:path https://www.example.com/some/page        # one page, with its full address
+php bin/console fos:httpcache:invalidate:tag <tag>                                     # one tag
 ```
 
 Das normale Veröffentlichen leert von selbst; leeren Sie nur nach einer Bereitstellung von Templates oder Konfiguration

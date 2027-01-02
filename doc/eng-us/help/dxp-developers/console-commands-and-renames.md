@@ -63,7 +63,7 @@ Commands that change content take `--user`; the user needs the matching policies
 | `ibexa:user:update-user` | Update a user from the command line (from `ibexa/user`) |
 | `lexik:jwt:generate-keypair` | JWT keys ([JWT](jwt-authentication.md)) |
 | `liip:imagine:cache:remove` | Remove generated image variations |
-| `fos:httpcache:invalidate:path`, `fos:httpcache:invalidate:tag` | Purge the HTTP cache |
+| `fos:httpcache:invalidate:path`, `fos:httpcache:invalidate:tag` | Purge pages from Varnish; `cache:clear` empties the built-in HTTP cache |
 | `bazinga:js-translation:dump` | Admin JavaScript translations |
 
 ## Symfony and Doctrine commands you need

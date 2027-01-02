@@ -45,9 +45,9 @@ yarn install && yarn dev                 # if package.json or assets changed
 ## Wenn etwas veraltet aussieht
 
 ```bash
-php bin/console cache:clear
+php bin/console cache:clear                                     # also empties the built-in HTTP cache
 php bin/console cache:pool:clear cache.tagaware.filesystem      # or your CACHE_POOL
-php bin/console fos:httpcache:invalidate:path / --all
+php bin/console fos:httpcache:invalidate:tag ez-all             # only behind Varnish: all pages
 php bin/console exponential:reindex                             # search results
 php bin/console liip:imagine:cache:remove                       # images
 ```

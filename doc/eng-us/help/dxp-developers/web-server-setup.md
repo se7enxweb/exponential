@@ -3,8 +3,8 @@ title: Web server setup
 audience: dxp-developer
 category: dxp-development
 order: 13
-summary: Serve a DXP project with Apache 2.4 or Nginx and PHP-FPM, or the Symfony CLI for development - the document root, the rewrite to public/index.php, the APP_ENV, APP_DEBUG and APP_HTTP_CACHE settings, HTTPS and the reload commands.
-keywords: web server, Apache, Nginx, PHP-FPM, Symfony CLI, virtual host, document root, public/index.php, APP_HTTP_CACHE, HTTPS, certbot, reload
+summary: Serve a DXP project with Apache 2.4 or Nginx and PHP-FPM, or the Symfony CLI for development - the document root, the rewrite to public/index.php, the APP_ENV and APP_DEBUG settings, HTTPS and the reload commands.
+keywords: web server, Apache, Nginx, PHP-FPM, Symfony CLI, virtual host, document root, public/index.php, HTTPS, certbot, reload
 type: help
 ---
 # Web server setup
@@ -25,8 +25,8 @@ skeleton guide's (section 6), shortened; adapt host names and paths.
 
 - The document root is `public/`, never the project root.
 - Every request that is not an existing file goes to `public/index.php`.
-- `APP_ENV=prod`, `APP_DEBUG=0` on production. `APP_HTTP_CACHE=1` turns on the Symfony HTTP cache; set it to `0`
-  when Varnish caches in front ([HTTP cache and Varnish](http-cache-and-varnish.md)).
+- `APP_ENV=prod`, `APP_DEBUG=0` on production. A cache for whole pages, such as Varnish, runs in front of the web server
+  ([HTTP cache and Varnish](http-cache-and-varnish.md)).
 - No other `.php` file under `public/` is executed.
 
 ## Apache 2.4
@@ -41,7 +41,6 @@ Enable the modules: `a2enmod rewrite deflate headers expires`. Run Apache with t
 
     SetEnv APP_ENV "prod"
     SetEnv APP_DEBUG "0"
-    SetEnv APP_HTTP_CACHE "1"
 
     <Directory /var/www/exponential/public>
         AllowOverride None
@@ -71,7 +70,6 @@ server {
         fastcgi_param DOCUMENT_ROOT $realpath_root;
         fastcgi_param APP_ENV prod;
         fastcgi_param APP_DEBUG 0;
-        fastcgi_param APP_HTTP_CACHE 1;
         internal;
     }
 

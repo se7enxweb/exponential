@@ -3,8 +3,8 @@ title: Webserver einrichten
 audience: dxp-developer
 category: dxp-development
 order: 13
-summary: Ein DXP-Projekt mit Apache 2.4 oder Nginx und PHP-FPM ausliefern, oder für die Entwicklung mit der Symfony CLI - das Document Root, die Umleitung auf public/index.php, die Einstellungen APP_ENV, APP_DEBUG und APP_HTTP_CACHE, HTTPS und die Befehle zum Neuladen.
-keywords: Webserver, Apache, Nginx, PHP-FPM, Symfony CLI, virtueller Host, Document Root, public/index.php, APP_HTTP_CACHE, HTTPS, certbot, neu laden, web server, virtual host, document root, reload
+summary: Ein DXP-Projekt mit Apache 2.4 oder Nginx und PHP-FPM ausliefern, oder für die Entwicklung mit der Symfony CLI - das Document Root, die Umleitung auf public/index.php, die Einstellungen APP_ENV und APP_DEBUG, HTTPS und die Befehle zum Neuladen.
+keywords: Webserver, Apache, Nginx, PHP-FPM, Symfony CLI, virtueller Host, Document Root, public/index.php, HTTPS, certbot, neu laden, web server, virtual host, document root, reload
 type: help
 ---
 # Webserver einrichten
@@ -25,8 +25,8 @@ Beispiele stammen aus der Anleitung des Skeletons (Abschnitt 6), gekürzt; passe
 
 - Das Document Root ist `public/`, nie das Hauptverzeichnis des Projekts.
 - Jede Anfrage, die keine vorhandene Datei ist, geht an `public/index.php`.
-- `APP_ENV=prod`, `APP_DEBUG=0` in der Produktion. `APP_HTTP_CACHE=1` schaltet den HTTP-Cache von Symfony ein; setzen
-  Sie es auf `0`, wenn Varnish davor zwischenspeichert ([HTTP-Cache und Varnish](http-cache-und-varnish.md)).
+- `APP_ENV=prod`, `APP_DEBUG=0` in der Produktion. Ein Cache für ganze Seiten, zum Beispiel Varnish, läuft vor dem
+  Webserver ([HTTP-Cache und Varnish](http-cache-und-varnish.md)).
 - Keine andere `.php`-Datei unter `public/` wird ausgeführt.
 
 ## Apache 2.4
@@ -42,7 +42,6 @@ PHP-FPM.
 
     SetEnv APP_ENV "prod"
     SetEnv APP_DEBUG "0"
-    SetEnv APP_HTTP_CACHE "1"
 
     <Directory /var/www/exponential/public>
         AllowOverride None
@@ -72,7 +71,6 @@ server {
         fastcgi_param DOCUMENT_ROOT $realpath_root;
         fastcgi_param APP_ENV prod;
         fastcgi_param APP_DEBUG 0;
-        fastcgi_param APP_HTTP_CACHE 1;
         internal;
     }
 

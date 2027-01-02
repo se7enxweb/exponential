@@ -48,10 +48,10 @@ sessions. Redis needs the PHP `redis` extension.
 ## Clearing each cache
 
 ```bash
-php bin/console cache:clear --env=prod                    # Symfony cache
+php bin/console cache:clear --env=prod                    # Symfony cache and the built-in HTTP cache
 php bin/console cache:warmup --env=prod                   # build it again before traffic arrives
 php bin/console cache:pool:clear cache.tagaware.filesystem   # the content pool (or cache.redis)
-php bin/console fos:httpcache:invalidate:path / --all     # the HTTP cache
+php bin/console fos:httpcache:invalidate:tag ez-all --env=prod   # only behind Varnish: all pages
 ```
 
 In development only, the guide's "nuclear option" removes `var/cache/dev` and `var/cache/prod` and warms up again. Do

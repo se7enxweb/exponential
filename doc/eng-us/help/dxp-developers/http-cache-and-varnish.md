@@ -3,30 +3,34 @@ title: HTTP cache and Varnish
 audience: dxp-developer
 category: dxp-development
 order: 29
-summary: How the DXP caches whole responses with ibexa/http-cache - the built-in Symfony proxy by default, Varnish as an option, the purge settings, the time to live, purging by path and tag, and what to check when a page stays stale.
+summary: How the DXP caches whole responses with ibexa/http-cache - the built-in HTTP cache, Varnish, the purge settings, the time to live, emptying each cache by hand, and what to check when a page stays stale.
 keywords: HTTP cache, ibexa/http-cache, Varnish, Symfony HttpCache, APP_HTTP_CACHE, HTTPCACHE_PURGE_TYPE, purge, invalidate, fos:httpcache, tags, TTL, TRUSTED_PROXIES
 type: help
 ---
 # HTTP cache and Varnish
 
 This page is for developers and administrators who make a DXP site fast. The DXP ships `ibexa/http-cache`: whole
-responses are cached, tagged with the content they show, and purged when that content changes. Without Varnish, the
-Symfony HTTP cache proxy inside the application does the job.
+responses are cached, tagged with the content they show, and purged when that content changes. Varnish keeps them in
+front of the web server, or the HTTP cache built into Exponential Platform keeps them inside the application.
 
 ## Contents
 
 1. [The two modes](#the-two-modes)
 2. [Settings](#settings)
 3. [Switching to Varnish](#switching-to-varnish)
-4. [Purging by hand](#purging-by-hand)
+4. [Emptying the cache by hand](#emptying-the-cache-by-hand)
 5. [When a page stays stale](#when-a-page-stays-stale)
 
 ## The two modes
 
 | Mode | Set | Purge type |
 |---|---|---|
-| Symfony HTTP cache (default) | `APP_HTTP_CACHE=1` in the web server | `HTTPCACHE_PURGE_TYPE=local` |
-| Varnish in front | `APP_HTTP_CACHE=0` (Varnish caches instead) | `HTTPCACHE_PURGE_TYPE=varnish` |
+| Built-in HTTP cache (Symfony's proxy) | `public/index.php` puts `AppCache` in front of the kernel | `HTTPCACHE_PURGE_TYPE=local` |
+| Varnish in front | `public/index.php` hands requests directly to the kernel | `HTTPCACHE_PURGE_TYPE=varnish` |
+
+The `public/index.php` of the DXP skeletons and starters hands every request directly to the kernel. It does not read
+`APP_HTTP_CACHE`, so a cache for whole pages runs in front of the web server. The front controller of Exponential
+Platform Nexus (1.1 and newer) contains the built-in HTTP cache; there `APP_HTTP_CACHE=1` turns it on.
 
 An installed project's `config/packages/ibexa.yaml` explains why a long time to live is safe: the HTTP cache bundle
 "is designed to expire all affected cache on changes".
@@ -54,26 +58,34 @@ From the skeleton's guide (section 19):
    TRUSTED_PROXIES=127.0.0.1
    ```
 
-2. Set `APP_HTTP_CACHE=0` in the web server configuration.
-3. Load a VCL that understands the bundle's tags and purge requests. The guide points to a `doc/varnish/` directory
+2. Load a VCL that understands the bundle's tags and purge requests. The guide points to a `doc/varnish/` directory
    "if present" or to the upstream documentation; no VCL ships in the skeleton itself.
-4. Clear the cache and purge everything once:
+3. Clear the cache and purge all pages once:
 
    ```bash
    php bin/console cache:clear
-   php bin/console fos:httpcache:invalidate:path / --all
+   php bin/console fos:httpcache:invalidate:tag ez-all
    ```
 
 Varnish 6.0 or 7.1 and newer are the versions the guide names.
 
-## Purging by hand
+## Emptying the cache by hand
+
+`cache:clear` empties the built-in HTTP cache, which lies in `var/cache/<env>/http_cache/`:
 
 ```bash
-php bin/console fos:httpcache:invalidate:path / --all     # every path
-php bin/console fos:httpcache:invalidate:tag <tag>        # one tag
+php bin/console cache:clear --env=prod
 ```
 
-Normal publishing purges by itself; purge by hand only after a template or configuration deploy.
+Only behind Varnish, purge with the `fos:httpcache` commands. They do not empty the built-in HTTP cache:
+
+```bash
+php bin/console fos:httpcache:invalidate:tag ez-all                                    # all pages
+php bin/console fos:httpcache:invalidate:path https://www.example.com/some/page        # one page, with its full address
+php bin/console fos:httpcache:invalidate:tag <tag>                                     # one tag
+```
+
+Normal publishing purges by itself; empty the cache by hand only after a template or configuration deploy.
 
 ## When a page stays stale
 

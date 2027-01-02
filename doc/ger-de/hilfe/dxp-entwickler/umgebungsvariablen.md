@@ -40,7 +40,7 @@ APP_ENV=prod                  # or dev
 APP_SECRET=<32 random hex characters>
 ```
 
-`APP_DEBUG` und `APP_HTTP_CACHE` werden in den Beispielen der Anleitung in der Konfiguration des Webservers gesetzt
+`APP_DEBUG` wird in den Beispielen der Anleitung in der Konfiguration des Webservers gesetzt
 ([Webserver einrichten](webserver-einrichten.md)).
 
 ## Datenbank
