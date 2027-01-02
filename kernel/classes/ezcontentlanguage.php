@@ -1089,6 +1089,8 @@ class eZContentLanguage extends eZPersistentObject
             $rightSide = "  ( $languageTable.$languageAttributeName & 1 )\n";
         }
 
+        // Oracle has no << and >>, SQL Server only since 2022. The factors are powers of two, so * and / do the same.
+        $hasShiftOperators = !in_array( $db->databaseName(), array( 'oracle', 'sqlserver' ), true );
         for ( $index = count( $prioritizedLanguages ) - 1, $multiplier = 2; $index >= 0; $index--, $multiplier *= 2 )
         {
             $id = $prioritizedLanguages[$index]->attribute( 'id' );
@@ -1107,7 +1109,7 @@ class eZContentLanguage extends eZPersistentObject
             if ( $multiplier > $id )
             {
                 $factor = $multiplier / $id;
-                if ( $db->databaseName() == 'oracle' )
+                if ( !$hasShiftOperators )
                 {
                     $factorTerm = ' * ' . $factor;
                 }
@@ -1122,7 +1124,7 @@ class eZContentLanguage extends eZPersistentObject
             else if ( $multiplier < $id )
             {
                 $factor = $id / $multiplier;
-                if ( $db->databaseName() == 'oracle' )
+                if ( !$hasShiftOperators )
                 {
                     $factorTerm = ' / ' . $factor;
                 }

@@ -294,6 +294,36 @@ class expSQLServerDialect
     }
 
     /**
+     * A query or data change with bit operators: every whole number above 2147483647 as CAST(... AS BIGINT). T-SQL reads
+     * such a number as NUMERIC, and refuses BIGINT & NUMERIC (error 402). The masks of more than 30 content languages are
+     * such numbers. Other statements stay as they are: a division of two BIGINT would lose its decimals.
+     *
+     * @param string $sql
+     * @return string
+     */
+    public static function bigintLiterals( $sql )
+    {
+        $sql = (string)$sql;
+        if ( strpbrk( $sql, '&|^' ) === false || !preg_match( '/2[1-9]\d{8}|[3-9]\d{9}|\d{11}/', $sql )
+             || !in_array( self::statementKind( $sql ), array( 'SELECT', 'INSERT', 'UPDATE', 'DELETE', 'MERGE' ), true ) )
+            return $sql;
+        $hasBitOperator = false;
+        $out = '';
+        foreach ( expSQLServerLexer::tokenize( $sql ) as $token )
+        {
+            $text = $token['text'];
+            if ( $token['type'] === expSQLServerLexer::PUNCT && strpbrk( $text, '&|^' ) !== false )
+                $hasBitOperator = true;
+            // filter_var() refuses what is larger than the largest BIGINT
+            else if ( $token['type'] === expSQLServerLexer::NUMBER && ctype_digit( $text )
+                      && (int)filter_var( ltrim( $text, '0' ), FILTER_VALIDATE_INT ) > 2147483647 )
+                $text = "CAST($text AS BIGINT)";
+            $out .= $text;
+        }
+        return $hasBitOperator ? $out : $sql;
+    }
+
+    /**
      * The statement with its string literals as "?" parameters, for a statement that can take them (a query or a
      * data change; not DDL, where a DEFAULT must be a literal). array( sql, values ) or null when the statement is
      * better sent with Unicode literals instead (unicodeLiterals()):
