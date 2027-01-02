@@ -339,13 +339,14 @@ class ezjscAjaxContent
                 {
                     $imageContent = $atr->attribute( 'content' );
 
+                    $imageAlias = null;
                     if ( $imageContent->hasAttribute( $thumbImageSize ) )
                         $imageAlias = $imageContent->attribute( $thumbImageSize );
                     else
                         eZDebug::writeError( "Image alias does not exist: '{$thumbImageSize}', missing from image.ini?",
                             __METHOD__ );
 
-                    $thumbUrl = isset( $imageAlias['full_path'] ) ? $imageAlias['full_path'] : '';
+                    $thumbUrl = is_array( $imageAlias ) ? self::thumbnailPath( $imageAlias ) : '';
                     $thumbWidth = isset( $imageAlias['width'] ) ? (int) $imageAlias['width'] : 0;
                     $thumbHeight = isset( $imageAlias['height'] ) ? (int) $imageAlias['height'] : 0;
 
@@ -584,6 +585,40 @@ class ezjscAjaxContent
                 $xml->writeElement( $key, $value );
             }
         }
+    }
+
+    /**
+     * The path of an image alias for the thumbnail of a list, without the www directory and not URL encoded (the
+     * script of the list encodes it).
+     *
+     * The file's path, as ever, for an alias that is there. One that is not made yet (image.ini [AliasSettings]
+     * AliasGeneration=on-demand) gets its signed content/image address, which makes it: a web server that does not
+     * lead missing storage paths to index_image.php answers the file's path with 404, and nothing would ever make the
+     * alias. The unsigned forms of [AliasSettings] OnDemandURL never make one, so they keep the file's path.
+     *
+     * @param array $alias an image alias as a template gets it
+     * @return string
+     */
+    public static function thumbnailPath( array $alias )
+    {
+        $path = isset( $alias['full_path'] ) ? (string)$alias['full_path'] : '';
+        if ( empty( $alias['on_demand'] ) || empty( $alias['url'] )
+             || !in_array( expImageAliasSettings::urlForm(), array( 'token', 'ids-token' ), true ) )
+        {
+            return $path;
+        }
+
+        $url = (string)$alias['url'];
+        // A list with many images not made yet: the later ones are linked to a placeholder that names the address
+        // behind it for a script. A thumbnail is a background image without that script, so it gets the address itself
+        if ( !empty( $alias['page_placeholder'] ) )
+        {
+            parse_str( (string)parse_url( $url, PHP_URL_FRAGMENT ), $target );
+            if ( empty( $target[expImageAliasPagePlaceholder::FRAGMENT] ) )
+                return $path;
+            $url = (string)$target[expImageAliasPagePlaceholder::FRAGMENT];
+        }
+        return rawurldecode( $url );
     }
 
     /**
