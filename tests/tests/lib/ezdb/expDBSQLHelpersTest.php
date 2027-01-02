@@ -11,6 +11,7 @@
  *  HL-05 - Literals: NULL, booleans, integers, floats without exponent, NaN as NULL, text escaped by the driver
  *  HL-06 - Live on SQLite (pdo_sqlite in var/tmp): limit, upsert insert/update/insert-only, group concat, unix
  *          timestamps round trip
+ *  HL-08 - The dialect of a connection from the name its driver gives, and which ones have no << and >>
  *  HL-07 - An ordered locking read in the words of each engine: the ORDER BY before the lock clause, and left out on
  *          Informix and Adaptive Server, which refuse an ORDER BY in a locking read (the caller sorts there)
  *
@@ -341,5 +342,34 @@ class expDBSQLHelpersTest extends PHPUnit\Framework\TestCase
         {
             expSQLServerTestKit::restoreDebug( $saved );
         }
+    }
+
+    public static function names()
+    {
+        return array(
+            'the driver of SQL Server' => array( expSQLServerDB::NAME, 'sqlserver', false ),
+            'SQL Server through ODBC' => array( expODBCDB::engineName( 'sqlserver' ), 'sqlserver', false ),
+            'SQL Server through PDO' => array( 'pdo_sqlsrv', 'sqlserver', false ),
+            'oracle' => array( 'oracle', 'oracle', false ),
+            'Oracle through PDO' => array( 'pdo_oci', 'oracle', false ),
+            'mysql' => array( 'mysql', 'mysql', true ),
+            'postgresql' => array( 'postgresql', 'postgresql', true ),
+            'PostgreSQL through PDO' => array( 'pdo_pgsql', 'postgresql', true ),
+            'sqlite' => array( 'sqlite', 'sqlite', true ),
+            'duckdb' => array( 'duckdb', 'duckdb', true ),
+            'a name without a dialect' => array( 'mongo', 'mysql', true ),
+        );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('names')]
+    public function testTheDialectOfAConnection( $name, $dialect, $hasShiftOperators )
+    {
+        $db = new class( $name ) {
+            private $name;
+            public function __construct( $name ) { $this->name = $name; }
+            public function databaseName() { return $this->name; }
+        };
+        $this->assertSame( $dialect, expDBSQLHelpers::dialectOf( $db ) );
+        $this->assertSame( $hasShiftOperators, expDBSQLHelpers::hasShiftOperators( $db ) );
     }
 }

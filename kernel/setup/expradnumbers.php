@@ -163,7 +163,7 @@ class expRADNumbers
 
         $kind  = (string) eZDB::instance()->databaseName();
         $names = array( 'sqlite' => 'SQLite', 'sqlite3' => 'SQLite', 'mysql' => 'MySQL', 'postgresql' => 'PostgreSQL',
-                        'oracle' => 'Oracle', 'mongodb' => 'MongoDB' );
+                        'oracle' => 'Oracle', 'mongo' => 'MongoDB', 'SQLServer' => 'SQL Server' );
 
         return isset( $names[$kind] ) ? $names[$kind] : $kind;
     }
