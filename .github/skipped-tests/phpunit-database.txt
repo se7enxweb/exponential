@@ -15,7 +15,9 @@
 # The SQL Server job runs the three of expSQLServerLiveTest that came last (masks of many languages, the time of the database); the SQL text they
 # send is tested without a server, too (expSQLServerDBTest, expSQLServerDialectLiteralsTest)
 # The SQL Server job and the DuckDB job each run one test of its function tables (passkeys, API keys, security activity); expFunctionTablesTest checks the same on SQLite, here
-684 a server or a service
+# The SQL Server job runs the seven cases of expSQLServerLiveTest about LIKE with an escape character; the SQL text is tested without a server, too
+# (expSQLServerDialectLiteralsTest)
+691 a server or a service
 
 # Tests for Windows, for Oracle, for root, or with a locale the runner does not have
 15 another system or user

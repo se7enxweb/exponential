@@ -33,6 +33,7 @@
  *  LV-17 - Helpers: upsert (MERGE) insert then update, STRING_AGG past 8,000, CONCAT, charLength
  *  LV-18 - A new connection has nothing of a closed one (ODBC's pooling, where the machine has it on): open
  *          transaction, language, database, ROWCOUNT, isolation level
+ *  LV-19 - LIKE with every kind of escape character next to other texts: each condition alone decides a row
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -1042,6 +1043,33 @@ class expSQLServerLiveTest extends PHPUnit\Framework\TestCase
         {
             $this->db->rollback();
             eZDB::setInstance( $instance );
+        }
+    }
+
+    public static function escapeCharacters()
+    {
+        return array( 'exclamation mark' => array( '!' ), 'backslash' => array( '\\' ), 'question mark' => array( '?' ), 'quote' => array( "'" ),
+                      'double quote' => array( '"' ), 'colon' => array( ':' ), 'beyond ASCII' => array( '§' ) );
+    }
+
+    /** LV-19 */
+    #[\PHPUnit\Framework\Attributes\DataProvider('escapeCharacters')]
+    public function testLikeWithAnEscapeCharacterNextToOtherTexts( $e )
+    {
+        $t = $this->table( 'id INT NOT NULL PRIMARY KEY, a NVARCHAR(50), b VARCHAR(50), c NVARCHAR(50)' );
+        $rows = array( 1 => array( 'x', 'n', 'n' ), 2 => array( 'x%abc', 'n', 'n' ), 3 => array( 'xabc', 'n', 'n' ), 4 => array( 'n', 'y_abc', 'n' ),
+                       5 => array( 'n', 'yabc', 'n' ), 6 => array( 'n', 'n', 'z' ), 7 => array( 'n', 'n', 'n' ) );
+        foreach ( $rows as $id => $row )
+            $this->assertTrue( $this->db->query( "INSERT INTO [$t] ( id, a, b, c ) VALUES ( $id, '" . implode( "', '", $row ) . "' )" ), (string)$this->db->errorMessage() );
+        $q = function ( $text ) { return "'" . $this->db->escapeString( $text ) . "'"; };
+        $a = 'a LIKE ' . $q( "x$e%%" ) . ' ESCAPE ' . $q( $e );
+        $b = 'b LIKE ' . $q( "y{$e}_%" ) . ' ESCAPE ' . $q( $e );
+        foreach ( array( "a = 'x' OR $a OR $b OR c = 'z'" => array( 1, 2, 4, 6 ), "$a OR c = 'z'" => array( 2, 6 ), "$b OR $a" => array( 2, 4 ), $a => array( 2 ), $b => array( 4 ),
+                         "NOT ( $a ) AND a <> 'n'" => array( 1, 3 ) ) as $where => $expected )
+        {
+            $found = $this->db->arrayQuery( "SELECT id FROM [$t] WHERE $where ORDER BY id" );
+            $this->assertIsArray( $found, $where . ': ' . $this->db->errorMessage() );
+            $this->assertSame( $expected, array_map( 'intval', array_column( $found, 'id' ) ), $where );
         }
     }
 
