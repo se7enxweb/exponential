@@ -102,6 +102,8 @@ jobs:
           mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'SELECT VERSION(), @@version_comment' 2>&1 || { docker logs --tail 80 db; exit 1; }
           if [ "${{ matrix.install }}" = true ]; then
             mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'CREATE DATABASE exponential'
+            # tests/runtests.php connects to the database of its DSN, which has to exist
+            mysql -h127.0.0.1 -P${{ matrix.port }} -u${{ matrix.user }} -e 'CREATE DATABASE testdb'
           fi
           case "${{ matrix.engine }}" in
             starrocks|doris)
