@@ -324,6 +324,27 @@ class expSQLServerDialect
     }
 
     /**
+     * The character after ESCAPE as part of a statement with "?" parameters: a literal, or NCHAR(<code>) for a
+     * character beyond ASCII (PDO_ODBC sends the statement in the client's code page) and for a backslash, so that
+     * no layer that looks for the "?" itself can take N'\' for a text that goes on. Null when it is not one character
+     * of the basic plane: it is bound then.
+     *
+     * @param string $char
+     * @return string|null
+     */
+    private static function escapeCharacter( $char )
+    {
+        if ( preg_match( '/^[ -\[\]-~]$/D', $char ) )
+            return self::stringLiteral( $char );
+        if ( $char === '\\' )
+            return 'NCHAR(92)';
+        if ( !function_exists( 'mb_ord' ) || !preg_match( '/^[^\x00-\x7F]$/Du', $char ) )
+            return null;
+        $code = mb_ord( $char, 'UTF-8' );
+        return $code <= 0xFFFF ? "NCHAR($code)" : null;
+    }
+
+    /**
      * The statement with its string literals as "?" parameters, for a statement that can take them (a query or a
      * data change; not DDL, where a DEFAULT must be a literal). array( sql, values ) or null when the statement is
      * better sent with Unicode literals instead (unicodeLiterals()):
@@ -365,6 +386,16 @@ class expSQLServerDialect
                  && $calls && end( $calls ) === 'STRING_AGG' && $lastSignificant === ',' )
             {
                 $out .= self::stringLiteral( expSQLServerLexer::literalValue( $token ) );
+                $lastSignificant = 'literal';
+                continue;
+            }
+            // The character after ESCAPE stays in the statement too: over PDO_ODBC the server took the other texts of
+            // a statement that binds it for TEXT (error 402, "varchar and text are incompatible").
+            if ( ( $token['type'] === expSQLServerLexer::STRING || $token['type'] === expSQLServerLexer::NSTRING ) && !$token['open']
+                 && $lastSignificant === 'word' && $lastWord === 'ESCAPE'
+                 && ( $escape = self::escapeCharacter( expSQLServerLexer::literalValue( $token ) ) ) !== null )
+            {
+                $out .= $escape;
                 $lastSignificant = 'literal';
                 continue;
             }
