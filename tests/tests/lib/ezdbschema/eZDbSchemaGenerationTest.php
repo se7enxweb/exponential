@@ -204,6 +204,36 @@ class eZDbSchemaGenerationTest extends PHPUnit\Framework\TestCase
         $this->assertStringNotContainsString( 'DROP COLUMN', $change( $text, array( 'type' => 'auto_increment', 'default' => false ) ) );
     }
 
+    public static function comparisonProvider()
+    {
+        $text = array( 'type' => 'longtext', 'default' => false );
+        $big = array( 'type' => 'bigint', 'not_null' => '1', 'default' => '0' );
+        return array(
+            'a long text: null is no default'      => array( $text, array( 'default' => null ) + $text, false ),
+            'a long text with a default'           => array( $text, array( 'default' => 'x' ) + $text, array( 'default' ) ),
+            'a long text that may not be NULL'     => array( array( 'default' => '' ) + $text, array( 'not_null' => '1', 'default' => '' ) + $text, array( 'not_null' ) ),
+            'a short text: null is a default'      => array( array( 'type' => 'varchar', 'length' => 9, 'default' => 'x' ), array( 'type' => 'varchar', 'length' => 9, 'default' => null ), array( 'default' ) ),
+            'a short text of another length'       => array( array( 'type' => 'varchar', 'length' => 9 ), array( 'type' => 'varchar', 'length' => 10 ), array( 'length' ) ),
+            'bigint without its width'             => array( $big, array( 'length' => 20, 'default' => 0 ) + $big, false ),
+            'bigint with another default'          => array( $big, array( 'length' => 20, 'default' => 1 ) + $big, array( 'default' ) ),
+            'bigint that may be NULL'              => array( array( 'not_null' => '0' ) + $big, array( 'length' => 20 ) + $big, array( 'not_null' ) ),
+            'int where bigint is shipped'          => array( array( 'type' => 'int' ) + $big, array( 'length' => 20 ) + $big, array( 'type' ) ),
+            'a decimal of another length'          => array( array( 'type' => 'decimal', 'length' => '10,2' ), array( 'type' => 'decimal', 'length' => '12,2' ), array( 'length' ) ),
+        );
+    }
+
+    /** The database check on MySQL and PostgreSQL leaves out what is no difference, and nothing beside it */
+    #[\PHPUnit\Framework\Attributes\DataProvider('comparisonProvider')]
+    public function testComparisonLeavesOutOnlyWhatIsNoDifference( $database, $shipped, $expected )
+    {
+        $schema = function ( $field ) { return array( 't' => array( 'fields' => array( 'f' => $field ), 'indexes' => array() ), '_info' => array() ); };
+        foreach ( array( 'eZMysqlSchema', 'eZPgsqlSchema' ) as $class )
+        {
+            $diff = eZDbSchemaChecker::diff( $class::normalizeForComparison( $schema( $database ) ), $class::normalizeForComparison( $schema( $shipped ) ) );
+            $this->assertSame( $expected === false ? array() : $expected, $expected === false ? $diff : $diff['table_changes']['t']['changed_fields']['f']['different-options'], $class );
+        }
+    }
+
     /** An index is replaced in one statement: when the new one cannot be made, the old one is still there */
     public function testAnIndexIsReplacedInOneStatement()
     {

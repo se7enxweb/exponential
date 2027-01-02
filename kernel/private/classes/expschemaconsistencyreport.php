@@ -208,10 +208,12 @@ class expSchemaConsistencyReport
             // compare in the engine's own format: the generated SQL is written in it
             $dbSchema->transformSchema( $original, true );
             $current = $dbSchema->schema( array( 'format' => 'local', 'force_autoincrement_rebuild' => true, 'engine_kind' => true ) );
+            if ( is_array( $current ) )
+                $current = self::withoutAuditFullText( $current );
             if ( is_array( $current ) && method_exists( $dbSchema, 'normalizeForComparison' ) )
             {
-                // The engine compares only what it can tell apart (SQLite: text = longtext); the SQL is still
-                // written from the shipped definitions
+                // The engine compares only what it can tell apart (SQLite: text = longtext; MySQL: bigint = bigint(20));
+                // the SQL is still written from the shipped definitions
                 $differences = self::restoreDefinitions(
                     eZDbSchemaChecker::diff( $dbSchema->normalizeForComparison( $current ), $dbSchema->normalizeForComparison( $original ) ),
                     $original );
@@ -225,6 +227,24 @@ class expSchemaConsistencyReport
         $report->result['schema_files'] = $files;
         $report->result['seconds'] = round( microtime( true ) - $started, 3 );
         return $report;
+    }
+
+    /**
+     * The database's schema without the full-text index of the audit log, which Exponential makes itself on MySQL and
+     * MariaDB (expAuditIndexSchema) and no schema file can describe. Only exactly this one: a full-text index of this
+     * name, on this table, over search_text alone. Any other stays and is listed.
+     *
+     * @param array $current
+     * @return array
+     */
+    public static function withoutAuditFullText( array $current )
+    {
+        $name = expAuditIndexSchema::FTS;
+        $index = isset( $current['expaudit_event']['indexes'][$name] ) ? $current['expaudit_event']['indexes'][$name] : array();
+        if ( isset( $index[eZDBSchemaInterface::ENGINE_KIND], $index['fields'] )
+             && $index[eZDBSchemaInterface::ENGINE_KIND] === 'fulltext' && $index['fields'] === array( 'search_text' ) )
+            unset( $current['expaudit_event']['indexes'][$name] );
+        return $current;
     }
 
     /**
@@ -454,7 +474,11 @@ class expSchemaConsistencyReport
                         continue;
                     foreach ( $diff[$key] as $itemName => $def )
                     {
-                        $items[] = $this->item( $kind, $itemName, $def, $name, $current );
+                        $item = $this->item( $kind, $itemName, $def, $name, $current );
+                        if ( $engine === 'postgresql' && $kind === 'changed_field' && preg_match( '/^int\b/', $item['actual'] )
+                             && in_array( $itemName, expContentLanguageColumns::columns()[$name] ?? array(), true ) )
+                            $item['detail'] .= ( $item['detail'] !== '' ? '. ' : '' ) . 'Room for 30 content languages; for more, see ' . expContentLanguageColumns::COMMAND;
+                        $items[] = $item;
                         $counts[$kind]++;
                         if ( in_array( $kind, self::DESTRUCTIVE_KINDS, true ) )
                             $destructive = true;

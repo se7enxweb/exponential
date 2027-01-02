@@ -610,7 +610,7 @@ jobs:
         if: matrix.db == 'postgresql'
         run: |
           failed=()
-          for test in eZPostgreSQLDBSingleStatementLiveTest eZPostgreSQLDBReconnectOnLossLiveTest eZPostgreSQLDBTest eZPostgreSQLDBChangeColumnLiveTest; do
+          for test in eZPostgreSQLDBSingleStatementLiveTest eZPostgreSQLDBReconnectOnLossLiveTest eZPostgreSQLDBTest eZPostgreSQLDBChangeColumnLiveTest expContentLanguageColumnsLiveTest; do
             strict=--fail-on-skipped
             [ "$test ${{ matrix.pg }}" = "eZPostgreSQLDBReconnectOnLossLiveTest 13" ] && strict=
             php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \

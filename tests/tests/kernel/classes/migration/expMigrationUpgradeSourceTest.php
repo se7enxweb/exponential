@@ -211,6 +211,16 @@ class expMigrationUpgradeSourceTest extends PHPUnit\Framework\TestCase
             $this->assertSame( 'deferred', $entries[$id]['action'], $id );
         }
         $this->assertSame( 4, $report['summary']['deferred'] );
+        $this->assertTrue( $entries['6.0.15-fake-optional']['optional'] );
+        $this->assertFalse( $entries['6.0.15-fake-code']['optional'] );
+        $this->assertFalse( $entries['20261101090100_free']['optional'] );
+        $status = array( 'migrations' => array( $entries['6.0.15-fake-optional'] ) );
+        $this->assertSame( 0, expMigrationStatus::waiting( $status ), '--fail-on-pending: nothing waits for an optional step' );
+        $this->assertSame( 0, expMigrationAdmin::summary( $status )['pending'], 'nor does the dashboard say so' );
+        $status['migrations'][] = $entries['6.0.15-fake-code'];
+        $this->assertSame( 1, expMigrationStatus::waiting( $status ), 'every other pending step still counts' );
+        $status['migrations'][0]['state'] = 'failed';
+        $this->assertSame( 2, expMigrationStatus::waiting( $status ), 'an optional step that failed counts' );
         $this->assertContains( '6.0.15-fake-code: pending, not run by a migration run: an upgrade step of the stage code: ./console exp:upgrade:code --apply', $report['warnings'] );
         $this->assertContains( '6.0.15-fake-optional: pending, not run by a migration run: an optional upgrade step: ./console exp:upgrade --apply --only=6.0.15-fake-optional', $report['warnings'] );
         $this->assertSame( array( 'detect:status' ), $code->calls, 'detected in the mode status: the code stage does not fetch' );
@@ -289,15 +299,19 @@ class expMigrationUpgradeSourceTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '6.0.15-upgrade-record-table', $ids[array_search( '6.0.15-upgrade-record-table', $ids, true )] );
         $this->assertLessThan( array_search( '6.0.15-upgrade-record-table', $ids, true ), array_search( '6.0.15-migration-tables', $ids, true ), 'the drop of expupgrade_step after the tables it copies into' );
         $runnable = 0;
+        $optional = array();
         foreach ( $source->migrations() as $migration )
         {
             $this->assertSame( 'kernel', $migration->source() );
             $this->assertNotSame( '', $migration->file(), $migration->id() . ': the class file' );
             if ( $migration->runnable() )
                 $runnable++;
+            else if ( $migration->optional() )
+                $optional[] = $migration->id();
             else
                 $this->assertContains( $migration->stage(), array( 'code', 'libraries', 'finish' ), $migration->id() );
         }
         $this->assertGreaterThan( 30, $runnable, 'the database and scripts steps' );
+        $this->assertSame( array( expContentLanguageColumns::STEP ), $optional, 'the steps no run applies unless they are named' );
     }
 }

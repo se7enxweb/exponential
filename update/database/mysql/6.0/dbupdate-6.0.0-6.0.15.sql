@@ -134,6 +134,67 @@ EXECUTE exp_contentobject_modified_index_stmt;
 DEALLOCATE PREPARE exp_contentobject_modified_index_stmt;
 
 --
+-- Five indexes that the installer makes and the SQL files of 6.0.0 to 6.0.14
+-- did not have: a database made from those files lacks them, one made by the
+-- installer has them. Each is created only when missing; no row is changed.
+--
+
+SET @exp_index_sql := IF(
+    ( SELECT COUNT(*) FROM information_schema.STATISTICS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ezcontentclass'
+        AND INDEX_NAME = 'ezcontentclass_identifier' ) = 0,
+    'CREATE INDEX ezcontentclass_identifier ON ezcontentclass ( identifier, version )',
+    'DO 0' );
+PREPARE exp_index_stmt FROM @exp_index_sql;
+EXECUTE exp_index_stmt;
+DEALLOCATE PREPARE exp_index_stmt;
+
+SET @exp_index_sql := IF(
+    ( SELECT COUNT(*) FROM information_schema.STATISTICS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ezcontentobject_tree'
+        AND INDEX_NAME = 'ezcontentobject_tree_remote_id' ) = 0,
+    'CREATE INDEX ezcontentobject_tree_remote_id ON ezcontentobject_tree ( remote_id )',
+    'DO 0' );
+PREPARE exp_index_stmt FROM @exp_index_sql;
+EXECUTE exp_index_stmt;
+DEALLOCATE PREPARE exp_index_stmt;
+
+SET @exp_index_sql := IF(
+    ( SELECT COUNT(*) FROM information_schema.STATISTICS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ezcontentobject_version'
+        AND INDEX_NAME = 'ezcontobj_version_obj_status' ) = 0,
+    'CREATE INDEX ezcontobj_version_obj_status ON ezcontentobject_version ( contentobject_id, status )',
+    'DO 0' );
+PREPARE exp_index_stmt FROM @exp_index_sql;
+EXECUTE exp_index_stmt;
+DEALLOCATE PREPARE exp_index_stmt;
+
+SET @exp_index_sql := IF(
+    ( SELECT COUNT(*) FROM information_schema.STATISTICS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ezpolicy'
+        AND INDEX_NAME = 'ezpolicy_role_id' ) = 0,
+    'CREATE INDEX ezpolicy_role_id ON ezpolicy ( role_id )',
+    'DO 0' );
+PREPARE exp_index_stmt FROM @exp_index_sql;
+EXECUTE exp_index_stmt;
+DEALLOCATE PREPARE exp_index_stmt;
+
+SET @exp_index_sql := IF(
+    ( SELECT COUNT(*) FROM information_schema.STATISTICS
+      WHERE TABLE_SCHEMA = DATABASE()
+        AND TABLE_NAME = 'ezpolicy_limitation_value'
+        AND INDEX_NAME = 'ezpolicy_limit_value_limit_id' ) = 0,
+    'CREATE INDEX ezpolicy_limit_value_limit_id ON ezpolicy_limitation_value ( limitation_id )',
+    'DO 0' );
+PREPARE exp_index_stmt FROM @exp_index_sql;
+EXECUTE exp_index_stmt;
+DEALLOCATE PREPARE exp_index_stmt;
+
+--
 -- The pdf export carries its own footer wording.
 --
 -- Every page of every export used to read "Exponential PDF export", because

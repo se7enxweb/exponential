@@ -632,6 +632,38 @@ class eZDBSchemaInterface
     }
 
     /**
+     * Takes out of a schema what the readers of MySQL and PostgreSQL cannot report the way the schema files write it,
+     * for the database check only (normalizeForComparison()):
+     * - a long text that may be NULL has no default, written as null or as false: one way. The readers never report
+     *   the default of a long text. Another default, and a long text that is NOT NULL, stay as they are;
+     * - a bigint has no length: bigint(20) and bigint are the same column, and MySQL 8 no longer says the width.
+     *
+     * @param array $schema
+     * @return array
+     * @since 6.0.15
+     */
+    protected static function withoutDisplayDifferences( array $schema )
+    {
+        foreach ( $schema as $table => $def )
+        {
+            if ( $table === '_info' || !is_array( $def ) || empty( $def['fields'] ) || !is_array( $def['fields'] ) )
+                continue;
+            foreach ( $def['fields'] as $name => $field )
+            {
+                if ( !is_array( $field ) || !isset( $field['type'] ) )
+                    continue;
+                if ( $field['type'] === 'bigint' )
+                    unset( $field['length'] );
+                else if ( in_array( $field['type'], array( 'tinytext', 'text', 'mediumtext', 'longtext' ), true )
+                          && empty( $field['not_null'] ) && array_key_exists( 'default', $field ) && $field['default'] === null )
+                    $field['default'] = false;
+                $schema[$table]['fields'][$name] = $field;
+            }
+        }
+        return $schema;
+    }
+
+    /**
      * The SQL that puts an index in the place of another of the same name. An engine that can do it in one step
      * overrides this, so that the old index stays when the new one cannot be made (two equal values, a unique index).
      *

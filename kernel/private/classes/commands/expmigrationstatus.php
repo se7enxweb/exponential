@@ -51,7 +51,7 @@ class Expmigrationstatus extends ExpmigrationBase
             $this->usage( '--runs must be a number' );
         $db = $this->database( $format );
         $report = \expMigrationStatus::report( $selection + array( 'db' => $db, 'runs' => isset( $options['runs'] ) && $options['runs'] !== false ? (int)$options['runs'] : 10 ) );
-        if ( !empty( $options['fail-on-pending'] ) && $report['exit'] === \expUpgrade::EXIT_OK && $report['summary']['pending'] + $report['summary']['failed'] > 0 )
+        if ( !empty( $options['fail-on-pending'] ) && $report['exit'] === \expUpgrade::EXIT_OK && \expMigrationStatus::waiting( $report ) > 0 )
             $report['exit'] = \expUpgrade::EXIT_FAILED;
         $this->finish( $report, $format );
     }

@@ -101,6 +101,32 @@ CREATE INDEX IF NOT EXISTS ezcobj_trash_trashed_by ON ezcontentobject_trash USIN
 
 CREATE INDEX IF NOT EXISTS ezcontentobject_modified ON ezcontentobject USING btree ( modified );
 
+--
+-- Five indexes that the installer makes and the SQL files of 6.0.0 to 6.0.14
+-- did not have: a database made from those files lacks them, one made by the
+-- installer has them. Each is created only when missing; no row is changed.
+--
+
+CREATE INDEX IF NOT EXISTS ezcontentclass_identifier ON ezcontentclass USING btree ( identifier, "version" );
+CREATE INDEX IF NOT EXISTS ezcontentobject_tree_remote_id ON ezcontentobject_tree USING btree ( remote_id );
+CREATE INDEX IF NOT EXISTS ezcontobj_version_obj_status ON ezcontentobject_version USING btree ( contentobject_id, status );
+CREATE INDEX IF NOT EXISTS ezpolicy_role_id ON ezpolicy USING btree ( role_id );
+CREATE INDEX IF NOT EXISTS ezpolicy_limit_value_limit_id ON ezpolicy_limitation_value USING btree ( limitation_id );
+
+--
+-- The unique index of ezgeneral_digest_user_settings has the name it has
+-- everywhere else. Renamed only where the old name is there and the new one is
+-- not; the index itself stays as it is.
+--
+
+DO $$
+BEGIN
+    IF to_regclass( 'ezgeneral_digest_user_settings_user_id' ) IS NOT NULL AND to_regclass( 'ezgeneral_digest_user_id' ) IS NULL THEN
+        ALTER INDEX ezgeneral_digest_user_settings_user_id RENAME TO ezgeneral_digest_user_id;
+    END IF;
+END
+$$;
+
 
 --
 -- Sequence names: <table>_s becomes <table>_<column>_seq.

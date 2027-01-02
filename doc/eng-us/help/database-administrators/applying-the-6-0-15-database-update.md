@@ -62,7 +62,9 @@ psql -U USER -d DATABASE -f update/database/postgresql/6.0/dbupdate-6.0.0-6.0.15
 sqlite3 var/storage/sqlite3/exponential.db < update/database/sqlite/6.0/dbupdate-6.0.0-6.0.15.sql
 ```
 
-Run the one for your engine, **once, whole, in order**. If the database already has a column, the statement fails and
+Run the one for your engine, **once, whole, in order**.
+The file is for one run only: a second run stops at the first column that is already there.
+If the database already has a column, the statement fails and
 names it; skip only that statement. The MySQL file has no `SET default_storage_engine` line, because each of its
 tables names its engine.
 

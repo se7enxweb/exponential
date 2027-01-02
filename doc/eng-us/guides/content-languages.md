@@ -529,6 +529,23 @@ it on the page, or take it out of the list.
 **"No language was added: this installation already has the most languages it can hold."** All 62 bits are taken.
 Remove a language nothing uses first, or switch on more languages (section 13).
 
+**"No language was added: This database has room for 30 content languages."** This is a PostgreSQL database that was
+made from the SQL files of 6.0.0 to 6.0.14. Its language columns are 32 bits wide, and the 31st language does not fit.
+A database made by the installer has the wide columns. Nothing has to be done for a site with up to 30 languages. For
+more, make the columns wide once:
+
+1. Make a backup.
+2. Run `./console exp:upgrade --only=6.0.15-language-columns-64-bit`. It changes nothing and lists the tables, their rows
+   and size, and the lock.
+3. Run it again with `--apply` while nobody works on the site: PostgreSQL writes each table anew, and until a table is done
+   nobody can read or write it. If it stops because a table is in use, run it again; it goes on where it stopped.
+
+How long it takes depends on the size of the tables, the disk and the load. Measured once, on PostgreSQL 17 with 2 processors
+and an NVMe disk: `ezcontentobject_attribute` with 1 million rows (474 MB with its indexes) was locked for 11 seconds, and a
+page that read it in that time waited as long.
+
+An Exponential Platform on the same database does not check this: widen the columns before you add the 31st language there.
+
 **A language appeared that nobody added.** Importing a class package (an extension's install step, or **Setup >
 Packages**) creates every language its class definitions name. That is how `eng-GB` got onto the demonstration
 server: the `cjw_newsletter` class packages before version 4.2.1 named it. An old `kickstart.ini` with

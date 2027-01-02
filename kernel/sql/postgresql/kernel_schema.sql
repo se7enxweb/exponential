@@ -4126,7 +4126,7 @@ CREATE INDEX ezforgot_password_user ON ezforgot_password USING btree (user_id);
 
 
 
-CREATE UNIQUE INDEX ezgeneral_digest_user_settings_user_id ON ezgeneral_digest_user_settings USING btree (user_id);
+CREATE UNIQUE INDEX ezgeneral_digest_user_id ON ezgeneral_digest_user_settings USING btree (user_id);
 
 
 

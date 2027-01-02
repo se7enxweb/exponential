@@ -444,8 +444,9 @@ class expMigrationAdmin
         $out = array( 'pending' => 0, 'failed' => 0, 'orphans' => isset( $report['orphans'] ) ? count( $report['orphans'] ) : 0,
                       'total' => isset( $report['migrations'] ) ? count( $report['migrations'] ) : 0, 'ready' => !empty( $report['table'] ),
                       'run' => null, 'lock' => !empty( $report['lock'] ) ? expMigrationLock::describe( $report['lock'] ) : '' );
+        // nothing waits for a pending optional upgrade step (expMigrationStatus::waiting())
         foreach ( isset( $report['migrations'] ) ? $report['migrations'] : array() as $m )
-            if ( isset( $m['state'] ) && ( $m['state'] === expMigration::PENDING || $m['state'] === expMigration::FAILED ) )
+            if ( isset( $m['state'] ) && ( ( $m['state'] === expMigration::PENDING && empty( $m['optional'] ) ) || $m['state'] === expMigration::FAILED ) )
                 $out[$m['state'] === expMigration::PENDING ? 'pending' : 'failed']++;
         if ( !empty( $report['runs'] ) )
             $out['run'] = self::decorate( array( $report['runs'][0] ) )[0];
