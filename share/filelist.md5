@@ -1016,7 +1016,7 @@ d656514d50f1ab6e50447772fbf460c7  design/admin/templates/setup/settingsextension
 40d997371eb767f0035a9b432c529523  design/admin/templates/setup/setupmenu.tpl
 a839e58218fe662fdd99c9888abaf329  design/admin/templates/setup/setupmenu_figure.tpl
 f38af634c038d19b2fd533865eb2cbbc  design/admin/templates/setup/sitedata.tpl
-4ec0e27a31888bc25e0f8d9998343935  design/admin/templates/setup/systemupgrade.tpl
+8ae39bff44791cda9c4a0db59cbd6376  design/admin/templates/setup/systemupgrade.tpl
 aa40117524fae068a8f99869c1689d12  design/admin/templates/setup/telemetry.tpl
 78ea36a4c6e452e31ab14e6d204dbae9  design/admin/templates/setup/templateoperator.tpl
 8e7f2cf9048dc061db064c6fc9d224db  design/admin/templates/setup/workflowevent.tpl
@@ -1913,7 +1913,7 @@ c5fc11aae8afb0040228c4a44d21e5db  design/admin4/templates/setup/radsurvey.tpl
 5936966a556f45bf7b8b5eef32b5415a  design/admin4/templates/setup/setupmenu.tpl
 a839e58218fe662fdd99c9888abaf329  design/admin4/templates/setup/setupmenu_figure.tpl
 f38af634c038d19b2fd533865eb2cbbc  design/admin4/templates/setup/sitedata.tpl
-8370bbc3c678c6879f615fae8303180b  design/admin4/templates/setup/systemupgrade.tpl
+18f1c03b529b97ca6d498d428fc02c60  design/admin4/templates/setup/systemupgrade.tpl
 aa40117524fae068a8f99869c1689d12  design/admin4/templates/setup/telemetry.tpl
 e6a9f3dd9bca153d0752d303131e11e0  design/admin4/templates/setup/templateoperator.tpl
 88ca64e768c0b7c078b569551af6db27  design/admin4/templates/setup/workflowevent.tpl
@@ -4717,7 +4717,7 @@ e194b5555e9e77b6fabcad52ac860ed9  design/standard/templates/setup/readonly.tpl
 1d3add1a66d0b3ac88e3f6acca267816  design/standard/templates/setup/settingstoolbar.tpl
 e2a657a42dc9e3897395aa33d132abf3  design/standard/templates/setup/setupmenu.tpl
 b657b8c4a72faa46f21b9684ad232d6f  design/standard/templates/setup/summary.tpl
-ac204ddd015ba1d22ccaa5a1962912a2  design/standard/templates/setup/systemupgrade.tpl
+bd7f4611cdc5e273a8c620d8736838e4  design/standard/templates/setup/systemupgrade.tpl
 05392cc996bbc3de24fda6217387fb38  design/standard/templates/setup/templatecreate.tpl
 c48be278805d8a79982febb749205fe9  design/standard/templates/setup/templateedit.tpl
 33287b90c4786e6ae62da8c35d79e662  design/standard/templates/setup/templatelist.tpl
@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-79156de691d50ced624426bde7aa4be4  doc/changelogs/6.0/6.0.15.md
+09e0b2c36db4d5d731280472e9fe8de5  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9620,7 +9620,7 @@ a654fb5699b48dc94e77a30171739d7a  doc/eng-us/guides/twig-templates.md
 ece15ec77c80cf6be557056386321c5a  doc/eng-us/guides/two-factor-login.md
 d3d05fbd49424c70b1e24d18c20d6225  doc/eng-us/guides/ui-switch-design.md
 601ae064ee2f4daf3ca688b1020c2062  doc/eng-us/guides/ui-switch-settings.md
-58a0dd992dae8d6a8cd5de5677fd4280  doc/eng-us/guides/upgrade-check.md
+8133ce25b08fb262da4638ef7ba5f8ed  doc/eng-us/guides/upgrade-check.md
 dd4acb3114392fbaac07d6148d4af8c1  doc/eng-us/guides/upgrade-steps-for-extensions.md
 33d728feea59b872d0e12c6a368c0e4a  doc/eng-us/guides/upgrading-with-the-console.md
 c5b4ed3d7bf3380b73802047e3d33f2f  doc/eng-us/guides/upgrading-with-xne.md
@@ -16838,7 +16838,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-330f963dc7ef0325b645aee36360daaf  doc/eng-us/translation-waves.md
+1445741a8725a3e5cf9b43d3da893195  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -28506,7 +28506,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-424ce68ff34985f4c6e18e3f33b7daf8  doc/ger-de/uebersetzungswellen.md
+746cda4b84c837f086d956ebbcdd252f  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30367,7 +30367,7 @@ be47f2cb1927b29ea041fa88af37f361  kernel/classes/datatable/expdatatablecatalogue
 7ca15b7720ad9dbbe25970941fd95d7c  kernel/classes/datatable/expdatatablefieldsources.php
 04edd6ae39fdcec23ea22da16dd1b3fc  kernel/classes/datatable/expdatatablefunctioncollection.php
 1f45e671c855697eeafe2b251e3182f2  kernel/classes/datatable/expdatatablerelation.php
-2ec1f578211297081af2d322e12c7341  kernel/classes/datatable/expdatatableschema.php
+5e86cbfd65e476e7d32963bd26c50b70  kernel/classes/datatable/expdatatableschema.php
 91b9df4ebff53c60639bd53d03b05cdc  kernel/classes/datatable/expdatatablewriter.php
 1de85295083d2bc37de2dd95a622a7c3  kernel/classes/datatable/expkerneltableschema.php
 fbd5d0ee8be70171dc290ba3fd5e9307  kernel/classes/datatable/expodbcplatformreader.php
@@ -31857,7 +31857,7 @@ a5fdaa55b26d8da150334059e1664bac  kernel/private/classes/commands/ezimportdbafil
 78829ffcc1872c1463f53cac9bcfa61e  kernel/private/classes/commands/ezpublishingbenchmark.php
 caec3cbc91b2ade8a72c6ff0516ae7c2  kernel/private/classes/commands/ezrequestrules.php
 2375a1a0cb4f56af579e19285b9ab076  kernel/private/classes/commands/ezsessiongc.php
-11e7df1011b14446d2b9be2dcba86769  kernel/private/classes/commands/ezsqldiff.php
+47fbd2e0329f7d25b994d135525174fe  kernel/private/classes/commands/ezsqldiff.php
 b99774d9cde594ce0272a611dd8dd5f4  kernel/private/classes/commands/ezsqldumpisbndata.php
 c7204d7c075bb5680c22d357fa0a1446  kernel/private/classes/commands/ezsqldumpschema.php
 80a794f4f8307ab001ba6ef0448a8ba2  kernel/private/classes/commands/ezsqlinsertschema.php
@@ -31982,7 +31982,7 @@ c071fc9b6ec6853f0545de6a5fbc965e  kernel/private/classes/expcontentaccessreport.
 fa761a40fe7d41e91ba862bc49165f1b  kernel/private/classes/expcontentsecuritypolicy.php
 593e066cdddeeb429a9d16958b69be48  kernel/private/classes/expcontentsecuritypolicyreport.php
 99a7be417851b08224e1c53742d69089  kernel/private/classes/expfileconsistencyreport.php
-67612bbc46d1919f3e46ee71c78b349b  kernel/private/classes/expschemaconsistencyreport.php
+bc700a486222b794056eb604d48f012c  kernel/private/classes/expschemaconsistencyreport.php
 8193b6b93699a60b0aa853393bbd9ec6  kernel/private/classes/ezautoloadgenerator.php
 d69b09c0ea95da2b2808b2fd709216e9  kernel/private/classes/ezcontentobjectstate.php
 28ac488ea02f6af81a8b81ae8f2cfb4f  kernel/private/classes/ezcontentobjectstategroup.php
@@ -32886,11 +32886,11 @@ f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 0a39f5022a1eeb4b9b85493a346fd089  lib/ezdbschema/classes/expmongoschema.php
 f523c567ac0aa2e12b3d911dcb49ec4d  lib/ezdbschema/classes/ezdbschema.php
-def9593c25997ce85b9c0340b343f14f  lib/ezdbschema/classes/ezdbschemachecker.php
-5acc9f8e2a178766d6504010b9459fe3  lib/ezdbschema/classes/ezdbschemainterface.php
+0464e128dd16fb574515a050d7e8cb7b  lib/ezdbschema/classes/ezdbschemachecker.php
+a6768e53e3e41a49527808cd78ddf1cc  lib/ezdbschema/classes/ezdbschemainterface.php
 431c44fadd89d4faf8d94951ba9f7dc4  lib/ezdbschema/classes/ezlintschema.php
-e7a94ecfdac0f1710582b880182e4cac  lib/ezdbschema/classes/ezmysqlschema.php
-dfa57f77edcdeb6d1e7f2b0b8d9e1dd2  lib/ezdbschema/classes/ezpgsqlschema.php
+4310147c9b532847b95c5b8021be4738  lib/ezdbschema/classes/ezmysqlschema.php
+3d29dbd9929a43fb5519e0ca042af701  lib/ezdbschema/classes/ezpgsqlschema.php
 345dc65e5e2e6e283e7d1bd9a0180a66  lib/ezdbschema/classes/ezsqliteschema.php
 d7126b3acb82bb59c2a37e362deb2e6d  lib/ezdiff/classes/ezdiff.php
 b4ee49ddeef44648695d632cf71f4deb  lib/ezdiff/classes/ezdiffcontainerobject.php
@@ -33506,7 +33506,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 60bff9563e6bbb8301cdeb0ba64d8e99  openspec/specs/graphql/package-event-kinds/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-074c97bf4070b82f4dd150ed04b1d8e9  phpstan-baseline.neon
+da68df9d1282944952c88f0f644cba65  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
 d7886d265ddbef1a683f16cb4fd348f2  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
@@ -36838,7 +36838,7 @@ ba4dfa6a14d94304964afcad7e4575f3  tests/tests/kernel/private/classes/commands/ez
 b14a3390e5865fd70028766364fc04f4  tests/tests/kernel/private/classes/expContentSecurityPolicyReportTest.php
 2d31949c78089167ba3f33c9b1ee28c9  tests/tests/kernel/private/classes/expContentSecurityPolicyTest.php
 29e334a0659c3412b930b8fe397e7262  tests/tests/kernel/private/classes/expGraphQLTokenViewTest.php
-bf6ee7496eff1cdbba73f9f49bb48c3f  tests/tests/kernel/private/classes/expUpgradeCheckReportsTest.php
+ce4e4ada77b07e64e14b71400181000e  tests/tests/kernel/private/classes/expUpgradeCheckReportsTest.php
 e2078f63934a70739932ee9998291908  tests/tests/kernel/private/classes/ezpExtensionInfoTest.php
 45b0e1499c6a0b32c91b3b6ce3660000  tests/tests/kernel/private/classes/ezpFormTokenRefusalTest.php
 21170cd5a75329e7a5f736a9a674160d  tests/tests/kernel/private/classes/ezpKernelResultAndEventTest.php
@@ -37132,7 +37132,7 @@ a7f029689b1d92130c28be0634bddc0b  tests/tests/lib/ezdb/eZDBTransactionExceptionT
 98c06b0a5373486e77e41251e556f725  tests/tests/lib/ezdb/eZMySQLiDBEscapeStringWithoutConnectionTest.php
 dfcaea93fe1264998b71e46cee9923a1  tests/tests/lib/ezdb/eZMySQLiDBFKTest.php
 6e11be816b30c6ebce2ef593985efdef  tests/tests/lib/ezdb/eZMySQLiDBFailedQueryLogTest.php
-c66006263a81e6a421a73703df276e84  tests/tests/lib/ezdb/eZPostgreSQLDBChangeColumnLiveTest.php
+c97ef2be6f8729dfcbd1d1c16d101b72  tests/tests/lib/ezdb/eZPostgreSQLDBChangeColumnLiveTest.php
 41dfc36a75f4b474368f3b90c179d72a  tests/tests/lib/ezdb/eZPostgreSQLDBEscapeStringNullTest.php
 201a139176e8f2d7d7d486990fc0383e  tests/tests/lib/ezdb/eZPostgreSQLDBMd5LiveTest.php
 32f207f30c6ec26f41caf63b834c4d92  tests/tests/lib/ezdb/eZPostgreSQLDBMd5Test.php
@@ -37246,7 +37246,7 @@ eeb545192c7f69066c2cdeac837cb446  tests/tests/lib/ezdb/pgwire/live/expSpannerPGL
 2212f9b4a6e60a5b36d1b22fb6d8b9a4  tests/tests/lib/ezdb/pgwire/live/expYugabyteDBDFSClusterLiveTest.php
 fd58ef74a16748ba1db297409bfbba14  tests/tests/lib/ezdb/pgwire/live/expYugabyteDBLiveTest.php
 f40f3832378c387d480f1c50678e6c9b  tests/tests/lib/ezdb/suite.php
-ca35100b2f790091e5a176ef768a01b1  tests/tests/lib/ezdbschema/eZDbSchemaGenerationTest.php
+deeb7754c39ccd4d81eff5872974987e  tests/tests/lib/ezdbschema/eZDbSchemaGenerationTest.php
 2fa0feb87e200ba1987cfbeae789e037  tests/tests/lib/ezdbschema/expClassAttributeTextLengthTest.php
 ee224aafb1dfe0a05eea085f3dbedd29  tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php
 bf56cd696b1c3561ffb9158f765ac630  tests/tests/lib/ezdbschema/expInsertSchemaDataOnlyTest.php
