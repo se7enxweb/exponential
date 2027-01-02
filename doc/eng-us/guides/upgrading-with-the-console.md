@@ -426,6 +426,7 @@ version), the backup, every stage with every step (`id`, `stage`, `version`, `st
 | `6.0.15-user-audit-table` | database | `createuseraudittable.php` |
 | `6.0.15-user-login-unique-index` | database | `./console exp:user-login-check --fix-index` |
 | `6.0.15-contentobject-modified-index` | database | the index `ezcontentobject_modified` (Dashboard > Recent content) |
+| `6.0.15-language-columns-64-bit` | database | (new) PostgreSQL only, and only when named with `--only`: the language columns of a database made from the SQL files of 6.0.0 to 6.0.14 become `bigint`, for more than 30 content languages. Each table is locked while it is written ([Content languages](content-languages.md#12-troubleshooting)) |
 | `6.0.15-static-publish-tables` | database | `exp_static_run`, `exp_static_page` (static publishing) |
 | `6.0.15-url-map` | database | `exp_url_redirect`, `exp_urlmap_batch`, `exp_urlmap_batch_item` (URL map import: [the BC note](../bc/6.0/url-map-import.md)) |
 | `6.0.15-migration-deploy-tables` | database | `exp_migration_deploy`, `exp_migration_deploy_host` (deploys of migrations to remotes) |

@@ -55,7 +55,8 @@ class eZContentLanguage extends eZPersistentObject
      *              a language is made when no bit is free. Both only where these languages are switched on.
      * \return eZContentLanguage object of the added language (or the existing one if specified language has been already used)
      *         or false in case of any error (invalid locale code, already reached eZContentLanguage::maxCount() languages, or
-     *         the places left carry content of removed languages); addLanguageError() says why.
+     *         the places left carry content of removed languages, or columns of 32 bits have no room for the 31st); addLanguageError()
+     *         says why.
      * \static
      */
     static function addLanguage( $locale, $name = null, $extra = false )
@@ -115,6 +116,14 @@ class eZContentLanguage extends eZPersistentObject
                 if ( !$freeIDs && !$extraEnabled )
                     return self::refuseLanguage( $places->refusal( $bitIDs ) );
                 $extra = !$freeIDs;
+                // PostgreSQL with columns of 32 bits: the id of the 31st language does not fit
+                $narrow = $freeIDs ? expContentLanguageColumns::narrow( $db ) : array();
+                if ( $narrow )
+                {
+                    $freeIDs = array_values( array_filter( $freeIDs, function ( $id ) { return $id <= expContentLanguageColumns::HIGHEST_NARROW_ID; } ) );
+                    if ( !$freeIDs )
+                        return self::refuseLanguage( expContentLanguageColumns::refusal( $narrow ) );
+                }
             }
             catch ( RuntimeException $e )
             {

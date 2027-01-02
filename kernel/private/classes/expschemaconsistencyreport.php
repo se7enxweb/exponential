@@ -474,7 +474,11 @@ class expSchemaConsistencyReport
                         continue;
                     foreach ( $diff[$key] as $itemName => $def )
                     {
-                        $items[] = $this->item( $kind, $itemName, $def, $name, $current );
+                        $item = $this->item( $kind, $itemName, $def, $name, $current );
+                        if ( $engine === 'postgresql' && $kind === 'changed_field' && preg_match( '/^int\b/', $item['actual'] )
+                             && in_array( $itemName, expContentLanguageColumns::columns()[$name] ?? array(), true ) )
+                            $item['detail'] .= ( $item['detail'] !== '' ? '. ' : '' ) . 'Room for 30 content languages; for more, see ' . expContentLanguageColumns::COMMAND;
+                        $items[] = $item;
                         $counts[$kind]++;
                         if ( in_array( $kind, self::DESTRUCTIVE_KINDS, true ) )
                             $destructive = true;
