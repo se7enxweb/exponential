@@ -33,7 +33,7 @@ so the ideas carry over; the files, the purge client and the way signed-in users
 | Session cookie | `eZSESSID...` or `PHPSESSID`, plus `is_logged_in` | `IBX_SESSION_ID` (DXP 5.x), `eZSESSID` (DXP 4.6, 3.2, Nexus) |
 | Default lifetime | `max-age=300` from the kernel | `HTTPCACHE_DEFAULT_TTL=86400` |
 | VCL | `share/varnish/default.vcl` (Varnish 7.x) | `vendor/ibexa/http-cache/docs/varnish/vcl/` (DXP 4.6, 5.x), `vendor/se7enxweb/ezplatform-http-cache/docs/varnish/vcl/` (3.2, Nexus) |
-| Symfony proxy to turn off behind Varnish | none | `APP_HTTP_CACHE=0` (3.2), `SYMFONY_HTTP_CACHE=0` (Nexus) |
+| Symfony proxy to turn off behind Varnish | none | `APP_HTTP_CACHE=0` (3.2, Nexus 1.1 and newer), `SYMFONY_HTTP_CACHE=0` (Nexus 1.0 and 2.5) |
 
 DXP-side settings are described on [HTTP cache and Varnish](../../help/dxp-developers/http-cache-and-varnish.md).
 

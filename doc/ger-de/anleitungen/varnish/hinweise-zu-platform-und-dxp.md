@@ -34,7 +34,7 @@ angemeldeten Benutzern nicht.
 | Sitzungscookie | `eZSESSID...` oder `PHPSESSID`, dazu `is_logged_in` | `IBX_SESSION_ID` (DXP 5.x), `eZSESSID` (DXP 4.6, 3.2, Nexus) |
 | Standard-Lebensdauer | `max-age=300` vom Kernel | `HTTPCACHE_DEFAULT_TTL=86400` |
 | VCL | `share/varnish/default.vcl` (Varnish 7.x) | `vendor/ibexa/http-cache/docs/varnish/vcl/` (DXP 4.6, 5.x), `vendor/se7enxweb/ezplatform-http-cache/docs/varnish/vcl/` (3.2, Nexus) |
-| Symfony-Proxy, der hinter Varnish abgeschaltet wird | keiner | `APP_HTTP_CACHE=0` (3.2), `SYMFONY_HTTP_CACHE=0` (Nexus) |
+| Symfony-Proxy, der hinter Varnish abgeschaltet wird | keiner | `APP_HTTP_CACHE=0` (3.2, Nexus 1.1 und neuer), `SYMFONY_HTTP_CACHE=0` (Nexus 1.0 und 2.5) |
 
 Die Einstellungen auf der DXP-Seite beschreibt [HTTP-Cache und Varnish](../../hilfe/dxp-entwickler/http-cache-und-varnish.md).
 

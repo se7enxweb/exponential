@@ -576,8 +576,8 @@ vendor's script and restart Solr. 3.0 removed `ezplatform:solr_create_index`; us
 `vendor/ibexa/http-cache/docs/varnish/vcl/` (`varnish5.vcl`, `varnish6.vcl`, `varnish7.vcl`, `parameters.vcl`).
 The vendor's VCL changes of 3.3.14, 3.3.41 (no compression of REST and JSON responses) and 5.0.8 apply; take the VCL
 of the version you install, not the one you had. 3.0 changed the user context header to `X-User-Context-Hash` and
-the purge to `PURGEKEY` with `xkey-softpurge`. `php bin/console fos:httpcache:invalidate:path / --all` purges
-everything when a proxy is in use.
+the purge to `PURGEKEY` with `xkey-softpurge`. Only behind Varnish, `php bin/console fos:httpcache:invalidate:tag ez-all`
+purges all pages; `php bin/console cache:clear` empties the built-in HTTP cache.
 
 **Cron and messenger.** One cron entry runs the Symfony cron jobs:
 
@@ -1190,7 +1190,7 @@ that 3.0 dropped. Back up before any of them.
 | Fields shown as raw XML, or empty, after path B | `ezrichtext` content without a legacy datatype | not applicable | convert or render ([16.6.3](#1663-field-types)) |
 | "Failed to create closure from callable ... SilvercommonExtension" during the 4.1 update | commerce leftovers | ignore, as the vendor says | not applicable |
 | "non-existent parameter" or "non-existent service payum.storage.doctrine.orm" after 4.6 | bundle order in `config/bundles.php`, old `payum.yaml` | take `config/bundles.php` and `payum.yaml` from the skeleton of the version you install | not applicable |
-| Old pages after the switch | HTTP cache (Varnish, Symfony proxy) or the legacy view cache | `fos:httpcache:invalidate:path / --all`, `cache:pool:clear` | `php bin/php/ezcache.php --clear-all` |
+| Old pages after the switch | HTTP cache (Varnish, Symfony proxy) or the legacy view cache | `cache:clear` for the built-in HTTP cache, `cache:pool:clear`; only behind Varnish `fos:httpcache:invalidate:tag ez-all` | `php bin/php/ezcache.php --clear-all` |
 
 ## 16.8 Verify the migration
 

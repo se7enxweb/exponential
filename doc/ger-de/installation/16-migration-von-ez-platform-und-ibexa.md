@@ -593,7 +593,8 @@ Befehl zum Neuindizieren.
 Die VCL-Änderungen des Herstellers in 3.3.14, 3.3.41 (keine Komprimierung von REST- und JSON-Antworten) und 5.0.8
 gelten; nehmen Sie die VCL der Version, die Sie installieren, nicht die, die Sie hatten. 3.0 änderte den
 User-Context-Header in `X-User-Context-Hash` und den Purge auf `PURGEKEY` mit `xkey-softpurge`.
-`php bin/console fos:httpcache:invalidate:path / --all` leert alles, wenn ein Proxy im Einsatz ist.
+Nur hinter Varnish entfernt `php bin/console fos:httpcache:invalidate:tag ez-all` alle Seiten; den eingebauten HTTP-Cache
+leert `php bin/console cache:clear`.
 
 **Cron und Messenger.** Ein Cron-Eintrag führt die Symfony-Cronjobs aus:
 
@@ -1221,7 +1222,7 @@ der Umgebung `dev` aktiviert ist, einem Bundle, das mit 3.0 entfiel. Sichern Sie
 | Felder nach Weg B als rohes XML oder leer angezeigt | `ezrichtext`-Inhalte ohne Legacy-Datentyp | entfällt | konvertieren oder rendern ([16.6.3](#1663-feldtypen)) |
 | „Failed to create closure from callable ... SilvercommonExtension“ beim 4.1-Update | Commerce-Überreste | ignorieren, wie der Hersteller sagt | entfällt |
 | „non-existent parameter“ oder „non-existent service payum.storage.doctrine.orm“ nach 4.6 | Reihenfolge der Bundles in `config/bundles.php`, alte `payum.yaml` | nehmen Sie `config/bundles.php` und `payum.yaml` aus dem Skeleton der Version, die Sie installieren | entfällt |
-| Alte Seiten nach der Umstellung | HTTP-Cache (Varnish, Symfony-Proxy) oder der Legacy-View-Cache | `fos:httpcache:invalidate:path / --all`, `cache:pool:clear` | `php bin/php/ezcache.php --clear-all` |
+| Alte Seiten nach der Umstellung | HTTP-Cache (Varnish, Symfony-Proxy) oder der Legacy-View-Cache | `cache:clear` für den eingebauten HTTP-Cache, `cache:pool:clear`; nur hinter Varnish `fos:httpcache:invalidate:tag ez-all` | `php bin/php/ezcache.php --clear-all` |
 
 ## 16.8 Die Migration prüfen
 

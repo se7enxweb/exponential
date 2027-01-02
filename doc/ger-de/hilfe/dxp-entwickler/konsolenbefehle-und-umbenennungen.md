@@ -64,7 +64,7 @@ Befehle, die Inhalte ändern, nehmen `--user`; der Benutzer braucht die passende
 | `ibexa:user:update-user` | einen Benutzer von der Kommandozeile aktualisieren (aus `ibexa/user`) |
 | `lexik:jwt:generate-keypair` | JWT-Schlüssel ([JWT](jwt-authentifizierung.md)) |
 | `liip:imagine:cache:remove` | erzeugte Bildvariationen entfernen |
-| `fos:httpcache:invalidate:path`, `fos:httpcache:invalidate:tag` | den HTTP-Cache leeren |
+| `fos:httpcache:invalidate:path`, `fos:httpcache:invalidate:tag` | Seiten aus Varnish entfernen; den eingebauten HTTP-Cache leert `cache:clear` |
 | `bazinga:js-translation:dump` | JavaScript-Übersetzungen der Administration |
 
 ## Befehle von Symfony und Doctrine, die Sie brauchen
