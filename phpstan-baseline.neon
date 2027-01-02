@@ -6089,7 +6089,7 @@ parameters:
 		-
 			message: '#^Class eZPgsqlSchema referenced with incorrect case\: eZPGSQLSchema\.$#'
 			identifier: class.nameCase
-			count: 6
+			count: 4
 			path: lib/ezdbschema/classes/ezpgsqlschema.php
 
 		-
