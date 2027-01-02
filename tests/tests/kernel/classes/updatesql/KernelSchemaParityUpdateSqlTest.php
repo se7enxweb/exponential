@@ -234,6 +234,36 @@ class KernelSchemaParityUpdateSqlTest extends PHPUnit\Framework\TestCase
     }
 
     /**
+     * The five indexes the SQL files of 6.0.0 to 6.0.14 left out: the update files create each with the columns of the
+     * .dba, and only when it is missing (a database made by the installer has them).
+     */
+    public function testTheUpdateFilesCreateTheIndexesTheOldSqlFilesLeftOut()
+    {
+        $mysql = self::statements( 'update/database/mysql/6.0/dbupdate-6.0.0-6.0.15.sql' );
+        $postgresql = self::statements( 'update/database/postgresql/6.0/dbupdate-6.0.0-6.0.15.sql' );
+        foreach ( array( 'ezcontentclass' => 'ezcontentclass_identifier', 'ezcontentobject_tree' => 'ezcontentobject_tree_remote_id',
+                         'ezcontentobject_version' => 'ezcontobj_version_obj_status', 'ezpolicy' => 'ezpolicy_role_id',
+                         'ezpolicy_limitation_value' => 'ezpolicy_limit_value_limit_id' ) as $table => $index )
+        {
+            $columns = implode( ',', self::dba()[$table]['indexes'][$index]['fields'] );
+            $this->assertSame( 1, preg_match( "/TABLE_NAME = '$table'\s+AND INDEX_NAME = '$index' \) = 0,\s+'CREATE INDEX $index ON $table \(([^)]*)\)',\s+'DO 0' \);\s+PREPARE exp_index_stmt FROM @exp_index_sql;\s+EXECUTE exp_index_stmt;/", $mysql, $m ), "MySQL: $index" );
+            $this->assertSame( $columns, self::columnList( $m[1] ) );
+            $this->assertSame( 1, preg_match( "/^CREATE INDEX IF NOT EXISTS $index ON $table USING btree \(([^)]*)\);/m", $postgresql, $m ), "PostgreSQL: $index" );
+            $this->assertSame( $columns, self::columnList( $m[1] ) );
+        }
+    }
+
+    /**
+     * The unique index of ezgeneral_digest_user_settings has the name of the .dba; PostgreSQL's file had another one.
+     */
+    public function testTheDigestIndexHasOneName()
+    {
+        $this->assertArrayHasKey( 'ezgeneral_digest_user_id', self::dba()['ezgeneral_digest_user_settings']['indexes'] );
+        $this->assertStringContainsString( 'CREATE UNIQUE INDEX ezgeneral_digest_user_id ON ezgeneral_digest_user_settings', self::read( 'kernel/sql/postgresql/kernel_schema.sql' ) );
+        $this->assertStringContainsString( 'ALTER INDEX ezgeneral_digest_user_settings_user_id RENAME TO ezgeneral_digest_user_id;', self::statements( 'update/database/postgresql/6.0/dbupdate-6.0.0-6.0.15.sql' ) );
+    }
+
+    /**
      * The update files create the same index the upgrade step adds when it is missing.
      */
     public function testTheUpgradeStepNamesTheSameIndex()

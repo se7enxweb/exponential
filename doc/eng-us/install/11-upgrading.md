@@ -416,7 +416,9 @@ moved an object to the trash (`ezcontentobject_trash.trashed_by`, `trashed_via`;
 writing `<VarDir>/trash/trashed.json`, afterwards run `php update/common/scripts/6.0/movetrashrecords.php`, see
 [the trash view](../bc/6.0/trash.md#where-trashed-by-is-kept)).
 
-Apply it **once, whole, in order**. If the database already has a column, the statement fails and names it; skip only
+Apply it **once, whole, in order**.
+The file is for one run only: a second run stops at the first column that is already there.
+If the database already has a column, the statement fails and names it; skip only
 that statement.
 
 A site that came from 5.x and already applied an older copy of this file may still lack those three changes
