@@ -1031,6 +1031,19 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
     }
 
     /**
+     * Stores the copy of a field this installation has no datatype for, with every value as it is.
+     *
+     * store() leaves such a field out, so a copied version had no row for it: on a database shared with another system,
+     * which knows the field, its content was gone from the new version.
+     */
+    private function storeCopyWithoutDatatype()
+    {
+        $classAttribute = $this->contentClassAttribute();
+        if ( is_object( $classAttribute ) && !is_object( $classAttribute->dataType() ) )
+            $this->storeData();
+    }
+
+    /**
      * Clones the attribute to a new version
      *
      * @param int $newVersionNumber Target version number
@@ -1108,6 +1121,7 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
             $tmp->initialize( $currentVersionNumber, $this );
             $tmp->sync();
             $tmp->postInitialize( $currentVersionNumber, $this );
+            $tmp->storeCopyWithoutDatatype();
         }
         catch ( Throwable $e )
         {
@@ -1147,6 +1161,7 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
             $tmp->initialize( $currentVersionNumber, $this );
             $tmp->sync();
             $tmp->postInitialize( $currentVersionNumber, $this );
+            $tmp->storeCopyWithoutDatatype();
             if ( $updateLanguageMask )
             {
                 $version = $tmp->objectVersion();
