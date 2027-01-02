@@ -137,6 +137,10 @@ shipped and the current definition) and the SQL for that table:
 | **Changed table** | Fields or indexes differ from the shipped definition. | Read each statement and run the ones you agree with, after a backup. Statements that remove or change a field or an index are marked **Removes something**: they can remove data of your own. |
 | **Engine notes** | The engine's schema handler writes no SQL for the difference. On SQLite the check first sets aside what SQLite cannot tell apart (`text` and `longtext`, the display width of an `auto_increment` key, a default left out or written as false), so a table as the SQLite schema files create it matches; what is left and still has no SQL is an engine note. | Nothing. They are listed in one folded group and do not fail the check. |
 
+On MySQL, MariaDB and PostgreSQL the check leaves out what is no difference: a long text that may be NULL and has no
+default (`null` and no default mean the same there), the display width of a `bigint` (MySQL 8 no longer reports it), and
+the full-text index that Exponential itself adds to its audit log on MySQL and MariaDB.
+
 For some differences the SQL has a line of explanation instead of a statement:
 
 - A column or an index that the schema files cannot describe: a computed column, a full-text, spatial or GIN index, an

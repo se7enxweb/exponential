@@ -492,6 +492,24 @@ class expUpgradeCheckReportsTest extends PHPUnit\Framework\TestCase
         }
     }
 
+    /** SC-04c: the audit log's own full-text index is known; any other index there is listed */
+    public function testOnlyTheAuditFullTextIndexIsKnown()
+    {
+        $kind = eZDBSchemaInterface::ENGINE_KIND;
+        $own = array( 'type' => 'non-unique', 'fields' => array( 'search_text' ), $kind => 'fulltext' );
+        $left = function ( $table, $name, array $index ) {
+            $schema = expSchemaConsistencyReport::withoutAuditFullText( array( $table => array( 'fields' => array(), 'indexes' => array( $name => $index ) ) ) );
+            return array_keys( $schema[$table]['indexes'] );
+        };
+        $this->assertSame( array(), $left( 'expaudit_event', 'expaudit_event_fts', $own ) );
+        $plain = $own;
+        unset( $plain[$kind] );
+        $this->assertSame( array( 'expaudit_event_fts' ), $left( 'expaudit_event', 'expaudit_event_fts', $plain ), 'an ordinary index of this name' );
+        $this->assertSame( array( 'expaudit_event_fts' ), $left( 'expaudit_event', 'expaudit_event_fts', array( 'fields' => array( 'search_text', 'record' ) ) + $own ), 'over more columns' );
+        $this->assertSame( array( 'other' ), $left( 'expaudit_event', 'other', $own ), 'another name' );
+        $this->assertSame( array( 'expaudit_event_fts' ), $left( 'ezcontentobject', 'expaudit_event_fts', $own ), 'another table' );
+    }
+
     /** SC-05 */
     public function testSchemaWordsAndDownload()
     {

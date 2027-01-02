@@ -429,6 +429,18 @@ class eZMysqlSchema extends eZDBSchemaInterface
     }
 
     /**
+     * The schema made comparable, for the database check only: see withoutDisplayDifferences().
+     *
+     * @param array $schema
+     * @return array
+     * @since 6.0.15
+     */
+    static function normalizeForComparison( array $schema )
+    {
+        return self::withoutDisplayDifferences( $schema );
+    }
+
+    /**
      * One ALTER TABLE for both, so MySQL does both or nothing.
      *
      * @param string $table

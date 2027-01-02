@@ -924,6 +924,18 @@ class eZPgsqlSchema extends eZDBSchemaInterface
     }
 
     /**
+     * The schema made comparable, for the database check only: see withoutDisplayDifferences().
+     *
+     * @param array $schema
+     * @return array
+     * @since 6.0.15
+     */
+    static function normalizeForComparison( array $schema )
+    {
+        return self::withoutDisplayDifferences( $schema );
+    }
+
+    /**
      * One DO block for both, so PostgreSQL does both or nothing. Databases of its protocol and the engines built on
      * this class get two statements.
      *
