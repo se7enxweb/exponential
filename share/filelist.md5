@@ -16,10 +16,10 @@ c6933944d7163d3844ee0a344f3547e8  .github/scripts/customtag_select.py
 3421c9aab23278c1f4da7edad7fe344e  .github/scripts/new_files_old_database.php
 a8b253dd11acd84e316a13e7fe77b8d7  .github/scripts/run-with-windows-exit-code.ps1
 22334ddefd961e4aaea4da222b7f30ea  .github/scripts/skipped_tests.php
-453de70f1cbbe7ecdd7df690fdec0960  .github/skipped-tests/phpunit-database.txt
+5c627989ce5d29de28554d424864870a  .github/skipped-tests/phpunit-database.txt
 36818bf4c2a2c121bc27dd2b4c18d94d  .github/skipped-tests/phpunit-kernel-classes.txt
 b3037b334801164d18805e43aec58664  .github/skipped-tests/phpunit-lib.txt
-fcb089ae2aff1f314415d059b57c9416  .github/skipped-tests/phpunit-other.txt
+9caf34cafa061780ccb409d99673feb5  .github/skipped-tests/phpunit-other.txt
 e8ca10669c394a15fd8f1a8850450979  .github/skipped-tests/sqlserver-localdb.txt
 d039908f55a913051032b55285a474c4  .github/skipped-tests/windows.txt
 97744f968bee29d5f51e33e0ee6d081f  .github/workflows/ci-health.yml
@@ -5059,7 +5059,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-ace76c4f5726d483b818815e212d5963  doc/changelogs/6.0/6.0.15.md
+0a7b9841d6b0a6bdf956d414d3d18364  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -37139,7 +37139,7 @@ a0bce548e4a5a898f92b887102e5f84d  tests/tests/lib/ezdb/duckdb/live/expDuckDBFunc
 300be83b0130f7204036b2f1b54f6e22  tests/tests/lib/ezdb/eZDBExceptionCodeTest.php
 21c2bb2553193dcd8b830599d2e874a2  tests/tests/lib/ezdb/eZDBInterfaceHelpersTest.php
 c9f8655269a6d767e56cc39b7544f715  tests/tests/lib/ezdb/eZDBInterfaceTest.php
-e5778683e27e4b94d836fa3e237dd3e7  tests/tests/lib/ezdb/eZDBQueryCacheTest.php
+1adbd64c1637f8c675727bf1cf7f79a8  tests/tests/lib/ezdb/eZDBQueryCacheTest.php
 a7f029689b1d92130c28be0634bddc0b  tests/tests/lib/ezdb/eZDBTransactionExceptionTest.php
 98c06b0a5373486e77e41251e556f725  tests/tests/lib/ezdb/eZMySQLiDBEscapeStringWithoutConnectionTest.php
 dfcaea93fe1264998b71e46cee9923a1  tests/tests/lib/ezdb/eZMySQLiDBFKTest.php
@@ -37738,7 +37738,7 @@ b7bfc077f2fedc9da1b85cd6872e3776  doc/ger-de/bc/6.0/postgresql-lesereplikat.md
 ff2e813bd450f00e1284e25319d91180  doc/ger-de/funktionen/6.0/postgresql-18-und-19.md
 2769d9a8facc0f9d4fe9f65655b1a48f  doc/ger-de/funktionen/6.0/clustering-ueberblick.md
 c935171be46b43c42fd87079d79a1181  lib/ezdb/classes/expsqlserverlexer.php
-98ec7565e91b5acca64919df916d8dad  lib/ezdb/classes/expsqlserverdialect.php
+3a21be78c68b8e061e16aabaed6b5cfc  lib/ezdb/classes/expsqlserverdialect.php
 34e8ba03cdca3032e59cbed7e6bc590d  lib/ezdb/classes/expsqlservererrormap.php
 8a34de47e3797638588dea10ac89d187  lib/ezdb/classes/expsqlservertransport.php
 34f2353594836b59ffd13c07b9e1f2fd  lib/ezdb/classes/expsqlserversqlsrvtransport.php
@@ -37748,14 +37748,14 @@ be62a65d4c5289ab435621db7099b28b  tests/tests/lib/ezdb/sqlserver/expSQLServerBui
 bdb5d7596e2e7a66a59a99675db4951f  tests/tests/lib/ezdb/sqlserver/expSQLServerConnectionSettingsTest.php
 c7f735eacd3d47c15ccab41f5ccd6d25  tests/tests/lib/ezdb/sqlserver/expSQLServerDBTest.php
 3674e974ed7945ee4892f7068b3bca58  tests/tests/lib/ezdb/sqlserver/expSQLServerDialectFunctionsTest.php
-f28bc6844b2e4ad1900370a4fc3faf57  tests/tests/lib/ezdb/sqlserver/expSQLServerDialectLiteralsTest.php
+91be0e7c08247b93dd5e86556f185855  tests/tests/lib/ezdb/sqlserver/expSQLServerDialectLiteralsTest.php
 4cf63e23156a90e1c9c3755996ff5b2f  tests/tests/lib/ezdb/sqlserver/expSQLServerDialectNamesTest.php
 4cf11c0ae4cbea2e008cff5e29c97cb1  tests/tests/lib/ezdb/sqlserver/expSQLServerDialectPagingTest.php
 1855bca5d0a03b1f375d8b9dc0a91615  tests/tests/lib/ezdb/sqlserver/expSQLServerDialectStatementsTest.php
 64404d8dd864f3d015bc302a15007d00  tests/tests/lib/ezdb/sqlserver/expSQLServerErrorMapTest.php
 ac6aec0d7d23ece41c9da659692fee26  tests/tests/lib/ezdb/sqlserver/expSQLServerLexerTest.php
 6b87948232400996c40f6d4f7bb819b2  tests/tests/lib/ezdb/sqlserver/expSQLServerTestKit.php
-6f8fb570d89d0606af61dbf270ca6135  tests/tests/lib/ezdb/sqlserver/live/expSQLServerLiveTest.php
+6feae6081773882a296489b54634a76c  tests/tests/lib/ezdb/sqlserver/live/expSQLServerLiveTest.php
 40e10c52501c345af7ab23e3e7688dc1  tests/tests/lib/ezdb/sqlserver/live/expSQLServerPeer.php
 be69c0305f928b493996b8d7602694c9  doc/eng-us/features/6.0/sqlserver-database-driver.md
 47d70362f2c94732e5980c9fe1bbfcd3  doc/ger-de/funktionen/6.0/sqlserver-datenbanktreiber.md
